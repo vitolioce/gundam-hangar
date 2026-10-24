@@ -1,0 +1,116 @@
+import { z } from "zod";
+
+export const GAME = "gundam-assemble" as const;
+export const sourceSchema = z
+  .object({
+    title: z.string().min(1),
+    url: z
+      .url()
+      .refine(
+        (url) => url.startsWith("https://"),
+        "La fonte deve usare HTTPS.",
+      ),
+    checkedAt: z.iso.date(),
+  })
+  .strict();
+
+const commonCard = {
+  id: z.string().min(1).max(160),
+  name: z.string().min(1).max(200),
+  code: z.string().nullable(),
+  series: z.string().nullable(),
+  faction: z.string().nullable(),
+  set: z.string().nullable(),
+  traits: z.array(z.string()),
+  text: z.string().nullable(),
+  source: sourceSchema,
+};
+
+export const unitCardSchema = z
+  .object({
+    ...commonCard,
+    kind: z.literal("unit"),
+    stats: z.record(z.string(), z.union([z.string(), z.number(), z.null()])),
+  })
+  .strict();
+export const tacticsCardSchema = z
+  .object({
+    ...commonCard,
+    kind: z.literal("tactics"),
+    timing: z.string().nullable(),
+  })
+  .strict();
+export const cardSchema = z.discriminatedUnion("kind", [
+  unitCardSchema,
+  tacticsCardSchema,
+]);
+export const catalogSchema = z
+  .object({
+    schemaVersion: z.literal(1),
+    game: z.literal(GAME),
+    cards: z.array(cardSchema),
+  })
+  .strict()
+  .superRefine((value, ctx) => {
+    const ids = new Set<string>();
+    value.cards.forEach((card, index) => {
+      if (ids.has(card.id))
+        ctx.addIssue({
+          code: "custom",
+          message: "ID carta duplicato.",
+          path: ["cards", index, "id"],
+        });
+      ids.add(card.id);
+    });
+  });
+
+export const buildSchema = z
+  .object({
+    id: z.string().min(1).max(160),
+    kind: z.enum(["squad", "deck"]),
+    name: z.string().trim().min(1).max(100),
+    notes: z.string().max(10000),
+    entries: z
+      .array(
+        z
+          .object({
+            cardId: z.string().min(1).max(160),
+            // Limite tecnico del formato, NON limite di composizione del gioco.
+            quantity: z.number().int().min(1).max(9999),
+          })
+          .strict(),
+      )
+      .max(1000),
+    createdAt: z.iso.datetime(),
+    updatedAt: z.iso.datetime(),
+  })
+  .strict()
+  .superRefine((value, ctx) => {
+    const ids = value.entries.map((entry) => entry.cardId);
+    if (new Set(ids).size !== ids.length)
+      ctx.addIssue({
+        code: "custom",
+        message: "Riferimenti carta duplicati: usa quantity.",
+      });
+  });
+export const archiveSchema = z
+  .object({
+    schemaVersion: z.literal(1),
+    game: z.literal(GAME),
+    builds: z.array(buildSchema).max(500),
+  })
+  .strict()
+  .superRefine((value, ctx) => {
+    if (
+      new Set(value.builds.map((build) => build.id)).size !==
+      value.builds.length
+    )
+      ctx.addIssue({ code: "custom", message: "ID delle build duplicati." });
+  });
+
+export type Card = z.infer<typeof cardSchema>;
+export type UnitCard = z.infer<typeof unitCardSchema>;
+export type TacticsCard = z.infer<typeof tacticsCardSchema>;
+export type Build = z.infer<typeof buildSchema>;
+export type BuildKind = Build["kind"];
+export type Archive = z.infer<typeof archiveSchema>;
