@@ -1,24 +1,8 @@
 ---
 import App from '../components/App';
-import '@fontsource/barlow-condensed/600.css';
-import '@fontsource/barlow-condensed/700.css';
-import '@fontsource/dm-sans/400.css';
-import '@fontsource/dm-sans/500.css';
-import '@fontsource/dm-sans/600.css';
-import '../styles/global.css';
+import SiteLayout from '../layouts/SiteLayout.astro';
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#171416" />
-    <meta name="description" content="HANGAR: card catalogs, squad builder, and tactics deck builder for Gundam Assemble miniatures. An unofficial fan project, separate from the Gundam Card Game TCG." />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>HANGAR — Gundam Assemble Builder</title>
-  </head>
-  <body>
+<SiteLayout>
     <App client:load />
     <noscript>HANGAR requires JavaScript for its builders and browser storage. Enable JavaScript and reload the page.</noscript>
-  </body>
-</html>
+</SiteLayout>

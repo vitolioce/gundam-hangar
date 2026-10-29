@@ -1,5 +1,7 @@
 # HANGAR
 
+**Privacy:** informativa in inglese disponibile su `/privacy/`, leggibile anche senza JavaScript e collegata nel footer e nella guida. Titolare e contatto sono in `src/data/privacy.json` (Houston, `info@vitolioce.it`). Dopo modifiche a hosting, strumenti di tracciamento o dati salvati, aggiornare l’informativa e la data di revisione. I tempi dei log Vercel sono descritti per criteri, non come una durata fissa non verificata sul piano attivo.
+
 **Distribuzione Vercel:** configurazione pronta in `vercel.json`; procedura completa in [DEPLOYMENT.md](DEPLOYMENT.md). Il sito pubblico usa i file del progetto; l’amministrazione è disponibile soltanto con `npm run dev`, esclusa dalla build di produzione. Per i futuri aggiornamenti: **Export site update → `npm run catalog:apply -- "file.json"` → `npm run release:check` → pubblicazione**. Il deploy non legge le modifiche conservate soltanto nel browser locale.
 
 Builder fan-made, non ufficiale, per **Gundam Assemble**, il gioco di miniature Bandai. **Non è un builder per Gundam Card Game TCG**: non usa carte, statistiche o regole di composizione del TCG.

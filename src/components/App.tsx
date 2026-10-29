@@ -314,6 +314,7 @@ export default function App() {
           <span>
             HANGAR <i /> AN INDEPENDENT GUNDAM ASSEMBLE PROJECT
           </span>
+          <a className="footer-privacy" href="/privacy/">Privacy &amp; Local Storage</a>
           <span>
             <HardDrive size={12} /> BUILT TO STAY LOCAL
             <ArrowUpRight size={12} />

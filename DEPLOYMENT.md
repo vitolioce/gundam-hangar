@@ -51,6 +51,8 @@ Per nuove immagini ufficiali, salva gli originali in public/images/bandai/ e agg
 
 ## Salvataggi e aggiornamenti
 
+L’informativa pubblica è su `/privacy/` e viene generata come HTML statico. Per modificare titolare, contatto o data di revisione usa `src/data/privacy.json`; il testo è in `src/components/Privacy.tsx`. Prima di un deploy verifica che descriva i servizi effettivamente attivi su Vercel, inclusi eventuali analytics, esportazioni di log e trasferimenti. Le finestre di consultazione dei runtime log non rappresentano automaticamente la conservazione di tutti i dati dell’hosting.
+
 Mantieni gli ID delle carte esistenti: le build li usano come riferimenti. Le carte rimosse restano nelle build come non disponibili. Cambiare dominio crea uno spazio di salvataggio distinto: esporta le build dal vecchio indirizzo e importale nel nuovo.
 
 JavaScript e CSS hanno nomi versionati. La configurazione Vercel richiede la rivalidazione della pagina iniziale e delle immagini Bandai, così anche i file con lo stesso nome possono aggiornarsi dopo un deploy. Una scheda già aperta va ricaricata per vedere la nuova versione.

@@ -22,6 +22,7 @@ export default function Guide({adminEnabled = import.meta.env.DEV}: {adminEnable
           <p>
             Saved data belongs to this browser and address. Changing the port or browser creates a separate storage space. Use “Export all” to keep a backup.
           </p>
+          <p><a className="text-link" href="/privacy/">Privacy &amp; Local Storage</a> explains what is stored, how to delete it, hosting, and your rights.</p>
         </article>
         <article className="guide-card">
           <Database />
