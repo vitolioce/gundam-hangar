@@ -11,8 +11,31 @@ export const sourceSchema = z
         "La fonte deve usare HTTPS.",
       ),
     checkedAt: z.iso.date(),
+    kind: z.enum(["official", "community-wiki", "personal"]).optional(),
+    verifiedAgainstOfficial: z.boolean().optional(),
+    attribution: z.string().optional(),
+    historyUrl: z.url().optional(),
+    license: z.object({ name: z.string(), url: z.url() }).strict().optional(),
   })
   .strict();
+
+export const cardImageSchema = z.object({
+  id: z.string().min(1),
+  src: z.string().max(3_000_000),
+  alt: z.string().min(1),
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+  sourceUrl: z.url().refine((url) => url.startsWith("https://")),
+  category: z.enum(["user-provided", "official-bandai"]),
+  caption: z.string().min(1),
+  rotation: z.union([z.literal(0), z.literal(-90)]),
+}).strict().superRefine((image, ctx) => {
+  const valid = image.category === "user-provided"
+    ? /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(image.src)
+    : /^\/images\/bandai\/(?:st|pa|ex)\d{2}-[ut]\d{2}\.webp$/.test(image.src) &&
+      image.sourceUrl.startsWith("https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/");
+  if (!valid) ctx.addIssue({code:"custom", path:["src"], message:"Immagine personale incorporata o file Bandai locale con fonte ufficiale richiesto."});
+});
 
 const commonCard = {
   id: z.string().min(1).max(160),
@@ -24,6 +47,22 @@ const commonCard = {
   traits: z.array(z.string()),
   text: z.string().nullable(),
   source: sourceSchema,
+  images: z.array(cardImageSchema).optional(),
+  locallyEdited: z.boolean().optional(),
+  isDemo: z.boolean().optional(),
+  metadata: z.record(z.string(), z.string().nullable()).optional(),
+  dataWarnings: z.array(z.string()).optional(),
+  sections: z
+    .array(
+      z
+        .object({
+          category: z.enum(["attack", "ability"]),
+          name: z.string().min(1),
+          text: z.string().nullable(),
+        })
+        .strict(),
+    )
+    .optional(),
 };
 
 export const unitCardSchema = z
@@ -109,6 +148,7 @@ export const archiveSchema = z
   });
 
 export type Card = z.infer<typeof cardSchema>;
+export type CardImage = z.infer<typeof cardImageSchema>;
 export type UnitCard = z.infer<typeof unitCardSchema>;
 export type TacticsCard = z.infer<typeof tacticsCardSchema>;
 export type Build = z.infer<typeof buildSchema>;

@@ -1,0 +1,246 @@
+{
+  "unit": [
+    {
+      "code": "EX02-U03",
+      "legacyId": null
+    },
+    {
+      "code": "EX02-U02",
+      "legacyId": "wiki-unit-gundam-pharact-silent-hunter"
+    },
+    {
+      "code": "EX02-U01",
+      "legacyId": "wiki-unit-gundam-aerial-protective-heroine"
+    },
+    {
+      "code": "EX01-U03",
+      "legacyId": "wiki-unit-delta-plus-rapid-response"
+    },
+    {
+      "code": "EX01-U02",
+      "legacyId": "wiki-unit-torohachi-petite-mobile-suit"
+    },
+    {
+      "code": "EX01-U01",
+      "legacyId": "wiki-unit-unicorn-gundam-destroy-mode-laplace-s-guardian"
+    },
+    {
+      "code": "PA01-U03",
+      "legacyId": "wiki-unit-guntank-battlefield-bombarder"
+    },
+    {
+      "code": "PA01-U02",
+      "legacyId": "wiki-unit-guncannon-in-position"
+    },
+    {
+      "code": "PA01-U01",
+      "legacyId": "wiki-unit-gundam-elite-mobile-suit"
+    },
+    {
+      "code": "ST01-U06",
+      "legacyId": "wiki-unit-gundam-vidar-cold-justice"
+    },
+    {
+      "code": "ST01-U05",
+      "legacyId": "wiki-unit-gundam-epyon-crimson-cataclysm"
+    },
+    {
+      "code": "ST01-U04",
+      "legacyId": "wiki-unit-char-s-zaku-ii-fast-encounter"
+    },
+    {
+      "code": "ST01-U03",
+      "legacyId": "wiki-unit-gundam-barbatos-lupus-rex-final-stand"
+    },
+    {
+      "code": "ST01-U02",
+      "legacyId": "wiki-unit-wing-gundam-zero-ew-wing-of-destruction"
+    },
+    {
+      "code": "ST01-U01",
+      "legacyId": "wiki-unit-gundam-legendary-hero"
+    }
+  ],
+  "tactics": [
+    {
+      "code": "EX02-T09",
+      "legacyId": null
+    },
+    {
+      "code": "EX02-T08",
+      "legacyId": null
+    },
+    {
+      "code": "EX02-T07",
+      "legacyId": null
+    },
+    {
+      "code": "EX02-T06",
+      "legacyId": null
+    },
+    {
+      "code": "EX02-T05",
+      "legacyId": null
+    },
+    {
+      "code": "EX02-T04",
+      "legacyId": null
+    },
+    {
+      "code": "EX02-T03",
+      "legacyId": null
+    },
+    {
+      "code": "EX02-T02",
+      "legacyId": null
+    },
+    {
+      "code": "EX02-T01",
+      "legacyId": "wiki-tactics-bit-assault"
+    },
+    {
+      "code": "EX01-T09",
+      "legacyId": "wiki-tactics-grunt-s-guard"
+    },
+    {
+      "code": "EX01-T08",
+      "legacyId": "wiki-tactics-target-reacquisition"
+    },
+    {
+      "code": "EX01-T07",
+      "legacyId": "wiki-tactics-special-ops"
+    },
+    {
+      "code": "EX01-T06",
+      "legacyId": "wiki-tactics-salvage-systems"
+    },
+    {
+      "code": "EX01-T05",
+      "legacyId": "wiki-tactics-on-site-integration"
+    },
+    {
+      "code": "EX01-T04",
+      "legacyId": "wiki-tactics-full-system-burn"
+    },
+    {
+      "code": "EX01-T03",
+      "legacyId": "wiki-tactics-swift-appropriation"
+    },
+    {
+      "code": "EX01-T02",
+      "legacyId": "wiki-tactics-critical-rescue"
+    },
+    {
+      "code": "EX01-T01",
+      "legacyId": "wiki-tactics-psycho-frame-overload"
+    },
+    {
+      "code": "PA01-T09",
+      "legacyId": null
+    },
+    {
+      "code": "PA01-T08",
+      "legacyId": null
+    },
+    {
+      "code": "PA01-T07",
+      "legacyId": null
+    },
+    {
+      "code": "PA01-T06",
+      "legacyId": null
+    },
+    {
+      "code": "PA01-T05",
+      "legacyId": null
+    },
+    {
+      "code": "PA01-T04",
+      "legacyId": null
+    },
+    {
+      "code": "PA01-T03",
+      "legacyId": null
+    },
+    {
+      "code": "PA01-T02",
+      "legacyId": null
+    },
+    {
+      "code": "PA01-T01",
+      "legacyId": null
+    },
+    {
+      "code": "ST01-T18",
+      "legacyId": "wiki-tactics-strikethrough"
+    },
+    {
+      "code": "ST01-T17",
+      "legacyId": "wiki-tactics-neutralize"
+    },
+    {
+      "code": "ST01-T16",
+      "legacyId": "wiki-tactics-limiter-release"
+    },
+    {
+      "code": "ST01-T15",
+      "legacyId": "wiki-tactics-renewed-power"
+    },
+    {
+      "code": "ST01-T14",
+      "legacyId": "wiki-tactics-ghost-step"
+    },
+    {
+      "code": "ST01-T13",
+      "legacyId": "wiki-tactics-armor-upgrade"
+    },
+    {
+      "code": "ST01-T12",
+      "legacyId": "wiki-tactics-claiming-vengeance"
+    },
+    {
+      "code": "ST01-T11",
+      "legacyId": "wiki-tactics-war-edge"
+    },
+    {
+      "code": "ST01-T10",
+      "legacyId": null
+    },
+    {
+      "code": "ST01-T09",
+      "legacyId": "wiki-tactics-quick-block"
+    },
+    {
+      "code": "ST01-T08",
+      "legacyId": "wiki-tactics-breaking-blow"
+    },
+    {
+      "code": "ST01-T07",
+      "legacyId": "wiki-tactics-thrust-boosters"
+    },
+    {
+      "code": "ST01-T06",
+      "legacyId": "wiki-tactics-hero-s-might"
+    },
+    {
+      "code": "ST01-T05",
+      "legacyId": "wiki-tactics-field-engineers"
+    },
+    {
+      "code": "ST01-T04",
+      "legacyId": "wiki-tactics-armor-shatter"
+    },
+    {
+      "code": "ST01-T03",
+      "legacyId": "wiki-tactics-iron-blooded-tenacity"
+    },
+    {
+      "code": "ST01-T02",
+      "legacyId": "wiki-tactics-sacrificial-overload"
+    },
+    {
+      "code": "ST01-T01",
+      "legacyId": "wiki-tactics-epic-shot"
+    }
+  ]
+}

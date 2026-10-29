@@ -1,0 +1,545 @@
+{
+  "checkedAt": "2026-10-29",
+  "images": [
+    {
+      "code": "EX02-U03",
+      "height": 567,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/unitlist/modal.php?cardid=ex02-u03&view=card&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_ex02-u03_en.webp",
+      "width": 800,
+      "src": "/images/bandai/ex02-u03.webp",
+      "sha256": "7fc9c6ed4108095d0d7393329cc4642dad2a831b566207772346aa328f0ab8fc"
+    },
+    {
+      "code": "EX02-U02",
+      "height": 567,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/unitlist/modal.php?cardid=ex02-u02&view=card&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_ex02-u02_en.webp",
+      "width": 800,
+      "src": "/images/bandai/ex02-u02.webp",
+      "sha256": "3b98d89ac67d6fcc0713d52347b367bb0b38cdbaa14b690d74bc75768d6e3cb5"
+    },
+    {
+      "code": "EX02-U01",
+      "height": 567,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/unitlist/modal.php?cardid=ex02-u01&view=card&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_ex02-u01_en.webp",
+      "width": 800,
+      "src": "/images/bandai/ex02-u01.webp",
+      "sha256": "2cc84fcc59a4f837f900ab88cd560e54f6821f87baa644e035588ea7d7ba3e22"
+    },
+    {
+      "code": "EX01-U03",
+      "height": 567,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/unitlist/modal.php?cardid=ex01-u03&view=card&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_ex01-u03_en.webp",
+      "width": 800,
+      "src": "/images/bandai/ex01-u03.webp",
+      "sha256": "77b411174e8e16e171a890d16acafd7e7426b51bc906ff30044e62e0dc5249ec"
+    },
+    {
+      "code": "EX01-U02",
+      "height": 567,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/unitlist/modal.php?cardid=ex01-u02&view=card&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_ex01-u02_en.webp",
+      "width": 800,
+      "src": "/images/bandai/ex01-u02.webp",
+      "sha256": "ef7828ab6fa08fbc62eaf92cac39b8005c8aec5b4b5d8be8b5239565e4793274"
+    },
+    {
+      "code": "EX01-U01",
+      "height": 567,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/unitlist/modal.php?cardid=ex01-u01&view=card&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_ex01-u01_en.webp",
+      "width": 800,
+      "src": "/images/bandai/ex01-u01.webp",
+      "sha256": "733c1eded8f03145a9efe7c82265bc42369669a757a812aa0c1b6303e300a88a"
+    },
+    {
+      "code": "PA01-U03",
+      "height": 567,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/unitlist/modal.php?cardid=pa01-u03&view=card&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_pa01-u03_en.webp",
+      "width": 800,
+      "src": "/images/bandai/pa01-u03.webp",
+      "sha256": "5fa39e34a99f22ffd3d94b5a3547ffda8b588ce20165951094188be84bf9f8b0"
+    },
+    {
+      "code": "PA01-U02",
+      "height": 567,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/unitlist/modal.php?cardid=pa01-u02&view=card&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_pa01-u02_en.webp",
+      "width": 800,
+      "src": "/images/bandai/pa01-u02.webp",
+      "sha256": "6e34703f27f5b78c090acc18bc17b8c72fa3fb93f310ec4cc2e87bd39fa830b2"
+    },
+    {
+      "code": "PA01-U01",
+      "height": 567,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/unitlist/modal.php?cardid=pa01-u01&view=card&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_pa01-u01_en.webp",
+      "width": 800,
+      "src": "/images/bandai/pa01-u01.webp",
+      "sha256": "942595d65c1d90bd085eb5b2f16df4bacd2861aa43c6f98bb668e13062c7eb5f"
+    },
+    {
+      "code": "ST01-U06",
+      "height": 567,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/unitlist/modal.php?cardid=st01-u06&view=card&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_st01-u06_en.webp",
+      "width": 800,
+      "src": "/images/bandai/st01-u06.webp",
+      "sha256": "b50b7bfc2cf354c1f19be02cb5adbbf8516532a869c11657f59e71b1129fc4f3"
+    },
+    {
+      "code": "ST01-U05",
+      "height": 567,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/unitlist/modal.php?cardid=st01-u05&view=card&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_st01-u05_en.webp",
+      "width": 800,
+      "src": "/images/bandai/st01-u05.webp",
+      "sha256": "935b520c7063f21a6eaba038e03918c0a62774fe815be26f6f94a5cb09651198"
+    },
+    {
+      "code": "ST01-U04",
+      "height": 567,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/unitlist/modal.php?cardid=st01-u04&view=card&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_st01-u04_en.webp",
+      "width": 800,
+      "src": "/images/bandai/st01-u04.webp",
+      "sha256": "66420bba95dbdd346dacad2a2b59549cf967d1e23bea6877bd2db3d30f0f705b"
+    },
+    {
+      "code": "ST01-U03",
+      "height": 567,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/unitlist/modal.php?cardid=st01-u03&view=card&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_st01-u03_en.webp",
+      "width": 800,
+      "src": "/images/bandai/st01-u03.webp",
+      "sha256": "48ced4b9c862b777b02f3dbe27e0167bfaed36fa236e0b7a6b1da991a7819bd8"
+    },
+    {
+      "code": "ST01-U02",
+      "height": 567,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/unitlist/modal.php?cardid=st01-u02&view=card&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_st01-u02_en.webp",
+      "width": 800,
+      "src": "/images/bandai/st01-u02.webp",
+      "sha256": "a8b587f36ba66ff0bede811e2782f563067b48f99578121147de392ee9f02079"
+    },
+    {
+      "code": "ST01-U01",
+      "height": 567,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/unitlist/modal.php?cardid=st01-u01&view=card&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_st01-u01_en.webp",
+      "width": 800,
+      "src": "/images/bandai/st01-u01.webp",
+      "sha256": "6f57b7ace4d6229df166a56cd0b6d4c786e6ec0f9a66d0205badd52c293bab74"
+    },
+    {
+      "code": "EX02-T09",
+      "height": 1044,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=ex02-t09&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex02-t09_en.webp",
+      "width": 746,
+      "src": "/images/bandai/ex02-t09.webp",
+      "sha256": "032d2cfc95efa89df306437935e4f5e4f826bccc1537c450ec8831bf4731a393"
+    },
+    {
+      "code": "EX02-T08",
+      "height": 1044,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=ex02-t08&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex02-t08_en.webp",
+      "width": 746,
+      "src": "/images/bandai/ex02-t08.webp",
+      "sha256": "afac278e98254ff0df8fc80b8b502693d31ef0b2dc02c262cbc1d68bcc278453"
+    },
+    {
+      "code": "EX02-T07",
+      "height": 1044,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=ex02-t07&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex02-t07_en.webp",
+      "width": 746,
+      "src": "/images/bandai/ex02-t07.webp",
+      "sha256": "160e9074b97559bc4dcfd9ea3040dca3ceffde1bab5fa4556d0e210577afb3d0"
+    },
+    {
+      "code": "EX02-T06",
+      "height": 1044,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=ex02-t06&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex02-t06_en.webp",
+      "width": 746,
+      "src": "/images/bandai/ex02-t06.webp",
+      "sha256": "08d2ec3b680d346f93f6c51f4697132e79fbff2a6df1ee6e33157ca134043e88"
+    },
+    {
+      "code": "EX02-T05",
+      "height": 1044,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=ex02-t05&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex02-t05_en.webp",
+      "width": 746,
+      "src": "/images/bandai/ex02-t05.webp",
+      "sha256": "7cc346d6e7a41e81869bd5532e2b1ee549fb99c481f7ef528bccdf19d2c9a3f0"
+    },
+    {
+      "code": "EX02-T04",
+      "height": 1044,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=ex02-t04&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex02-t04_en.webp",
+      "width": 746,
+      "src": "/images/bandai/ex02-t04.webp",
+      "sha256": "9028ab834f4511c98537fa59050b0dd5363c3e27c3eb4d23cc6fdf315a02b7f4"
+    },
+    {
+      "code": "EX02-T03",
+      "height": 1043,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=ex02-t03&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex02-t03_en.webp",
+      "width": 746,
+      "src": "/images/bandai/ex02-t03.webp",
+      "sha256": "d19eda5dcef7ccc093ee28cf34ad0744fb70ebf673932ca838470af758f97f45"
+    },
+    {
+      "code": "EX02-T02",
+      "height": 1044,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=ex02-t02&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex02-t02_en.webp",
+      "width": 746,
+      "src": "/images/bandai/ex02-t02.webp",
+      "sha256": "5c67d74af6a1f3c2158c2b44b578857b8b367f585a12a669d9fa8641f01dcfec"
+    },
+    {
+      "code": "EX02-T01",
+      "height": 1044,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=ex02-t01&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex02-t01_en.webp",
+      "width": 746,
+      "src": "/images/bandai/ex02-t01.webp",
+      "sha256": "bbfe4e024c474bdab49b1dab70b5a920dd8ab35c5f3c5f83b0c7aff53cad2bfc"
+    },
+    {
+      "code": "EX01-T09",
+      "height": 1043,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=ex01-t09&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex01-t09_en.webp",
+      "width": 746,
+      "src": "/images/bandai/ex01-t09.webp",
+      "sha256": "0ac68c17b1ff09b1fde52248f489058b4dbb7acac9f5c6a40ef7d9c90701180e"
+    },
+    {
+      "code": "EX01-T08",
+      "height": 1043,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=ex01-t08&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex01-t08_en.webp",
+      "width": 746,
+      "src": "/images/bandai/ex01-t08.webp",
+      "sha256": "0ec372e9cd0f60cee8751a2b625268798275c01ecc0212cf7d0d32133512046b"
+    },
+    {
+      "code": "EX01-T07",
+      "height": 1043,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=ex01-t07&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex01-t07_en.webp",
+      "width": 746,
+      "src": "/images/bandai/ex01-t07.webp",
+      "sha256": "5d331e1aa8fa47276edc4339f4cf1ef794593eb9c53c1dc86fa06a349b8e5874"
+    },
+    {
+      "code": "EX01-T06",
+      "height": 1043,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=ex01-t06&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex01-t06_en.webp",
+      "width": 746,
+      "src": "/images/bandai/ex01-t06.webp",
+      "sha256": "054ba062f06bbfc55fb301e2d72cc4b01a8161b3d0a0babb8ff52b8bfabe6b14"
+    },
+    {
+      "code": "EX01-T05",
+      "height": 1043,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=ex01-t05&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex01-t05_en.webp",
+      "width": 746,
+      "src": "/images/bandai/ex01-t05.webp",
+      "sha256": "eb4a5b9f79b1db7307451946ec0f2d38b64776b686ae732fbd6c5efe4704c27a"
+    },
+    {
+      "code": "EX01-T04",
+      "height": 1043,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=ex01-t04&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex01-t04_en.webp",
+      "width": 746,
+      "src": "/images/bandai/ex01-t04.webp",
+      "sha256": "eda3e81d377f9ff9e17ea9594a3ea03a83bb70e5229993c43824116ae2cdf707"
+    },
+    {
+      "code": "EX01-T03",
+      "height": 1043,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=ex01-t03&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex01-t03_en.webp",
+      "width": 746,
+      "src": "/images/bandai/ex01-t03.webp",
+      "sha256": "4fa208c54264b9dec99321204c189704b033c71ebf97d4a520404d1b65233dc2"
+    },
+    {
+      "code": "EX01-T02",
+      "height": 1043,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=ex01-t02&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex01-t02_en.webp",
+      "width": 746,
+      "src": "/images/bandai/ex01-t02.webp",
+      "sha256": "8143b989ea6d9fb122c5c28d4139510731faa1b43668b37ca02d3448e9135203"
+    },
+    {
+      "code": "EX01-T01",
+      "height": 1043,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=ex01-t01&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex01-t01_en.webp",
+      "width": 746,
+      "src": "/images/bandai/ex01-t01.webp",
+      "sha256": "ab7308069faaaca8fa005b258ad4fa972af6766e39b14e67e5aa13fa5df74446"
+    },
+    {
+      "code": "PA01-T09",
+      "height": 1044,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=pa01-t09&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_pa01-t09_en.webp",
+      "width": 746,
+      "src": "/images/bandai/pa01-t09.webp",
+      "sha256": "0e87ffe2c3f041392e92bcd24326a737b8ce2b1da0235e7a2906301fbf1e5327"
+    },
+    {
+      "code": "PA01-T08",
+      "height": 1044,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=pa01-t08&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_pa01-t08_en.webp",
+      "width": 746,
+      "src": "/images/bandai/pa01-t08.webp",
+      "sha256": "e94f4a4dba06b0792fc3534bccd0bd5c2ffeede8d041be25fe7a2556983a6ad1"
+    },
+    {
+      "code": "PA01-T07",
+      "height": 1044,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=pa01-t07&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_pa01-t07_en.webp",
+      "width": 746,
+      "src": "/images/bandai/pa01-t07.webp",
+      "sha256": "9764440e06375e9fe2591e7004582e6954b811ea5fdd48c4a226930e4700dbf4"
+    },
+    {
+      "code": "PA01-T06",
+      "height": 1044,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=pa01-t06&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_pa01-t06_en.webp",
+      "width": 746,
+      "src": "/images/bandai/pa01-t06.webp",
+      "sha256": "8e1bbab423934635545adef3a602cbef54b8e9b3141bd5d24955f42c4e5d5458"
+    },
+    {
+      "code": "PA01-T05",
+      "height": 1044,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=pa01-t05&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_pa01-t05_en.webp",
+      "width": 746,
+      "src": "/images/bandai/pa01-t05.webp",
+      "sha256": "9d8b32b496341e66e276715de9e3e86ef63ddbbd3d8621f7de815b8fc2f52eac"
+    },
+    {
+      "code": "PA01-T04",
+      "height": 1044,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=pa01-t04&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_pa01-t04_en.webp",
+      "width": 746,
+      "src": "/images/bandai/pa01-t04.webp",
+      "sha256": "82999025a4acd6f679cbf8fb2fb18157881267f22a125d86f715d58f812c80af"
+    },
+    {
+      "code": "PA01-T03",
+      "height": 1044,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=pa01-t03&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_pa01-t03_en.webp",
+      "width": 746,
+      "src": "/images/bandai/pa01-t03.webp",
+      "sha256": "55e159e69743ad7dce0473f9d9c9528815465bcba6a2fe283483431856ce053f"
+    },
+    {
+      "code": "PA01-T02",
+      "height": 1044,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=pa01-t02&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_pa01-t02_en.webp",
+      "width": 746,
+      "src": "/images/bandai/pa01-t02.webp",
+      "sha256": "5c24af5d4bb7b928ddc457c17efb31606c32c7aa747569c1517b63181310a92d"
+    },
+    {
+      "code": "PA01-T01",
+      "height": 1044,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=pa01-t01&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_pa01-t01_en.webp",
+      "width": 746,
+      "src": "/images/bandai/pa01-t01.webp",
+      "sha256": "5d907e7247d2c0499f7c17a188113f0969ff49d11b9a61c506f8dcff1dfb4d6f"
+    },
+    {
+      "code": "ST01-T18",
+      "height": 1044,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=st01-t18&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t18_en.webp",
+      "width": 746,
+      "src": "/images/bandai/st01-t18.webp",
+      "sha256": "7617d4419f84ae6106b99b31051a4349e59739beb80076be6757c5d8e7291da4"
+    },
+    {
+      "code": "ST01-T17",
+      "height": 1044,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=st01-t17&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t17_en.webp",
+      "width": 746,
+      "src": "/images/bandai/st01-t17.webp",
+      "sha256": "16a73c270caed1c2c4d03653e63e44d81010822bc3a9902a461473c14e277fc6"
+    },
+    {
+      "code": "ST01-T16",
+      "height": 1044,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=st01-t16&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t16_en.webp",
+      "width": 746,
+      "src": "/images/bandai/st01-t16.webp",
+      "sha256": "394515888502ce64ac86083eb2bd8e6fd53b318dc6c31e5e893c2ef1091c87e7"
+    },
+    {
+      "code": "ST01-T15",
+      "height": 1044,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=st01-t15&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t15_en.webp",
+      "width": 746,
+      "src": "/images/bandai/st01-t15.webp",
+      "sha256": "1dd02500272737f178c688abd6f7d1f5e535dd7896152d3436d47326869515ed"
+    },
+    {
+      "code": "ST01-T14",
+      "height": 1044,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=st01-t14&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t14_en.webp",
+      "width": 746,
+      "src": "/images/bandai/st01-t14.webp",
+      "sha256": "fe12f2888be74a1dc9cd073c1143c46c0e4afcd81a4aab29a94846cf0a8c4d72"
+    },
+    {
+      "code": "ST01-T13",
+      "height": 1044,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=st01-t13&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t13_en.webp",
+      "width": 746,
+      "src": "/images/bandai/st01-t13.webp",
+      "sha256": "0bd261b388db6b280c54409918620d565a8770e94bdd06b5199f3a935513726f"
+    },
+    {
+      "code": "ST01-T12",
+      "height": 1044,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=st01-t12&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t12_en.webp",
+      "width": 746,
+      "src": "/images/bandai/st01-t12.webp",
+      "sha256": "981953644a1a31edbed06fafafc7e827efba81feb340518df97e0d896e656163"
+    },
+    {
+      "code": "ST01-T11",
+      "height": 1044,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=st01-t11&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t11_en.webp",
+      "width": 746,
+      "src": "/images/bandai/st01-t11.webp",
+      "sha256": "695bcbf54a500c03567c3b579bcbef128f6561cd0487449dd908bfa19695f838"
+    },
+    {
+      "code": "ST01-T10",
+      "height": 1044,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=st01-t10&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t10_en.webp",
+      "width": 746,
+      "src": "/images/bandai/st01-t10.webp",
+      "sha256": "2b0547a9a36b13269f1b973796bfdac093824c6a491c94452787a584765aad5e"
+    },
+    {
+      "code": "ST01-T09",
+      "height": 1044,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=st01-t09&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t09_en.webp",
+      "width": 746,
+      "src": "/images/bandai/st01-t09.webp",
+      "sha256": "f6210b6e1fd998961ffa66f7b8847de7fa00a63975a5973e67c770238f469e57"
+    },
+    {
+      "code": "ST01-T08",
+      "height": 1044,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=st01-t08&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t08_en.webp",
+      "width": 746,
+      "src": "/images/bandai/st01-t08.webp",
+      "sha256": "a386b55d2edf1c98a8cfc9d78ce0986a5ca3bbd97ff72cfdae73b9f7484390e6"
+    },
+    {
+      "code": "ST01-T07",
+      "height": 1044,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=st01-t07&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t07_en.webp",
+      "width": 746,
+      "src": "/images/bandai/st01-t07.webp",
+      "sha256": "5f5cbda2fa982c75d3d7b106576328d13abdeccf73e540912e2f0e542982663f"
+    },
+    {
+      "code": "ST01-T06",
+      "height": 1044,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=st01-t06&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t06_en.webp",
+      "width": 746,
+      "src": "/images/bandai/st01-t06.webp",
+      "sha256": "21633a3eb72411586df4db88f3dfe443378eaca16375e49cab84654a0daae1a2"
+    },
+    {
+      "code": "ST01-T05",
+      "height": 1044,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=st01-t05&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t05_en.webp",
+      "width": 746,
+      "src": "/images/bandai/st01-t05.webp",
+      "sha256": "8a34c4a1e19a42899ff206548993f5a7026e107c59f92799827ee7c27bcb462c"
+    },
+    {
+      "code": "ST01-T04",
+      "height": 1044,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=st01-t04&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t04_en.webp",
+      "width": 746,
+      "src": "/images/bandai/st01-t04.webp",
+      "sha256": "a0af241821a21ea371d0a02eca12d107276564ae556a56bd63e6b6c3a22b1c8e"
+    },
+    {
+      "code": "ST01-T03",
+      "height": 1044,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=st01-t03&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t03_en.webp",
+      "width": 746,
+      "src": "/images/bandai/st01-t03.webp",
+      "sha256": "1e6f70f2524b6ad6b751ce0e58deddfc9bd1a926c57cac63ed481dcc02a8a509"
+    },
+    {
+      "code": "ST01-T02",
+      "height": 1044,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=st01-t02&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t02_en.webp",
+      "width": 746,
+      "src": "/images/bandai/st01-t02.webp",
+      "sha256": "55e7624e402888adc8ac94b5e1e54e13b091ec36c434910b37fb12d45add2967"
+    },
+    {
+      "code": "ST01-T01",
+      "height": 1044,
+      "pageUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=st01-t01&modal=true",
+      "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t01_en.webp",
+      "width": 746,
+      "src": "/images/bandai/st01-t01.webp",
+      "sha256": "0f39ad7dc1949361956542d6f86b6534eb5a328520ee9655199bbde26b877723"
+    }
+  ]
+}

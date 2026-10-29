@@ -1,23 +1,27 @@
 {
-  "name": "hangar",
-  "version": "0.1.0",
+  "name": "gundam-hangar",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=22.12.0 <23"
   },
   "overrides": {
     "vite": "7.3.7"
   },
   "scripts": {
-    "dev": "astro dev --host 127.0.0.1",
+    "dev": "astro dev",
     "start": "npm run dev",
-    "build": "astro check && astro build",
-    "preview": "astro preview --host 127.0.0.1",
+    "build": "npm run validate:data && astro check && astro build && tsx scripts/verify-release.ts",
+    "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run",
     "test:watch": "vitest",
-    "validate:data": "tsx scripts/validate-data.ts"
+    "validate:data": "tsx scripts/validate-data.ts",
+    "import:wiki": "tsx scripts/import-wiki.ts",
+    "import:bandai": "tsx scripts/import-bandai.ts",
+    "catalog:apply": "tsx scripts/apply-site-update.ts",
+    "release:check": "npm test && npm run build"
   },
   "dependencies": {
     "@astrojs/react": "5.0.7",
@@ -33,10 +37,12 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@types/node": "22.20.5",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "tsx": "4.23.15",
     "typescript": "6.0.3",
-    "vitest": "5.0.5"
+    "vitest": "5.0.5",
+    "parse5": "7.3.0"
   }
 }

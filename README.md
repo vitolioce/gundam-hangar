@@ -1,15 +1,17 @@
 # HANGAR
 
+**Distribuzione Vercel:** configurazione pronta in `vercel.json`; procedura completa in [DEPLOYMENT.md](DEPLOYMENT.md). Il sito pubblico usa i file del progetto; l’amministrazione è disponibile soltanto con `npm run dev`, esclusa dalla build di produzione. Per i futuri aggiornamenti: **Esporta aggiornamento sito → `npm run catalog:apply -- "file.json"` → `npm run release:check` → pubblicazione**. Il deploy non legge le modifiche conservate soltanto nel browser locale.
+
 Builder fan-made, non ufficiale, per **Gundam Assemble**, il gioco di miniature Bandai. **Non è un builder per Gundam Card Game TCG**: non usa carte, statistiche o regole di composizione del TCG.
 
 Astro + React + TypeScript strict + Tailwind CSS. Sito statico con logica nel browser: nessun backend, database remoto, account o autenticazione. Font e icone sono inclusi nelle dipendenze e serviti localmente, senza CDN.
 
 ## Avvio
 
-Richiede **Node.js 22.12 o successivo** e npm. La prima installazione richiede Internet; l'utilizzo successivo è locale.
+Richiede **Node.js 22, versione 22.12 o successiva nella stessa serie**, e npm. La prima installazione richiede Internet; l'utilizzo successivo è locale.
 
 ```sh
-npm install
+npm ci
 npm run dev
 ```
 
@@ -36,15 +38,25 @@ Il lockfile registra le versioni installate. Dopo il primo setup, usa `npm ci` p
 - Errori di storage, import non valido e dati locali corrotti segnalati nell'interfaccia. Un archivio corrotto non viene sovrascritto automaticamente; è disponibile l'esportazione dei dati originali e il reset esplicito.
 - Layout responsive, navigazione con hash e cronologia del browser, tastiera, dialog nativi, link salta-contenuto e rispetto di `prefers-reduced-motion`.
 
-## Dati e regole: stato iniziale
+## Dati e regole: catalogo Bandai
 
-**Entrambi i cataloghi sono intenzionalmente vuoti.** I builder possono creare, annotare, salvare e scambiare build vuote o importate. La selezione di carte diventa disponibile dopo aver popolato i JSON con trascrizioni verificate.
+Il catalogo distribuito contiene **15 Unit Cards e 45 Tactics Cards esclusivamente Bandai**, per ST01, PA01, EX01 ed EX02, consultate il **29 ottobre 2026**. Ogni codice ufficiale compare una sola volta. Le 52 voci esclusivamente wiki e le varianti Demo sono state rimosse dal catalogo. I dati delle schede ufficiali provengono integralmente da Bandai; 41 ID tecnici storici restano invariati per conservare i riferimenti delle build, anche quando iniziano con `wiki-`.
 
-La [comunicazione ufficiale Bandai](https://www.bandai.com/News/post/latest-news/bntca-corporate-news/gundam-assemble-series-to-launch-in-october-2026), consultata il **21 ottobre 2026**, conferma che Assemble è un gioco di miniature e che esistono Unit Cards e Tactics Cards. Non fornisce una trascrizione completa delle singole carte. Le pagine ufficiali di carte e playguide hanno restituito un errore di accesso durante la verifica, quindi non sono state usate per dedurre dati.
+**Tutte le 60 carte hanno la propria immagine ufficiale**, salvata in `public/images/bandai/`: WebP originali, unità orizzontali e tattiche verticali, senza ritagli o rotazioni. I dettagli permettono di scaricare l’originale e aprire la fonte. Non viene contattato Bandai durante la navigazione nell’app. URL, dimensioni e SHA-256 sono documentati in `data-sources/bandai-images-2026-10-29.json`.
 
-Nessuna carta, statistica, abilità, codice ufficiale, dimensione di squadra/deck o limite di copie è stato inventato. Le informazioni assenti sono `null` o strutture vuote, mai numeri convenzionali. L'illustrazione dell'hangar è un disegno astratto originale, non una carta o unità del gioco. Le fixture sintetiche in `tests/` sono esclusivamente dati di test e non entrano nell'app.
+Sono trascritti codice carta, modello, HP/VP/TL delle unità, Signature Tag, Trait, set, armi, abilità, Effect Type ed effetti/critici disponibili nel testo web ufficiale. Le serie e i piloti non vengono dedotti. I valori disponibili soltanto nelle immagini non sono tutti trascritti nei campi ricercabili: sono consultabili negli originali inclusi, con avvisi espliciti. Effect Type non viene confuso con un timing. Nessun dato wiki completa silenziosamente le schede Bandai.
 
-`src/data/rules.json` registra le fonti consultate e `composition: null`. `src/domain/rules.ts` controlla riferimenti e compatibilità dei tipi, ma **non certifica la legalità di gioco**. Mostra sempre un avviso di legalità non verificata. Prima di introdurre vincoli ufficiali, documenta fonte, versione, contesto/scenario e data; mantieni le funzioni pure separate da React.
+Le build conservano selezioni e quantità delle carte rimosse, segnalate come non disponibili. Le vecchie copie wiki salvate nel browser non reintroducono schede rimosse e non sostituiscono la base Bandai; i dati originali del backup restano recuperabili. Le modifiche esplicite alle carte ufficiali e le carte personali restano utilizzabili. Un vecchio override ufficiale privo del campo immagini eredita l’immagine della base aggiornata.
+
+```sh
+npm run import:bandai  # Rigenera offline solo Bandai e verifica tutte le immagini
+npm run validate:data
+npm test
+```
+
+Il vecchio comando `npm run import:wiki` delega all’importatore Bandai e non legge più la wiki. Le catture wiki restano come archivio storico in `data-sources/`, escluse dal catalogo e dalla build del sito. La loro licenza CC BY-SA 4.0 riguarda esclusivamente quei materiali storici; i contenuti ufficiali Bandai e le immagini appartengono ai rispettivi titolari. Fonti e limiti attuali: `data-sources/BANDAI-IMPORT-REPORT.md`.
+
+`src/data/rules.json` registra le fonti ufficiali e `composition: null`. I documenti del regolamento non sono ancora integrati nei builder: `src/domain/rules.ts` controlla riferimenti e compatibilità dei tipi, ma la legalità delle build resta non verificata.
 
 ## Popolare i cataloghi
 
@@ -64,15 +76,17 @@ Lo schema eseguibile è `src/domain/schemas.ts`. Ogni carta deve avere:
 | ---------------------------------- | -------------------------------------------------------------------------------------------------- |
 | `id`                               | Identificatore locale stabile e univoco tra i due cataloghi; non presentarlo come codice ufficiale |
 | `kind`                             | `unit` nel catalogo unità, `tactics` nel catalogo tattiche                                         |
-| `name`                             | Nome trascritto dalla fonte ufficiale                                                              |
+| `name`                             | Nome trascritto dalla fonte indicata, senza inventare varianti                                     |
 | `code`, `series`, `faction`, `set` | Stringhe verificate oppure `null`                                                                  |
 | `traits`                           | Array di stringhe verificate, oppure `[]`                                                          |
-| `text`                             | Testo ufficiale verificato oppure `null`; la UI non interpreta HTML                                |
+| `text`                             | Testo della fonte oppure `null`; provenienza esplicita, la UI non interpreta HTML                  |
 | `source`                           | Oggetto con `title`, URL `https` in `url`, data ISO `YYYY-MM-DD` in `checkedAt`                    |
-| `stats`                            | Solo unità: oggetto con etichette ufficiali e valori stringa/numero/null; `{}` se non disponibili  |
+| `stats`                            | Solo unità: etichette e valori trascritti dalla fonte; stringa/numero/null                         |
 | `timing`                           | Solo tattiche: stringa verificata oppure `null`                                                    |
 
 Non ci sono campi di statistiche presunti. Non includere `stats` nelle tattiche o `timing` nelle unità. Gli schemi rifiutano proprietà inattese, ID duplicati, tipo errato, fonti mancanti e identificatore del TCG. L'URL documenta la provenienza: lo schema ne verifica il formato, non l'autenticità o il contenuto. La verifica editoriale della fonte rimane necessaria.
+
+Campi opzionali aggiuntivi: `metadata` (valori testuali della fonte), `sections` (nome, categoria `attack`/`ability`, testo), `isDemo` (classificazione della wiki) e `dataWarnings` (lacune o conflitti). `source` può registrare `kind`, `verifiedAgainstOfficial`, `attribution`, `historyUrl` e `license`. Per le schede wiki `kind` è `community-wiki` e `verifiedAgainstOfficial` è `false`. Gli schemi precedenti senza questi campi restano supportati.
 
 Dopo le modifiche esegui `npm run validate:data`, `npm test` e `npm run build`. Riavvia il server se necessario. Le build referenziano gli ID: non cambiarli dopo la pubblicazione dei dati.
 
@@ -117,10 +131,44 @@ tests/         Test Vitest delle funzioni e della persistenza
 
 ## Persistenza e limiti
 
-Chiave localStorage: `hangar.archive.v1`. Il formato memorizzato coincide con l'export. Le modifiche vengono applicate allo stato solo se il salvataggio riesce. Se storage non è disponibile, il problema viene mostrato e non viene dichiarato un salvataggio riuscito. Per un archivio corrotto, esporta l'originale prima di reinizializzarlo.
+Chiavi localStorage: `hangar.archive.v1` per le build e `hangar.catalog.v1` per le modifiche del catalogo. Il formato memorizzato coincide con il rispettivo backup. Le modifiche vengono applicate allo stato solo se il salvataggio riesce. Se storage non è disponibile, il problema viene mostrato e non viene dichiarato un salvataggio riuscito. Per dati corrotti, esporta l'originale prima di reinizializzare.
 
-I dati non vengono sincronizzati tra dispositivi o browser. Cancella dati del sito o navigazione privata possono far perdere i salvataggi: conserva gli export. Usa una scheda alla volta per modificare l'archivio; non è previsto un merge concorrente tra schede. La navigazione è locale e non contatta servizi esterni; i link alle fonti aprono il sito ufficiale solo su richiesta.
+I dati non vengono sincronizzati tra dispositivi o browser. Cancella dati del sito o navigazione privata possono far perdere i salvataggi: conserva gli export. Usa una scheda alla volta per modificare l'archivio; non è previsto un merge concorrente tra schede. La navigazione è locale e non contatta servizi esterni; i link alle fonti aprono wiki, siti ufficiali o licenza solo su richiesta.
 
 ## Marchi
 
-Progetto fan-made, non affiliato, approvato o sponsorizzato da Bandai. Gundam, Gundam Assemble e i relativi marchi appartengono ai rispettivi titolari. Nessuna immagine ufficiale di carta è distribuita nel progetto.
+Progetto fan-made, non affiliato, approvato o sponsorizzato da Bandai. Gundam, Gundam Assemble, le illustrazioni e i relativi marchi appartengono ai rispettivi titolari. La licenza dei dati testuali della wiki non si estende alle immagini personali che aggiungi.
+
+## Amministrazione locale
+
+Avvia `npm run dev`, poi apri [Amministrazione](http://127.0.0.1:4321/#admin) dalla barra laterale. Il pannello non è disponibile nella build pubblica o con `npm run preview`. È un editor locale dei cataloghi, senza backend, account, password o database remoto.
+
+1. Cerca e seleziona una scheda, oppure crea una nuova unità o tattica. Le nuove schede iniziano vuote: nessuna statistica o regola precompilata.
+2. Modifica nome, codice, serie, fazione, set, descrizione, timing delle tattiche, tag, versione Demo, statistiche, metadati, sezioni di armi/abilità, avvisi e provenienza. Per le statistiche scegli Testo per conservare zeri iniziali o SP, Numero per valori numerici, Non disponibile per `null`.
+3. Indica fonte HTTPS e data di consultazione. La verifica ufficiale è una dichiarazione esplicita dell’editor, mai dedotta automaticamente.
+4. Premi **Salva scheda**. Le modifiche si applicano subito a cataloghi e builder e restano dopo il riavvio nello stesso browser/origine. ID e tipo delle carte esistenti non cambiano, così le build mantengono i loro riferimenti.
+5. Usa **Esporta backup** per conservare modifiche, carte personali, immagini personali e carte nascoste. **Importa JSON** riconosce questo backup e ne propone il ripristino prima di scrivere. **Esporta catalogo** produce invece tutte le carte visibili nel formato standard `schemaVersion/game/cards`; l’importazione di un catalogo aggiunge/aggiorna per ID senza rimuovere schede omesse o build. File massimo 20 MB, con validazione atomica e rifiuto di ID duplicati, gioco diverso o cambio del tipo di una carta esistente.
+
+**Nascondi carta** la esclude dai cataloghi senza cancellarne la scheda. Le build esistenti conservano il riferimento, segnalato come non disponibile; **Rendi visibile** la ripristina. **Ripristina scheda** elimina la modifica di una carta iniziale. Il ripristino globale torna ai JSON di base e rimuove le carte personali; le build rimangono salvate. Esporta prima un backup. Le modifiche non salvate richiedono una scelta prima di cambiare scheda o sezione.
+
+**Immagini personali:** il pannello accetta PNG/JPEG/WebP fino a 1,5 MB, letti interamente in locale e incorporati nei JSON come data URL. Le immagini ufficiali sono file locali del progetto; le immagini personali sono incorporate nei backup. La quota del browser può limitare il numero di immagini: in caso di errore lo stato precedente resta salvato e il modulo conserva la bozza. Le immagini e i riferimenti della raccolta Discord precedente sono stati rimossi, comprese copie pubbliche, provini e script di raccolta.
+
+Il pannello salva nel browser e **non riscrive i file del progetto**. Per pubblicare usa **Esporta aggiornamento sito**, poi `npm run catalog:apply -- "percorso/file.json"` e `npm run release:check`. L’aggiornamento include il catalogo visibile completo e i colori delle fazioni; il comando conserva un backup dei file precedenti. Carica quindi i sorgenti aggiornati su Vercel. Il comando di build non rigenera le catture Bandai e non sovrascrive le correzioni locali. Procedura dettagliata in [DEPLOYMENT.md](DEPLOYMENT.md).
+
+Logica dell’editor: `src/domain/catalog-editor.ts`; persistenza: `src/lib/catalog-storage.ts`; GUI: `src/components/Admin.tsx`, `CardEditor.tsx` e `AdminFields.tsx`. Le regole di gioco rimangono separate in `src/domain/rules.ts`.
+
+### Badge e colori delle fazioni
+
+Le fazioni separate da virgola, punto e virgola o a capo vengono mostrate in badge distinti: per esempio `Earth Federation, Londo Bell` produce due badge. Il testo originale della carta rimane invariato. Spazi e maiuscole non creano associazioni colore duplicate. I filtri del catalogo operano sulle singole fazioni, anche quando una carta ne ha più di una.
+
+In **Amministrazione → Colori delle fazioni** trovi una riga per ogni fazione, incluse quelle delle carte nascoste. Scegli il colore con il selettore o inserisci un codice `#RRGGBB`, poi premi **Salva colori**. Le scelte aggiornano tutti i badge nei cataloghi, nei dettagli e nei builder. Il testo del badge diventa automaticamente chiaro o scuro per mantenere il contrasto. Puoi annullare le modifiche, ripristinare un singolo colore oppure tutti i colori predefiniti; anche il ripristino dei colori va salvato.
+
+I colori sono preferenze dell’interfaccia, non colori o regole ufficiali delle fazioni. I valori iniziali sono in `src/data/faction-colors.json`; per nomi nuovi viene generato un colore stabile che puoi modificare dal pannello. La logica di suddivisione, colore e contrasto è in `src/domain/factions.ts`.
+
+Le personalizzazioni sono salvate nel campo `factionColors` di `hangar.catalog.v1` e incluse in **Esporta backup**. I backup precedenti senza questo campo continuano a funzionare e usano i colori predefiniti. L’importazione di un catalogo, il salvataggio o il ripristino di una singola carta conservano i colori; il ripristino globale del catalogo elimina anche i colori personalizzati. «Esporta catalogo» e le esportazioni separate delle carte contengono i dati delle carte, mentre i colori dell’interfaccia si trasferiscono con il backup.
+
+### Filtri delle carte
+
+Le Unit Cards mostrano HP, VP e Timeline in tre riquadri. Ogni valore è un pulsante che applica il filtro corrispondente; premendolo di nuovo lo disattiva. Gli stessi tre filtri sono disponibili nella barra sopra il catalogo e si combinano con ricerca, serie, fazione e set, anche nel builder. «Non disp.» seleziona dati assenti, distinti da zero. Nel confronto numerico `07` e `7` coincidono, mentre sulla carta viene mantenuta la scrittura originale.
+
+**DEMO** compare nel filtro **Set**, per unità e tattiche. L’opzione usa il flag `isDemo` già presente o un set chiamato Demo inserito dall’editor, senza modificare i JSON o assegnare nuovi set ufficiali. Il filtro separato «Tutte le versioni» è stato rimosso. I badge colorati sotto l’immagine usano un carattere più compatto di due punti.

@@ -1,1 +1,1161 @@
-{ "schemaVersion": 1, "game": "gundam-assemble", "cards": [] }
+{
+  "schemaVersion": 1,
+  "game": "gundam-assemble",
+  "cards": [
+    {
+      "id": "bandai-unit-ex02-u03",
+      "name": "Darilbalde (Frontline Duelist)",
+      "code": "EX02-U03",
+      "series": null,
+      "faction": "Asticassia",
+      "set": "EXPANTION PACK 02 [EX02]",
+      "traits": [
+        "Frontline Duelist",
+        "Guel Jeturk",
+        "Asticassia"
+      ],
+      "text": null,
+      "source": {
+        "title": "Bandai — EX02-U03 Darilbalde",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/unitlist/modal.php?cardid=ex02-u03&view=card&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-ex02-u03",
+          "src": "/images/bandai/ex02-u03.webp",
+          "alt": "EX02-U03 — Darilbalde (Frontline Duelist)",
+          "width": 800,
+          "height": 567,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_ex02-u03_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — EX02-U03. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Darilbalde",
+        "Model": "MD-0064",
+        "Signature Tag": "Frontline Duelist",
+        "Block Icon": "0",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_ex02-u03_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costo TL, Range e Strength delle armi non sono esposti nel testo web e non sono stati trascritti dall’immagine della carta."
+      ],
+      "sections": [
+        {
+          "category": "attack",
+          "name": "Shackle Claw",
+          "text": "Shackle Claw\nEffect [After Attack Roll] Move 1 towards the target ignoring terrain penalties.\nCritical [Disarm] the target."
+        },
+        {
+          "category": "attack",
+          "name": "Beam Saber",
+          "text": "Beam Saber\nEffect -\nCritical Deal [Damage 2] to each enemy adjacent to this unit's Iśvara B Type."
+        },
+        {
+          "category": "ability",
+          "name": "Sundering Strike",
+          "text": "[COMMAND]\nSundering Strike\nEffect [Fracture] an adjacent enemy unit."
+        },
+        {
+          "category": "ability",
+          "name": "Iśvara B Type Direct",
+          "text": "[COMMAND]\nIśvara B Type Direct\nEffect Deploy or reposition this unit's Iśvara B Type on an empty hex within [Range 2]."
+        }
+      ],
+      "kind": "unit",
+      "stats": {
+        "HP": "13",
+        "VP": "8",
+        "Timeline": "3"
+      }
+    },
+    {
+      "id": "wiki-unit-gundam-pharact-silent-hunter",
+      "name": "Gundam Pharact (Silent Hunter)",
+      "code": "EX02-U02",
+      "series": null,
+      "faction": "Asticassia",
+      "set": "EXPANTION PACK 02 [EX02]",
+      "traits": [
+        "Silent Hunter",
+        "Elan Ceres",
+        "Asticassia"
+      ],
+      "text": null,
+      "source": {
+        "title": "Bandai — EX02-U02 Gundam Pharact",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/unitlist/modal.php?cardid=ex02-u02&view=card&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-ex02-u02",
+          "src": "/images/bandai/ex02-u02.webp",
+          "alt": "EX02-U02 — Gundam Pharact (Silent Hunter)",
+          "width": 800,
+          "height": 567,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_ex02-u02_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — EX02-U02. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Gundam Pharact",
+        "Model": "FP/A-77",
+        "Signature Tag": "Silent Hunter",
+        "Block Icon": "0",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_ex02-u02_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costo TL, Range e Strength delle armi non sono esposti nel testo web e non sono stati trascritti dall’immagine della carta."
+      ],
+      "sections": [
+        {
+          "category": "attack",
+          "name": "Beak Foot",
+          "text": "Beak Foot\nEffect -\nCritical Roll 2 additional dice."
+        },
+        {
+          "category": "attack",
+          "name": "Beam Arquebus",
+          "text": "Beam Arquebus\nEffect [After Attack Roll] Deactivate all [Shield] Upgrades on the target.\nCritical [After Combat Damage] This unit Moves 2, ignoring Engagement."
+        },
+        {
+          "category": "ability",
+          "name": "Lockdown",
+          "text": "[RESPONSE]\nLockdown\nEffect [After Combat Damage] If this unit attacked an enemy adjacent to this unit's Corax, it applies [Slow] to that enemy unit."
+        },
+        {
+          "category": "ability",
+          "name": "Corax Direct",
+          "text": "[COMMAND]\nCorax Direct\nEffect Deploy or reposition this unit's Corax on an empty hex within [Range 4]."
+        },
+        {
+          "category": "ability",
+          "name": "Hover",
+          "text": "[ONGOING]\nHover\nEffect This unit ignores terrain movement penalties."
+        }
+      ],
+      "kind": "unit",
+      "stats": {
+        "HP": "12",
+        "VP": "7",
+        "Timeline": "2"
+      }
+    },
+    {
+      "id": "wiki-unit-gundam-aerial-protective-heroine",
+      "name": "Gundam Aerial (Protective Heroine)",
+      "code": "EX02-U01",
+      "series": null,
+      "faction": "Asticassia",
+      "set": "EXPANTION PACK 02 [EX02]",
+      "traits": [
+        "Protective Heroine",
+        "Suletta Mercury",
+        "Asticassia"
+      ],
+      "text": null,
+      "source": {
+        "title": "Bandai — EX02-U01 Gundam Aerial",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/unitlist/modal.php?cardid=ex02-u01&view=card&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-ex02-u01",
+          "src": "/images/bandai/ex02-u01.webp",
+          "alt": "EX02-U01 — Gundam Aerial (Protective Heroine)",
+          "width": 800,
+          "height": 567,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_ex02-u01_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — EX02-U01. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Gundam Aerial",
+        "Model": "XVX-016",
+        "Signature Tag": "Protective Heroine",
+        "Block Icon": "0",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_ex02-u01_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costo TL, Range e Strength delle armi non sono esposti nel testo web e non sono stati trascritti dall’immagine della carta."
+      ],
+      "sections": [
+        {
+          "category": "attack",
+          "name": "Beam Sabers",
+          "text": "Beam Sabers\nEffect -\nCritical [After Combat Damage] Repeat this attack at [Timeline 0] without this ability."
+        },
+        {
+          "category": "attack",
+          "name": "Beam Rifle",
+          "text": "Beam Rifle\nEffect [Strength +1] for each allied RWS adjacent to the target.\nCritical [Damage +2]."
+        },
+        {
+          "category": "ability",
+          "name": "Permet Burst",
+          "text": "[RESPONSE]\nPermet Burst\nEffect [After Attack Roll] If this unit or another allied unit within [Range 3] is attacking, set 1 die to a [Crit]."
+        },
+        {
+          "category": "ability",
+          "name": "BIT Stave Direct",
+          "text": "[COMMAND]\nBIT Stave Direct\nEffect Deploy or reposition this unit's BIT Stave on an empty hex within [Range 3]."
+        },
+        {
+          "category": "ability",
+          "name": "Challenge",
+          "text": "[RESPONSE]\nChallenge\nEffect [Before Attack Roll] If this unit is not defending, swap it with a defending ally within [Range 2]. This unit becomes the defender."
+        }
+      ],
+      "kind": "unit",
+      "stats": {
+        "HP": "16",
+        "VP": "10",
+        "Timeline": "1"
+      }
+    },
+    {
+      "id": "wiki-unit-delta-plus-rapid-response",
+      "name": "Delta Plus (Rapid Response)",
+      "code": "EX01-U03",
+      "series": null,
+      "faction": "Earth Federation, Londo Bell",
+      "set": "EXPANTION PACK 01 [EX01]",
+      "traits": [
+        "Rapid Response",
+        "Riddhe Marcenas",
+        "Earth Federation",
+        "Londo Bell"
+      ],
+      "text": null,
+      "source": {
+        "title": "Bandai — EX01-U03 Delta Plus",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/unitlist/modal.php?cardid=ex01-u03&view=card&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-ex01-u03",
+          "src": "/images/bandai/ex01-u03.webp",
+          "alt": "EX01-U03 — Delta Plus (Rapid Response)",
+          "width": 800,
+          "height": 567,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_ex01-u03_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — EX01-U03. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Delta Plus",
+        "Model": "MSN-001A1",
+        "Signature Tag": "Rapid Response",
+        "Block Icon": "0",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_ex01-u03_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costo TL, Range e Strength delle armi non sono esposti nel testo web e non sono stati trascritti dall’immagine della carta."
+      ],
+      "sections": [
+        {
+          "category": "attack",
+          "name": "Twin-Barreled Grenade Launcher",
+          "text": "Twin-Barreled Grenade Launcher\nEffect -\nCritical [Slow] the target."
+        },
+        {
+          "category": "attack",
+          "name": "Beam Rifle",
+          "text": "Beam Rifle\nEffect [Strength +1] for each [Speed] Upgrade on this unit.\nCritical Gain 1 [Speed] Upgrade."
+        },
+        {
+          "category": "ability",
+          "name": "Blitzing Slash",
+          "text": "[RESPONSE]\nBlitzing Slash\nEffect After this unit ends its movement: It deals [Damage 1] to each enemy it moved adjacent to."
+        },
+        {
+          "category": "ability",
+          "name": "Jet Through",
+          "text": "[ONGOING]\nJet Through\nEffect While this unit has at least 1 [Speed] Upgrade, it has Hover."
+        }
+      ],
+      "kind": "unit",
+      "stats": {
+        "HP": "11",
+        "VP": "7",
+        "Timeline": "2"
+      }
+    },
+    {
+      "id": "wiki-unit-torohachi-petite-mobile-suit",
+      "name": "Torohachi (Petite Mobile Suit)",
+      "code": "EX01-U02",
+      "series": null,
+      "faction": "Civilian, Earth Federation",
+      "set": "EXPANTION PACK 01 [EX01]",
+      "traits": [
+        "Petite Mobile Suit",
+        "Civilian",
+        "Earth Federation",
+        "Mass Produced"
+      ],
+      "text": null,
+      "source": {
+        "title": "Bandai — EX01-U02 Torohachi",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/unitlist/modal.php?cardid=ex01-u02&view=card&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-ex01-u02",
+          "src": "/images/bandai/ex01-u02.webp",
+          "alt": "EX01-U02 — Torohachi (Petite Mobile Suit)",
+          "width": 800,
+          "height": 567,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_ex01-u02_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — EX01-U02. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Torohachi",
+        "Model": "TOLRO-800",
+        "Signature Tag": "Petite Mobile Suit",
+        "Block Icon": "0",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_ex01-u02_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costo TL, Range e Strength delle armi non sono esposti nel testo web e non sono stati trascritti dall’immagine della carta."
+      ],
+      "sections": [
+        {
+          "category": "attack",
+          "name": "Armored Frame",
+          "text": "Armored Frame\nEffect -\nCritical [Damage +1] for each [Shield] Upgrade on this unit (max. +4)."
+        },
+        {
+          "category": "ability",
+          "name": "Rescue Maneuver",
+          "text": "[COMMAND]\nRescue Maneuver\nEffect Rescue an allied Garrison within [Range 3]."
+        },
+        {
+          "category": "ability",
+          "name": "Supply",
+          "text": "[RESPONSE]\nSupply\nEffect After this unit Rescues a Garrison: Gain 1 [Shield] Upgrade."
+        },
+        {
+          "category": "ability",
+          "name": "Material Transfer",
+          "text": "[COMMAND]\nMaterial Transfer\nEffect Redistribute Upgrades among this unit and another allied unit within [Range 3]."
+        }
+      ],
+      "kind": "unit",
+      "stats": {
+        "HP": "8",
+        "VP": "5",
+        "Timeline": "1"
+      }
+    },
+    {
+      "id": "wiki-unit-unicorn-gundam-destroy-mode-laplace-s-guardian",
+      "name": "Unicorn Gundam (Destroy Mode) (Laplace's Guardian)",
+      "code": "EX01-U01",
+      "series": null,
+      "faction": "Civilian, Earth Federation, Londo Bell",
+      "set": "EXPANTION PACK 01 [EX01]",
+      "traits": [
+        "Laplace's Guardian",
+        "Banagher Links",
+        "Civilian",
+        "Earth Federation",
+        "Londo Bell"
+      ],
+      "text": null,
+      "source": {
+        "title": "Bandai — EX01-U01 Unicorn Gundam (Destroy Mode)",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/unitlist/modal.php?cardid=ex01-u01&view=card&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-ex01-u01",
+          "src": "/images/bandai/ex01-u01.webp",
+          "alt": "EX01-U01 — Unicorn Gundam (Destroy Mode) (Laplace's Guardian)",
+          "width": 800,
+          "height": 567,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_ex01-u01_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — EX01-U01. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Unicorn Gundam (Destroy Mode)",
+        "Model": "RX-0",
+        "Signature Tag": "Laplace's Guardian",
+        "Block Icon": "0",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_ex01-u01_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costo TL, Range e Strength delle armi non sono esposti nel testo web e non sono stati trascritti dall’immagine della carta."
+      ],
+      "sections": [
+        {
+          "category": "attack",
+          "name": "Beam Saber",
+          "text": "Beam Saber\nEffect -\nCritical [After Combat Damage] Gain 1 [Strength] Upgrade."
+        },
+        {
+          "category": "attack",
+          "name": "Beam Magnum",
+          "text": "Beam Magnum\nEffect -\nCritical [Damage +1] for each Upgrade on this unit (max. +4)."
+        },
+        {
+          "category": "ability",
+          "name": "Psycho-Frame Synchrony",
+          "text": "[RESPONSE]\nPsycho-Frame Synchrony\nEffect [Before Attack Roll] Another attacker within [Range 3] gets [Strength +1] this attack for each [Strength] Upgrade on this unit."
+        },
+        {
+          "category": "ability",
+          "name": "Newtype Destroyer",
+          "text": "[ONGOING]\nNewtype Destroyer\nEffect Enemies can't use [Response] abilities while this unit is attacking or being attacked."
+        }
+      ],
+      "kind": "unit",
+      "stats": {
+        "HP": "14",
+        "VP": "10",
+        "Timeline": "3"
+      }
+    },
+    {
+      "id": "wiki-unit-guntank-battlefield-bombarder",
+      "name": "Guntank (Battlefield Bombarder)",
+      "code": "PA01-U03",
+      "series": null,
+      "faction": "Earth Federation",
+      "set": "PAINT PACK 01 [PA01]",
+      "traits": [
+        "Battlefield Bombarder",
+        "Hayato Kobayashi",
+        "Earth Federation"
+      ],
+      "text": null,
+      "source": {
+        "title": "Bandai — PA01-U03 Guntank",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/unitlist/modal.php?cardid=pa01-u03&view=card&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-pa01-u03",
+          "src": "/images/bandai/pa01-u03.webp",
+          "alt": "PA01-U03 — Guntank (Battlefield Bombarder)",
+          "width": 800,
+          "height": 567,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_pa01-u03_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — PA01-U03. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Guntank",
+        "Model": "RX-75",
+        "Signature Tag": "Battlefield Bombarder",
+        "Block Icon": "0",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_pa01-u03_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costo TL, Range e Strength delle armi non sono esposti nel testo web e non sono stati trascritti dall’immagine della carta."
+      ],
+      "sections": [
+        {
+          "category": "attack",
+          "name": "120mm Low-Recoil Cannons",
+          "text": "120mm Low-Recoil Cannons\nEffect This attack ignores Line of Sight.\nCritical [Disarm] the target."
+        },
+        {
+          "category": "attack",
+          "name": "Quadruple Bop Missile",
+          "text": "Quadruple Bop Missile\nEffect This attack also targets each enemy adjacent to the target.\nCritical [Damage +1].\nAoE Pattern [AOE]"
+        },
+        {
+          "category": "ability",
+          "name": "Coordinated Payload",
+          "text": "[RESPONSE]\nCoordinated Payload\nEffect [Before Attack Roll] If this unit is attacking, it gains [Strength +2] this attack for each other allied unit within [Range 3]."
+        },
+        {
+          "category": "ability",
+          "name": "Crowd Control",
+          "text": "[RESPONSE]\nCrowd Control\nEffect [After Combat Damage] If this unit dealt [Damage] to 2 or more enemies this attack, draw 1 card."
+        }
+      ],
+      "kind": "unit",
+      "stats": {
+        "HP": "13",
+        "VP": "7",
+        "Timeline": "2"
+      }
+    },
+    {
+      "id": "wiki-unit-guncannon-in-position",
+      "name": "Guncannon (In Position)",
+      "code": "PA01-U02",
+      "series": null,
+      "faction": "Earth Federation",
+      "set": "PAINT PACK 01 [PA01]",
+      "traits": [
+        "In Position",
+        "Kai Shiden",
+        "Earth Federation"
+      ],
+      "text": null,
+      "source": {
+        "title": "Bandai — PA01-U02 Guncannon",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/unitlist/modal.php?cardid=pa01-u02&view=card&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-pa01-u02",
+          "src": "/images/bandai/pa01-u02.webp",
+          "alt": "PA01-U02 — Guncannon (In Position)",
+          "width": 800,
+          "height": 567,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_pa01-u02_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — PA01-U02. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Guncannon",
+        "Model": "RX-77-2",
+        "Signature Tag": "In Position",
+        "Block Icon": "0",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_pa01-u02_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costo TL, Range e Strength delle armi non sono esposti nel testo web e non sono stati trascritti dall’immagine della carta."
+      ],
+      "sections": [
+        {
+          "category": "attack",
+          "name": "240mm Low-Recoil Cannon",
+          "text": "240mm Low-Recoil Cannon\nEffect -\nCritical [After Combat Damage] [Fracture] the targets.\nAoE Pattern [AOE]"
+        },
+        {
+          "category": "attack",
+          "name": "Beam Rifle",
+          "text": "Beam Rifle\nEffect This attack also targets each enemy adjacent to the target.\nCritical [Damage +1]."
+        },
+        {
+          "category": "ability",
+          "name": "Stunning Shot",
+          "text": "[RESPONSE]\nStunning Shot\nEffect [After Combat Damage] If this unit attacked, each target moves up 1 [Timeline]."
+        },
+        {
+          "category": "ability",
+          "name": "Firing Line",
+          "text": "[ONGOING]\nFiring Line\nEffect If this unit hasn't moved this activation, its attacks gain [Accuracy +1] and [Strength +1]."
+        },
+        {
+          "category": "ability",
+          "name": "Challenge",
+          "text": "[RESPONSE]\nChallenge\nEffect [Before Attack Roll] If this unit is not defending, swap it with a defending ally within [Range 2]. This unit becomes the defender."
+        }
+      ],
+      "kind": "unit",
+      "stats": {
+        "HP": "12",
+        "VP": "7",
+        "Timeline": "2"
+      }
+    },
+    {
+      "id": "wiki-unit-gundam-elite-mobile-suit",
+      "name": "Gundam (Elite Mobile Suit)",
+      "code": "PA01-U01",
+      "series": null,
+      "faction": "Earth Federation",
+      "set": "PAINT PACK 01 [PA01]",
+      "traits": [
+        "Elite Mobile Suit",
+        "Amuro Ray",
+        "Earth Federation"
+      ],
+      "text": null,
+      "source": {
+        "title": "Bandai — PA01-U01 Gundam",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/unitlist/modal.php?cardid=pa01-u01&view=card&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-pa01-u01",
+          "src": "/images/bandai/pa01-u01.webp",
+          "alt": "PA01-U01 — Gundam (Elite Mobile Suit)",
+          "width": 800,
+          "height": 567,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_pa01-u01_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — PA01-U01. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Gundam",
+        "Model": "RX-78-2",
+        "Signature Tag": "Elite Mobile Suit",
+        "Block Icon": "0",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_pa01-u01_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costo TL, Range e Strength delle armi non sono esposti nel testo web e non sono stati trascritti dall’immagine della carta."
+      ],
+      "sections": [
+        {
+          "category": "attack",
+          "name": "Beam Saber",
+          "text": "Beam Saber\nEffect -\nCritical [After Combat Damage] [Fracture] the target."
+        },
+        {
+          "category": "attack",
+          "name": "Beam Rifle",
+          "text": "Beam Rifle\nEffect -\nCritical [Disarm] the target."
+        },
+        {
+          "category": "ability",
+          "name": "Toss Away",
+          "text": "[RESPONSE]\nToss Away\nEffect [After Attack Roll] If this unit is attacking, it Pushes 2 the target."
+        },
+        {
+          "category": "ability",
+          "name": "Inspiring Presence",
+          "text": "[RESPONSE]\nInspiring Presence\nEffect [After Attack Roll] If another allied unit within [Range 2] is attacking, reroll up to 3 misses."
+        },
+        {
+          "category": "ability",
+          "name": "Challenge",
+          "text": "[RESPONSE]\nChallenge\nEffect [Before Attack Roll] If this unit is not defending, swap it with a defending ally within [Range 2]. This unit becomes the defender."
+        }
+      ],
+      "kind": "unit",
+      "stats": {
+        "HP": "17",
+        "VP": "10",
+        "Timeline": "1"
+      }
+    },
+    {
+      "id": "wiki-unit-gundam-vidar-cold-justice",
+      "name": "Gundam Vidar (Cold Justice)",
+      "code": "ST01-U06",
+      "series": null,
+      "faction": "Gjallarhorn",
+      "set": "STARTER SET 01 [ST01]",
+      "traits": [
+        "Cold Justice",
+        "Vidar",
+        "Gjallarhorn"
+      ],
+      "text": null,
+      "source": {
+        "title": "Bandai — ST01-U06 Gundam Vidar",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/unitlist/modal.php?cardid=st01-u06&view=card&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-st01-u06",
+          "src": "/images/bandai/st01-u06.webp",
+          "alt": "ST01-U06 — Gundam Vidar (Cold Justice)",
+          "width": 800,
+          "height": 567,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_st01-u06_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — ST01-U06. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Gundam Vidar",
+        "Model": "ASW-G-XX",
+        "Signature Tag": "Cold Justice",
+        "Block Icon": "0",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_st01-u06_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costo TL, Range e Strength delle armi non sono esposti nel testo web e non sono stati trascritti dall’immagine della carta."
+      ],
+      "sections": [
+        {
+          "category": "attack",
+          "name": "Handguns",
+          "text": "Handguns\nEffect -\nCritical [After Combat Damage] Repeat this attack at [Timeline 0] without this ability."
+        },
+        {
+          "category": "attack",
+          "name": "Burst Saber",
+          "text": "Burst Saber\nEffect -\nCritical [Damage +2]."
+        },
+        {
+          "category": "ability",
+          "name": "Hunter's Edge",
+          "text": "[COMMAND] [ENERGY1]\nHunter's Edge\nEffect Push 2 an adjacent enemy and deal [Damage 1] to it."
+        },
+        {
+          "category": "ability",
+          "name": "Alaya-Vijnana Type E System",
+          "text": "[COMMAND]\nAlaya-Vijnana Type E System\nEffect If you control 2 or more Objectives, Move 2 and this unit gains [Strength +1] this activation."
+        }
+      ],
+      "kind": "unit",
+      "stats": {
+        "HP": "13",
+        "VP": "7",
+        "Timeline": "1"
+      }
+    },
+    {
+      "id": "wiki-unit-gundam-epyon-crimson-cataclysm",
+      "name": "Gundam Epyon (EW) (Crimson Cataclysm)",
+      "code": "ST01-U05",
+      "series": null,
+      "faction": "White Fang, OZ",
+      "set": "STARTER SET 01 [ST01]",
+      "traits": [
+        "Crimson Cataclysm",
+        "Zechs Merquise",
+        "White Fang",
+        "OZ"
+      ],
+      "text": null,
+      "source": {
+        "title": "Bandai — ST01-U05 Gundam Epyon (EW)",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/unitlist/modal.php?cardid=st01-u05&view=card&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-st01-u05",
+          "src": "/images/bandai/st01-u05.webp",
+          "alt": "ST01-U05 — Gundam Epyon (EW) (Crimson Cataclysm)",
+          "width": 800,
+          "height": 567,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_st01-u05_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — ST01-U05. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Gundam Epyon (EW)",
+        "Model": "OZ-13MS",
+        "Signature Tag": "Crimson Cataclysm",
+        "Block Icon": "0",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_st01-u05_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costo TL, Range e Strength delle armi non sono esposti nel testo web e non sono stati trascritti dall’immagine della carta."
+      ],
+      "sections": [
+        {
+          "category": "attack",
+          "name": "Heat Rod",
+          "text": "Heat Rod\nEffect [Before Attack Roll] Pull 1 the target.\nCritical [Disarm] the target."
+        },
+        {
+          "category": "attack",
+          "name": "Beam Sword",
+          "text": "Beam Sword\nEffect -\nCritical [Damage +1]."
+        },
+        {
+          "category": "ability",
+          "name": "No Escape",
+          "text": "[COMMAND] [ENERGY1]\nNo Escape\nEffect [Slow] an enemy unit within [Range 2]."
+        },
+        {
+          "category": "ability",
+          "name": "Exploit Weakness",
+          "text": "[ONGOING]\nExploit Weakness\nEffect This unit's attacks gain [Strength +2] against enemies with status effects."
+        },
+        {
+          "category": "ability",
+          "name": "Hover",
+          "text": "[ONGOING]\nHover\nEffect This unit ignores terrain movement penalties."
+        }
+      ],
+      "kind": "unit",
+      "stats": {
+        "HP": "15",
+        "VP": "9",
+        "Timeline": "3"
+      }
+    },
+    {
+      "id": "wiki-unit-char-s-zaku-ii-fast-encounter",
+      "name": "Char's Zaku II (Fast Encounter)",
+      "code": "ST01-U04",
+      "series": null,
+      "faction": "Zeon",
+      "set": "STARTER SET 01 [ST01]",
+      "traits": [
+        "Fast Encounter",
+        "Char Aznable",
+        "Zeon"
+      ],
+      "text": null,
+      "source": {
+        "title": "Bandai — ST01-U04 Char's Zaku II",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/unitlist/modal.php?cardid=st01-u04&view=card&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-st01-u04",
+          "src": "/images/bandai/st01-u04.webp",
+          "alt": "ST01-U04 — Char's Zaku II (Fast Encounter)",
+          "width": 800,
+          "height": 567,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_st01-u04_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — ST01-U04. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Char's Zaku II",
+        "Model": "MS-06S",
+        "Signature Tag": "Fast Encounter",
+        "Block Icon": "0",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_st01-u04_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costo TL, Range e Strength delle armi non sono esposti nel testo web e non sono stati trascritti dall’immagine della carta."
+      ],
+      "sections": [
+        {
+          "category": "attack",
+          "name": "Heat Hawk",
+          "text": "Heat Hawk\nEffect -\nCritical [After Combat Damage] [Fracture] the target."
+        },
+        {
+          "category": "attack",
+          "name": "Zaku Bazooka",
+          "text": "Zaku Bazooka\nEffect [After Combat Damage] Make an additional Dash at [Timeline 0].\nCritical [Damage +2]."
+        },
+        {
+          "category": "ability",
+          "name": "Checkmate",
+          "text": "[COMMAND] [ENERGY1]\nCheckmate\nEffect This unit's attacks gain [Accuracy +2] and \"[After Attack Roll] Destroy 1 Upgrade on the target.\" this activation."
+        },
+        {
+          "category": "ability",
+          "name": "Three-Times Faster",
+          "text": "[ONGOING]\nThree-Times Faster\nEffect This unit Moves 1 additional hex when Dashing."
+        },
+        {
+          "category": "ability",
+          "name": "Char Kick",
+          "text": "[RESPONSE]\nChar Kick\nEffect After this unit Dashes: It deals [Damage 1] to an adjacent enemy."
+        }
+      ],
+      "kind": "unit",
+      "stats": {
+        "HP": "12",
+        "VP": "7",
+        "Timeline": "2"
+      }
+    },
+    {
+      "id": "wiki-unit-gundam-barbatos-lupus-rex-final-stand",
+      "name": "Gundam Barbatos Lupus Rex (Final Stand)",
+      "code": "ST01-U03",
+      "series": null,
+      "faction": "Tekkadan",
+      "set": "STARTER SET 01 [ST01]",
+      "traits": [
+        "Final Stand",
+        "Mikazuki Augus",
+        "Tekkadan"
+      ],
+      "text": null,
+      "source": {
+        "title": "Bandai — ST01-U03 Gundam Barbatos Lupus Rex",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/unitlist/modal.php?cardid=st01-u03&view=card&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-st01-u03",
+          "src": "/images/bandai/st01-u03.webp",
+          "alt": "ST01-U03 — Gundam Barbatos Lupus Rex (Final Stand)",
+          "width": 800,
+          "height": 567,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_st01-u03_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — ST01-U03. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Gundam Barbatos Lupus Rex",
+        "Model": "ASW-G-08",
+        "Signature Tag": "Final Stand",
+        "Block Icon": "0",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_st01-u03_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costo TL, Range e Strength delle armi non sono esposti nel testo web e non sono stati trascritti dall’immagine della carta."
+      ],
+      "sections": [
+        {
+          "category": "attack",
+          "name": "Rex Claws",
+          "text": "Rex Claws\nEffect -\nCritical [Slow] the target."
+        },
+        {
+          "category": "attack",
+          "name": "Tail Blade",
+          "text": "Tail Blade\nEffect [Before Attack Roll] Pull 1 the target.\nCritical [Damage +1]."
+        },
+        {
+          "category": "ability",
+          "name": "Annihilate",
+          "text": "[COMMAND] [ENERGY1]\nAnnihilate\nEffect If this unit made a Tail Blade attack this activation, it makes an additional Rex Claws attack at [Timeline 0]."
+        },
+        {
+          "category": "ability",
+          "name": "Alaya-Vijnana Exertion",
+          "text": "[COMMAND]\nAlaya-Vijnana Exertion\nEffect Deal [Damage 3] to this unit. Move 2."
+        },
+        {
+          "category": "ability",
+          "name": "Fight to the End",
+          "text": "[ONGOING]\nFight to the End\nEffect While this unit has: 6 or more [Damage]: Its attacks gain [Strength +1]. 12 or more [Damage]: Its attacks gain an additional [Strength +1]."
+        }
+      ],
+      "kind": "unit",
+      "stats": {
+        "HP": "17",
+        "VP": "10",
+        "Timeline": "2"
+      }
+    },
+    {
+      "id": "wiki-unit-wing-gundam-zero-ew-wing-of-destruction",
+      "name": "Wing Gundam Zero (EW) (Wing of Destruction)",
+      "code": "ST01-U02",
+      "series": null,
+      "faction": "G Team",
+      "set": "STARTER SET 01 [ST01]",
+      "traits": [
+        "Wing of Destruction",
+        "Heero Yuy",
+        "G Team"
+      ],
+      "text": null,
+      "source": {
+        "title": "Bandai — ST01-U02 Wing Gundam Zero (EW)",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/unitlist/modal.php?cardid=st01-u02&view=card&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-st01-u02",
+          "src": "/images/bandai/st01-u02.webp",
+          "alt": "ST01-U02 — Wing Gundam Zero (EW) (Wing of Destruction)",
+          "width": 800,
+          "height": 567,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_st01-u02_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — ST01-U02. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Wing Gundam Zero (EW)",
+        "Model": "XXXG-00W0",
+        "Signature Tag": "Wing of Destruction",
+        "Block Icon": "0",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_st01-u02_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costo TL, Range e Strength delle armi non sono esposti nel testo web e non sono stati trascritti dall’immagine della carta."
+      ],
+      "sections": [
+        {
+          "category": "attack",
+          "name": "Beam Saber",
+          "text": "Beam Saber\nEffect -\nCritical [After Combat Damage] This unit Moves 2, ignoring Engagement."
+        },
+        {
+          "category": "attack",
+          "name": "Twin Buster Rifle",
+          "text": "Twin Buster Rifle\nEffect -\nCritical [Damage +1] for each [Crit] rolled (max. +4).\nAoE Pattern [AOE]"
+        },
+        {
+          "category": "ability",
+          "name": "Full Power",
+          "text": "[COMMAND] [ENERGY1]\nFull Power\nEffect This unit gains [Strength +3] this activation."
+        },
+        {
+          "category": "ability",
+          "name": "Zero System",
+          "text": "[ONGOING]\nZero System\nEffect This unit's attacks count 7's and 8's as [Crit]."
+        },
+        {
+          "category": "ability",
+          "name": "Hover",
+          "text": "[ONGOING]\nHover\nEffect This unit ignores terrain movement penalties."
+        }
+      ],
+      "kind": "unit",
+      "stats": {
+        "HP": "12",
+        "VP": "9",
+        "Timeline": "3"
+      }
+    },
+    {
+      "id": "wiki-unit-gundam-legendary-hero",
+      "name": "GUNDAM (Legendary Hero)",
+      "code": "ST01-U01",
+      "series": null,
+      "faction": "Earth Federation",
+      "set": "STARTER SET 01 [ST01]",
+      "traits": [
+        "Legendary Hero",
+        "Amuro Ray",
+        "Earth Federation"
+      ],
+      "text": null,
+      "source": {
+        "title": "Bandai — ST01-U01 GUNDAM",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/unitlist/modal.php?cardid=st01-u01&view=card&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-st01-u01",
+          "src": "/images/bandai/st01-u01.webp",
+          "alt": "ST01-U01 — GUNDAM (Legendary Hero)",
+          "width": 800,
+          "height": 567,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_st01-u01_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — ST01-U01. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "GUNDAM",
+        "Model": "RX-78-2",
+        "Signature Tag": "Legendary Hero",
+        "Block Icon": "0",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/unitlist/card/img_card_front_st01-u01_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costo TL, Range e Strength delle armi non sono esposti nel testo web e non sono stati trascritti dall’immagine della carta."
+      ],
+      "sections": [
+        {
+          "category": "attack",
+          "name": "Vulcan Guns",
+          "text": "Vulcan Guns\nEffect -\nCritical Roll 2 addtional dice"
+        },
+        {
+          "category": "attack",
+          "name": "Beam Saber",
+          "text": "Beam Saber\nEffect [After Attack Roll] Deactivate all [Shield] Upgrades on the target.\nCritical [Damage +2]."
+        },
+        {
+          "category": "ability",
+          "name": "Frenzied Charge",
+          "text": "[COMMAND] [ENERGY1]\nFrenzied Charge\nEffect Move 2. Beam Saber gains [Strength +1] this activation for each Garrison you've Rescued."
+        },
+        {
+          "category": "ability",
+          "name": "Escape from Side 7",
+          "text": "[RESPONSE]\nEscape from Side 7\nEffect After this unit Rescues a Garrison: Gain [Energy 1]."
+        }
+      ],
+      "kind": "unit",
+      "stats": {
+        "HP": "15",
+        "VP": "8",
+        "Timeline": "2"
+      }
+    }
+  ]
+}

@@ -13,6 +13,7 @@ import { setQuantity, totalCards, makeArchive } from "../domain/builds";
 import { validateBuild } from "../domain/rules";
 import { downloadJson } from "../lib/files";
 import { CatalogBrowser } from "./Catalog";
+import { CardFaction } from "./CardFaction";
 import { Button, SectionHeading } from "./ui";
 
 export default function Builder({
@@ -139,6 +140,7 @@ export default function Builder({
                             ? (card.code ?? "Codice non trascritto")
                             : "Carta non risolta · riferimento conservato"}
                         </small>
+                        {card && <CardFaction card={card} />}
                       </div>
                       <div className="quantity-control">
                         <button

@@ -1,7 +1,8 @@
 import { Database, FileJson, ShieldCheck, WifiOff } from "lucide-react";
 import rules from "../data/rules.json";
+import { cards } from "../domain/catalog";
 import { ExternalLink, SectionHeading } from "./ui";
-export default function Guide() {
+export default function Guide({adminEnabled = import.meta.env.DEV}: {adminEnabled?: boolean}) {
   return (
     <>
       <SectionHeading
@@ -17,8 +18,8 @@ export default function Guide() {
           <WifiOff />
           <h2>Interamente locale</h2>
           <p>
-            HANGAR non usa backend, autenticazione o database remoto. Font,
-            icone, logica e cataloghi vengono serviti dal progetto locale. Solo
+            Font, immagini, logica e cataloghi sono inclusi nel sito.
+            Le squadre e i deck vengono salvati nel tuo browser. Solo
             l’apertura volontaria di una fonte porta a un sito esterno.
           </p>
           <p>
@@ -31,18 +32,27 @@ export default function Guide() {
           <Database />
           <h2>Cataloghi verificabili</h2>
           <p>
-            Unit Cards e Tactics Cards sono letti da due file JSON locali. I
-            cataloghi iniziali sono vuoti: non è stato possibile verificare
-            integralmente il testo delle singole carte, perciò non sono stati
-            inseriti dati dimostrativi.
+            I cataloghi iniziali contengono{" "}
+            {cards.filter((card) => card.kind === "unit").length} Unit Cards e{" "}
+            {cards.filter((card) => card.kind === "tactics").length} Tactics
+            Cards, tutte dai dettagli web ufficiali Bandai consultati il 29 ottobre
+            2026. Ogni codice ha una sola scheda e la sua immagine ufficiale,
+            salvata nel progetto. Le voci e le varianti Demo della wiki sono rimosse.
           </p>
-          <p>
-            Per aggiungere carte, modifica <code>src/data/units.json</code> o{" "}
-            <code>src/data/tactics.json</code> seguendo il README, poi esegui{" "}
-            <code>npm run validate:data</code>. Ogni carta richiede una fonte e
-            la data di verifica.
-          </p>
+          {import.meta.env.DEV && adminEnabled && <p>
+            Per aggiungere o correggere carte, apri <a className="text-link" href="#admin">Amministrazione</a>.
+            Ogni carta richiede una fonte e la data di consultazione. Le modifiche vengono salvate nel browser e possono essere esportate in JSON.
+            La raccolta originale e gli avvisi sono
+            conservati in <code>data-sources/</code>;{" "}
+            <code>npm run import:bandai</code> rigenera i cataloghi completi offline.
+          </p>}
         </article>
+        {import.meta.env.DEV && adminEnabled && <article className="guide-card">
+          <FileJson /><h2>Modifica e backup dei dati</h2>
+          <p>Nel pannello Amministrazione puoi modificare dati generali, statistiche, armi, abilità, fonti e immagini personali. «Salva scheda» aggiorna i cataloghi e i builder locali. Gli ID esistenti restano fissi per conservare le build.</p>
+          <p>In «Colori delle fazioni» puoi scegliere un colore per ogni badge. Se una carta ha più fazioni, vengono mostrate separatamente; i colori si applicano anche nei builder.</p>
+          <p>«Esporta backup» conserva modifiche, carte nascoste e colori delle fazioni; «Esporta catalogo» esporta tutte le schede visibili. Importare un catalogo aggiunge o aggiorna le schede per ID, mentre importare un backup ripristina l’insieme delle modifiche. I file del progetto restano invariati finché non sostituisci manualmente i JSON esportati.</p>
+        </article>}
         <article className="guide-card">
           <ShieldCheck />
           <h2>Regole senza supposizioni</h2>
@@ -85,10 +95,12 @@ export default function Guide() {
           Sito ufficiale Gundam Assemble
         </ExternalLink>
         <p>
-          Il comunicato conferma l’identità del gioco e l’esistenza di Unit
-          Cards e Tactics Cards; non è usato per dedurre statistiche o vincoli
-          di composizione. Le pagine delle carte e della guida hanno restituito
-          un errore di accesso durante la verifica.
+          Le liste ufficiali comprendono ST01, PA01, EX01 ed EX02. Sono trascritti
+          codici, HP/VP/TL, tratti, armi, abilità ed effetti disponibili nel testo
+          web. I valori esposti solo nelle immagini non sono tutti trascritti nei
+          campi ricercabili: puoi leggerli nelle immagini ufficiali incluse.
+          La pagina Rules/FAQ è accessibile;
+          i documenti di regolamento non sono ancora integrati nei builder.
         </p>
       </section>
       <p className="legal-note">

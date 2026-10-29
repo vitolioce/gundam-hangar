@@ -226,9 +226,10 @@ export default function Dashboard({
       <div className="data-notice">
         <span className="notice-mark">i</span>
         <p>
-          <strong>Dati verificati, nessuna supposizione.</strong> I cataloghi
-          attendono la trascrizione di carte ufficiali. Nessuna statistica o
-          regola è stata inventata.
+          <strong>Fonti tracciabili, nessuna supposizione.</strong> I cataloghi
+          includono {cards.filter(card => card.source.kind === "official" && !card.locallyEdited).length} schede dai dettagli web ufficiali Bandai, con fonte e data.
+          Ogni codice Bandai ha una sola scheda con immagine ufficiale locale.
+          I campi non ancora trascritti sono segnalati nei dettagli.
         </p>
         <button onClick={() => navigate("guide")}>
           Scopri di più

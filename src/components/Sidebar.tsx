@@ -8,6 +8,7 @@ import {
   LayoutDashboard,
   Layers,
   Shield,
+  SlidersHorizontal,
   WifiOff,
 } from "lucide-react";
 import type { View } from "./App";
@@ -18,15 +19,18 @@ const navigation = [
   { view: "squad", label: "Squad Builder", icon: Blocks },
   { view: "deck", label: "Tactics Deck Builder", icon: Command },
   { view: "library", label: "Il mio archivio", icon: Folder },
+  ...(import.meta.env.DEV ? [{ view: "admin", label: "Amministrazione", icon: SlidersHorizontal } as const] : []),
 ] as const;
 export default function Sidebar({
   view,
   navigate,
   count,
+  adminEnabled = import.meta.env.DEV,
 }: {
   view: View;
   navigate: (view: View) => void;
   count: number;
+  adminEnabled?: boolean;
 }) {
   return (
     <aside className="sidebar">
@@ -43,7 +47,7 @@ export default function Sidebar({
       </div>
       <p className="nav-label">CENTRO DI COMANDO</p>
       <nav aria-label="Navigazione principale">
-        {navigation.map(({ view: target, label, icon: Icon }) => (
+        {navigation.filter(item => adminEnabled || item.view !== "admin").map(({ view: target, label, icon: Icon }) => (
           <a
             key={target}
             href={`#${target}`}
@@ -77,7 +81,7 @@ export default function Sidebar({
           <p>
             Tutto resta in questo browser.
             <br />
-            Nessun account necessario.
+            Squadre e deck restano tuoi.
           </p>
           <span>
             <WifiOff size={12} /> 100% LOCALE

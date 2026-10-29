@@ -137,3 +137,7 @@ dist
 
 # Astro generated types and cache
 .astro/
+
+# Local release backups and Vercel project linkage
+backups/
+.vercel/

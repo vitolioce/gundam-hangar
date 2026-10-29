@@ -51,8 +51,11 @@ const tactics: Card = {
 delete (tactics as unknown as Record<string, unknown>).stats;
 
 describe("cataloghi", () => {
-  it("lascia vuoti i cataloghi di produzione senza generare carte", () => {
-    expect(cards).toEqual([]);
+  it("carica il catalogo pubblicato valido con codici unici, senza fissare il numero delle future carte", () => {
+    expect(catalogSchema.parse({schemaVersion:1,game:"gundam-assemble",cards}).cards).toEqual(cards);
+    expect(cards.length).toBeGreaterThan(0);
+    const codes=cards.map(card=>card.code?.trim().toUpperCase()).filter(Boolean);
+    expect(new Set(codes).size).toBe(codes.length);
   });
   it("cerca senza distinzione di accenti e filtra su metadati verificati", () => {
     expect(

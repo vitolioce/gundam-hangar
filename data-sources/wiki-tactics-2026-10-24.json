@@ -1,0 +1,3587 @@
+{
+  "sourceCategory": "https://gundamassemble.wiki.gg/wiki/Category:Tactics",
+  "checkedAt": "2026-10-24",
+  "license": {
+    "name": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "Gundam Assemble Wiki contributors; authors and revisions in each page history. Game/card artwork may have different rights; image URLs are recorded only, not redistributed."
+  },
+  "expectedPages": 64,
+  "pages": [
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Command"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "[Fracture] an adjacent enemy unit"
+        }
+      ],
+      "footer": "This page was last edited on 4 October 2026, at 18:19.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Armor Shatter",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Armor_Shatter",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Command"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "[Fracture] an adjacent enemy unit"
+            }
+          ],
+          "model": null,
+          "title": "Armor Shatter"
+        }
+      ],
+      "requestedTitle": "Armor Shatter",
+      "url": "https://gundamassemble.wiki.gg/wiki/Armor_Shatter"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Command"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "Your active unit gains 1 Shield upgrade"
+        }
+      ],
+      "footer": "This page was last edited on 4 October 2026, at 18:21.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Armor Upgrade",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Armor_Upgrade",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Command"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "Your active unit gains 1 Shield upgrade"
+            }
+          ],
+          "model": null,
+          "title": "Armor Upgrade"
+        }
+      ],
+      "requestedTitle": "Armor Upgrade",
+      "url": "https://gundamassemble.wiki.gg/wiki/Armor_Upgrade"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Command"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "Add an Ball Reinforcement to your Reserve and place its Timeline token at the end of the next round. After it is defeated, remove both the unit and its Timeline token from the game."
+        }
+      ],
+      "footer": "This page was last edited on 5 October 2026, at 07:59.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Ball Reinforcements",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Ball_Reinforcements",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Command"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "Add an Ball Reinforcement to your Reserve and place its Timeline token at the end of the next round. After it is defeated, remove both the unit and its Timeline token from the game."
+            }
+          ],
+          "model": null,
+          "title": "Ball Reinforcements"
+        }
+      ],
+      "requestedTitle": "Ball Reinforcements",
+      "url": "https://gundamassemble.wiki.gg/wiki/Ball_Reinforcements"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Command"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Gundam Aerial (Protective Heroine)"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "Gundam repositions all ally and enemy Remote Weapon Systems onto any empty hexes on the battlefield. Each RWS deals [Damage 1] to an enemy unit adjacent to it."
+        }
+      ],
+      "footer": "This page was last edited on 22 October 2026, at 05:11.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Bit Assault",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Bit_Assault",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Command"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Gundam Aerial (Protective Heroine)"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "Gundam repositions all ally and enemy Remote Weapon Systems onto any empty hexes on the battlefield. Each RWS deals [Damage 1] to an enemy unit adjacent to it."
+            }
+          ],
+          "model": null,
+          "title": "Bit Assault"
+        }
+      ],
+      "requestedTitle": "Bit Assault",
+      "url": "https://gundamassemble.wiki.gg/wiki/Bit_Assault"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Response"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "GM (Federation Backbone)"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "[Before Attack Roll] GM can use Challenge on units within [Range 4] this attack. GM is dealt [Damage -2] this attack"
+        }
+      ],
+      "footer": "This page was last edited on 4 October 2026, at 18:10.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Bold Stand",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Bold_Stand",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Response"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "GM (Federation Backbone)"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "[Before Attack Roll] GM can use Challenge on units within [Range 4] this attack. GM is dealt [Damage -2] this attack"
+            }
+          ],
+          "model": null,
+          "title": "Bold Stand"
+        }
+      ],
+      "requestedTitle": "Bold Stand",
+      "url": "https://gundamassemble.wiki.gg/wiki/Bold_Stand"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Response"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "[Before attack roll] The attacker gains [+2 Strength] for this attack. Destroy 1 [upgrade] on each target"
+        }
+      ],
+      "footer": "This page was last edited on 9 May 2026, at 14:55.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Breaking Blow",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Breaking_Blow",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Response"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "[Before attack roll] The attacker gains [+2 Strength] for this attack. Destroy 1 [upgrade] on each target"
+            }
+          ],
+          "model": null,
+          "title": "Breaking Blow"
+        }
+      ],
+      "requestedTitle": "Breaking Blow",
+      "url": "https://gundamassemble.wiki.gg/wiki/Breaking_Blow"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Demo",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Command"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Zeon"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "Your active unit destroys 1 upgrade on an enemy unit within Range 3 and Fractures that unit."
+        }
+      ],
+      "footer": "This page was last edited on 12 October 2026, at 19:43.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Breaking the Line",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Breaking_the_Line",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Command"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Zeon"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "Your active unit destroys 1 upgrade on an enemy unit within Range 3 and Fractures that unit."
+            }
+          ],
+          "model": null,
+          "title": "Breaking the Line"
+        }
+      ],
+      "requestedTitle": "Breaking the Line",
+      "url": "https://gundamassemble.wiki.gg/wiki/Breaking_the_Line"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Demo",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Command"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Earth Federation"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "Your active unit gains 1 hit point for each upgrade on it (cannot exceed max number of hit points)."
+        }
+      ],
+      "footer": "This page was last edited on 12 October 2026, at 19:43.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Built to last",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Built_to_last",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Command"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Earth Federation"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "Your active unit gains 1 hit point for each upgrade on it (cannot exceed max number of hit points)."
+            }
+          ],
+          "model": null,
+          "title": "Built to last"
+        }
+      ],
+      "requestedTitle": "Built to last",
+      "url": "https://gundamassemble.wiki.gg/wiki/Built_to_last"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Attack"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Gundam Vidar (Cold Justice)"
+        },
+        {
+          "key": "TL",
+          "section": "Effect",
+          "value": "2"
+        },
+        {
+          "key": "Range",
+          "section": "Effect",
+          "value": "3"
+        },
+        {
+          "key": "Strength",
+          "section": "Effect",
+          "value": "4"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "[After Attack Roll] Capture an Objective the target is on or adjacent to.\n\n[Critical] [Disarm] the target."
+        }
+      ],
+      "footer": "This page was last edited on 4 October 2026, at 22:11.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Claiming Vengeance",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Claiming_Vengeance",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Attack"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Gundam Vidar (Cold Justice)"
+            },
+            {
+              "key": "TL",
+              "section": "Effect",
+              "value": "2"
+            },
+            {
+              "key": "Range",
+              "section": "Effect",
+              "value": "3"
+            },
+            {
+              "key": "Strength",
+              "section": "Effect",
+              "value": "4"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "[After Attack Roll] Capture an Objective the target is on or adjacent to.\n\n[Critical] [Disarm] the target."
+            }
+          ],
+          "model": null,
+          "title": "Claiming Vengeance"
+        }
+      ],
+      "requestedTitle": "Claiming Vengeance",
+      "url": "https://gundamassemble.wiki.gg/wiki/Claiming_Vengeance"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Command"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Guncannon (Bastion of Fire)"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "After an enemy ends its movement within [Range 3] of Guncannon: Guncannon moves 3"
+        }
+      ],
+      "footer": "This page was last edited on 4 October 2026, at 05:15.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Cowardly Reflex",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Cowardly_Reflex",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Command"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Guncannon (Bastion of Fire)"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "After an enemy ends its movement within [Range 3] of Guncannon: Guncannon moves 3"
+            }
+          ],
+          "model": null,
+          "title": "Cowardly Reflex"
+        }
+      ],
+      "requestedTitle": "Cowardly Reflex",
+      "url": "https://gundamassemble.wiki.gg/wiki/Cowardly_Reflex"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Demo",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Command"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Char's Zaku II (Fast Encounter)\n\nChar's Zaku II (Demo)"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "Char's Zaku II makes an additional Dash at [TL 0], then it makes an additional Heat Hawk attack at [TL 0]"
+        }
+      ],
+      "footer": "This page was last edited on 12 October 2026, at 19:55.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Crimson Execution",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Crimson_Execution",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Command"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Char's Zaku II (Fast Encounter)\n\nChar's Zaku II (Demo)"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "Char's Zaku II makes an additional Dash at [TL 0], then it makes an additional Heat Hawk attack at [TL 0]"
+            }
+          ],
+          "model": null,
+          "title": "Crimson Execution"
+        }
+      ],
+      "requestedTitle": "Crimson Execution",
+      "url": "https://gundamassemble.wiki.gg/wiki/Crimson_Execution"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Command"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Torohachi (Petite Mobile Suit)"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "Torohachi Moves 5. After it ends its movement, it Rescues each Allied Garrison it moved adjacent to"
+        }
+      ],
+      "footer": "This page was last edited on 17 October 2026, at 19:31.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Critical Rescue",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Critical_Rescue",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Command"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Torohachi (Petite Mobile Suit)"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "Torohachi Moves 5. After it ends its movement, it Rescues each Allied Garrison it moved adjacent to"
+            }
+          ],
+          "model": null,
+          "title": "Critical Rescue"
+        }
+      ],
+      "requestedTitle": "Critical Rescue",
+      "url": "https://gundamassemble.wiki.gg/wiki/Critical_Rescue"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Command"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Guntank (Long-Range Support)"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "Guntank captures an objective it is on or adjacent to. Then, it makes an additional Quadruple Bop Missile attack at [Timeline 1]"
+        }
+      ],
+      "footer": "This page was last edited on 4 October 2026, at 05:25.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Dig In",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Dig_In",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Command"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Guntank (Long-Range Support)"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "Guntank captures an objective it is on or adjacent to. Then, it makes an additional Quadruple Bop Missile attack at [Timeline 1]"
+            }
+          ],
+          "model": null,
+          "title": "Dig In"
+        }
+      ],
+      "requestedTitle": "Dig In",
+      "url": "https://gundamassemble.wiki.gg/wiki/Dig_In"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Command"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Zeong (Zeon's Final Weapon)"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "Zeong deals [Damage 1] to each enemy within [Range 3]"
+        }
+      ],
+      "footer": "This page was last edited on 4 October 2026, at 18:09.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Dominion of Zeong",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Dominion_of_Zeong",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Command"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Zeong (Zeon's Final Weapon)"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "Zeong deals [Damage 1] to each enemy within [Range 3]"
+            }
+          ],
+          "model": null,
+          "title": "Dominion of Zeong"
+        }
+      ],
+      "requestedTitle": "Dominion of Zeong",
+      "url": "https://gundamassemble.wiki.gg/wiki/Dominion_of_Zeong"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Demo",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Command"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Zeon"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "Your active unit Moves 2, then Push 1 an adjacent enemy unit and deal 1 damage to it"
+        }
+      ],
+      "footer": "This page was last edited on 12 October 2026, at 20:00.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Drive Them Back",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Drive_Them_Back",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Command"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Zeon"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "Your active unit Moves 2, then Push 1 an adjacent enemy unit and deal 1 damage to it"
+            }
+          ],
+          "model": null,
+          "title": "Drive Them Back"
+        }
+      ],
+      "requestedTitle": "Drive Them Back",
+      "url": "https://gundamassemble.wiki.gg/wiki/Drive_Them_Back"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Response"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Earth Federation"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "[After Attack Roll] An allied Earth Federation defender is dealt -2 Damage this attack and gains 1 Shield Upgrade"
+        }
+      ],
+      "footer": "This page was last edited on 27 August 2026, at 10:33.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Earth Federation Shield",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Earth_Federation_Shield",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Response"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Earth Federation"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "[After Attack Roll] An allied Earth Federation defender is dealt -2 Damage this attack and gains 1 Shield Upgrade"
+            }
+          ],
+          "model": null,
+          "title": "Earth Federation Shield"
+        }
+      ],
+      "requestedTitle": "Earth Federation Shield",
+      "url": "https://gundamassemble.wiki.gg/wiki/Earth_Federation_Shield"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Demo",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Response"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Earth Federation"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "[After Attack Roll] An allied Earth Federation defender is dealt -2 Damage this attack"
+        }
+      ],
+      "footer": "This page was last edited on 12 October 2026, at 19:50.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Earth Federation Shield (Demo)",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Earth_Federation_Shield_(Demo)",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Response"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Earth Federation"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "[After Attack Roll] An allied Earth Federation defender is dealt -2 Damage this attack"
+            }
+          ],
+          "model": null,
+          "title": "Earth Federation Shield"
+        }
+      ],
+      "requestedTitle": "Earth Federation Shield (Demo)",
+      "url": "https://gundamassemble.wiki.gg/wiki/Earth_Federation_Shield_(Demo)"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Command"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Guntank (Demo)"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "Guntank gains a Shield upgrade. It captures an objective it is on or adjacent to."
+        }
+      ],
+      "footer": "This page was last edited on 4 October 2026, at 05:27.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Entrenched Position",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Entrenched_Position",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Command"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Guntank (Demo)"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "Guntank gains a Shield upgrade. It captures an objective it is on or adjacent to."
+            }
+          ],
+          "model": null,
+          "title": "Entrenched Position"
+        }
+      ],
+      "requestedTitle": "Entrenched Position",
+      "url": "https://gundamassemble.wiki.gg/wiki/Entrenched_Position"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Attack"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Gundam (Legendary Hero)"
+        },
+        {
+          "key": "TL",
+          "section": "Effect",
+          "value": "3"
+        },
+        {
+          "key": "Range",
+          "section": "Effect",
+          "value": "5"
+        },
+        {
+          "key": "Strength",
+          "section": "Effect",
+          "value": "7"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "+2 [Strength] for each other allied unit within [Range 3]\n\n[Critical] [Damage +2]"
+        }
+      ],
+      "footer": "This page was last edited on 4 October 2026, at 21:54.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [
+        {
+          "alt": "EpicShot.png",
+          "url": "https://gundamassemble.wiki.gg/images/thumb/EpicShot.png/300px-EpicShot.png?3147fe"
+        }
+      ],
+      "model": null,
+      "title": "Epic Shot",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Epic_Shot",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Attack"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Gundam (Legendary Hero)"
+            },
+            {
+              "key": "TL",
+              "section": "Effect",
+              "value": "3"
+            },
+            {
+              "key": "Range",
+              "section": "Effect",
+              "value": "5"
+            },
+            {
+              "key": "Strength",
+              "section": "Effect",
+              "value": "7"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "+2 [Strength] for each other allied unit within [Range 3]\n\n[Critical] [Damage +2]"
+            }
+          ],
+          "model": null,
+          "title": "Epic Shot"
+        }
+      ],
+      "requestedTitle": "Epic Shot",
+      "url": "https://gundamassemble.wiki.gg/wiki/Epic_Shot"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Demo",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Response"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Zeon"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "[After Combat Damage] The attacking allied unit gains an Energy and Strength upgrade."
+        }
+      ],
+      "footer": "This page was last edited on 12 October 2026, at 20:01.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Exploited Chaos",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Exploited_Chaos",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Response"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Zeon"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "[After Combat Damage] The attacking allied unit gains an Energy and Strength upgrade."
+            }
+          ],
+          "model": null,
+          "title": "Exploited Chaos"
+        }
+      ],
+      "requestedTitle": "Exploited Chaos",
+      "url": "https://gundamassemble.wiki.gg/wiki/Exploited_Chaos"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Command"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "Your active unit repairs 4 [Damage]"
+        }
+      ],
+      "footer": "This page was last edited on 9 May 2026, at 15:09.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Field Engineers",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Field_Engineers",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Command"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "Your active unit repairs 4 [Damage]"
+            }
+          ],
+          "model": null,
+          "title": "Field Engineers"
+        }
+      ],
+      "requestedTitle": "Field Engineers",
+      "url": "https://gundamassemble.wiki.gg/wiki/Field_Engineers"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Command"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "Your active unit gains [Energy 1]"
+        }
+      ],
+      "footer": "This page was last edited on 4 October 2026, at 04:25.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Focus",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Focus",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Command"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "Your active unit gains [Energy 1]"
+            }
+          ],
+          "model": null,
+          "title": "Focus"
+        }
+      ],
+      "requestedTitle": "Focus",
+      "url": "https://gundamassemble.wiki.gg/wiki/Focus"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Command"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Guncannon (Demo)"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "Guncannon Gains an Energy, it gains +1 Strength this turn for each Garrison you've rescued."
+        }
+      ],
+      "footer": "This page was last edited on 12 October 2026, at 19:45.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Forward Artillery Position",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Forward_Artillery_Position",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Command"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Guncannon (Demo)"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "Guncannon Gains an Energy, it gains +1 Strength this turn for each Garrison you've rescued."
+            }
+          ],
+          "model": null,
+          "title": "Forward Artillery Position"
+        }
+      ],
+      "requestedTitle": "Forward Artillery Position",
+      "url": "https://gundamassemble.wiki.gg/wiki/Forward_Artillery_Position"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Command"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Londo Bell"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "Your active Londo Bell gains [Speed +3] and Hover this activation"
+        }
+      ],
+      "footer": "This page was last edited on 17 October 2026, at 18:55.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Full System Burn",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Full_System_Burn",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Command"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Londo Bell"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "Your active Londo Bell gains [Speed +3] and Hover this activation"
+            }
+          ],
+          "model": null,
+          "title": "Full System Burn"
+        }
+      ],
+      "requestedTitle": "Full System Burn",
+      "url": "https://gundamassemble.wiki.gg/wiki/Full_System_Burn"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Command"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "Your active unit moves 2 hexes"
+        }
+      ],
+      "footer": "This page was last edited on 9 May 2026, at 12:33.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Ghost Step",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Ghost_Step",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Command"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "Your active unit moves 2 hexes"
+            }
+          ],
+          "model": null,
+          "title": "Ghost Step"
+        }
+      ],
+      "requestedTitle": "Ghost Step",
+      "url": "https://gundamassemble.wiki.gg/wiki/Ghost_Step"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Response"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "[After Attack Roll] A defender is dealt [Damage -4] this attack if it is worth less VP than the attacker"
+        }
+      ],
+      "footer": "This page was last edited on 17 October 2026, at 19:09.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Grunt's Guard",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Grunt%27s_Guard",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Response"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "[After Attack Roll] A defender is dealt [Damage -4] this attack if it is worth less VP than the attacker"
+            }
+          ],
+          "model": null,
+          "title": "Grunt's Guard"
+        }
+      ],
+      "requestedTitle": "Grunt's Guard",
+      "url": "https://gundamassemble.wiki.gg/wiki/Grunt%27s_Guard"
+    },
+    {
+      "blocks": [
+        {
+          "links": [],
+          "tables": [],
+          "tag": "H3",
+          "text": "Gallery"
+        },
+        {
+          "links": [
+            {
+              "text": "",
+              "url": "https://gundamassemble.wiki.gg/wiki/File:Image_2026-09-21_202448495.png"
+            }
+          ],
+          "tables": [],
+          "tag": "P",
+          "text": ""
+        }
+      ],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Command"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "If you Rescued 3 or more Garrisons, your active unit gains Energy 2"
+        }
+      ],
+      "footer": "This page was last edited on 21 September 2026, at 14:27.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [
+        {
+          "alt": "Image 2026-09-21 202448495.png",
+          "url": "https://gundamassemble.wiki.gg/images/thumb/Image_2026-09-21_202448495.png/300px-Image_2026-09-21_202448495.png?65c33e"
+        }
+      ],
+      "model": null,
+      "title": "Hero's Might",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Hero%27s_Might",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Command"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "If you Rescued 3 or more Garrisons, your active unit gains Energy 2"
+            }
+          ],
+          "model": null,
+          "title": "Hero's Might"
+        }
+      ],
+      "requestedTitle": "Hero's Might",
+      "url": "https://gundamassemble.wiki.gg/wiki/Hero%27s_Might"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Command"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Gundam (Commited to the End)"
+        },
+        {
+          "key": "Scenario",
+          "section": "Tags",
+          "value": "Operation Star One"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "Gundam's Hyper Bazooka costs [Timeline -3] this activation (min 1)"
+        }
+      ],
+      "footer": "This page was last edited on 4 October 2026, at 04:44.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Hyperspeed",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Hyperspeed",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Command"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Gundam (Commited to the End)"
+            },
+            {
+              "key": "Scenario",
+              "section": "Tags",
+              "value": "Operation Star One"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "Gundam's Hyper Bazooka costs [Timeline -3] this activation (min 1)"
+            }
+          ],
+          "model": null,
+          "title": "Hyperspeed"
+        }
+      ],
+      "requestedTitle": "Hyperspeed",
+      "url": "https://gundamassemble.wiki.gg/wiki/Hyperspeed"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Demo",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Response"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Zaku II (Enforcer) (Demo)"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "After an enemy unit ends its movement adjacent to Zaku II Enforcer, it deals 3 damage to that enemy unit."
+        }
+      ],
+      "footer": "This page was last edited on 12 October 2026, at 19:59.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Iron Grip",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Iron_Grip",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Response"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Zaku II (Enforcer) (Demo)"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "After an enemy unit ends its movement adjacent to Zaku II Enforcer, it deals 3 damage to that enemy unit."
+            }
+          ],
+          "model": null,
+          "title": "Iron Grip"
+        }
+      ],
+      "requestedTitle": "Iron Grip",
+      "url": "https://gundamassemble.wiki.gg/wiki/Iron_Grip"
+    },
+    {
+      "blocks": [
+        {
+          "links": [],
+          "tables": [],
+          "tag": "P",
+          "text": "ST01-T03"
+        }
+      ],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Response"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Gundam Barbatos Lupus Rex (Final Stand)"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "When Gundam Barbatos Lupus Rex would be defeated: Set its HP to 1 instead. It Moves 2 and makes a Rex Claws attack at [TL0]"
+        }
+      ],
+      "footer": "This page was last edited on 23 March 2026, at 14:12.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Iron-Blooded Tenacity",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Iron-Blooded_Tenacity",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Response"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Gundam Barbatos Lupus Rex (Final Stand)"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "When Gundam Barbatos Lupus Rex would be defeated: Set its HP to 1 instead. It Moves 2 and makes a Rex Claws attack at [TL0]"
+            }
+          ],
+          "model": null,
+          "title": "Iron-blooded Tenacity"
+        }
+      ],
+      "requestedTitle": "Iron-Blooded Tenacity",
+      "url": "https://gundamassemble.wiki.gg/wiki/Iron-Blooded_Tenacity"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Response"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Gundam (Commited to the End)"
+        },
+        {
+          "key": "TL",
+          "section": "Effect",
+          "value": "0"
+        },
+        {
+          "key": "Range",
+          "section": "Effect",
+          "value": "4"
+        },
+        {
+          "key": "Strength",
+          "section": "Effect",
+          "value": "5"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "If Gundam was destroyed by an enemy attack, before returning this unit to Reserve, use this attack\n\n[Crititcal][Damage+5]"
+        }
+      ],
+      "footer": "This page was last edited on 15 October 2026, at 14:58.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Last Shooting",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Last_Shooting",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Response"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Gundam (Commited to the End)"
+            },
+            {
+              "key": "TL",
+              "section": "Effect",
+              "value": "0"
+            },
+            {
+              "key": "Range",
+              "section": "Effect",
+              "value": "4"
+            },
+            {
+              "key": "Strength",
+              "section": "Effect",
+              "value": "5"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "If Gundam was destroyed by an enemy attack, before returning this unit to Reserve, use this attack\n\n[Crititcal][Damage+5]"
+            }
+          ],
+          "model": null,
+          "title": "Last Shooting"
+        }
+      ],
+      "requestedTitle": "Last Shooting",
+      "url": "https://gundamassemble.wiki.gg/wiki/Last_Shooting"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Demo",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Command"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Gundam"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "Gundam gains a Strength upgrade. It's attacks cost [TL -1] this turn. If it defeats an enemy unit this turn, it gains an addtional Strength upgrade."
+        }
+      ],
+      "footer": "This page was last edited on 12 October 2026, at 19:38.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Last Shot Counts",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Last_Shot_Counts",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Command"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Gundam"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "Gundam gains a Strength upgrade. It's attacks cost [TL -1] this turn. If it defeats an enemy unit this turn, it gains an addtional Strength upgrade."
+            }
+          ],
+          "model": null,
+          "title": "Last Shot Counts"
+        }
+      ],
+      "requestedTitle": "Last Shot Counts",
+      "url": "https://gundamassemble.wiki.gg/wiki/Last_Shot_Counts"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Response"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "[Before attack roll] this attack gains +3 strength"
+        }
+      ],
+      "footer": "This page was last edited on 4 October 2026, at 18:20.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Limiter Release",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Limiter_Release",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Response"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "[Before attack roll] this attack gains +3 strength"
+            }
+          ],
+          "model": null,
+          "title": "Limiter Release"
+        }
+      ],
+      "requestedTitle": "Limiter Release",
+      "url": "https://gundamassemble.wiki.gg/wiki/Limiter_Release"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Demo",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Command"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Earth Federation"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "Your active unit destroys 1 upgrade on an enemy unit within Range 3 and Slows that unit"
+        }
+      ],
+      "footer": "This page was last edited on 12 October 2026, at 19:50.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Lock Down the Perimeter",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Lock_Down_the_Perimeter",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Command"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Earth Federation"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "Your active unit destroys 1 upgrade on an enemy unit within Range 3 and Slows that unit"
+            }
+          ],
+          "model": null,
+          "title": "Lock Down the Perimeter"
+        }
+      ],
+      "requestedTitle": "Lock Down the Perimeter",
+      "url": "https://gundamassemble.wiki.gg/wiki/Lock_Down_the_Perimeter"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Response"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "[Before Attack Roll] The attacker gains [Accuracy +2] this attack"
+        }
+      ],
+      "footer": "This page was last edited on 4 October 2026, at 18:05.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Locked On",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Locked_On",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Response"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "[Before Attack Roll] The attacker gains [Accuracy +2] this attack"
+            }
+          ],
+          "model": null,
+          "title": "Locked On"
+        }
+      ],
+      "requestedTitle": "Locked On",
+      "url": "https://gundamassemble.wiki.gg/wiki/Locked_On"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Demo",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Response"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Zeon"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "After an allied unit rescues a Garrison, it gains a speed upgrade"
+        }
+      ],
+      "footer": "This page was last edited on 12 October 2026, at 20:02.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Logistics Relay",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Logistics_Relay",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Response"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Zeon"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "After an allied unit rescues a Garrison, it gains a speed upgrade"
+            }
+          ],
+          "model": null,
+          "title": "Logistics Relay"
+        }
+      ],
+      "requestedTitle": "Logistics Relay",
+      "url": "https://gundamassemble.wiki.gg/wiki/Logistics_Relay"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Command"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Earth Federation"
+        },
+        {
+          "key": "Scenario",
+          "section": "Tags",
+          "value": "Operation Star One"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "Your active unit gains 1 [Upgrade] of your choice. If you control the Vantage Point, it gains 1 [Upgrade] of each type instead"
+        }
+      ],
+      "footer": "This page was last edited on 13 October 2026, at 09:07.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "N Field Assault",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/N_Field_Assault",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Command"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Earth Federation"
+            },
+            {
+              "key": "Scenario",
+              "section": "Tags",
+              "value": "Operation Star One"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "Your active unit gains 1 [Upgrade] of your choice. If you control the Vantage Point, it gains 1 [Upgrade] of each type instead"
+            }
+          ],
+          "model": null,
+          "title": "N Field Assault"
+        }
+      ],
+      "requestedTitle": "N Field Assault",
+      "url": "https://gundamassemble.wiki.gg/wiki/N_Field_Assault"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Response"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Zeon"
+        },
+        {
+          "key": "Scenario",
+          "section": "Tags",
+          "value": "Operation Star One"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "When an allied unit redeploys: It redeploys on or adjacent to the Vantage Point"
+        }
+      ],
+      "footer": "This page was last edited on 4 October 2026, at 18:09.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "N Field Defense",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/N_Field_Defense",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Response"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Zeon"
+            },
+            {
+              "key": "Scenario",
+              "section": "Tags",
+              "value": "Operation Star One"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "When an allied unit redeploys: It redeploys on or adjacent to the Vantage Point"
+            }
+          ],
+          "model": null,
+          "title": "N Field Defense"
+        }
+      ],
+      "requestedTitle": "N Field Defense",
+      "url": "https://gundamassemble.wiki.gg/wiki/N_Field_Defense"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Response"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "[Before attack roll] A defender is dealt -2 [Damage] this attack and destroys 1 Upgrade on the attacker"
+        }
+      ],
+      "footer": "This page was last edited on 9 May 2026, at 14:54.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Neutralize",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Neutralize",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Response"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "[Before attack roll] A defender is dealt -2 [Damage] this attack and destroys 1 Upgrade on the attacker"
+            }
+          ],
+          "model": null,
+          "title": "Neutralize"
+        }
+      ],
+      "requestedTitle": "Neutralize",
+      "url": "https://gundamassemble.wiki.gg/wiki/Neutralize"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Command"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Oggo (Last Reserves)"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "Add an Oggo Reinforcement to your Reserve and place its Timeline token at the end of the next round. After it is defeated, remove both the unit and its Timeline token from the game."
+        }
+      ],
+      "footer": "This page was last edited on 5 October 2026, at 07:59.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Oggo Reinforcements",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Oggo_Reinforcements",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Command"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Oggo (Last Reserves)"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "Add an Oggo Reinforcement to your Reserve and place its Timeline token at the end of the next round. After it is defeated, remove both the unit and its Timeline token from the game."
+            }
+          ],
+          "model": null,
+          "title": "Oggo Reinforcements"
+        }
+      ],
+      "requestedTitle": "Oggo Reinforcements",
+      "url": "https://gundamassemble.wiki.gg/wiki/Oggo_Reinforcements"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Command"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Londo Bell"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "Your active unit gains 1 Upgrade of your choice"
+        }
+      ],
+      "footer": "This page was last edited on 17 October 2026, at 19:25.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "On-Site Integration",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/On-Site_Integration",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Command"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Londo Bell"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "Your active unit gains 1 Upgrade of your choice"
+            }
+          ],
+          "model": null,
+          "title": "On-Site Integration"
+        }
+      ],
+      "requestedTitle": "On-Site Integration",
+      "url": "https://gundamassemble.wiki.gg/wiki/On-Site_Integration"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Command"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Unicorn Gundam(Destroy Mode) (Laplace's Guardian)"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "Unicorn Gundam deals [Damage] equal to that number of Upgrades on it to an enemy within [Range 2]"
+        }
+      ],
+      "footer": "This page was last edited on 17 October 2026, at 18:42.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Psycho-Frame Overload",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Psycho-Frame_Overload",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Command"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Unicorn Gundam(Destroy Mode) (Laplace's Guardian)"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "Unicorn Gundam deals [Damage] equal to that number of Upgrades on it to an enemy within [Range 2]"
+            }
+          ],
+          "model": null,
+          "title": "Psycho-Frame Overload"
+        }
+      ],
+      "requestedTitle": "Psycho-Frame Overload",
+      "url": "https://gundamassemble.wiki.gg/wiki/Psycho-Frame_Overload"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Response"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "[After Attack Roll] A defender is dealt -3 [Damage] this attack"
+        }
+      ],
+      "footer": "This page was last edited on 9 May 2026, at 14:57.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Quick Block",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Quick_Block",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Response"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "[After Attack Roll] A defender is dealt -3 [Damage] this attack"
+            }
+          ],
+          "model": null,
+          "title": "Quick Block"
+        }
+      ],
+      "requestedTitle": "Quick Block",
+      "url": "https://gundamassemble.wiki.gg/wiki/Quick_Block"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Command"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "Your active unit gains 1 Strength upgrade"
+        }
+      ],
+      "footer": "This page was last edited on 9 May 2026, at 14:51.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Renewed Power",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Renewed_Power",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Command"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "Your active unit gains 1 Strength upgrade"
+            }
+          ],
+          "model": null,
+          "title": "Renewed Power"
+        }
+      ],
+      "requestedTitle": "Renewed Power",
+      "url": "https://gundamassemble.wiki.gg/wiki/Renewed_Power"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Demo",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Command"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Zaku II (Line Breaker) (Demo)"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "Zaku II (Line Breaker) rescues an allied Garrison within Range 3 at TL 0. Then it gains an Energy."
+        }
+      ],
+      "footer": "This page was last edited on 12 October 2026, at 19:58.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Rescued Extraction",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Rescued_Extraction",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Command"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Zaku II (Line Breaker) (Demo)"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "Zaku II (Line Breaker) rescues an allied Garrison within Range 3 at TL 0. Then it gains an Energy."
+            }
+          ],
+          "model": null,
+          "title": "Rescued Extraction"
+        }
+      ],
+      "requestedTitle": "Rescued Extraction",
+      "url": "https://gundamassemble.wiki.gg/wiki/Rescued_Extraction"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Demo",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Response"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Earth Federation"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "[After Combat Damage] The defending allied unit makes an attack at TL-1"
+        }
+      ],
+      "footer": "This page was last edited on 12 October 2026, at 19:50.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Return Fire",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Return_Fire",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Response"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Earth Federation"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "[After Combat Damage] The defending allied unit makes an attack at TL-1"
+            }
+          ],
+          "model": null,
+          "title": "Return Fire"
+        }
+      ],
+      "requestedTitle": "Return Fire",
+      "url": "https://gundamassemble.wiki.gg/wiki/Return_Fire"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Response"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Wing Gundam Zero (Angel of Destruction)"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "[After Combat Damage]\n\nIf Wing Gundam Zero attacked, deal 2 [Damage] to it and to each target"
+        }
+      ],
+      "footer": "This page was last edited on 23 March 2026, at 13:59.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [
+        {
+          "alt": "SacrificialOverload.png",
+          "url": "https://gundamassemble.wiki.gg/images/thumb/SacrificialOverload.png/300px-SacrificialOverload.png?3a2dd5"
+        }
+      ],
+      "model": null,
+      "title": "Sacrificial Overload",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Sacrificial_Overload",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Response"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Wing Gundam Zero (Angel of Destruction)"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "[After Combat Damage]\n\nIf Wing Gundam Zero attacked, deal 2 [Damage] to it and to each target"
+            }
+          ],
+          "model": null,
+          "title": "Sacrificial Overload"
+        }
+      ],
+      "requestedTitle": "Sacrificial Overload",
+      "url": "https://gundamassemble.wiki.gg/wiki/Sacrificial_Overload"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Command"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Londo Bell"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "Your active unit Repairs [Damage 3]. Then, if it has full HP, gain [Energy 1]"
+        }
+      ],
+      "footer": "This page was last edited on 17 October 2026, at 18:46.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Salvage Systems",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Salvage_Systems",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Command"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Londo Bell"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "Your active unit Repairs [Damage 3]. Then, if it has full HP, gain [Energy 1]"
+            }
+          ],
+          "model": null,
+          "title": "Salvage Systems"
+        }
+      ],
+      "requestedTitle": "Salvage Systems",
+      "url": "https://gundamassemble.wiki.gg/wiki/Salvage_Systems"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Demo",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Response"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Zeon"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "After Combat Damage] if the defending allied unit survives the attack, it deals 2 damage to the attacker"
+        }
+      ],
+      "footer": "This page was last edited on 12 October 2026, at 20:02.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Shattered Formation",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Shattered_Formation",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Response"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Zeon"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "After Combat Damage] if the defending allied unit survives the attack, it deals 2 damage to the attacker"
+            }
+          ],
+          "model": null,
+          "title": "Shattered Formation"
+        }
+      ],
+      "requestedTitle": "Shattered Formation",
+      "url": "https://gundamassemble.wiki.gg/wiki/Shattered_Formation"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Demo",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Response"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Earth Federation"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "After an allied unit rescues a Garrison, it gains a shield upgrade"
+        }
+      ],
+      "footer": "This page was last edited on 12 October 2026, at 19:51.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Shield the Recovery",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Shield_the_Recovery",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Response"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Earth Federation"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "After an allied unit rescues a Garrison, it gains a shield upgrade"
+            }
+          ],
+          "model": null,
+          "title": "Shield the Recovery"
+        }
+      ],
+      "requestedTitle": "Shield the Recovery",
+      "url": "https://gundamassemble.wiki.gg/wiki/Shield_the_Recovery"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Command"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "Your active unit Pushes 2 an adjacent enemy."
+        }
+      ],
+      "footer": "This page was last edited on 4 October 2026, at 04:40.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Shoulder Bash",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Shoulder_Bash",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Command"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "Your active unit Pushes 2 an adjacent enemy."
+            }
+          ],
+          "model": null,
+          "title": "Shoulder Bash"
+        }
+      ],
+      "requestedTitle": "Shoulder Bash",
+      "url": "https://gundamassemble.wiki.gg/wiki/Shoulder_Bash"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Command"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Londo Bell"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "Up to three of your Londo Bell units on the battlefield gain 1 different Upgrade of your choice"
+        }
+      ],
+      "footer": "This page was last edited on 17 October 2026, at 18:25.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Special OPs",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Special_OPs",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Command"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Londo Bell"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "Up to three of your Londo Bell units on the battlefield gain 1 different Upgrade of your choice"
+            }
+          ],
+          "model": null,
+          "title": "Special OPs"
+        }
+      ],
+      "requestedTitle": "Special OPs",
+      "url": "https://gundamassemble.wiki.gg/wiki/Special_OPs"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Response"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "[After Attack Roll] This attack deals +1 [Damage]"
+        }
+      ],
+      "footer": "This page was last edited on 21 May 2026, at 20:10.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Strikethrough",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Strikethrough",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Response"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "[After Attack Roll] This attack deals +1 [Damage]"
+            }
+          ],
+          "model": null,
+          "title": "Strikethrough"
+        }
+      ],
+      "requestedTitle": "Strikethrough",
+      "url": "https://gundamassemble.wiki.gg/wiki/Strikethrough"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Demo",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Command"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Zeon"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "Your active unit deals 2 Dmg to each enemy unit and garrison within Range 3"
+        }
+      ],
+      "footer": "This page was last edited on 12 October 2026, at 20:02.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Sudden Pressure",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Sudden_Pressure",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Command"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Zeon"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "Your active unit deals 2 Dmg to each enemy unit and garrison within Range 3"
+            }
+          ],
+          "model": null,
+          "title": "Sudden Pressure"
+        }
+      ],
+      "requestedTitle": "Sudden Pressure",
+      "url": "https://gundamassemble.wiki.gg/wiki/Sudden_Pressure"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Command"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Delta Plus (Rapid Response)"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "Delta Plus takes an [Energy] and 1 Upgrade from a unit within [Range 3]"
+        }
+      ],
+      "footer": "This page was last edited on 17 October 2026, at 19:07.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Swift Appropriation",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Swift_Appropriation",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Command"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Delta Plus (Rapid Response)"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "Delta Plus takes an [Energy] and 1 Upgrade from a unit within [Range 3]"
+            }
+          ],
+          "model": null,
+          "title": "Swift Appropriation"
+        }
+      ],
+      "requestedTitle": "Swift Appropriation",
+      "url": "https://gundamassemble.wiki.gg/wiki/Swift_Appropriation"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Response"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Londo Bell"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "[After Attack Roll] Reroll any number of misses. If you reroll 3 or more of your misses, draw 1 card"
+        }
+      ],
+      "footer": "This page was last edited on 17 October 2026, at 18:38.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Target Reacquisition",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Target_Reacquisition",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Response"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Londo Bell"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "[After Attack Roll] Reroll any number of misses. If you reroll 3 or more of your misses, draw 1 card"
+            }
+          ],
+          "model": null,
+          "title": "Target Reacquisition"
+        }
+      ],
+      "requestedTitle": "Target Reacquisition",
+      "url": "https://gundamassemble.wiki.gg/wiki/Target_Reacquisition"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Command"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Earth Federation"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "Your allied (RX-78-2) Gundam, (RX77) Guncannon and (RX75) Guntank may each make an additional [Timeline 2] attack at [Timeline 1]"
+        }
+      ],
+      "footer": "This page was last edited on 28 August 2026, at 12:49.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Three Man Team",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Three_Man_Team",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Command"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Earth Federation"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "Your allied (RX-78-2) Gundam, (RX77) Guncannon and (RX75) Guntank may each make an additional [Timeline 2] attack at [Timeline 1]"
+            }
+          ],
+          "model": null,
+          "title": "Three Man Team"
+        }
+      ],
+      "requestedTitle": "Three Man Team",
+      "url": "https://gundamassemble.wiki.gg/wiki/Three_Man_Team"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Attack"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Rick Dom (Charging Bulwark)"
+        },
+        {
+          "key": "TL",
+          "section": "Effect",
+          "value": "2"
+        },
+        {
+          "key": "Range",
+          "section": "Effect",
+          "value": "3"
+        },
+        {
+          "key": "Strength",
+          "section": "Effect",
+          "value": "5"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "[After Combat Damage] Each other allied unit within [Range 3] of this unit Moves 2 towards the target, then may make an attack against the target.\n\n[Critical] [Damage +2]"
+        }
+      ],
+      "footer": "This page was last edited on 4 October 2026, at 22:15.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Three-Pronged Assault",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Three-Pronged_Assault",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Attack"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Rick Dom (Charging Bulwark)"
+            },
+            {
+              "key": "TL",
+              "section": "Effect",
+              "value": "2"
+            },
+            {
+              "key": "Range",
+              "section": "Effect",
+              "value": "3"
+            },
+            {
+              "key": "Strength",
+              "section": "Effect",
+              "value": "5"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "[After Combat Damage] Each other allied unit within [Range 3] of this unit Moves 2 towards the target, then may make an attack against the target.\n\n[Critical] [Damage +2]"
+            }
+          ],
+          "model": null,
+          "title": "Three-Pronged Assault"
+        }
+      ],
+      "requestedTitle": "Three-Pronged Assault",
+      "url": "https://gundamassemble.wiki.gg/wiki/Three-Pronged_Assault"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Command"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "Your Active units gains 1 speed upgrade"
+        }
+      ],
+      "footer": "This page was last edited on 9 May 2026, at 12:36.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Thrust Boosters",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Thrust_Boosters",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Command"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "Your Active units gains 1 speed upgrade"
+            }
+          ],
+          "model": null,
+          "title": "Thrust Boosters"
+        }
+      ],
+      "requestedTitle": "Thrust Boosters",
+      "url": "https://gundamassemble.wiki.gg/wiki/Thrust_Boosters"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Response"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "[After Attack Roll] Set one of those dice to a [Critical]"
+        }
+      ],
+      "footer": "This page was last edited on 4 October 2026, at 18:08.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Turn of Fortune",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Turn_of_Fortune",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Response"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "[After Attack Roll] Set one of those dice to a [Critical]"
+            }
+          ],
+          "model": null,
+          "title": "Turn of Fortune"
+        }
+      ],
+      "requestedTitle": "Turn of Fortune",
+      "url": "https://gundamassemble.wiki.gg/wiki/Turn_of_Fortune"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Response"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Zaku I (Early Prototype)"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "[After Attack Roll] If Zaku I is attacking, set 1 die to a [Critical]. Increase collision [Damage] dealt by it this activation by 1"
+        }
+      ],
+      "footer": "This page was last edited on 4 October 2026, at 18:09.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Veteran Swing",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Veteran_Swing",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Response"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Zaku I (Early Prototype)"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "[After Attack Roll] If Zaku I is attacking, set 1 die to a [Critical]. Increase collision [Damage] dealt by it this activation by 1"
+            }
+          ],
+          "model": null,
+          "title": "Veteran Swing"
+        }
+      ],
+      "requestedTitle": "Veteran Swing",
+      "url": "https://gundamassemble.wiki.gg/wiki/Veteran_Swing"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Demo",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Command"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Earth Federation"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "Your active unit gains +2 Strength this turn. Its attacks count 7's and 8's as Crit this turn."
+        }
+      ],
+      "footer": "This page was last edited on 12 October 2026, at 19:52.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Veteran's Momentum",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Veteran%27s_Momentum",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Command"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Earth Federation"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "Your active unit gains +2 Strength this turn. Its attacks count 7's and 8's as Crit this turn."
+            }
+          ],
+          "model": null,
+          "title": "Veteran's Momentum"
+        }
+      ],
+      "requestedTitle": "Veteran's Momentum",
+      "url": "https://gundamassemble.wiki.gg/wiki/Veteran%27s_Momentum"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Attack"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Gundam Epyon (Crimson Cataclysm)"
+        },
+        {
+          "key": "TL",
+          "section": "Effect",
+          "value": "3"
+        },
+        {
+          "key": "Range",
+          "section": "Effect",
+          "value": "2"
+        },
+        {
+          "key": "Strength",
+          "section": "Effect",
+          "value": "8"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "Cone Shaped Attack\n\n[Critical] +1 [Damage]"
+        }
+      ],
+      "footer": "This page was last edited on 4 October 2026, at 22:08.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "War Edge",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/War_Edge",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Attack"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Gundam Epyon (Crimson Cataclysm)"
+            },
+            {
+              "key": "TL",
+              "section": "Effect",
+              "value": "3"
+            },
+            {
+              "key": "Range",
+              "section": "Effect",
+              "value": "2"
+            },
+            {
+              "key": "Strength",
+              "section": "Effect",
+              "value": "8"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "Cone Shaped Attack\n\n[Critical] +1 [Damage]"
+            }
+          ],
+          "model": null,
+          "title": "War Edge"
+        }
+      ],
+      "requestedTitle": "War Edge",
+      "url": "https://gundamassemble.wiki.gg/wiki/War_Edge"
+    },
+    {
+      "blocks": [],
+      "categories": [
+        "Pages with broken file links",
+        "Tactics",
+        "Pages with DRUID infoboxes"
+      ],
+      "fields": [
+        {
+          "key": "Type",
+          "section": "Tags",
+          "value": "Response"
+        },
+        {
+          "key": "Tag",
+          "section": "Tags",
+          "value": "Zeon"
+        },
+        {
+          "key": "Eff",
+          "section": "Effect",
+          "value": "After an enemy ends its movement within [Range 3] of an allied Zeon unit: That allied unit makes an attack against that enemy."
+        }
+      ],
+      "footer": "This page was last edited on 4 October 2026, at 04:38.\nPage content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.\nTerms of Service\nPrivacy policy\nSupport Wiki\nSend a ticket to wiki.gg\nStatus page",
+      "images": [],
+      "model": null,
+      "title": "Zaku Ambush Tactics",
+      "finalUrl": "https://gundamassemble.wiki.gg/wiki/Zaku_Ambush_Tactics",
+      "infoboxes": [
+        {
+          "fields": [
+            {
+              "key": "Type",
+              "section": "Tags",
+              "value": "Response"
+            },
+            {
+              "key": "Tag",
+              "section": "Tags",
+              "value": "Zeon"
+            },
+            {
+              "key": "Eff",
+              "section": "Effect",
+              "value": "After an enemy ends its movement within [Range 3] of an allied Zeon unit: That allied unit makes an attack against that enemy."
+            }
+          ],
+          "model": null,
+          "title": "Zaku Ambush Tactics"
+        }
+      ],
+      "requestedTitle": "Zaku Ambush Tactics",
+      "url": "https://gundamassemble.wiki.gg/wiki/Zaku_Ambush_Tactics"
+    }
+  ],
+  "errors": []
+}

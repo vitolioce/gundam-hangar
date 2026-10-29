@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
   ChevronRight,
@@ -9,7 +9,7 @@ import {
   Upload,
   X,
 } from "lucide-react";
-import { cards } from "../domain/catalog";
+import { cards as baseCards } from "../domain/catalog";
 import {
   createBuild,
   makeArchive,
@@ -19,6 +19,7 @@ import {
 } from "../domain/builds";
 import type { Build, BuildKind, Card } from "../domain/schemas";
 import { useArchive } from "../hooks/useArchive";
+import { useCatalog } from "../hooks/useCatalog";
 import { downloadJson } from "../lib/files";
 import Sidebar from "./Sidebar";
 import Dashboard from "./Dashboard";
@@ -26,22 +27,16 @@ import Catalog, { CardDetails } from "./Catalog";
 import Builder from "./Builder";
 import Library from "./Library";
 import Guide from "./Guide";
+import { resolveView, viewLabels as labels, type View } from "../domain/navigation";
+import { FactionColorsProvider } from "./FactionColorsContext";
 import { Button, Dialog } from "./ui";
 
-export type View =
-  "overview" | "units" | "tactics" | "squad" | "deck" | "library" | "guide";
-const labels: Record<View, string> = {
-  overview: "Panoramica",
-  units: "Unit Cards",
-  tactics: "Tactics Cards",
-  squad: "Squad Builder",
-  deck: "Tactics Deck Builder",
-  library: "Il mio archivio",
-  guide: "Guida & fonti",
-};
+export type { View } from "../domain/navigation";
+// Vite removes this import entirely from production builds, including previews.
+const Admin = import.meta.env.DEV ? lazy(() => import("./Admin")) : null;
+const ADMIN_ENABLED = import.meta.env.DEV;
 function hashView(): View {
-  const value = window.location.hash.slice(1);
-  return Object.hasOwn(labels, value) ? (value as View) : "overview";
+  return resolveView(window.location.hash, ADMIN_ENABLED);
 }
 
 export default function App() {
@@ -54,9 +49,22 @@ export default function App() {
   const [resetOpen, setResetOpen] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const archive = useArchive();
+  const catalog = useCatalog(baseCards, ADMIN_ENABLED);
+  const cards = catalog.cards;
+  const catalogDirty = useRef(false);
+  const [pendingNavigation, setPendingNavigation] = useState<View | null>(null);
   useEffect(() => {
     const handle = () => {
-      setView(hashView());
+      const target = hashView();
+      if (!ADMIN_ENABLED && window.location.hash === "#admin") {
+        window.history.replaceState(null, "", "#overview");
+      }
+      if (catalogDirty.current && target !== "admin") {
+        window.history.replaceState(null, "", "#admin");
+        setPendingNavigation(target);
+        return;
+      }
+      setView(target);
       window.scrollTo({ top: 0 });
     };
     handle();
@@ -67,7 +75,7 @@ export default function App() {
     document.title = `${labels[view]} — HANGAR`;
   }, [view]);
   function navigate(target: View) {
-    window.location.hash = target;
+    window.location.hash = resolveView(target, ADMIN_ENABLED);
   }
   function safe(action: () => void) {
     try {
@@ -162,6 +170,7 @@ export default function App() {
     b.updatedAt.localeCompare(a.updatedAt),
   );
   return (
+    <FactionColorsProvider colors={catalog.edits.factionColors}>
     <div className="app-shell">
       <a
         className="skip-link"
@@ -174,7 +183,7 @@ export default function App() {
       >
         Vai al contenuto
       </a>
-      <Sidebar view={view} navigate={navigate} count={archive.builds.length} />
+      <Sidebar view={view} navigate={navigate} count={archive.builds.length} adminEnabled={ADMIN_ENABLED} />
       <div className="main-shell">
         <header className="topbar">
           <div className="breadcrumb">
@@ -184,12 +193,12 @@ export default function App() {
           </div>
           <div className="topbar-actions">
             <span
-              className={`storage-status ${archive.error ? "storage-error" : ""}`}
+              className={`storage-status ${archive.error || catalog.error ? "storage-error" : ""}`}
             >
               <span className="live-dot" />
-              {!archive.ready
+              {!archive.ready || !catalog.ready
                 ? "CARICAMENTO"
-                : archive.error
+                : archive.error || catalog.error
                   ? "SALVATAGGIO DA VERIFICARE"
                   : "DATI IN LOCALE"}
             </span>
@@ -203,6 +212,7 @@ export default function App() {
           </div>
         </header>
         <main id="main-content" className="main-content" tabIndex={-1}>
+          {ADMIN_ENABLED && catalog.error && view !== "admin" && <div className="storage-alert" role="alert"><p>{catalog.error}</p><Button onClick={() => navigate("admin")}>Apri amministrazione</Button></div>}
           {archive.error && (
             <div className="storage-alert" role="alert">
               <p>{archive.error}</p>
@@ -297,7 +307,8 @@ export default function App() {
               }
             />
           )}
-          {view === "guide" && <Guide />}
+          {view === "guide" && <Guide adminEnabled={ADMIN_ENABLED} />}
+          {ADMIN_ENABLED && view === "admin" && Admin && <Suspense fallback={<p>Caricamento editor…</p>}><Admin baseCards={baseCards} manager={catalog} builds={archive.builds} onDirtyChange={dirty => { catalogDirty.current = dirty; }} /></Suspense>}
         </main>
         <footer className="footer">
           <span>
@@ -360,6 +371,8 @@ export default function App() {
           </div>
         </Dialog>
       )}
+      {pendingNavigation && <Dialog title="Lasciare le modifiche non salvate?" onClose={() => setPendingNavigation(null)}><p className="dialog-copy">Il pannello contiene modifiche non salvate alle schede o ai colori. Torna al pannello per salvarle oppure scartale prima di proseguire.</p><div className="admin-toolbar"><Button onClick={() => setPendingNavigation(null)}>Resta nel pannello</Button><Button variant="danger" onClick={() => { catalogDirty.current = false; window.location.hash = pendingNavigation; setPendingNavigation(null); }}>Scarta e prosegui</Button></div></Dialog>}
     </div>
+    </FactionColorsProvider>
   );
 }

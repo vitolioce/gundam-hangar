@@ -9,5 +9,9 @@ export default defineConfig({
     plugins: [tailwindcss()],
     optimizeDeps: { include: ["lucide-react", "zod"] },
   },
+  server: {
+    port: 4321,
+    host: "127.0.0.1",
+  },
   devToolbar: { enabled: false },
 });

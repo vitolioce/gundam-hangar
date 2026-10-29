@@ -1,1 +1,2055 @@
-{ "schemaVersion": 1, "game": "gundam-assemble", "cards": [] }
+{
+  "schemaVersion": 1,
+  "game": "gundam-assemble",
+  "cards": [
+    {
+      "id": "bandai-tactics-ex02-t09",
+      "name": "Interception",
+      "code": "EX02-T09",
+      "series": null,
+      "faction": null,
+      "set": "EXPANTION PACK 02 [EX02]",
+      "traits": [],
+      "text": "[Before Attack Roll] An allied unit gains Challenge this attack. (If this unit is not defending, swap it with a defending ally within [Range 2]. This unit becomes the defender.)\nCritical -",
+      "source": {
+        "title": "Bandai — EX02-T09 Interception",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=ex02-t09&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-ex02-t09",
+          "src": "/images/bandai/ex02-t09.webp",
+          "alt": "EX02-T09 — Interception",
+          "width": 746,
+          "height": 1044,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex02-t09_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — EX02-T09. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Interception",
+        "Block Icon": "0",
+        "Type": "response",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex02-t09_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "bandai-tactics-ex02-t08",
+      "name": "Linked Strike",
+      "code": "EX02-T08",
+      "series": null,
+      "faction": "Asticassia",
+      "set": "EXPANTION PACK 02 [EX02]",
+      "traits": [
+        "Asticassia"
+      ],
+      "text": "[Before Attack Roll] The attacker gains [Strength +3] this attack and an additional [Strength +1] for each allied RWS adjacent to the target.\nCritical -",
+      "source": {
+        "title": "Bandai — EX02-T08 Linked Strike",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=ex02-t08&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-ex02-t08",
+          "src": "/images/bandai/ex02-t08.webp",
+          "alt": "EX02-T08 — Linked Strike",
+          "width": 746,
+          "height": 1044,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex02-t08_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — EX02-T08. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Linked Strike",
+        "Block Icon": "0",
+        "Type": "response",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex02-t08_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "bandai-tactics-ex02-t07",
+      "name": "BIT Shield",
+      "code": "EX02-T07",
+      "series": null,
+      "faction": "Asticassia",
+      "set": "EXPANTION PACK 02 [EX02]",
+      "traits": [
+        "Asticassia"
+      ],
+      "text": "[After Attack Roll] A defender is dealt [Damage -3] this attack and an additional [Damage -1] for each allied RWS within [Range 2].\nCritical -",
+      "source": {
+        "title": "Bandai — EX02-T07 BIT Shield",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=ex02-t07&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-ex02-t07",
+          "src": "/images/bandai/ex02-t07.webp",
+          "alt": "EX02-T07 — BIT Shield",
+          "width": 746,
+          "height": 1044,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex02-t07_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — EX02-T07. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "BIT Shield",
+        "Block Icon": "0",
+        "Type": "response",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex02-t07_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "bandai-tactics-ex02-t06",
+      "name": "Interference Pattern",
+      "code": "EX02-T06",
+      "series": null,
+      "faction": "Asticassia",
+      "set": "EXPANTION PACK 02 [EX02]",
+      "traits": [
+        "Asticassia"
+      ],
+      "text": "Your active Asticassia unit applies [Disarm] to each enemy unit within [Range 3].\nCritical -",
+      "source": {
+        "title": "Bandai — EX02-T06 Interference Pattern",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=ex02-t06&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-ex02-t06",
+          "src": "/images/bandai/ex02-t06.webp",
+          "alt": "EX02-T06 — Interference Pattern",
+          "width": 746,
+          "height": 1044,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex02-t06_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — EX02-T06. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Interference Pattern",
+        "Block Icon": "0",
+        "Type": "command",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex02-t06_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "bandai-tactics-ex02-t05",
+      "name": "Drone Assault",
+      "code": "EX02-T05",
+      "series": null,
+      "faction": "Asticassia",
+      "set": "EXPANTION PACK 02 [EX02]",
+      "traits": [
+        "Asticassia"
+      ],
+      "text": "Each allied RWS deals [Damage 1] to an adjacent enemy.\nCritical -",
+      "source": {
+        "title": "Bandai — EX02-T05 Drone Assault",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=ex02-t05&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-ex02-t05",
+          "src": "/images/bandai/ex02-t05.webp",
+          "alt": "EX02-T05 — Drone Assault",
+          "width": 746,
+          "height": 1044,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex02-t05_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — EX02-T05. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Drone Assault",
+        "Block Icon": "0",
+        "Type": "command",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex02-t05_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "bandai-tactics-ex02-t04",
+      "name": "Dismantle",
+      "code": "EX02-T04",
+      "series": null,
+      "faction": "Asticassia",
+      "set": "EXPANTION PACK 02 [EX02]",
+      "traits": [
+        "Asticassia"
+      ],
+      "text": "Your active unit destroys all Upgrades on an enemy unit adjacent to an allied RWS.\nCritical -",
+      "source": {
+        "title": "Bandai — EX02-T04 Dismantle",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=ex02-t04&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-ex02-t04",
+          "src": "/images/bandai/ex02-t04.webp",
+          "alt": "EX02-T04 — Dismantle",
+          "width": 746,
+          "height": 1044,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex02-t04_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — EX02-T04. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Dismantle",
+        "Block Icon": "0",
+        "Type": "command",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex02-t04_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "bandai-tactics-ex02-t03",
+      "name": "Iśvara Assault",
+      "code": "EX02-T03",
+      "series": null,
+      "faction": null,
+      "set": "EXPANTION PACK 02 [EX02]",
+      "traits": [
+        "Frontline Duelist"
+      ],
+      "text": "Reposition Darilbalde to a hex adjacent to its Iśvara B Type. Darilbalde's attacks deal [Damage +2] this activation.\nCritical -",
+      "source": {
+        "title": "Bandai — EX02-T03 Iśvara Assault",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=ex02-t03&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-ex02-t03",
+          "src": "/images/bandai/ex02-t03.webp",
+          "alt": "EX02-T03 — Iśvara Assault",
+          "width": 746,
+          "height": 1043,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex02-t03_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — EX02-T03. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Iśvara Assault",
+        "Signature Tag": "Frontline Duelist",
+        "Block Icon": "0",
+        "Type": "command",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex02-t03_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "bandai-tactics-ex02-t02",
+      "name": "Cold Silence",
+      "code": "EX02-T02",
+      "series": null,
+      "faction": null,
+      "set": "EXPANTION PACK 02 [EX02]",
+      "traits": [
+        "Silent Hunter"
+      ],
+      "text": "All enemy units adjacent to Gundam Pharact's Corax move up 1 [Timeline].\nCritical -",
+      "source": {
+        "title": "Bandai — EX02-T02 Cold Silence",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=ex02-t02&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-ex02-t02",
+          "src": "/images/bandai/ex02-t02.webp",
+          "alt": "EX02-T02 — Cold Silence",
+          "width": 746,
+          "height": 1044,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex02-t02_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — EX02-T02. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Cold Silence",
+        "Signature Tag": "Silent Hunter",
+        "Block Icon": "0",
+        "Type": "command",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex02-t02_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "wiki-tactics-bit-assault",
+      "name": "Bit Assault",
+      "code": "EX02-T01",
+      "series": null,
+      "faction": null,
+      "set": "EXPANTION PACK 02 [EX02]",
+      "traits": [
+        "Protective Heroine"
+      ],
+      "text": "Gundam Aerial repositions all ally and enemy Remote Weapon Systems onto any empty hexes on the battlefield. Each RWS deals [Damage 1] to an enemy unit adjacent to it.\nCritical -",
+      "source": {
+        "title": "Bandai — EX02-T01 Bit Assault",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=ex02-t01&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-ex02-t01",
+          "src": "/images/bandai/ex02-t01.webp",
+          "alt": "EX02-T01 — Bit Assault",
+          "width": 746,
+          "height": 1044,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex02-t01_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — EX02-T01. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Bit Assault",
+        "Signature Tag": "Protective Heroine",
+        "Block Icon": "0",
+        "Type": "command",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex02-t01_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "wiki-tactics-grunt-s-guard",
+      "name": "Grunt's Guard",
+      "code": "EX01-T09",
+      "series": null,
+      "faction": null,
+      "set": "EXPANTION PACK 01 [EX01]",
+      "traits": [],
+      "text": "[After Attack Roll] A defender is dealt [Damage -4] this attack if it is worth less VP than the attacker.\nCritical -",
+      "source": {
+        "title": "Bandai — EX01-T09 Grunt's Guard",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=ex01-t09&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-ex01-t09",
+          "src": "/images/bandai/ex01-t09.webp",
+          "alt": "EX01-T09 — Grunt's Guard",
+          "width": 746,
+          "height": 1043,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex01-t09_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — EX01-T09. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Grunt's Guard",
+        "Block Icon": "0",
+        "Type": "response",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex01-t09_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "wiki-tactics-target-reacquisition",
+      "name": "Target Reacquisition",
+      "code": "EX01-T08",
+      "series": null,
+      "faction": "Londo Bell",
+      "set": "EXPANTION PACK 01 [EX01]",
+      "traits": [
+        "Londo Bell"
+      ],
+      "text": "[After Attack Roll] Reroll any number of misses. If you reroll 3 or more misses, draw 1 card.\nCritical -",
+      "source": {
+        "title": "Bandai — EX01-T08 Target Reacquisition",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=ex01-t08&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-ex01-t08",
+          "src": "/images/bandai/ex01-t08.webp",
+          "alt": "EX01-T08 — Target Reacquisition",
+          "width": 746,
+          "height": 1043,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex01-t08_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — EX01-T08. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Target Reacquisition",
+        "Block Icon": "0",
+        "Type": "response",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex01-t08_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "wiki-tactics-special-ops",
+      "name": "Special OPs",
+      "code": "EX01-T07",
+      "series": null,
+      "faction": "Londo Bell",
+      "set": "EXPANTION PACK 01 [EX01]",
+      "traits": [
+        "Londo Bell"
+      ],
+      "text": "Up to three of your Londo Bell units on the battlefield gain 1 different Upgrade of your choice.\nCritical -",
+      "source": {
+        "title": "Bandai — EX01-T07 Special OPs",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=ex01-t07&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-ex01-t07",
+          "src": "/images/bandai/ex01-t07.webp",
+          "alt": "EX01-T07 — Special OPs",
+          "width": 746,
+          "height": 1043,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex01-t07_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — EX01-T07. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Special OPs",
+        "Block Icon": "0",
+        "Type": "command",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex01-t07_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "wiki-tactics-salvage-systems",
+      "name": "Salvage Systems",
+      "code": "EX01-T06",
+      "series": null,
+      "faction": "Londo Bell",
+      "set": "EXPANTION PACK 01 [EX01]",
+      "traits": [
+        "Londo Bell"
+      ],
+      "text": "Your active unit Repairs [Damage 3]. Then, if it has full HP, it gains [Energy 1].\nCritical -",
+      "source": {
+        "title": "Bandai — EX01-T06 Salvage Systems",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=ex01-t06&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-ex01-t06",
+          "src": "/images/bandai/ex01-t06.webp",
+          "alt": "EX01-T06 — Salvage Systems",
+          "width": 746,
+          "height": 1043,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex01-t06_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — EX01-T06. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Salvage Systems",
+        "Block Icon": "0",
+        "Type": "command",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex01-t06_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "wiki-tactics-on-site-integration",
+      "name": "On-Site Integration",
+      "code": "EX01-T05",
+      "series": null,
+      "faction": "Londo Bell",
+      "set": "EXPANTION PACK 01 [EX01]",
+      "traits": [
+        "Londo Bell"
+      ],
+      "text": "Your active unit gains 1 Upgrade of your choice.\nCritical -",
+      "source": {
+        "title": "Bandai — EX01-T05 On-Site Integration",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=ex01-t05&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-ex01-t05",
+          "src": "/images/bandai/ex01-t05.webp",
+          "alt": "EX01-T05 — On-Site Integration",
+          "width": 746,
+          "height": 1043,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex01-t05_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — EX01-T05. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "On-Site Integration",
+        "Block Icon": "0",
+        "Type": "command",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex01-t05_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "wiki-tactics-full-system-burn",
+      "name": "Full System Burn",
+      "code": "EX01-T04",
+      "series": null,
+      "faction": "Londo Bell",
+      "set": "EXPANTION PACK 01 [EX01]",
+      "traits": [
+        "Londo Bell"
+      ],
+      "text": "Your active Londo Bell unit gains [Speed +3] and Hover this activation.\nCritical -",
+      "source": {
+        "title": "Bandai — EX01-T04 Full System Burn",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=ex01-t04&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-ex01-t04",
+          "src": "/images/bandai/ex01-t04.webp",
+          "alt": "EX01-T04 — Full System Burn",
+          "width": 746,
+          "height": 1043,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex01-t04_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — EX01-T04. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Full System Burn",
+        "Block Icon": "0",
+        "Type": "command",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex01-t04_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "wiki-tactics-swift-appropriation",
+      "name": "Swift Appropriation",
+      "code": "EX01-T03",
+      "series": null,
+      "faction": null,
+      "set": "EXPANTION PACK 01 [EX01]",
+      "traits": [
+        "Rapid Response"
+      ],
+      "text": "Delta Plus takes [Energy 1] and 1 Upgrade from a unit within [Range 3].\nCritical -",
+      "source": {
+        "title": "Bandai — EX01-T03 Swift Appropriation",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=ex01-t03&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-ex01-t03",
+          "src": "/images/bandai/ex01-t03.webp",
+          "alt": "EX01-T03 — Swift Appropriation",
+          "width": 746,
+          "height": 1043,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex01-t03_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — EX01-T03. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Swift Appropriation",
+        "Signature Tag": "Rapid Response",
+        "Block Icon": "0",
+        "Type": "command",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex01-t03_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "wiki-tactics-critical-rescue",
+      "name": "Critical Rescue",
+      "code": "EX01-T02",
+      "series": null,
+      "faction": null,
+      "set": "EXPANTION PACK 01 [EX01]",
+      "traits": [
+        "Petite Mobile Suit"
+      ],
+      "text": "Torohachi Moves 5. After it ends its movement, it Rescues each allied Garrison it moved adjacent to.\nCritical -",
+      "source": {
+        "title": "Bandai — EX01-T02 Critical Rescue",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=ex01-t02&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-ex01-t02",
+          "src": "/images/bandai/ex01-t02.webp",
+          "alt": "EX01-T02 — Critical Rescue",
+          "width": 746,
+          "height": 1043,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex01-t02_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — EX01-T02. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Critical Rescue",
+        "Signature Tag": "Petite Mobile Suit",
+        "Block Icon": "0",
+        "Type": "command",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex01-t02_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "wiki-tactics-psycho-frame-overload",
+      "name": "Psycho-Frame Overload",
+      "code": "EX01-T01",
+      "series": null,
+      "faction": null,
+      "set": "EXPANTION PACK 01 [EX01]",
+      "traits": [
+        "Laplace's Guardian"
+      ],
+      "text": "Unicorn Gundam deals [Damage] equal to the number of Upgrades on it to an enemy within [Range 2].\nCritical -",
+      "source": {
+        "title": "Bandai — EX01-T01 Psycho-Frame Overload",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=ex01-t01&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-ex01-t01",
+          "src": "/images/bandai/ex01-t01.webp",
+          "alt": "EX01-T01 — Psycho-Frame Overload",
+          "width": 746,
+          "height": 1043,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex01-t01_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — EX01-T01. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Psycho-Frame Overload",
+        "Signature Tag": "Laplace's Guardian",
+        "Block Icon": "0",
+        "Type": "command",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_ex01-t01_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "bandai-tactics-pa01-t09",
+      "name": "Interference",
+      "code": "PA01-T09",
+      "series": null,
+      "faction": null,
+      "set": "PAINT PACK 01 [PA01]",
+      "traits": [],
+      "text": "[Before Attack Roll] The attacker gets [Accuracy -2] this attack.\nCritical -",
+      "source": {
+        "title": "Bandai — PA01-T09 Interference",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=pa01-t09&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-pa01-t09",
+          "src": "/images/bandai/pa01-t09.webp",
+          "alt": "PA01-T09 — Interference",
+          "width": 746,
+          "height": 1044,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_pa01-t09_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — PA01-T09. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Interference",
+        "Block Icon": "0",
+        "Type": "response",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_pa01-t09_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "bandai-tactics-pa01-t08",
+      "name": "Counter Attack",
+      "code": "PA01-T08",
+      "series": null,
+      "faction": null,
+      "set": "PAINT PACK 01 [PA01]",
+      "traits": [],
+      "text": "[After Combat Damage] If the allied defender survives, it makes an attack against the attacking enemy unit at [Timeline -1].\nCritical -",
+      "source": {
+        "title": "Bandai — PA01-T08 Counter Attack",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=pa01-t08&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-pa01-t08",
+          "src": "/images/bandai/pa01-t08.webp",
+          "alt": "PA01-T08 — Counter Attack",
+          "width": 746,
+          "height": 1044,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_pa01-t08_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — PA01-T08. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Counter Attack",
+        "Block Icon": "0",
+        "Type": "response",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_pa01-t08_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "bandai-tactics-pa01-t07",
+      "name": "Systematic Elimination",
+      "code": "PA01-T07",
+      "series": null,
+      "faction": null,
+      "set": "PAINT PACK 01 [PA01]",
+      "traits": [],
+      "text": "[Before Attack Roll] If you've defeated 3 or more Garrisons, the attacker gains [Strength +4] this attack.\nCritical -",
+      "source": {
+        "title": "Bandai — PA01-T07 Systematic Elimination",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=pa01-t07&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-pa01-t07",
+          "src": "/images/bandai/pa01-t07.webp",
+          "alt": "PA01-T07 — Systematic Elimination",
+          "width": 746,
+          "height": 1044,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_pa01-t07_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — PA01-T07. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Systematic Elimination",
+        "Block Icon": "0",
+        "Type": "command",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_pa01-t07_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "bandai-tactics-pa01-t06",
+      "name": "Breaker Sweep",
+      "code": "PA01-T06",
+      "series": null,
+      "faction": null,
+      "set": "PAINT PACK 01 [PA01]",
+      "traits": [],
+      "text": "Your active unit destroys up to 2 Upgrades on an enemy unit within [Range 2].\nCritical -",
+      "source": {
+        "title": "Bandai — PA01-T06 Breaker Sweep",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=pa01-t06&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-pa01-t06",
+          "src": "/images/bandai/pa01-t06.webp",
+          "alt": "PA01-T06 — Breaker Sweep",
+          "width": 746,
+          "height": 1044,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_pa01-t06_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — PA01-T06. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Breaker Sweep",
+        "Block Icon": "0",
+        "Type": "command",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_pa01-t06_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "bandai-tactics-pa01-t05",
+      "name": "Sayla's Encouragement",
+      "code": "PA01-T05",
+      "series": null,
+      "faction": "Earth Federation",
+      "set": "PAINT PACK 01 [PA01]",
+      "traits": [
+        "Earth Federation"
+      ],
+      "text": "After an allied unit is dealt [Damage]: It gains [Energy 2].\nCritical -",
+      "source": {
+        "title": "Bandai — PA01-T05 Sayla's Encouragement",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=pa01-t05&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-pa01-t05",
+          "src": "/images/bandai/pa01-t05.webp",
+          "alt": "PA01-T05 — Sayla's Encouragement",
+          "width": 746,
+          "height": 1044,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_pa01-t05_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — PA01-T05. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Sayla's Encouragement",
+        "Block Icon": "0",
+        "Type": "response",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_pa01-t05_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "bandai-tactics-pa01-t04",
+      "name": "Formative Strength",
+      "code": "PA01-T04",
+      "series": null,
+      "faction": "Earth Federation",
+      "set": "PAINT PACK 01 [PA01]",
+      "traits": [
+        "Earth Federation"
+      ],
+      "text": "[Before Attack Roll] The attacker gains [Accuracy +2] and [Strength +2] this attack if it is within [Range 3] of another allied unit.\nCritical -",
+      "source": {
+        "title": "Bandai — PA01-T04 Formative Strength",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=pa01-t04&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-pa01-t04",
+          "src": "/images/bandai/pa01-t04.webp",
+          "alt": "PA01-T04 — Formative Strength",
+          "width": 746,
+          "height": 1044,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_pa01-t04_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — PA01-T04. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Formative Strength",
+        "Block Icon": "0",
+        "Type": "response",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_pa01-t04_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "bandai-tactics-pa01-t03",
+      "name": "Bulwark Siege",
+      "code": "PA01-T03",
+      "series": null,
+      "faction": null,
+      "set": "PAINT PACK 01 [PA01]",
+      "traits": [
+        "Battlefield Bombarder"
+      ],
+      "text": "Guntank Moves 2. Then, it applies [Fracture] to each enemy unit within [Range 2].\nCritical -",
+      "source": {
+        "title": "Bandai — PA01-T03 Bulwark Siege",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=pa01-t03&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-pa01-t03",
+          "src": "/images/bandai/pa01-t03.webp",
+          "alt": "PA01-T03 — Bulwark Siege",
+          "width": 746,
+          "height": 1044,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_pa01-t03_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — PA01-T03. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Bulwark Siege",
+        "Signature Tag": "Battlefield Bombarder",
+        "Block Icon": "0",
+        "Type": "command",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_pa01-t03_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "bandai-tactics-pa01-t02",
+      "name": "All In",
+      "code": "PA01-T02",
+      "series": null,
+      "faction": null,
+      "set": "PAINT PACK 01 [PA01]",
+      "traits": [
+        "In Position"
+      ],
+      "text": "Guncannon makes an additional 240mm Low-Recoil Cannon attack at [Timeline 0].\nCritical -",
+      "source": {
+        "title": "Bandai — PA01-T02 All In",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=pa01-t02&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-pa01-t02",
+          "src": "/images/bandai/pa01-t02.webp",
+          "alt": "PA01-T02 — All In",
+          "width": 746,
+          "height": 1044,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_pa01-t02_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — PA01-T02. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "All In",
+        "Signature Tag": "In Position",
+        "Block Icon": "0",
+        "Type": "command",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_pa01-t02_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "bandai-tactics-pa01-t01",
+      "name": "Protective Shot",
+      "code": "PA01-T01",
+      "series": null,
+      "faction": null,
+      "set": "PAINT PACK 01 [PA01]",
+      "traits": [
+        "Elite Mobile Suit"
+      ],
+      "text": "After an enemy ends its movement within [Range 3] of this unit: Gundam immediately makes a Beam Rifle attack at [Timeline 1] against it.\nCritical -",
+      "source": {
+        "title": "Bandai — PA01-T01 Protective Shot",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=pa01-t01&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-pa01-t01",
+          "src": "/images/bandai/pa01-t01.webp",
+          "alt": "PA01-T01 — Protective Shot",
+          "width": 746,
+          "height": 1044,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_pa01-t01_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — PA01-T01. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Protective Shot",
+        "Signature Tag": "Elite Mobile Suit",
+        "Block Icon": "0",
+        "Type": "response",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_pa01-t01_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "wiki-tactics-strikethrough",
+      "name": "Strikethrough",
+      "code": "ST01-T18",
+      "series": null,
+      "faction": null,
+      "set": "STARTER SET 01 [ST01]",
+      "traits": [],
+      "text": "[After Attack Roll] This attack deals [Damage +1].\nCritical -",
+      "source": {
+        "title": "Bandai — ST01-T18 Strikethrough",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=st01-t18&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-st01-t18",
+          "src": "/images/bandai/st01-t18.webp",
+          "alt": "ST01-T18 — Strikethrough",
+          "width": 746,
+          "height": 1044,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t18_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — ST01-T18. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Strikethrough",
+        "Block Icon": "0",
+        "Type": "Response",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t18_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "wiki-tactics-neutralize",
+      "name": "Neutralize",
+      "code": "ST01-T17",
+      "series": null,
+      "faction": null,
+      "set": "STARTER SET 01 [ST01]",
+      "traits": [],
+      "text": "[Before Attack Roll] A defender is dealt [Damage -2] this attack and destroys 1 Upgrade on the attacker.\nCritical -",
+      "source": {
+        "title": "Bandai — ST01-T17 Neutralize",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=st01-t17&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-st01-t17",
+          "src": "/images/bandai/st01-t17.webp",
+          "alt": "ST01-T17 — Neutralize",
+          "width": 746,
+          "height": 1044,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t17_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — ST01-T17. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Neutralize",
+        "Block Icon": "0",
+        "Type": "Response",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t17_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "wiki-tactics-limiter-release",
+      "name": "Limiter Release",
+      "code": "ST01-T16",
+      "series": null,
+      "faction": null,
+      "set": "STARTER SET 01 [ST01]",
+      "traits": [],
+      "text": "[Before Attack Roll] The attacker gains [Strength +3] this attack.\nCritical -",
+      "source": {
+        "title": "Bandai — ST01-T16 Limiter Release",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=st01-t16&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-st01-t16",
+          "src": "/images/bandai/st01-t16.webp",
+          "alt": "ST01-T16 — Limiter Release",
+          "width": 746,
+          "height": 1044,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t16_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — ST01-T16. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Limiter Release",
+        "Block Icon": "0",
+        "Type": "Response",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t16_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "wiki-tactics-renewed-power",
+      "name": "Renewed Power",
+      "code": "ST01-T15",
+      "series": null,
+      "faction": null,
+      "set": "STARTER SET 01 [ST01]",
+      "traits": [],
+      "text": "Your active unit gains 1 [Strength] Upgrade.\nCritical -",
+      "source": {
+        "title": "Bandai — ST01-T15 Renewed Power",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=st01-t15&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-st01-t15",
+          "src": "/images/bandai/st01-t15.webp",
+          "alt": "ST01-T15 — Renewed Power",
+          "width": 746,
+          "height": 1044,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t15_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — ST01-T15. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Renewed Power",
+        "Block Icon": "0",
+        "Type": "Command",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t15_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "wiki-tactics-ghost-step",
+      "name": "Ghost Step",
+      "code": "ST01-T14",
+      "series": null,
+      "faction": null,
+      "set": "STARTER SET 01 [ST01]",
+      "traits": [],
+      "text": "Your active unit Moves 2.\nCritical -",
+      "source": {
+        "title": "Bandai — ST01-T14 Ghost Step",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=st01-t14&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-st01-t14",
+          "src": "/images/bandai/st01-t14.webp",
+          "alt": "ST01-T14 — Ghost Step",
+          "width": 746,
+          "height": 1044,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t14_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — ST01-T14. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Ghost Step",
+        "Block Icon": "0",
+        "Type": "Command",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t14_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "wiki-tactics-armor-upgrade",
+      "name": "Armor Upgrade",
+      "code": "ST01-T13",
+      "series": null,
+      "faction": null,
+      "set": "STARTER SET 01 [ST01]",
+      "traits": [],
+      "text": "Your active unit gains 1 [Shield] Upgrade.\nCritical -",
+      "source": {
+        "title": "Bandai — ST01-T13 Armor Upgrade",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=st01-t13&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-st01-t13",
+          "src": "/images/bandai/st01-t13.webp",
+          "alt": "ST01-T13 — Armor Upgrade",
+          "width": 746,
+          "height": 1044,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t13_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — ST01-T13. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Armor Upgrade",
+        "Block Icon": "0",
+        "Type": "Command",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t13_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "wiki-tactics-claiming-vengeance",
+      "name": "Claiming Vengeance",
+      "code": "ST01-T12",
+      "series": null,
+      "faction": null,
+      "set": "STARTER SET 01 [ST01]",
+      "traits": [
+        "Cold Justice"
+      ],
+      "text": "110mm Rifle\n[After Attack Roll] Capture an Objective the target is on or adjacent to.\nCritical [Disarm] the target.",
+      "source": {
+        "title": "Bandai — ST01-T12 Claiming Vengeance",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=st01-t12&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-st01-t12",
+          "src": "/images/bandai/st01-t12.webp",
+          "alt": "ST01-T12 — Claiming Vengeance",
+          "width": 746,
+          "height": 1044,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t12_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — ST01-T12. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Claiming Vengeance",
+        "Signature Tag": "Cold Justice",
+        "Block Icon": "0",
+        "Type": "Attack",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t12_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "wiki-tactics-war-edge",
+      "name": "War Edge",
+      "code": "ST01-T11",
+      "series": null,
+      "faction": null,
+      "set": "STARTER SET 01 [ST01]",
+      "traits": [
+        "Crimson Cataclysm"
+      ],
+      "text": "Beam Sword\n-\nCritical [Damage +1].\nAoE Pattern [AOE]",
+      "source": {
+        "title": "Bandai — ST01-T11 War Edge",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=st01-t11&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-st01-t11",
+          "src": "/images/bandai/st01-t11.webp",
+          "alt": "ST01-T11 — War Edge",
+          "width": 746,
+          "height": 1044,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t11_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — ST01-T11. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "War Edge",
+        "Signature Tag": "Crimson Cataclysm",
+        "Block Icon": "0",
+        "Type": "Attack",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t11_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "bandai-tactics-st01-t10",
+      "name": "Crimson Execution",
+      "code": "ST01-T10",
+      "series": null,
+      "faction": null,
+      "set": "STARTER SET 01 [ST01]",
+      "traits": [
+        "Fast Encounter"
+      ],
+      "text": "Char's Zaku II makes an additional Dash at [Timeline 0]. Then, it makes an additional Heat Hawk attack at [Timeline 0].\nCritical -",
+      "source": {
+        "title": "Bandai — ST01-T10 Crimson Execution",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=st01-t10&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-st01-t10",
+          "src": "/images/bandai/st01-t10.webp",
+          "alt": "ST01-T10 — Crimson Execution",
+          "width": 746,
+          "height": 1044,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t10_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — ST01-T10. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Crimson Execution",
+        "Signature Tag": "Fast Encounter",
+        "Block Icon": "0",
+        "Type": "Command",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t10_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "wiki-tactics-quick-block",
+      "name": "Quick Block",
+      "code": "ST01-T09",
+      "series": null,
+      "faction": null,
+      "set": "STARTER SET 01 [ST01]",
+      "traits": [],
+      "text": "[After Attack Roll] A defender is dealt [Damage -3] this attack.\nCritical -",
+      "source": {
+        "title": "Bandai — ST01-T09 Quick Block",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=st01-t09&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-st01-t09",
+          "src": "/images/bandai/st01-t09.webp",
+          "alt": "ST01-T09 — Quick Block",
+          "width": 746,
+          "height": 1044,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t09_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — ST01-T09. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Quick Block",
+        "Block Icon": "0",
+        "Type": "Response",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t09_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "wiki-tactics-breaking-blow",
+      "name": "Breaking Blow",
+      "code": "ST01-T08",
+      "series": null,
+      "faction": null,
+      "set": "STARTER SET 01 [ST01]",
+      "traits": [],
+      "text": "[Before Attack Roll] The attacker gains [Strength +2] this attack. Destroy 1 Upgrade on each of the targets.\nCritical -",
+      "source": {
+        "title": "Bandai — ST01-T08 Breaking Blow",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=st01-t08&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-st01-t08",
+          "src": "/images/bandai/st01-t08.webp",
+          "alt": "ST01-T08 — Breaking Blow",
+          "width": 746,
+          "height": 1044,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t08_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — ST01-T08. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Breaking Blow",
+        "Block Icon": "0",
+        "Type": "Response",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t08_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "wiki-tactics-thrust-boosters",
+      "name": "Thrust Boosters",
+      "code": "ST01-T07",
+      "series": null,
+      "faction": null,
+      "set": "STARTER SET 01 [ST01]",
+      "traits": [],
+      "text": "Your active unit gains 1 [Speed] Upgrade.\nCritical -",
+      "source": {
+        "title": "Bandai — ST01-T07 Thrust Boosters",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=st01-t07&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-st01-t07",
+          "src": "/images/bandai/st01-t07.webp",
+          "alt": "ST01-T07 — Thrust Boosters",
+          "width": 746,
+          "height": 1044,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t07_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — ST01-T07. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Thrust Boosters",
+        "Block Icon": "0",
+        "Type": "Command",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t07_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "wiki-tactics-hero-s-might",
+      "name": "Hero's Might",
+      "code": "ST01-T06",
+      "series": null,
+      "faction": null,
+      "set": "STARTER SET 01 [ST01]",
+      "traits": [],
+      "text": "If you've Rescued 3 or more Garrisons, your active unit gains [Energy 2].\nCritical -",
+      "source": {
+        "title": "Bandai — ST01-T06 Hero's Might",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=st01-t06&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-st01-t06",
+          "src": "/images/bandai/st01-t06.webp",
+          "alt": "ST01-T06 — Hero's Might",
+          "width": 746,
+          "height": 1044,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t06_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — ST01-T06. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Hero's Might",
+        "Block Icon": "0",
+        "Type": "Command",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t06_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "wiki-tactics-field-engineers",
+      "name": "Field Engineers",
+      "code": "ST01-T05",
+      "series": null,
+      "faction": null,
+      "set": "STARTER SET 01 [ST01]",
+      "traits": [],
+      "text": "Your active unit Repairs [Damage 4].\nCritical -",
+      "source": {
+        "title": "Bandai — ST01-T05 Field Engineers",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=st01-t05&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-st01-t05",
+          "src": "/images/bandai/st01-t05.webp",
+          "alt": "ST01-T05 — Field Engineers",
+          "width": 746,
+          "height": 1044,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t05_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — ST01-T05. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Field Engineers",
+        "Block Icon": "0",
+        "Type": "Command",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t05_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "wiki-tactics-armor-shatter",
+      "name": "Armor Shatter",
+      "code": "ST01-T04",
+      "series": null,
+      "faction": null,
+      "set": "STARTER SET 01 [ST01]",
+      "traits": [],
+      "text": "Your active unit [Fractures] an adjacent enemy unit.\nCritical -",
+      "source": {
+        "title": "Bandai — ST01-T04 Armor Shatter",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=st01-t04&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-st01-t04",
+          "src": "/images/bandai/st01-t04.webp",
+          "alt": "ST01-T04 — Armor Shatter",
+          "width": 746,
+          "height": 1044,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t04_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — ST01-T04. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Armor Shatter",
+        "Block Icon": "0",
+        "Type": "Command",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t04_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "wiki-tactics-iron-blooded-tenacity",
+      "name": "Iron-Blooded Tenacity",
+      "code": "ST01-T03",
+      "series": null,
+      "faction": null,
+      "set": "STARTER SET 01 [ST01]",
+      "traits": [
+        "Final Stand"
+      ],
+      "text": "When Gundam Barbatos Lupus Rex would be defeated: Set its HP to 1 instead. It Moves 2 and makes a Rex Claws attack at [Timeline 0].\nCritical -",
+      "source": {
+        "title": "Bandai — ST01-T03 Iron-Blooded Tenacity",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=st01-t03&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-st01-t03",
+          "src": "/images/bandai/st01-t03.webp",
+          "alt": "ST01-T03 — Iron-Blooded Tenacity",
+          "width": 746,
+          "height": 1044,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t03_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — ST01-T03. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Iron-Blooded Tenacity",
+        "Signature Tag": "Final Stand",
+        "Block Icon": "0",
+        "Type": "Response",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t03_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "wiki-tactics-sacrificial-overload",
+      "name": "Sacrificial Overload",
+      "code": "ST01-T02",
+      "series": null,
+      "faction": null,
+      "set": "STARTER SET 01 [ST01]",
+      "traits": [
+        "Wing of Destruction"
+      ],
+      "text": "[After Combat Damage] If Wing Gundam Zero attacked, deal [Damage 2] to it and to each target.\nCritical -",
+      "source": {
+        "title": "Bandai — ST01-T02 Sacrificial Overload",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=st01-t02&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-st01-t02",
+          "src": "/images/bandai/st01-t02.webp",
+          "alt": "ST01-T02 — Sacrificial Overload",
+          "width": 746,
+          "height": 1044,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t02_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — ST01-T02. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Sacrificial Overload",
+        "Signature Tag": "Wing of Destruction",
+        "Block Icon": "0",
+        "Type": "Response",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t02_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "wiki-tactics-epic-shot",
+      "name": "Epic Shot",
+      "code": "ST01-T01",
+      "series": null,
+      "faction": null,
+      "set": "STARTER SET 01 [ST01]",
+      "traits": [
+        "Legendary Hero"
+      ],
+      "text": "Beam Rifle\n[Strength +2] for each other allied unit within [Range 3].\nCritical [Damage +2].",
+      "source": {
+        "title": "Bandai — ST01-T01 Epic Shot",
+        "url": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/tacticscard/modal.php?cardid=st01-t01&modal=true",
+        "checkedAt": "2026-10-29",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali."
+      },
+      "images": [
+        {
+          "id": "bandai-image-st01-t01",
+          "src": "/images/bandai/st01-t01.webp",
+          "alt": "ST01-T01 — Epic Shot",
+          "width": 746,
+          "height": 1044,
+          "sourceUrl": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t01_en.webp",
+          "category": "official-bandai",
+          "caption": "Immagine ufficiale Bandai — ST01-T01. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Epic Shot",
+        "Signature Tag": "Legendary Hero",
+        "Block Icon": "0",
+        "Type": "Attack",
+        "Card Image Reference": "https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/tacticscard/card/img_card_st01-t01_en.webp"
+      },
+      "dataWarnings": [
+        "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    }
+  ]
+}
