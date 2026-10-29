@@ -69,10 +69,43 @@ export function serializeArchive(builds: Build[]): string {
 export function mergeArchive(existing: Build[], incoming: Archive): Build[] {
   if (existing.length + incoming.builds.length > 500)
     throw new Error("Archive full: maximum 500 local builds.");
+  const ids = new Map(
+    incoming.builds.map((build) => [build.id, crypto.randomUUID()]),
+  );
   return [
-    ...incoming.builds.map((build) => ({ ...build, id: crypto.randomUUID() })),
+    ...incoming.builds.map((build) => ({
+      ...build,
+      id: ids.get(build.id)!,
+      ...(build.kind === "deck"
+        ? {
+            squadId: incoming.builds.some(
+              (item) => item.id === build.squadId && item.kind === "squad",
+            )
+              ? ids.get(build.squadId!)
+              : undefined,
+          }
+        : {}),
+    })),
     ...existing,
   ];
+}
+// Export/duplicate the linked group so the deck remains meaningful on another device.
+export function linkedBuilds(build: Build, builds: Build[]): Build[] {
+  const squad =
+    build.kind === "squad"
+      ? build
+      : builds.find(
+          (item) => item.id === build.squadId && item.kind === "squad",
+        );
+  if (!squad) return [build];
+  return build.kind === "deck"
+    ? [build, squad]
+    : [
+        squad,
+        ...builds.filter(
+          (item) => item.kind === "deck" && item.squadId === squad.id,
+        ),
+      ];
 }
 export function cardMatchesBuild(card: Card, kind: BuildKind): boolean {
   return card.kind === (kind === "squad" ? "unit" : "tactics");

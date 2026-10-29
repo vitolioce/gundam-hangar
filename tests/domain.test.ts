@@ -103,25 +103,21 @@ describe("build e regole", () => {
     expect(() => setQuantity(withUnit, unit.id, 1.5)).toThrow();
     expect(() => setQuantity(withUnit, unit.id, 10000)).toThrow();
   });
-  it("distingue i tipi senza applicare limiti TCG", () => {
+  it("distingue i tipi e applica il limite ufficiale delle copie unità", () => {
     expect(cardMatchesBuild(unit, "squad")).toBe(true);
     expect(cardMatchesBuild(tactics, "deck")).toBe(true);
     const build = setQuantity(createBuild("squad"), unit.id, 5);
     expect(
       validateBuild(build, [unit]).some((issue) => issue.severity === "error"),
-    ).toBe(false);
-    expect(validateBuild(build, [unit])[0].message).toContain(
-      "Legality unverified",
-    );
+    ).toBe(true);
+    expect(validateBuild(build, [unit]).some(issue => issue.message.includes("Mass Produced"))).toBe(true);
   });
   it("rileva carte del tipo errato e conserva riferimenti non risolti", () => {
     const build = setQuantity(createBuild("deck"), unit.id, 1);
     expect(
       validateBuild(build, [unit]).some((issue) => issue.severity === "error"),
     ).toBe(true);
-    expect(validateBuild(build, [])[1].message).toContain(
-      "Reference preserved",
-    );
+    expect(validateBuild(build, []).some(issue => issue.message.includes("Reference preserved"))).toBe(true);
     expect(build.entries[0].cardId).toBe(unit.id);
   });
 });

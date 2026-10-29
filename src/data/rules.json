@@ -1,8 +1,26 @@
 {
   "schemaVersion": 1,
   "game": "gundam-assemble",
-  "composition": null,
-  "note": "No composition constraints have been transcribed and verified. Build legality is not certified.",
+  "rulebook": {
+    "title": "GUNDAM ASSEMBLE Official Core Rulebook v1.0",
+    "updatedAt": "2026-09-14",
+    "checkedAt": "2026-10-30",
+    "file": "GA_Official Core Rulebook_en_260914.pdf",
+    "sha256": "5c4de3f9921a7305af9b47dbd6812247f01a1a0ea2dd8e39bf271bbf74bffe00",
+    "pages": [7, 8, 39, 40, 41]
+  },
+  "composition": {
+    "squadSize": "Set by the selected scenario; often three or five. No universal VP budget.",
+    "unitCopies": "One per unit card number, except Mass Produced. Repeated units and Timeline tokens must be distinguishable.",
+    "standardPhases": 2,
+    "standardDeckSize": 9,
+    "extraCardsPerAdditionalPhase": 3,
+    "tacticsCopies": 1,
+    "signature": "Requires a squad unit with the exact matching signature title. Signature cards are not mandatory.",
+    "traits": "Requires at least one squad unit with a matching printed trait.",
+    "unrestricted": "No signature title or trait requirement: usable with any squad."
+  },
+  "note": "Core composition checks only. Scenario-specific restrictions, Carriers, components, and card effect targeting require manual review. Existing invalid selections are preserved and flagged.",
   "sources": [
     {
       "title": "Bandai — GUNDAM ASSEMBLE Series to Launch in October 2026",

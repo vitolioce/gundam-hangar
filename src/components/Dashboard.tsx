@@ -206,7 +206,7 @@ export default function Dashboard({
               )}
               <strong>{build.name}</strong>
               <span>
-                {totalCards(build)} {build.kind === "squad" ? "units" : "carte"}
+                {totalCards(build)} {build.kind === "squad" ? "units" : "cards"}
               </span>
               <ArrowUpRight size={16} />
             </button>

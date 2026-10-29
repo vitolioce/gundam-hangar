@@ -12,7 +12,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import type { Build, BuildKind } from "../domain/schemas";
-import { makeArchive, totalCards } from "../domain/builds";
+import { makeArchive, totalCards, linkedBuilds } from "../domain/builds";
 import { downloadJson } from "../lib/files";
 import { Button, Dialog, EmptyState, SectionHeading } from "./ui";
 export default function Library({
@@ -129,8 +129,8 @@ export default function Library({
                 <ArrowUpRight size={18} />
               </button>
               <p>
-                {totalCards(build)} {build.kind === "squad" ? "units" : "carte"}
-                <span>·</span>Unverified draft
+                {totalCards(build)} {build.kind === "squad" ? "units" : "cards"}
+                <span>·</span>{build.kind === "deck" ? (builds.find(item => item.id === build.squadId && item.kind === "squad")?.name ?? "Squad link required") : `${builds.filter(item => item.kind === "deck" && item.squadId === build.id).length} linked decks`}
               </p>
               <small>
                 Last updated{" "}
@@ -143,7 +143,7 @@ export default function Library({
                 </Button>
                 <Button
                   variant="ghost"
-                  title="Duplicate build"
+                  title="Duplicate build and linked builds"
                   aria-label={`Duplicate ${build.name}`}
                   onClick={() => onDuplicate(build)}
                 >
@@ -154,7 +154,7 @@ export default function Library({
                   title="Export build"
                   aria-label={`Export ${build.name}`}
                   onClick={() =>
-                    downloadJson(makeArchive([build]), "hangar-build.json")
+                    downloadJson(makeArchive(linkedBuilds(build,builds)), "hangar-build.json")
                   }
                 >
                   <Download size={16} />
@@ -179,11 +179,12 @@ export default function Library({
         >
           <p className="dialog-copy">
             «{deleting.name}” will be removed from your local archive. You can export it before continuing.
+            {deleting.kind === "squad" && " Its decks will be preserved and will need a new squad link."}
           </p>
           <div className="flex flex-wrap gap-2">
             <Button
               onClick={() =>
-                downloadJson(makeArchive([deleting]), "hangar-build.json")
+                downloadJson(makeArchive(linkedBuilds(deleting,builds)), "hangar-build.json")
               }
             >
               <Download size={16} />

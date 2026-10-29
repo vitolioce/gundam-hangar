@@ -109,6 +109,13 @@ export const buildSchema = z
     kind: z.enum(["squad", "deck"]),
     name: z.string().trim().min(1).max(100),
     notes: z.string().max(10000),
+    // Optional fields keep existing v1 archives readable.
+    squadId: z.string().min(1).max(160).optional(),
+    scenario: z.object({
+      name: z.string().max(200),
+      unitCount: z.number().int().min(1).max(9999).optional(),
+      phases: z.number().int().min(2).max(9999),
+    }).strict().optional(),
     entries: z
       .array(
         z
@@ -125,6 +132,8 @@ export const buildSchema = z
   })
   .strict()
   .superRefine((value, ctx) => {
+    if ((value.kind === "squad" && value.squadId) || (value.kind === "deck" && value.scenario))
+      ctx.addIssue({ code: "custom", message: "Scenario settings belong to squads; squad links belong to decks." });
     const ids = value.entries.map((entry) => entry.cardId);
     if (new Set(ids).size !== ids.length)
       ctx.addIssue({

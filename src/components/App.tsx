@@ -16,7 +16,9 @@ import {
   mergeArchive,
   parseArchive,
   setQuantity,
+  linkedBuilds,
 } from "../domain/builds";
+import { additionIssue, tacticsEligibility } from "../domain/rules";
 import type { Build, BuildKind, Card } from "../domain/schemas";
 import { useArchive } from "../hooks/useArchive";
 import { useCatalog } from "../hooks/useCatalog";
@@ -97,11 +99,11 @@ export default function App() {
     setSelected((current) => ({ ...current, [build.kind]: build.id }));
     navigate(build.kind);
   }
-  function create(kind: BuildKind) {
+  function create(kind: BuildKind, squadId?: string) {
     safe(() => {
       if (archive.builds.length >= 500)
         throw new Error("Archive full: export or delete a build.");
-      const build = createBuild(kind);
+      const build = { ...createBuild(kind), ...(kind === "deck" ? {squadId:squadId ?? active("squad")?.id} : {}) };
       archive.update([build, ...archive.builds]);
       open(build);
     });
@@ -123,13 +125,24 @@ export default function App() {
       );
     });
   }
+  function detailAdditionIssue(card: Card) {
+    const build = active(card.kind === "unit" ? "squad" : "deck");
+    if (build) return additionIssue(build,card,cards,archive.builds);
+    if (card.kind === "tactics") {
+      const eligible = tacticsEligibility(card,active("squad"),cards);
+      if (!eligible.allowed) return eligible.reason;
+    }
+    return undefined;
+  }
   function addFromDetail(card: Card) {
     safe(() => {
+      const issue = detailAdditionIssue(card);
+      if (issue) throw new Error(issue);
       const kind: BuildKind = card.kind === "unit" ? "squad" : "deck";
       const existing = active(kind);
       if (!existing && archive.builds.length >= 500)
         throw new Error("Archive full.");
-      const build = existing ?? createBuild(kind);
+      const build = existing ?? {...createBuild(kind), ...(kind === "deck" ? {squadId:active("squad")?.id} : {})};
       const updated = setQuantity(
         build,
         card.id,
@@ -260,6 +273,7 @@ export default function App() {
               onDetails={setDetail}
               onAdd={addFromDetail}
               onGuide={() => navigate("guide")}
+              getAddIssue={detailAdditionIssue}
             />
           )}
           {(view === "squad" || view === "deck") && (
@@ -268,6 +282,8 @@ export default function App() {
               kind={view}
               build={active(view)}
               cards={cards}
+              builds={archive.builds}
+              onOpen={open}
               onChange={change}
               onCreate={create}
               onGuide={() => navigate("guide")}
@@ -292,17 +308,13 @@ export default function App() {
                   archive.update(
                     mergeArchive(
                       archive.builds,
-                      makeArchive([
-                        {
-                          ...build,
-                          name: `${build.name.slice(0, 92)} (copy)`,
-                          createdAt: new Date().toISOString(),
-                          updatedAt: new Date().toISOString(),
-                        },
-                      ]),
+                      makeArchive(linkedBuilds(build, archive.builds).map(item => ({...item,
+                        name: `${item.name.slice(0, 92)} (copy)`,
+                        createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(),
+                      }))),
                     ),
                   );
-                  setMessage("Copy created in your archive.");
+                  setMessage("Linked builds copied to your archive.");
                 })
               }
             />
@@ -337,6 +349,7 @@ export default function App() {
           card={detail}
           onClose={() => setDetail(null)}
           onAdd={addFromDetail}
+          addIssue={detailAdditionIssue(detail)}
         />
       )}
       {message && (

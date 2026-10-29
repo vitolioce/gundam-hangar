@@ -2323,3 +2323,14 @@ textarea::placeholder {
   .admin-editor-heading { flex-direction: column; gap: 0; }
   .admin-savebar { margin: 20px -16px -16px; padding: 14px 16px; }
 }
+/* Squad and deck construction context */
+.force-context { border: 1px solid var(--line); padding: 1.25rem; margin-bottom: 1.5rem; background: var(--surface); }
+.force-context h2 { font-size: 1.4rem; margin-bottom: .65rem; }
+.force-context p, .card-rule-note { font-size: .82rem; line-height: 1.6; color: var(--muted); margin: .65rem 0; }
+.scenario-fields { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: .8rem; }
+.scenario-fields label { font-size: .75rem; line-height: 1.5; }
+.scenario-fields input { display: block; width: 100%; margin-top: .4rem; }
+.linked-build-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.availability-toggle { display: flex; gap: .65rem; align-items: center; font-size: .8rem; margin-top: 1rem; }
+.card-rule-note.error-text { color: #ff998c; }
+@media (max-width: 700px) { .scenario-fields { grid-template-columns: 1fr; } }

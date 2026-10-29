@@ -31,10 +31,12 @@ export function CardDetails({
   card,
   onClose,
   onAdd,
+  addIssue,
 }: {
   card: Card;
   onClose: () => void;
   onAdd?: (card: Card) => void;
+  addIssue?: string;
 }) {
   return (
     <Dialog title={card.name} onClose={onClose}>
@@ -172,11 +174,12 @@ export function CardDetails({
         )}
       </div>
       {onAdd && (
-        <Button variant="primary" onClick={() => onAdd(card)}>
+        <Button variant="primary" disabled={Boolean(addIssue)} title={addIssue} onClick={() => onAdd(card)}>
           <Plus size={16} />
           Add to builder
         </Button>
       )}
+      {onAdd && addIssue && <p className="error-text">{addIssue}</p>}
     </Dialog>
   );
 }
@@ -187,6 +190,8 @@ export function CatalogBrowser({
   onAdd,
   onGuide,
   compact = false,
+  getAddIssue,
+  getCardNote,
 }: {
   cards: Card[];
   kind: Card["kind"];
@@ -194,6 +199,8 @@ export function CatalogBrowser({
   onAdd?: (card: Card) => void;
   onGuide: () => void;
   compact?: boolean;
+  getAddIssue?: (card: Card) => string | undefined;
+  getCardNote?: (card: Card) => string;
 }) {
   const [filters, setFilters] = useState(emptyFilters);
   const id = useId();
@@ -324,8 +331,10 @@ export function CatalogBrowser({
                 Details <ArrowRight size={15}/>
               </button>
               <CardFlags card={card} />
+              {getCardNote && <p className="card-rule-note">{getCardNote(card)}</p>}
+              {getAddIssue?.(card) && getAddIssue(card) !== getCardNote?.(card) && <p className="card-rule-note error-text">{getAddIssue(card)}</p>}
               {onAdd && (
-                <Button onClick={() => onAdd(card)}>
+                <Button disabled={Boolean(getAddIssue?.(card))} title={getAddIssue?.(card)} onClick={() => onAdd(card)}>
                   <Plus size={15} />
                   Add
                 </Button>

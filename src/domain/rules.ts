@@ -1,61 +1,219 @@
 import type { Build, Card } from "./schemas";
-import { cardMatchesBuild } from "./builds";
+import { cardMatchesBuild, totalCards } from "./builds";
 
 export interface ValidationIssue {
   severity: "warning" | "error";
   message: string;
+  code?: "gameplay-data" | "scenario-size-unset";
 }
-// La validazione tecnica è distinta dalla legalità ufficiale. Nessun limite TCG.
+const key = (value: string) =>
+  value.normalize("NFKC").trim().replace(/\s+/g, " ").toLowerCase();
+const identity = (card: Card) => key(card.code || card.id);
+export const signatureTitle = (card: Card) =>
+  card.metadata?.["Signature Tag"]?.trim() || null;
+export const isMassProduced = (card: Card) =>
+  card.kind === "unit" &&
+  card.traits.some((trait) => key(trait) === "mass produced");
+export function linkedSquad(deck: Build, builds: Build[]): Build | undefined {
+  return builds.find(
+    (build) => build.kind === "squad" && build.id === deck.squadId,
+  );
+}
+export function requiredDeckSize(squad?: Build): number {
+  return 9 + 3 * ((squad?.scenario?.phases ?? 2) - 2);
+}
+function squadUnits(squad: Build, catalog: Card[]) {
+  return squad.entries.flatMap((entry) => {
+    const card = catalog.find((card) => card.id === entry.cardId);
+    return card?.kind === "unit" ? [card] : [];
+  });
+}
+export function tacticsEligibility(
+  card: Card,
+  squad: Build | undefined,
+  catalog: Card[],
+): { allowed: boolean; reason: string } {
+  if (!squad)
+    return {
+      allowed: false,
+      reason: "Link a squad to check tactics eligibility.",
+    };
+  const units = squadUnits(squad, catalog);
+  const signature = signatureTitle(card);
+  if (
+    signature &&
+    !units.some(
+      (unit) =>
+        signatureTitle(unit) && key(signatureTitle(unit)!) === key(signature),
+    )
+  )
+    return {
+      allowed: false,
+      reason: `Requires a unit with the signature title “${signature}”.`,
+    };
+  const traits = card.traits.filter(
+    (trait) => !signature || key(trait) !== key(signature),
+  );
+  if (
+    traits.length &&
+    !units.some((unit) =>
+      unit.traits.some((trait) =>
+        traits.some((required) => key(required) === key(trait)),
+      ),
+    )
+  )
+    return {
+      allowed: false,
+      reason: `Requires a squad unit with a matching trait: ${traits.join(" / ")}.`,
+    };
+  return {
+    allowed: true,
+    reason: signature
+      ? `Signature: ${signature}. Only the matching allied unit can use this card.`
+      : traits.length
+        ? `Unlocked by squad trait: ${traits.join(" / ")}. Check effect text for targeting.`
+        : "Unrestricted tactics card. Check effect text for targeting.",
+  };
+}
+export function additionIssue(
+  build: Build,
+  card: Card,
+  catalog: Card[],
+  builds: Build[] = [],
+): string | undefined {
+  if (!cardMatchesBuild(card, build.kind))
+    return "Card type incompatible with this builder.";
+  const copies = build.entries.reduce((sum, entry) => {
+    const selected = catalog.find((item) => item.id === entry.cardId);
+    return (
+      sum +
+      (selected && identity(selected) === identity(card) ? entry.quantity : 0)
+    );
+  }, 0);
+  if (copies && (build.kind === "deck" || !isMassProduced(card)))
+    return build.kind === "deck"
+      ? "Only one copy of each tactics card is allowed."
+      : "Only Mass Produced units can have multiple copies of the same card number.";
+  if (build.kind === "squad") {
+    if (
+      build.scenario?.unitCount &&
+      totalCards(build) >= build.scenario.unitCount
+    )
+      return "The squad has reached the scenario’s unit count.";
+  } else {
+    const squad = linkedSquad(build, builds);
+    const eligibility = tacticsEligibility(card, squad, catalog);
+    if (!eligibility.allowed) return eligibility.reason;
+    if (totalCards(build) >= requiredDeckSize(squad))
+      return "The tactics deck has reached its required size.";
+  }
+  return undefined;
+}
+// Core Rulebook v1.0 (2026-09-14), pp. 7–8 and 39–41.
+// Composition checks do not simulate targeting or scenario-specific rules.
 export function validateBuild(
   build: Build,
   catalog: Card[],
+  builds: Build[] = [],
 ): ValidationIssue[] {
-  const issues: ValidationIssue[] = [
-    {
-      severity: "warning",
-      message:
-        "Legality unverified: official composition rules have not been integrated yet.",
-    },
-  ];
-  if (!build.entries.length)
-    issues.push({
-      severity: "warning",
-      message:
-        "This build is empty. Add cards from the catalog when available.",
-    });
-  const selected = build.entries
-    .map((entry) => catalog.find((card) => card.id === entry.cardId))
-    .filter((card): card is Card => Boolean(card));
-  if (selected.some((card) => card.source.kind === "community-wiki"))
-    issues.push({
-      severity: "warning",
-      message:
-        "This build uses community wiki transcriptions that have not been checked against the official cards.",
-    });
-  for (const card of selected) {
-    if (card.isDemo)
-      issues.push({
-        severity: "warning",
-        message: `${card.name}: classified as a Demo variant by the wiki; check whether it applies to your scenario.`,
-      });
-    if (card.dataWarnings?.length)
-      issues.push({
-        severity: "warning",
-        message: `${card.name}: incomplete or conflicting source data. Read the warnings in the card details.`,
-      });
-  }
+  const issues: ValidationIssue[] = [];
+  const error = (message: string) =>
+    issues.push({ severity: "error", message });
+  const warning = (message: string, code?: ValidationIssue["code"]) =>
+    issues.push({ severity: "warning", message, code });
+  const counts = new Map<string, number>();
+  let incomplete = false;
   for (const entry of build.entries) {
     const card = catalog.find((candidate) => candidate.id === entry.cardId);
-    if (!card)
-      issues.push({
-        severity: "warning",
-        message: `Card missing from the local catalog: ${entry.cardId}. Reference preserved.`,
-      });
-    else if (!cardMatchesBuild(card, build.kind))
-      issues.push({
-        severity: "error",
-        message: `${card.name}: card type incompatible with this builder.`,
-      });
+    if (!card) {
+      error(
+        `Card missing from the local catalog: ${entry.cardId}. Reference preserved; composition cannot be checked.`,
+      );
+      continue;
+    }
+    if (!cardMatchesBuild(card, build.kind)) {
+      error(`${card.name}: card type incompatible with this builder.`);
+      continue;
+    }
+    const count = (counts.get(identity(card)) ?? 0) + entry.quantity;
+    counts.set(identity(card), count);
+    if (count > 1 && (build.kind === "deck" || !isMassProduced(card)))
+      error(
+        `${card.name}: ${build.kind === "deck" ? "only one copy of each tactics card is allowed" : "duplicate unit card numbers require Mass Produced"}.`,
+      );
+    if (build.kind === "squad" && count > 1 && isMassProduced(card))
+      warning(
+        `${card.name}: distinguish each miniature, card, and Timeline token (p. 39).`,
+      );
+    if (!card.code)
+      warning(
+        `${card.name}: card number unavailable; duplicate checking uses its local ID.`,
+      );
+    if (card.source.kind !== "official" || card.locallyEdited || card.isDemo)
+      warning(
+        `${card.name}: custom, edited, or unverified data; confirm traits and signature title against the official card.`,
+      );
+    incomplete ||= Boolean(card.dataWarnings?.length);
+    if (build.kind === "deck") {
+      const eligibility = tacticsEligibility(
+        card,
+        linkedSquad(build, builds),
+        catalog,
+      );
+      if (!eligibility.allowed) error(`${card.name}: ${eligibility.reason}`);
+    }
   }
+  if (build.kind === "squad") {
+    if (!build.scenario?.unitCount)
+      warning(
+        "Set the number of units required by your scenario (often 3 or 5). Squad size is not yet checked.",
+        "scenario-size-unset",
+      );
+    else if (totalCards(build) !== build.scenario.unitCount)
+      error(
+        `Scenario requires ${build.scenario.unitCount} units; selected ${totalCards(build)}.`,
+      );
+    if (!build.entries.length) error("The squad is empty.");
+  } else {
+    const squad = linkedSquad(build, builds);
+    if (!squad)
+      error(
+        build.squadId
+          ? "The linked squad is missing. Link another squad to check this deck."
+          : "Link this deck to a squad before choosing tactics.",
+      );
+    else {
+      const squadIssues = validateBuild(squad, catalog);
+      if (squadIssues.some((issue) => issue.severity === "error"))
+        error(
+          "The linked squad has composition errors. Open it to resolve them.",
+        );
+      if (
+        squadIssues.some(
+          (issue) =>
+            issue.severity === "warning" &&
+            issue.code !== "gameplay-data" &&
+            issue.code !== "scenario-size-unset",
+        )
+      )
+        warning(
+          "The linked squad has source or setup warnings. Review its units before play.",
+        );
+      if (!squad.scenario?.unitCount)
+        warning(
+          "Set the scenario’s unit count in the linked squad to check the complete force.",
+          "scenario-size-unset",
+        );
+    }
+    if (totalCards(build) !== requiredDeckSize(squad))
+      error(
+        `Deck requires exactly ${requiredDeckSize(squad)} tactics cards for ${squad?.scenario?.phases ?? 2} phases; selected ${totalCards(build)}.`,
+      );
+  }
+  if (incomplete)
+    warning(
+      "Some gameplay values are available only in the official card images. Check card details before play.",
+      "gameplay-data",
+    );
   return issues;
 }

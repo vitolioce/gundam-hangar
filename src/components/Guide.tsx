@@ -45,19 +45,22 @@ export default function Guide({adminEnabled = import.meta.env.DEV}: {adminEnable
         </article>}
         <article className="guide-card">
           <ShieldCheck />
-          <h2>Rules without assumptions</h2>
+          <h2>Build a squad and its tactics deck</h2>
           <p>
             Gundam Assemble is Bandai’s miniatures game, separate from the Gundam Card Game TCG. We do not use TCG rules for squads, decks, or card copies.
           </p>
           <p>
-            Builders preserve selections and quantities. Legality remains unverified until documented official rules are integrated. Missing data is shown as not transcribed, never as zero.
+            Start in Squad Builder, set the number of units required by your scenario, then create a linked tactics deck. Different factions may be mixed. A unit card number can appear once, unless the unit has the Mass Produced trait; repeated units and their Timeline tokens must be physically distinguishable.
           </p>
+          <p>A standard two-phase game requires exactly nine different tactics cards. Add three cards per phase beyond two (12 for three phases, 15 for four). Signature tactics need a squad unit with the exact matching signature title. Trait tactics need at least one squad unit with a matching trait. Unrestricted tactics can be chosen for any squad. Signature cards are optional.</p>
+          <p>Choose the linked squad in Tactics Deck Builder. Eligible cards appear by default; “Show unavailable tactics” explains what other cards require. Changing the squad immediately rechecks every selected tactic. Incompatible selections remain visible until you remove or replace them. Card effect targeting is separate from deck eligibility: Signature effects can only use the matching allied unit.</p>
+          <p>Checks follow {rules.rulebook.title}, updated {rules.rulebook.updatedAt}, pp. 7–8 and 39–41. Scenario-specific restrictions, Carriers, and gameplay effects require manual review. Missing or edited source data is flagged.</p>
         </article>
         <article className="guide-card">
           <FileJson />
           <h2>Import, export, continue</h2>
           <p>
-            A HANGAR JSON file contains a version, game identifier, and one or more builds. Imports validate the format and add builds without overwriting existing ones.
+            A HANGAR JSON file contains a version, game identifier, and one or more builds. Exporting or duplicating a squad includes its linked decks; exporting or duplicating a deck includes its squad. Imports regenerate IDs and reconnect the imported builds without overwriting existing ones. Older files still load; link their decks to a squad to check eligibility. A deck imported without its squad stays unlinked. Deleting a squad preserves its decks and flags their missing link.
           </p>
           <p>
             Cards missing from the catalog remain as unresolved references. Technical limits: 2 MB per file, 500 builds, 1,000 references per build, and quantities up to 9,999. These are not game rules.
@@ -77,7 +80,7 @@ export default function Guide({adminEnabled = import.meta.env.DEV}: {adminEnable
           Official Gundam Assemble website
         </ExternalLink>
         <p>
-          The official lists cover ST01, PA01, EX01, and EX02. Codes, HP/VP/TL, traits, weapons, abilities, and effects are transcribed from the web details. Some values shown only in images are not transcribed into searchable fields; you can read them in the included official images. The Rules/FAQ page is accessible; rule documents are not yet integrated into the builders.
+          The official lists cover ST01, PA01, EX01, and EX02. Codes, HP/VP/TL, traits, weapons, abilities, and effects are transcribed from the web details. Some values shown only in images are not transcribed into searchable fields; you can read them in the included official images. Composition rules were checked against the supplied Official Core Rulebook v1.0 (September 14, 2026), pp. 39–41.
         </p>
       </section>
       <p className="legal-note">

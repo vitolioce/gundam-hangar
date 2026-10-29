@@ -58,7 +58,9 @@ npm test
 
 Il vecchio comando `npm run import:wiki` delega all’importatore Bandai e non legge più la wiki. Le catture wiki restano come archivio storico in `data-sources/`, escluse dal catalogo e dalla build del sito. La loro licenza CC BY-SA 4.0 riguarda esclusivamente quei materiali storici; i contenuti ufficiali Bandai e le immagini appartengono ai rispettivi titolari. Fonti e limiti attuali: `data-sources/BANDAI-IMPORT-REPORT.md`.
 
-`src/data/rules.json` registra le fonti ufficiali e `composition: null`. I documenti del regolamento non sono ancora integrati nei builder: `src/domain/rules.ts` controlla riferimenti e compatibilità dei tipi, ma la legalità delle build resta non verificata.
+`src/data/rules.json` registra l’edizione e l’hash del Core Rulebook v1.0 (14 settembre 2026). I builder applicano i vincoli di composizione delle pp. 39–41: numero di unità impostato dallo scenario, copie unità solo se Mass Produced, 9 tattiche diverse per due fasi (+3 per fase aggiuntiva), Signature con titolo esatto e tattiche di tratto sbloccate dalla squadra. Non esiste un budget VP universale. Restrizioni specifiche dello scenario, Carrier e bersagli degli effetti vanno verificati dal giocatore. Analisi e riferimenti: `data-sources/CORE-RULEBOOK-REPORT.md`.
+
+Dal builder squadra imposta “Required units” e “Game phases”, poi usa “Create linked deck”. Ogni mazzo conserva un `squadId` e può essere ricollegato dal menu “Linked squad”. I cambi alla squadra rivalidano le tattiche senza cancellare selezioni incompatibili. Esportazione e duplicazione includono le build collegate; l’import rimappa i collegamenti verso i nuovi ID. I vecchi archivi v1 restano leggibili e richiedono di collegare i mazzi. Eliminare una squadra preserva i suoi mazzi, segnalando il collegamento mancante.
 
 ## Popolare i cataloghi
 

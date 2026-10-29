@@ -18,7 +18,7 @@ export default function Privacy() {
 
     <section aria-labelledby="privacy-browser">
       <h2 id="privacy-browser">2. What is saved in your browser</h2>
-      <p>HANGAR uses <code>localStorage</code>, browser storage associated with the current website address. These application records are not automatically uploaded to Houston, Vercel, or Bandai.</p>
+      <p>HANGAR uses <code>localStorage</code>, browser storage associated with the current website address. These application records are not automatically uploaded to {privacy.controller}, Vercel, or Bandai.</p>
       <div className="privacy-table-wrap" role="region" aria-label="Browser storage details" tabIndex={0}>
         <table><caption>Application storage on your device</caption><thead><tr><th scope="col">Storage entry</th><th scope="col">Contents and purpose</th><th scope="col">Retention</th></tr></thead><tbody>
           <tr><th scope="row"><code>hangar.archive.v1</code></th><td>Squads and tactics decks: locally generated build IDs, names, notes, selected card IDs, quantities, and creation/update dates. Used to reopen, edit, import, and export your builds.</td><td>No application expiry. Remains until deleted, reset, or cleared or evicted by your browser.</td></tr>
@@ -33,14 +33,14 @@ export default function Privacy() {
       <h2 id="privacy-files">3. Imports, downloads, and messages</h2>
       <p>JSON files selected for import are read on your device. Exported backups are generated in your browser and downloaded to your chosen location. Where image editing is available locally, selected image files are also processed in the browser. These actions do not upload the files to the site operator.</p>
       <p>Downloaded files may contain names, notes, and any personal images included in the export. They remain wherever you save or share them. Clearing website storage does not delete downloaded files or copies you have sent to others.</p>
-      <p>If you email the privacy contact, Houston receives your email address, message, and any attachments you choose to send. They are used to handle your request and any necessary follow-up. Your email service also processes the message under its own terms.</p>
+      <p>If you email the privacy contact, {privacy.controller} receives your email address, message, and any attachments you choose to send. They are used to handle your request and any necessary follow-up. Message delivery and storage also involve the email providers used by you and the controller.</p>
     </section>
 
     <section aria-labelledby="privacy-hosting">
       <h2 id="privacy-hosting">4. Vercel hosting and technical requests</h2>
       <p>The public site is hosted by Vercel Inc. Delivering pages and files involves technical data such as IP addresses, request paths, timestamps, browser information, and response status. Vercel may process operational and security records to deliver and protect the service. The app has no separate server-side archive of your builds. See <a href="https://vercel.com/legal/privacy-notice" target="_blank" rel="noreferrer">Vercel’s Privacy Notice</a>.</p>
-      <p>Houston and the hosting/infrastructure providers involved in delivery or support may access relevant technical records where necessary. Authorities may receive information where disclosure is legally required. This version does not integrate advertising, behavioral analytics, session replay, or fingerprinting.</p>
-      <p>Vercel’s global infrastructure may process technical data outside the EEA, including in the United States. Vercel describes the EU–US Data Privacy Framework for eligible transfers and contractual safeguards for other transfers. Applicable arrangements depend on the service and agreement. Contact Houston for information about the safeguards relevant to this deployment; see <a href="https://vercel.com/legal/privacy-notice#how-we-transfer-your-information" target="_blank" rel="noreferrer">Vercel’s transfer information</a> and <a href="https://vercel.com/legal/dpa" target="_blank" rel="noreferrer">data-processing terms</a>.</p>
+      <p>{privacy.controller} and the hosting/infrastructure providers involved in delivery or support may access relevant technical records where necessary. Authorities may receive information where disclosure is legally required. This version does not integrate advertising, behavioral analytics, session replay, or fingerprinting.</p>
+      <p>Vercel’s global infrastructure may process technical data outside the EEA, including in the United States. Vercel describes the EU–US Data Privacy Framework for eligible transfers and contractual safeguards for other transfers. Applicable arrangements depend on the service and agreement. Contact {privacy.controller} for information about the safeguards relevant to this deployment; see <a href="https://vercel.com/legal/privacy-notice#how-we-transfer-your-information" target="_blank" rel="noreferrer">Vercel’s transfer information</a> and <a href="https://vercel.com/legal/dpa" target="_blank" rel="noreferrer">data-processing terms</a>.</p>
     </section>
 
     <section aria-labelledby="privacy-purpose">
@@ -58,7 +58,7 @@ export default function Privacy() {
       <ul>
         <li><strong>Browser records:</strong> as shown above, until you delete them or your browser removes them; the app has no scheduled expiry.</li>
         <li><strong>Downloaded exports:</strong> until you delete the copies from their storage locations.</li>
-        <li><strong>Hosting and security records:</strong> provider-managed periods depend on the record type, Vercel plan, enabled features, and settings. Operational needs, incident investigation, and legal obligations determine any necessary longer retention. Vercel’s published runtime-log windows are not a universal period for all hosting data. Current settings can be requested from Houston. See <a href="https://vercel.com/docs/logs/runtime#limits" target="_blank" rel="noreferrer">Vercel’s runtime-log documentation</a>.</li>
+        <li><strong>Hosting and security records:</strong> provider-managed periods depend on the record type, Vercel plan, enabled features, and settings. Operational needs, incident investigation, and legal obligations determine any necessary longer retention. Vercel’s published runtime-log windows are not a universal period for all hosting data. Current settings can be requested from {privacy.controller}. See <a href="https://vercel.com/docs/logs/runtime#limits" target="_blank" rel="noreferrer">Vercel’s runtime-log documentation</a>.</li>
         <li><strong>Email enquiries:</strong> for the time needed to answer and close the request, plus any period necessary for legal obligations or establishing, exercising, or defending legal claims.</li>
       </ul>
     </section>
@@ -71,7 +71,7 @@ export default function Privacy() {
         <li>If you use developer tools, open the storage/application panel for this website and remove <code>hangar.archive.v1</code> and, if present, <code>hangar.catalog.v1</code>. Reload the page afterwards.</li>
         <li>Delete downloaded backup files separately if you no longer want those copies.</li>
       </ol>
-      <p>Clearing site data removes local builds and preferences for that address. It does not delete hosting records, email correspondence, or data on other devices. Houston cannot remotely read, recover, or erase records that exist only in your browser.</p>
+      <p>Clearing site data removes local builds and preferences for that address. It does not delete hosting records, email correspondence, or data on other devices. {privacy.controller} cannot remotely read, recover, or erase records that exist only in your browser.</p>
     </section>
 
     <section aria-labelledby="privacy-cookies">
@@ -89,7 +89,7 @@ export default function Privacy() {
 
     <section aria-labelledby="privacy-changes">
       <h2 id="privacy-changes">10. Changes to this notice</h2>
-      <p>This page will be updated when features or processing practices change. The date above identifies the current version. For questions about local records or the hosting configuration, contact Houston at the address above.</p>
+      <p>This page will be updated when features or processing practices change. The date above identifies the current version. For questions about local records or the hosting configuration, contact {privacy.controller} at the address above.</p>
     </section>
   </article>;
 }
