@@ -12,7 +12,7 @@ export const catalogEditsSchema = z.object({
   factionColors: factionColorsSchema.default({}),
 }).strict().superRefine((value, ctx) => {
   if (new Set(value.cards.map(c => c.id)).size !== value.cards.length || new Set(value.hiddenIds).size !== value.hiddenIds.length)
-    ctx.addIssue({ code: "custom", message: "ID duplicati nel catalogo locale." });
+    ctx.addIssue({ code: "custom", message: "Duplicate IDs in the local catalog." });
 });
 export type CatalogEdits = z.infer<typeof catalogEditsSchema>;
 export const emptyCatalogEdits = (): CatalogEdits => ({ schemaVersion: 1, game: GAME, cards: [], hiddenIds: [], factionColors: {} });
@@ -29,7 +29,7 @@ export function editableCatalog(base: Card[], edits: CatalogEdits): Card[] {
     // let their saved copies shadow the authoritative Bandai base cards.
     if (card.source.kind === "community-wiki" &&
       (retiredWikiIds.includes(card.id) || original?.source.kind === "official")) continue;
-    if (original && original.kind !== card.kind) throw new Error(`Il tipo della carta ${card.id} non può cambiare.`);
+    if (original && original.kind !== card.kind) throw new Error(`The type of card ${card.id} cannot change.`);
     map.set(card.id, { ...card, ...(card.images === undefined && original?.images ? {images:original.images} : {}), locallyEdited: true });
   }
   return [...map.values()];
@@ -40,7 +40,7 @@ export function visibleCatalog(base: Card[], edits: CatalogEdits): Card[] {
 export function saveCardEdit(base: Card[], edits: CatalogEdits, value: unknown): CatalogEdits {
   const card = cardSchema.parse(value);
   const existing = editableCatalog(base, edits).find(item => item.id === card.id);
-  if (existing && existing.kind !== card.kind) throw new Error("Il tipo di una carta esistente non può cambiare: crea una nuova scheda.");
+  if (existing && existing.kind !== card.kind) throw new Error("An existing card’s type cannot change. Create a new card instead.");
   return catalogEditsSchema.parse({ ...edits, cards: [...edits.cards.filter(item => item.id !== card.id), { ...card, locallyEdited: true }] });
 }
 export function setCardHidden(edits: CatalogEdits, id: string, hidden: boolean): CatalogEdits {
@@ -50,17 +50,17 @@ export function restoreCardEdit(edits: CatalogEdits, id: string): CatalogEdits {
   return catalogEditsSchema.parse({ ...edits, cards: edits.cards.filter(card => card.id !== id), hiddenIds: edits.hiddenIds.filter(item => item !== id) });
 }
 export function parseCatalogImport(text: string) {
-  if (new TextEncoder().encode(text).length > MAX_CATALOG_BYTES) throw new Error("Catalogo troppo grande: massimo 20 MB.");
+  if (new TextEncoder().encode(text).length > MAX_CATALOG_BYTES) throw new Error("Catalog too large: maximum 20 MB.");
   try { return catalogSchema.parse(JSON.parse(text)); }
-  catch { throw new Error("Catalogo JSON non valido. Servono schemaVersion: 1, game: gundam-assemble e un array cards con ID unici e fonti valide."); }
+  catch { throw new Error("Invalid catalog JSON. Expected schemaVersion: 1, game: gundam-assemble, and a cards array with unique IDs and valid sources."); }
 }
 export function parseEditorFile(text: string): { kind: "backup"; edits: CatalogEdits } | { kind: "catalog"; cards: Card[] } {
-  if (new TextEncoder().encode(text).length > MAX_CATALOG_BYTES) throw new Error("File troppo grande: massimo 20 MB.");
+  if (new TextEncoder().encode(text).length > MAX_CATALOG_BYTES) throw new Error("File too large: maximum 20 MB.");
   let value: unknown;
-  try { value = JSON.parse(text); } catch { throw new Error("Il file non contiene JSON valido."); }
+  try { value = JSON.parse(text); } catch { throw new Error("The file does not contain valid JSON."); }
   if (value && typeof value === "object" && "hiddenIds" in value) {
     const result = catalogEditsSchema.safeParse(value);
-    if (!result.success) throw new Error("Backup del catalogo non valido.");
+    if (!result.success) throw new Error("Invalid catalog backup.");
     return { kind: "backup", edits: result.data };
   }
   return { kind: "catalog", cards: parseCatalogImport(text).cards };

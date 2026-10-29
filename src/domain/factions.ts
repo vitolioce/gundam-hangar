@@ -2,14 +2,14 @@ import { z } from "zod";
 import defaults from "../data/faction-colors.json";
 
 export const factionKey = (name: string) => name.normalize("NFKC").trim().replace(/\s+/g, " ").toLowerCase();
-const colorSchema = z.string().regex(/^#[0-9a-fA-F]{6}$/, "Usa un colore nel formato #RRGGBB.").transform(value => value.toUpperCase());
+const colorSchema = z.string().regex(/^#[0-9a-fA-F]{6}$/, "Use a color in #RRGGBB format.").transform(value => value.toUpperCase());
 export const factionColorsSchema = z.unknown().refine(value =>
   !value || typeof value !== "object" || !Object.keys(value).some(key => ["__proto__", "constructor", "prototype"].includes(key)),
-  "Nome fazione non valido.",
+  "Invalid faction name.",
 ).pipe(z.record(
-  z.string().min(1).max(160).refine(key => factionKey(key) === key && !/[,;\n]/.test(key) && !["__proto__", "constructor", "prototype"].includes(key), "Nome fazione non valido."),
+  z.string().min(1).max(160).refine(key => factionKey(key) === key && !/[,;\n]/.test(key) && !["__proto__", "constructor", "prototype"].includes(key), "Invalid faction name."),
   colorSchema,
-)).refine(value => Object.keys(value).length <= 1000, "Troppe associazioni colore.");
+)).refine(value => Object.keys(value).length <= 1000, "Too many color assignments.");
 export type FactionColors = z.infer<typeof factionColorsSchema>;
 export const defaultFactionColors: FactionColors = factionColorsSchema.parse(defaults);
 
@@ -29,7 +29,7 @@ export function listFactions(cards: { faction: string | null }[], custom: Factio
   }
   // Keep previously configured factions manageable, even if a card was removed.
   for (const key of Object.keys(custom)) if (!names.has(key)) names.set(key, key);
-  return [...names.values()].sort((a,b) => a.localeCompare(b,"it"));
+  return [...names.values()].sort((a,b) => a.localeCompare(b,"en"));
 }
 
 export function factionColor(name: string, custom: FactionColors = {}): string {

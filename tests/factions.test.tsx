@@ -39,7 +39,7 @@ describe("badge per fazione", () => {
       expect(badgeContrast(grey,readableBadgeText(grey))).toBeGreaterThanOrEqual(4.5);
     }
     expect(factionColor("Nome nuovo")).toBe(factionColor("NOME NUOVO"));
-    expect(renderToStaticMarkup(<CardFaction card={{...delta,faction:null}}/>)).toContain("Fazione non indicata");
+    expect(renderToStaticMarkup(<CardFaction card={{...delta,faction:null}}/>)).toContain("Faction not specified");
   });
   it("filtra anche carte con più fazioni usando una singola fazione", () => {
     expect(filterOptions([delta],"faction")).toEqual(["Earth Federation","Londo Bell"]);

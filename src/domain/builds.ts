@@ -14,7 +14,7 @@ export function createBuild(kind: BuildKind): Build {
   return {
     id: crypto.randomUUID(),
     kind,
-    name: kind === "squad" ? "Nuova squadra" : "Nuovo tactics deck",
+    name: kind === "squad" ? "New squad" : "New tactics deck",
     notes: "",
     entries: [],
     createdAt: now,
@@ -27,7 +27,7 @@ export function setQuantity(
   quantity: number,
 ): Build {
   if (!Number.isInteger(quantity) || quantity < 0 || quantity > 9999)
-    throw new Error("Quantità fuori dal formato supportato (0–9999).");
+    throw new Error("Quantity outside the supported range (0–9999).");
   const entries = build.entries.filter((entry) => entry.cardId !== cardId);
   if (quantity > 0) {
     const previous = build.entries.findIndex(
@@ -48,12 +48,12 @@ export function makeArchive(builds: Build[]): Archive {
 }
 export function parseArchive(json: string): Archive {
   if (new TextEncoder().encode(json).length > MAX_ARCHIVE_BYTES)
-    throw new Error("File troppo grande: massimo 2 MB.");
+    throw new Error("File too large: maximum 2 MB.");
   try {
     return archiveSchema.parse(JSON.parse(json));
   } catch {
     throw new Error(
-      "JSON non valido per HANGAR. Controlla versione, gioco e struttura delle build.",
+      "Invalid HANGAR JSON. Check the version, game, and build structure.",
     );
   }
 }
@@ -61,14 +61,14 @@ export function serializeArchive(builds: Build[]): string {
   const json = JSON.stringify(makeArchive(builds), null, 2);
   if (new TextEncoder().encode(json).length > MAX_ARCHIVE_BYTES)
     throw new Error(
-      "Archivio troppo grande: massimo 2 MB, inclusa la formattazione JSON.",
+      "Archive too large: maximum 2 MB, including JSON formatting.",
     );
   return json;
 }
 // Gli ID vengono rigenerati: un import non sovrascrive mai build esistenti.
 export function mergeArchive(existing: Build[], incoming: Archive): Build[] {
   if (existing.length + incoming.builds.length > 500)
-    throw new Error("Archivio pieno: massimo 500 build locali.");
+    throw new Error("Archive full: maximum 500 local builds.");
   return [
     ...incoming.builds.map((build) => ({ ...build, id: crypto.randomUUID() })),
     ...existing,

@@ -14,14 +14,14 @@ export function validateBuild(
     {
       severity: "warning",
       message:
-        "Legalità non verificata: regole di composizione ufficiali non ancora integrate.",
+        "Legality unverified: official composition rules have not been integrated yet.",
     },
   ];
   if (!build.entries.length)
     issues.push({
       severity: "warning",
       message:
-        "La build è vuota. Aggiungi carte dal catalogo quando disponibili.",
+        "This build is empty. Add cards from the catalog when available.",
     });
   const selected = build.entries
     .map((entry) => catalog.find((card) => card.id === entry.cardId))
@@ -30,18 +30,18 @@ export function validateBuild(
     issues.push({
       severity: "warning",
       message:
-        "Questa build usa trascrizioni della wiki della community, non ancora confrontate con le carte ufficiali.",
+        "This build uses community wiki transcriptions that have not been checked against the official cards.",
     });
   for (const card of selected) {
     if (card.isDemo)
       issues.push({
         severity: "warning",
-        message: `${card.name}: variante classificata Demo nella wiki; verificarne l'applicabilità al proprio scenario.`,
+        message: `${card.name}: classified as a Demo variant by the wiki; check whether it applies to your scenario.`,
       });
     if (card.dataWarnings?.length)
       issues.push({
         severity: "warning",
-        message: `${card.name}: dati incompleti o discordanti nella fonte. Consulta gli avvisi nei dettagli.`,
+        message: `${card.name}: incomplete or conflicting source data. Read the warnings in the card details.`,
       });
   }
   for (const entry of build.entries) {
@@ -49,12 +49,12 @@ export function validateBuild(
     if (!card)
       issues.push({
         severity: "warning",
-        message: `Carta non presente nel catalogo locale: ${entry.cardId}. Riferimento conservato.`,
+        message: `Card missing from the local catalog: ${entry.cardId}. Reference preserved.`,
       });
     else if (!cardMatchesBuild(card, build.kind))
       issues.push({
         severity: "error",
-        message: `${card.name}: tipo di carta incompatibile con questo builder.`,
+        message: `${card.name}: card type incompatible with this builder.`,
       });
   }
   return issues;

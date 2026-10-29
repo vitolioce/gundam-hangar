@@ -38,54 +38,53 @@ export default function Library({
       (build) =>
         (kind === "all" || build.kind === kind) &&
         build.name
-          .toLocaleLowerCase("it")
-          .includes(query.toLocaleLowerCase("it")),
+          .toLocaleLowerCase("en")
+          .includes(query.toLocaleLowerCase("en")),
     )
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
   return (
     <>
       <SectionHeading
-        eyebrow="LE TUE IDEE / SEMPRE A PORTATA DI MANO"
-        title="IL MIO ARCHIVIO"
+        eyebrow="YOUR IDEAS / ALWAYS WITHIN REACH"
+        title="MY ARCHIVE"
       >
         <div className="flex flex-wrap gap-2">
           <Button onClick={onImport}>
             <Upload size={16} />
-            Importa
+            Import
           </Button>
           <Button
             disabled={!builds.length}
             onClick={() =>
-              downloadJson(makeArchive(builds), "hangar-archivio.json")
+              downloadJson(makeArchive(builds), "hangar-archive.json")
             }
           >
             <Download size={16} />
-            Esporta tutto
+            Export all
           </Button>
         </div>
       </SectionHeading>
       <p className="page-intro">
-        Squadre e tactics deck salvati in questo browser. Esporta un backup per
-        portarli con te.
+        Squads and tactics decks saved in this browser. Export a backup to take them with you.
       </p>
       <div className="catalog-toolbar">
         <label className="search-field">
           <Search size={17} />
-          <span className="sr-only">Cerca build</span>
+          <span className="sr-only">Search builds</span>
           <input
-            placeholder="Cerca una build…"
+            placeholder="Search for a build…"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
           />
         </label>
         <label className="filter-select">
-          <span className="sr-only">Tipo di build</span>
+          <span className="sr-only">Build type</span>
           <select
             value={kind}
             onChange={(event) => setKind(event.target.value)}
           >
-            <option value="all">Tutte le build</option>
-            <option value="squad">Squadre</option>
+            <option value="all">All builds</option>
+            <option value="squad">Squads</option>
             <option value="deck">Tactics deck</option>
           </select>
         </label>
@@ -94,21 +93,21 @@ export default function Library({
       {!filtered.length ? (
         <EmptyState
           title={
-            builds.length ? "Nessuna build trovata" : "Il tuo archivio è pronto"
+            builds.length ? "No builds found" : "Your archive is ready"
           }
           description={
             builds.length
-              ? "Modifica la ricerca o il filtro per ritrovare la tua build."
-              : "Crea una squadra, prepara un deck oppure importa un file JSON di HANGAR."
+              ? "Change the search or filter to find your build."
+              : "Create a squad, prepare a deck, or import a HANGAR JSON file."
           }
         >
           <Button variant="primary" onClick={() => onCreate("squad")}>
             <Plus size={16} />
-            Crea una squadra
+            Create a squad
           </Button>
           <Button onClick={() => onCreate("deck")}>
             <Plus size={16} />
-            Crea un deck
+            Create a deck
           </Button>
         </EmptyState>
       ) : (
@@ -122,7 +121,7 @@ export default function Library({
                   <Command size={24} />
                 )}
                 <span className="badge">
-                  {build.kind === "squad" ? "SQUADRA" : "TACTICS DECK"}
+                  {build.kind === "squad" ? "SQUAD" : "TACTICS DECK"}
                 </span>
               </div>
               <button className="library-name" onClick={() => onOpen(build)}>
@@ -130,30 +129,30 @@ export default function Library({
                 <ArrowUpRight size={18} />
               </button>
               <p>
-                {totalCards(build)} {build.kind === "squad" ? "unità" : "carte"}
-                <span>·</span>Bozza non verificata
+                {totalCards(build)} {build.kind === "squad" ? "units" : "carte"}
+                <span>·</span>Unverified draft
               </p>
               <small>
-                Modificata il{" "}
-                {new Date(build.updatedAt).toLocaleDateString("it-IT")}
+                Last updated{" "}
+                {new Date(build.updatedAt).toLocaleDateString("en-GB")}
               </small>
               <div className="library-actions">
                 <Button onClick={() => onOpen(build)}>
                   <Folder size={15} />
-                  Apri
+                  Open
                 </Button>
                 <Button
                   variant="ghost"
-                  title="Duplica build"
-                  aria-label={`Duplica ${build.name}`}
+                  title="Duplicate build"
+                  aria-label={`Duplicate ${build.name}`}
                   onClick={() => onDuplicate(build)}
                 >
                   <Copy size={16} />
                 </Button>
                 <Button
                   variant="ghost"
-                  title="Esporta build"
-                  aria-label={`Esporta ${build.name}`}
+                  title="Export build"
+                  aria-label={`Export ${build.name}`}
                   onClick={() =>
                     downloadJson(makeArchive([build]), "hangar-build.json")
                   }
@@ -162,8 +161,8 @@ export default function Library({
                 </Button>
                 <Button
                   variant="ghost"
-                  title="Elimina build"
-                  aria-label={`Elimina ${build.name}`}
+                  title="Delete build"
+                  aria-label={`Delete ${build.name}`}
                   onClick={() => setDeleting(build)}
                 >
                   <Trash2 size={16} />
@@ -175,12 +174,11 @@ export default function Library({
       )}
       {deleting && (
         <Dialog
-          title="Eliminare questa build?"
+          title="Delete this build?"
           onClose={() => setDeleting(null)}
         >
           <p className="dialog-copy">
-            «{deleting.name}» verrà rimossa dall’archivio locale. Puoi
-            esportarla prima di procedere.
+            «{deleting.name}” will be removed from your local archive. You can export it before continuing.
           </p>
           <div className="flex flex-wrap gap-2">
             <Button
@@ -189,7 +187,7 @@ export default function Library({
               }
             >
               <Download size={16} />
-              Esporta prima
+              Export first
             </Button>
             <Button
               variant="danger"
@@ -198,9 +196,9 @@ export default function Library({
                 setDeleting(null);
               }}
             >
-              Elimina build
+              Delete build
             </Button>
-            <Button onClick={() => setDeleting(null)}>Annulla</Button>
+            <Button onClick={() => setDeleting(null)}>Cancel</Button>
           </div>
         </Dialog>
       )}

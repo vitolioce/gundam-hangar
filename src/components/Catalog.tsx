@@ -10,17 +10,17 @@ import { CardStats } from "./CardStats";
 function CardFlags({ card }: { card: Card }) {
   return (
     <div className="card-flags">
-      {card.locallyEdited && <span className="badge badge-warning">MODIFICA LOCALE</span>}
-      {card.source.kind === "personal" && <span className="badge">DATI PERSONALI</span>}
+      {card.locallyEdited && <span className="badge badge-warning">LOCAL EDIT</span>}
+      {card.source.kind === "personal" && <span className="badge">CUSTOM DATA</span>}
       {card.source.verifiedAgainstOfficial === true ? (
-        <span className="badge">{card.source.kind === "official" && !card.locallyEdited ? "FONTE BANDAI" : "VERIFICATA DALL’EDITOR"}</span>
+        <span className="badge">{card.source.kind === "official" && !card.locallyEdited ? "BANDAI SOURCE" : "VERIFIED BY EDITOR"}</span>
       ) : card.source.kind === "community-wiki" && (
-        <span className="badge">WIKI · DA VERIFICARE</span>
+        <span className="badge">WIKI · UNVERIFIED</span>
       )}
       {card.isDemo && <span className="badge badge-warning">{card.source.kind === "community-wiki" ? "DEMO (WIKI)" : "DEMO"}</span>}
       {!!card.dataWarnings?.length && (
         <span className="badge badge-warning">
-          DATI INCOMPLETI / DISCORDANTI
+          INCOMPLETE / CONFLICTING DATA
         </span>
       )}
     </div>
@@ -42,21 +42,20 @@ export function CardDetails({
         <span className="badge">
           {card.kind === "unit" ? "UNIT CARD" : "TACTICS CARD"}
         </span>
-        <span className="mono">{card.code ?? "Codice non trascritto"}</span>
+        <span className="mono">{card.code ?? "Code not transcribed"}</span>
       </div>
       <CardFlags card={card} />
       <CardImageDetails card={card} />
       {card.locallyEdited ? (
-        <p className="source-caution">Scheda modificata nel pannello locale. La fonte indicata serve come riferimento; la modifica non certifica dati o regole ufficiali.</p>
+        <p className="source-caution">Card edited in the local panel. The stated source is a reference; this edit does not certify official data or rules.</p>
       ) : card.source.kind === "community-wiki" && (
         <p className="source-caution">
-          Trascrizione della wiki della community, non ancora confrontata con la
-          carta ufficiale. Nomi, valori e refusi della fonte sono conservati.
+          Community wiki transcription, not yet checked against the official card. Source names, values, and typos are preserved.
         </p>
       )}
       {!!card.dataWarnings?.length && (
         <div className="validation">
-          <strong>Avvisi sulla fonte</strong>
+          <strong>Source warnings</strong>
           <ul>
             {card.dataWarnings.map((warning) => (
               <li key={warning}>{warning}</li>
@@ -66,26 +65,26 @@ export function CardDetails({
       )}
       <dl className="details-grid">
         {[
-          ["Serie", card.series],
-          ["Fazione", card.faction?.trim() || "Non indicata"],
+          ["Series", card.series],
+          ["Faction", card.faction?.trim() || "Not specified"],
           ["Set", card.set],
           ...(card.kind === "tactics" ? [["Timing", card.timing]] : []),
         ].map(([label, value]) => (
           <div key={label}>
             <dt>{label}</dt>
-            <dd>{label === "Fazione" ? <CardFaction card={card} /> : value ?? "Non trascritto"}</dd>
+            <dd>{label === "Faction" ? <CardFaction card={card} /> : value ?? "Not transcribed"}</dd>
           </div>
         ))}
       </dl>
       {!!Object.keys(card.metadata ?? {}).length && (
         <div className="detail-section">
-          <h3>{card.source.kind === "community-wiki" && !card.locallyEdited ? "Informazioni riportate nella wiki" : "Informazioni della scheda"}</h3>
+          <h3>{card.source.kind === "community-wiki" && !card.locallyEdited ? "Information from the wiki" : "Card information"}</h3>
           <dl className="details-grid">
             {Object.entries(card.metadata ?? {}).map(([key, value]) => (
               <div key={key}>
                 <dt>{key}</dt>
                 <dd className="whitespace-pre-wrap">
-                  {value ?? "Non disponibile"}
+                  {value ?? "Not available"}
                 </dd>
               </div>
             ))}
@@ -94,18 +93,18 @@ export function CardDetails({
       )}
       {card.kind === "unit" && (
         <div className="detail-section">
-          <h3>Statistiche</h3>
+          <h3>Stats</h3>
           {Object.keys(card.stats).length ? (
             <dl className="details-grid">
               {Object.entries(card.stats).map(([key, value]) => (
                 <div key={key}>
                   <dt>{key}</dt>
-                  <dd>{value ?? "Non trascritto"}</dd>
+                  <dd>{value ?? "Not transcribed"}</dd>
                 </div>
               ))}
             </dl>
           ) : (
-            <p>Statistiche non ancora trascritte.</p>
+            <p>Stats have not been transcribed yet.</p>
           )}
         </div>
       )}
@@ -113,12 +112,12 @@ export function CardDetails({
         <h3>
           {card.source.kind === "community-wiki" && !card.locallyEdited
             ? card.kind === "unit"
-              ? "Descrizione nella wiki"
-              : "Effetto riportato nella wiki"
-            : "Testo della carta"}
+              ? "Wiki description"
+              : "Effect reported by the wiki"
+            : "Card text"}
         </h3>
         <p className="whitespace-pre-wrap">
-          {card.text ?? "Testo non disponibile nella fonte."}
+          {card.text ?? "Text unavailable in the source."}
         </p>
         {card.traits.length > 0 && (
           <div className="tags">
@@ -137,7 +136,7 @@ export function CardDetails({
         return (
           sections.length > 0 && (
             <div className="detail-section" key={category}>
-              <h3>{category === "attack" ? "Armi e attacchi" : "Abilità"}</h3>
+              <h3>{category === "attack" ? "Weapons and attacks" : "Abilities"}</h3>
               {sections.map((section, index) => (
                 <details
                   className="card-section"
@@ -146,7 +145,7 @@ export function CardDetails({
                 >
                   <summary>{section.name}</summary>
                   <p className="whitespace-pre-wrap">
-                    {section.text ?? "Testo non disponibile."}
+                    {section.text ?? "Text unavailable."}
                   </p>
                 </details>
               ))}
@@ -155,16 +154,15 @@ export function CardDetails({
         );
       })}
       <div className="source-box">
-        <span className="eyebrow">FONTE DELLA TRASCRIZIONE</span>
+        <span className="eyebrow">TRANSCRIPTION SOURCE</span>
         <ExternalLink href={card.source.url}>{card.source.title}</ExternalLink>
         <small>
-          Consultata il {card.source.checkedAt}. La fonte è registrata nel file
-          locale; HANGAR non effettua verifiche online.
+          Checked on {card.source.checkedAt}. The source is recorded in the local file; HANGAR does not run online verification.
         </small>
         {card.source.attribution && <small>{card.source.attribution}</small>}
         {card.source.historyUrl && (
           <ExternalLink href={card.source.historyUrl}>
-            Autori e cronologia della pagina
+            Page authors and revision history
           </ExternalLink>
         )}
         {card.source.license && (
@@ -176,7 +174,7 @@ export function CardDetails({
       {onAdd && (
         <Button variant="primary" onClick={() => onAdd(card)}>
           <Plus size={16} />
-          Aggiungi al builder
+          Add to builder
         </Button>
       )}
     </Dialog>
@@ -206,14 +204,12 @@ export function CatalogBrowser({
     <div className={compact ? "catalog-browser compact" : "catalog-browser"}>
       {relevant.some((card) => card.source.kind === "community-wiki") && (
         <div className="catalog-source-notice">
-          <span>FONTI DEL CATALOGO</span>
+          <span>CATALOG SOURCES</span>
           <p>
-            Le schede con badge «FONTE BANDAI» provengono dai dettagli web ufficiali.
-            Le altre trascrizioni della wiki restano da verificare. Demo e dati
-            mancanti sono segnalati nei dettagli.
+            Cards marked “BANDAI SOURCE” come from the official web details. Other wiki transcriptions remain unverified. Demo variants and missing data are flagged in the details.
           </p>
           <button className="text-link" onClick={onGuide}>
-            Fonti e limiti
+            Sources and limitations
             <ArrowRight size={14} />
           </button>
         </div>
@@ -221,18 +217,18 @@ export function CatalogBrowser({
       <div className="catalog-toolbar">
         <label className="search-field">
           <Search size={17} />
-          <span className="sr-only">Cerca carte</span>
+          <span className="sr-only">Search cards</span>
           <input
             value={filters.query}
             onChange={(event) =>
               setFilters({ ...filters, query: event.target.value })
             }
-            placeholder="Cerca per nome, codice o testo…"
+            placeholder="Search name, code, or text…"
           />
         </label>
         <span className="filter-label">
           <Filter size={15} />
-          Filtra per
+          Filter by
         </span>
         {(["series", "faction", "set"] as const).map((field) => (
           <label
@@ -242,9 +238,9 @@ export function CatalogBrowser({
           >
             <span className="sr-only">
               {field === "series"
-                ? "Serie"
+                ? "Series"
                 : field === "faction"
-                  ? "Fazione"
+                  ? "Faction"
                   : "Set"}
             </span>
             <select
@@ -256,10 +252,10 @@ export function CatalogBrowser({
             >
               <option value="">
                 {field === "series"
-                  ? "Tutte le serie"
+                  ? "All series"
                   : field === "faction"
-                    ? "Tutte le fazioni"
-                    : "Tutti i set"}
+                    ? "All factions"
+                    : "All sets"}
               </option>
               {filterOptions(relevant, field).map((value) => (
                 <option key={value}>{value}</option>
@@ -269,14 +265,14 @@ export function CatalogBrowser({
         ))}
         {kind === "tactics" && (
           <label className="filter-select">
-            <span className="sr-only">Tipo di tattica</span>
+            <span className="sr-only">Tactics type</span>
             <select
               value={filters.tacticsType ?? ""}
               onChange={(event) =>
                 setFilters({ ...filters, tacticsType: event.target.value })
               }
             >
-              <option value="">Tutti i tipi</option>
+              <option value="">All types</option>
               {tacticsTypeOptions(relevant)
                 .map((type) => (
                   <option key={type}>{type}</option>
@@ -284,13 +280,13 @@ export function CatalogBrowser({
             </select>
           </label>
         )}
-        {kind === "unit" && <div className="unit-stat-filters" role="group" aria-label="Filtri statistiche">
-          <span className="stat-filter-heading">Statistiche</span>
+        {kind === "unit" && <div className="unit-stat-filters" role="group" aria-label="Stat filters">
+          <span className="stat-filter-heading">Stats</span>
           {unitStatFields.map(field => <label className="filter-select stat-filter-select" key={field}>
             <span>{field}</span>
             <select value={filters[unitStatFilters[field]]} onChange={event => setFilters(current => ({ ...current, [unitStatFilters[field]]: event.target.value }))}>
-              <option value="">Qualsiasi</option>
-              {statFilterOptions(relevant,field).map(value => <option value={value} key={value} title={value === MISSING_STAT ? "Non disponibile" : value}>{value === MISSING_STAT ? "Non disp." : value}</option>)}
+              <option value="">Any</option>
+              {statFilterOptions(relevant,field).map(value => <option value={value} key={value} title={value === MISSING_STAT ? "Not available" : value}>{value === MISSING_STAT ? "N/A" : value}</option>)}
             </select>
           </label>)}
         </div>}
@@ -304,10 +300,10 @@ export function CatalogBrowser({
             className="text-link"
             onClick={() => setFilters(emptyFilters)}
           >
-            Azzera filtri
+            Clear filters
           </button>
         )}
-        <span className="mono">ORDINE ALFABETICO</span>
+        <span className="mono">ALPHABETICAL ORDER</span>
       </div>
       {filtered.length ? (
         <div className="card-grid">
@@ -321,17 +317,17 @@ export function CatalogBrowser({
                 <CardArtwork card={card} />
                 <CardFaction card={card} />
                 {card.code && <span className="eyebrow card-code">{card.code}</span>}
-                <p>{card.series ?? "Serie non trascritta"}</p>
+                <p>{card.series ?? "Series not transcribed"}</p>
               </button>
               {card.kind === "unit" && <CardStats card={card} filters={filters} onFilter={(field,value) => setFilters(current => ({ ...current, [unitStatFilters[field]]: value }))} />}
-              <button type="button" className="text-link card-details-link" aria-label={`Dettagli di ${card.name}`} onClick={() => onDetails(card)}>
-                Dettagli <ArrowRight size={15}/>
+              <button type="button" className="text-link card-details-link" aria-label={`Details for ${card.name}`} onClick={() => onDetails(card)}>
+                Details <ArrowRight size={15}/>
               </button>
               <CardFlags card={card} />
               {onAdd && (
                 <Button onClick={() => onAdd(card)}>
                   <Plus size={15} />
-                  Aggiungi
+                  Add
                 </Button>
               )}
             </article>
@@ -341,22 +337,22 @@ export function CatalogBrowser({
         <EmptyState
           title={
             relevant.length
-              ? "Nessuna carta corrispondente"
-              : "Il catalogo è in preparazione"
+              ? "No matching cards"
+              : "The catalog is being prepared"
           }
           description={
             relevant.length
-              ? "Prova un altro termine o modifica i filtri per trovare la carta."
-              : `Non sono ancora presenti ${kind === "unit" ? "Unit Cards" : "Tactics Cards"} in questo catalogo locale.`
+              ? "Try a different term or change the filters to find a card."
+              : `There are no ${kind === "unit" ? "Unit Cards" : "Tactics Cards"} in this local catalog yet.`
           }
         >
           {active && (
             <Button onClick={() => setFilters(emptyFilters)}>
-              Azzera filtri
+              Clear filters
             </Button>
           )}
           <Button onClick={onGuide}>
-            Dati e fonti
+            Data and sources
             <ArrowRight size={15} />
           </Button>
         </EmptyState>
@@ -371,15 +367,15 @@ export default function Catalog({
   return (
     <>
       <SectionHeading
-        eyebrow="ARCHIVIO CARTE / GUNDAM ASSEMBLE"
+        eyebrow="CARD ARCHIVE / GUNDAM ASSEMBLE"
         title={kind === "unit" ? "UNIT CARDS" : "TACTICS CARDS"}
       >
-        <span className="badge">CATALOGO LOCALE</span>
+        <span className="badge">LOCAL CATALOG</span>
       </SectionHeading>
       <p className="page-intro">
         {kind === "unit"
-          ? "Conosci le unità. Trova il punto di partenza per la tua squadra."
-          : "Esplora le tattiche. Prepara le opzioni per la tua prossima battaglia."}
+          ? "Explore the units. Find the starting point for your squad."
+          : "Explore the tactics. Prepare your options for the next battle."}
       </p>
       <CatalogBrowser key={kind} kind={kind} {...props} />
     </>

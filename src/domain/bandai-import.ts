@@ -41,17 +41,17 @@ export function importBandaiSnapshot(input: unknown, kind: Card["kind"], identit
   const expectedPath = `/en-us/site/gundam-assemble/${kind === "unit" ? "unitlist" : "tacticscard"}/`;
   const category = new URL(snapshot.sourceCategory);
   if (category.origin !== "https://global.bandai-hobby.net" || category.pathname !== expectedPath)
-    throw new Error("Categoria Bandai inattesa.");
+    throw new Error("Unexpected Bandai category.");
   const seen = new Set<string>();
   const cards: Card[] = snapshot.pages.map(page => {
     const url = new URL(page.url);
     if (url.origin !== category.origin || url.pathname !== `${expectedPath}modal.php` || url.searchParams.get("modal") !== "true")
-      throw new Error("URL dettaglio Bandai inatteso.");
+      throw new Error("Unexpected Bandai detail URL.");
     const root = parseFragment(page.html);
     const code = value(root, "p-cardmodal__id");
     const identity = identities.find(item => item.code === code);
     if (!identity || seen.has(code) || url.searchParams.get("cardid") !== code.toLowerCase())
-      throw new Error(`Codice Bandai mancante, duplicato o discordante: ${code}`);
+      throw new Error(`Missing, duplicate, or conflicting Bandai code: ${code}`);
     seen.add(code);
     const nameNode = find(root, "p-cardmodal__name");
     const model = value(root, "p-cardmodal__num");
@@ -60,7 +60,7 @@ export function importBandaiSnapshot(input: unknown, kind: Card["kind"], identit
     const traits = descendants(find(root, "p-cardmodal__factionTag") ?? root)
       .filter(node => hasClass(node, "p-cardmodal__tagName")).map(text).filter(Boolean);
     const set = value(root, "p-cardmodal_info-wheretogetitList");
-    if (!officialName || !set) throw new Error(`Dettaglio Bandai incompleto: ${code}`);
+    if (!officialName || !set) throw new Error(`Incomplete Bandai details: ${code}`);
     const weapons = descendants(root).filter(node => hasClass(node, "p-cardmodal__weaponWrap"));
     const abilities = descendants(root).filter(node => hasClass(node, "p-cardmodal__abilityWrap"));
     const image = descendants(find(root, "p-cardmodal__imgWrap") ?? root).find(node => "tagName" in node && node.tagName === "img");
@@ -73,15 +73,15 @@ export function importBandaiSnapshot(input: unknown, kind: Card["kind"], identit
       text: kind === "tactics" ? weapons.map(blockText).join("\n\n") || null : null,
       source: { title: `Bandai — ${code} ${officialName}`, url: page.url, checkedAt: snapshot.checkedAt,
         kind: "official" as const, verifiedAgainstOfficial: true,
-        attribution: "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Trascrizione dei dettagli web ufficiali." },
+        attribution: "BANDAI SPIRITS; ©SUNRISE / ©SUNRISE・MBS. Transcribed from the official web details." },
       isDemo: false,
       metadata: { "Official Name": officialName, ...(model ? { Model: model } : {}),
         ...(signature ? { "Signature Tag": signature } : {}), "Block Icon": value(root, "p-cardmodal__blockicon"),
         ...(kind === "tactics" ? { Type: value(root, "p-cardmodal__effectType").replace(/^Effect Type\s*/, "") } : {}),
         "Card Image Reference": image ? attr(image, "src") : null },
       dataWarnings: [kind === "unit"
-        ? "Trascritti i dettagli web ufficiali. Costo TL, Range e Strength delle armi non sono esposti nel testo web e non sono stati trascritti dall’immagine della carta."
-        : "Trascritti i dettagli web ufficiali. Costi TL/energia ed eventuali valori dell’attacco presenti soltanto nell’immagine della carta non sono stati trascritti."],
+        ? "Official web details transcribed. Weapon TL costs, Range, and Strength are not exposed in the web text and have not been transcribed from the card image."
+        : "Official web details transcribed. TL/energy costs and attack values shown only in the card image have not been transcribed."],
       sections: kind === "unit" ? [
         ...weapons.map(node => ({ category: "attack" as const, name: value(node, "p-cardmodal__info-weaponName"), text: blockText(node) })),
         ...abilities.map(node => ({ category: "ability" as const, name: value(node, "p-cardmodal__info-description-name"), text: blockText(node) })),
@@ -93,7 +93,7 @@ export function importBandaiSnapshot(input: unknown, kind: Card["kind"], identit
       Timeline: clean(value(root, "p-cardmodal_statusTl").replace(/^TL\s*/, "")),
     } } : { ...common, kind, timing: null };
   });
-  if (seen.size !== identities.length) throw new Error("Scansione Bandai incompleta.");
+  if (seen.size !== identities.length) throw new Error("Incomplete Bandai scan.");
   return catalogSchema.parse({ schemaVersion: 1, game: "gundam-assemble", cards });
 }
 
@@ -109,17 +109,17 @@ export function attachBandaiImages(cards: Card[], input: unknown): Card[] {
   const manifest = bandaiImageManifestSchema.parse(input);
   const records = new Map(manifest.images.map(image => [image.code, image]));
   if (records.size !== manifest.images.length || records.size !== cards.length)
-    throw new Error("Manifest immagini Bandai incompleto o duplicato.");
+    throw new Error("Bandai image manifest is incomplete or contains duplicates.");
   return cards.map(card => {
     const image = records.get(card.code ?? "");
     if (!image || image.sourceUrl !== card.metadata?.["Card Image Reference"] || image.pageUrl !== card.source.url ||
       image.src !== `/images/bandai/${card.code?.toLowerCase()}.webp`)
-      throw new Error(`Immagine Bandai discordante: ${card.code}`);
+      throw new Error(`Bandai image mismatch: ${card.code}`);
     return { ...card, images: [cardImageSchema.parse({
       id:`bandai-image-${card.code?.toLowerCase()}`, src:image.src,
       alt:`${card.code} — ${card.name}`, width:image.width, height:image.height,
       sourceUrl:image.sourceUrl, category:"official-bandai", rotation:0,
-      caption:`Immagine ufficiale Bandai — ${card.code}. © BANDAI SPIRITS / SUNRISE / MBS.`,
+      caption:`Official Bandai image — ${card.code}. © BANDAI SPIRITS / SUNRISE / MBS.`,
     })] };
   });
 }

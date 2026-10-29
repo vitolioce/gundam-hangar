@@ -10,9 +10,9 @@ export function CardFaction({ card }: { card: Card }) {
       {factions.length ? factions.map(faction => {
         const color = factionColor(faction, colors);
         return <span className="card-faction" key={factionKey(faction)} style={{ backgroundColor: color, color: readableBadgeText(color), borderColor: color }}>
-          <span className="sr-only">Fazione: </span>{faction}
+          <span className="sr-only">Faction: </span>{faction}
         </span>;
-      }) : <span className="card-faction card-faction-missing">Fazione non indicata</span>}
+      }) : <span className="card-faction card-faction-missing">Faction not specified</span>}
     </span>
   );
 }

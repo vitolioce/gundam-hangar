@@ -6,9 +6,9 @@ import { factionKey, listFactions, splitFactions } from "./factions";
 const units = catalogSchema.parse(unitData).cards;
 const tactics = catalogSchema.parse(tacticsData).cards;
 if (units.some((card) => card.kind !== "unit"))
-  throw new Error("units.json contiene carte di tipo errato.");
+  throw new Error("units.json contains cards of the wrong type.");
 if (tactics.some((card) => card.kind !== "tactics"))
-  throw new Error("tactics.json contiene carte di tipo errato.");
+  throw new Error("tactics.json contains cards of the wrong type.");
 const sourceCards = [...units, ...tactics];
 export const cards = catalogSchema.parse({
   schemaVersion: 1,
@@ -56,14 +56,14 @@ export function statFilterValue(value: string | number | null): string {
 }
 export function statFilterOptions(catalog: Card[], field: UnitStatField): string[] {
   return [...new Set(catalog.filter(card => card.kind === "unit").map(card => statFilterValue(unitStatValue(card,field))))]
-    .sort((a,b) => a === b ? 0 : a === MISSING_STAT ? 1 : b === MISSING_STAT ? -1 : a.localeCompare(b,"it",{ numeric: true }));
+    .sort((a,b) => a === b ? 0 : a === MISSING_STAT ? 1 : b === MISSING_STAT ? -1 : a.localeCompare(b,"en",{ numeric: true }));
 }
 const isDemoSet = (card: Card) => card.isDemo === true || card.set?.trim().toUpperCase() === DEMO_SET;
 const normalize = (text: string) =>
   text
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
-    .toLocaleLowerCase("it");
+    .toLocaleLowerCase("en");
 export function tacticsTypeOptions(catalog: Card[]): string[] {
   const types = new Map<string, string>();
   for (const card of catalog) {
@@ -104,7 +104,7 @@ export function filterCards(catalog: Card[], filters: CardFilters): Card[] {
           (card.kind === "unit" && statFilterValue(unitStatValue(card,field)) === filters[unitStatFilters[field]])) &&
         (!filters.tacticsType || normalize(card.metadata?.Type?.trim() ?? "") === normalize(filters.tacticsType.trim())),
     )
-    .sort((a, b) => a.name.localeCompare(b.name, "it"));
+    .sort((a, b) => a.name.localeCompare(b.name, "en"));
 }
 export function filterOptions(
   catalog: Card[],

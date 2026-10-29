@@ -20,11 +20,11 @@ npm run dev
 
 Apri http://127.0.0.1:4321/#admin. Aggiorna e salva schede e colori. Il pannello salva inizialmente nel browser: un deploy non può leggere direttamente quei dati.
 
-1. Premi **Esporta aggiornamento sito**, disponibile dopo aver salvato le modifiche. Il file contiene tutte le carte visibili e i colori; le carte nascoste sono escluse. Non include squadre o deck personali.
+1. Premi **Export site update**, disponibile dopo aver salvato le modifiche. Il file contiene tutte le carte visibili e i colori; le carte nascoste sono escluse. Non include squadre o deck personali.
 2. Applica l’esportazione al progetto:
 
 ```sh
-npm run catalog:apply -- "C:/percorso/hangar-aggiornamento-sito.json"
+npm run catalog:apply -- "C:/percorso/hangar-site-update.json"
 ```
 
 Il comando valida l’intero aggiornamento prima di scrivere, mantiene gli ID e verifica le immagini locali. Aggiorna src/data/units.json, src/data/tactics.json e src/data/faction-colors.json. I file precedenti sono salvati in una cartella datata dentro backups/catalog/; un errore di scrittura ripristina il contenuto precedente.
@@ -39,7 +39,7 @@ npm run preview -- --port 4322
 Apri http://127.0.0.1:4322/: è la versione pubblica senza amministrazione. Controlla catalogo, immagini e builder.
 
 4. Carica nel repository i file aggiornati e le eventuali nuove immagini in public/. Il push sul branch di produzione collegato a Vercel genera il nuovo deploy. In alternativa usa il normale flusso Vercel CLI sul progetto locale.
-5. Dopo aver conservato un backup del pannello, puoi usare **Ripristina catalogo iniziale** in locale per eliminare i vecchi override del browser. I dati applicati ai file sono la nuova base; le build personali restano salvate.
+5. Dopo aver conservato un backup del pannello, puoi usare **Reset to default catalog** in locale per eliminare i vecchi override del browser. I dati applicati ai file sono la nuova base; le build personali restano salvate.
 
 Puoi anche modificare direttamente JSON e immagini del progetto, poi eseguire npm run release:check e pubblicare. I test del parser usano catture di riferimento separate e non devono essere modificati per ogni correzione editoriale o nuovo numero di carte.
 

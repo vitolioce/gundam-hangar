@@ -6,107 +6,81 @@ export default function Guide({adminEnabled = import.meta.env.DEV}: {adminEnable
   return (
     <>
       <SectionHeading
-        eyebrow="DOCUMENTAZIONE / TRASPARENZA"
-        title="GUIDA & FONTI"
+        eyebrow="DOCUMENTATION / TRANSPARENCY"
+        title="GUIDE & SOURCES"
       />
       <p className="page-intro">
-        Uno spazio per costruire, con dati tracciabili e nessuna regola
-        presunta.
+        A place to build, with traceable data and no assumed rules.
       </p>
       <div className="guide-grid">
         <article className="guide-card">
           <WifiOff />
-          <h2>Interamente locale</h2>
+          <h2>Stored in your browser</h2>
           <p>
-            Font, immagini, logica e cataloghi sono inclusi nel sito.
-            Le squadre e i deck vengono salvati nel tuo browser. Solo
-            l’apertura volontaria di una fonte porta a un sito esterno.
+            Fonts, images, logic, and catalogs are included in the site. Squads and decks are saved in your browser. Only opening a source link takes you to an external site.
           </p>
           <p>
-            I salvataggi appartengono a questo browser e a questo indirizzo.
-            Cambiare porta o browser crea uno spazio separato. Usa «Esporta
-            tutto» per conservare un backup.
+            Saved data belongs to this browser and address. Changing the port or browser creates a separate storage space. Use “Export all” to keep a backup.
           </p>
         </article>
         <article className="guide-card">
           <Database />
-          <h2>Cataloghi verificabili</h2>
+          <h2>Traceable catalogs</h2>
           <p>
-            I cataloghi iniziali contengono{" "}
-            {cards.filter((card) => card.kind === "unit").length} Unit Cards e{" "}
-            {cards.filter((card) => card.kind === "tactics").length} Tactics
-            Cards, tutte dai dettagli web ufficiali Bandai consultati il 29 ottobre
-            2026. Ogni codice ha una sola scheda e la sua immagine ufficiale,
-            salvata nel progetto. Le voci e le varianti Demo della wiki sono rimosse.
+            The default catalogs contain{" "}
+            {cards.filter((card) => card.kind === "unit").length} Unit Cards and{" "}
+            {cards.filter((card) => card.kind === "tactics").length} Tactics Cards, all from Bandai’s official web details checked on October 29, 2026. Each code has one entry and its official image, saved in the project. Wiki entries and Demo variants have been removed.
           </p>
           {import.meta.env.DEV && adminEnabled && <p>
-            Per aggiungere o correggere carte, apri <a className="text-link" href="#admin">Amministrazione</a>.
-            Ogni carta richiede una fonte e la data di consultazione. Le modifiche vengono salvate nel browser e possono essere esportate in JSON.
-            La raccolta originale e gli avvisi sono
-            conservati in <code>data-sources/</code>;{" "}
-            <code>npm run import:bandai</code> rigenera i cataloghi completi offline.
+            To add or correct cards, open <a className="text-link" href="#admin">Administration</a>. Each card requires a source and date checked. Changes are saved in the browser and can be exported as JSON. Original captures and warnings are stored in <code>data-sources/</code>;{" "}
+            <code>npm run import:bandai</code> regenerates the complete catalogs offline.
           </p>}
         </article>
         {import.meta.env.DEV && adminEnabled && <article className="guide-card">
-          <FileJson /><h2>Modifica e backup dei dati</h2>
-          <p>Nel pannello Amministrazione puoi modificare dati generali, statistiche, armi, abilità, fonti e immagini personali. «Salva scheda» aggiorna i cataloghi e i builder locali. Gli ID esistenti restano fissi per conservare le build.</p>
-          <p>In «Colori delle fazioni» puoi scegliere un colore per ogni badge. Se una carta ha più fazioni, vengono mostrate separatamente; i colori si applicano anche nei builder.</p>
-          <p>«Esporta backup» conserva modifiche, carte nascoste e colori delle fazioni; «Esporta catalogo» esporta tutte le schede visibili. Importare un catalogo aggiunge o aggiorna le schede per ID, mentre importare un backup ripristina l’insieme delle modifiche. I file del progetto restano invariati finché non sostituisci manualmente i JSON esportati.</p>
+          <FileJson /><h2>Edit and back up data</h2>
+          <p>In the Administration panel you can edit general information, stats, weapons, abilities, sources, and personal images. “Save card” updates local catalogs and builders. Existing IDs stay fixed to preserve builds.</p>
+          <p>Under “Faction colors”, choose a color for each badge. Cards with multiple factions display separate badges; colors also apply in the builders.</p>
+          <p>“Export backup” preserves edits, hidden cards, and faction colors. “Export catalog” exports every visible card. A catalog import adds or updates cards by ID; a backup import restores the complete set of edits. Project files remain unchanged until you apply the exported site update.</p>
         </article>}
         <article className="guide-card">
           <ShieldCheck />
-          <h2>Regole senza supposizioni</h2>
+          <h2>Rules without assumptions</h2>
           <p>
-            Gundam Assemble è un gioco di miniature Bandai, distinto dal Gundam
-            Card Game TCG. Non usiamo le regole del TCG per squadre, deck o
-            copie delle carte.
+            Gundam Assemble is Bandai’s miniatures game, separate from the Gundam Card Game TCG. We do not use TCG rules for squads, decks, or card copies.
           </p>
           <p>
-            I builder conservano selezioni e quantità. La legalità resta «non
-            verificata» fino all’integrazione di regole ufficiali documentate. I
-            dati assenti vengono indicati come non trascritti, mai come zero.
+            Builders preserve selections and quantities. Legality remains unverified until documented official rules are integrated. Missing data is shown as not transcribed, never as zero.
           </p>
         </article>
         <article className="guide-card">
           <FileJson />
-          <h2>Importa, esporta, continua</h2>
+          <h2>Import, export, continue</h2>
           <p>
-            Un file JSON di HANGAR contiene versione, identificatore del gioco e
-            una o più build. L’importazione controlla il formato e aggiunge le
-            build senza sovrascrivere quelle esistenti.
+            A HANGAR JSON file contains a version, game identifier, and one or more builds. Imports validate the format and add builds without overwriting existing ones.
           </p>
           <p>
-            Le carte assenti dal catalogo restano come riferimenti non risolti.
-            Limiti tecnici: file da 2 MB, 500 build, 1.000 riferimenti per build
-            e quantità fino a 9.999. Questi numeri non sono regole di gioco.
+            Cards missing from the catalog remain as unresolved references. Technical limits: 2 MB per file, 500 builds, 1,000 references per build, and quantities up to 9,999. These are not game rules.
           </p>
         </article>
       </div>
       <section className="sources-panel">
-        <p className="eyebrow">FONTI UFFICIALI CONSULTATE</p>
-        <h2>Il punto di partenza è Bandai.</h2>
+        <p className="eyebrow">OFFICIAL SOURCES CHECKED</p>
+        <h2>It starts with Bandai.</h2>
         {rules.sources.map((source) => (
           <div className="source-row" key={source.url}>
             <ExternalLink href={source.url}>{source.title}</ExternalLink>
-            <span>Consultata il {source.checkedAt}</span>
+            <span>Checked on {source.checkedAt}</span>
           </div>
         ))}
         <ExternalLink href="https://global.bandai-hobby.net/en-us/site/gundam-assemble/">
-          Sito ufficiale Gundam Assemble
+          Official Gundam Assemble website
         </ExternalLink>
         <p>
-          Le liste ufficiali comprendono ST01, PA01, EX01 ed EX02. Sono trascritti
-          codici, HP/VP/TL, tratti, armi, abilità ed effetti disponibili nel testo
-          web. I valori esposti solo nelle immagini non sono tutti trascritti nei
-          campi ricercabili: puoi leggerli nelle immagini ufficiali incluse.
-          La pagina Rules/FAQ è accessibile;
-          i documenti di regolamento non sono ancora integrati nei builder.
+          The official lists cover ST01, PA01, EX01, and EX02. Codes, HP/VP/TL, traits, weapons, abilities, and effects are transcribed from the web details. Some values shown only in images are not transcribed into searchable fields; you can read them in the included official images. The Rules/FAQ page is accessible; rule documents are not yet integrated into the builders.
         </p>
       </section>
       <p className="legal-note">
-        HANGAR è un progetto fan-made non ufficiale, non affiliato, approvato o
-        sponsorizzato da Bandai. Gundam e i relativi marchi appartengono ai
-        rispettivi titolari.
+        HANGAR is an unofficial fan-made project, not affiliated with, approved, or sponsored by Bandai. Gundam and related trademarks belong to their respective owners.
       </p>
     </>
   );

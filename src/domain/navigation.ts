@@ -1,12 +1,12 @@
 export const viewLabels = {
-  overview: "Panoramica",
+  overview: "Overview",
   units: "Unit Cards",
   tactics: "Tactics Cards",
   squad: "Squad Builder",
   deck: "Tactics Deck Builder",
-  library: "Il mio archivio",
-  guide: "Guida & fonti",
-  admin: "Amministrazione",
+  library: "My archive",
+  guide: "Guide & sources",
+  admin: "Administration",
 } as const;
 export type View = keyof typeof viewLabels;
 

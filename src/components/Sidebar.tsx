@@ -13,13 +13,13 @@ import {
 } from "lucide-react";
 import type { View } from "./App";
 const navigation = [
-  { view: "overview", label: "Panoramica", icon: LayoutDashboard },
+  { view: "overview", label: "Overview", icon: LayoutDashboard },
   { view: "units", label: "Unit Cards", icon: Shield },
   { view: "tactics", label: "Tactics Cards", icon: Layers },
   { view: "squad", label: "Squad Builder", icon: Blocks },
   { view: "deck", label: "Tactics Deck Builder", icon: Command },
-  { view: "library", label: "Il mio archivio", icon: Folder },
-  ...(import.meta.env.DEV ? [{ view: "admin", label: "Amministrazione", icon: SlidersHorizontal } as const] : []),
+  { view: "library", label: "My archive", icon: Folder },
+  ...(import.meta.env.DEV ? [{ view: "admin", label: "Administration", icon: SlidersHorizontal } as const] : []),
 ] as const;
 export default function Sidebar({
   view,
@@ -34,7 +34,7 @@ export default function Sidebar({
 }) {
   return (
     <aside className="sidebar">
-      <a className="brand" href="#overview" aria-label="HANGAR, panoramica">
+      <a className="brand" href="#overview" aria-label="HANGAR, overview">
         <div className="brand-mark">
           H<span />
         </div>
@@ -43,10 +43,10 @@ export default function Sidebar({
         </div>
       </a>
       <div className="workspace-tag">
-        <span className="live-dot" /> WORKSPACE LOCALE <span>V.01</span>
+        <span className="live-dot" /> LOCAL WORKSPACE <span>V.01</span>
       </div>
-      <p className="nav-label">CENTRO DI COMANDO</p>
-      <nav aria-label="Navigazione principale">
+      <p className="nav-label">COMMAND CENTER</p>
+      <nav aria-label="Main navigation">
         {navigation.filter(item => adminEnabled || item.view !== "admin").map(({ view: target, label, icon: Icon }) => (
           <a
             key={target}
@@ -70,27 +70,27 @@ export default function Sidebar({
           onClick={() => navigate("guide")}
         >
           <BookOpen size={18} />
-          <span>Guida & fonti</span>
+          <span>Guide & sources</span>
           <ChevronRight size={14} />
         </button>
         <div className="local-card">
           <div className="local-icon">
             <Database size={18} />
           </div>
-          <strong>Il tuo hangar. I tuoi dati.</strong>
+          <strong>Your hangar. Your data.</strong>
           <p>
-            Tutto resta in questo browser.
+            Everything stays in this browser.
             <br />
-            Squadre e deck restano tuoi.
+            Your squads and decks stay yours.
           </p>
           <span>
-            <WifiOff size={12} /> 100% LOCALE
+            <WifiOff size={12} /> 100% LOCAL
           </span>
         </div>
         <p className="sidebar-disclaimer">
-          FAN-MADE · NON UFFICIALE
+          FAN-MADE · UNOFFICIAL
           <br />
-          Per il gioco di miniature, non il TCG.
+          For the miniatures game, not the TCG.
         </p>
       </div>
     </aside>

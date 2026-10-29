@@ -92,7 +92,7 @@ export function Dialog({
     >
       <div className="modal-heading">
         <h2 id={titleId}>{title}</h2>
-        <Button variant="ghost" onClick={onClose} aria-label="Chiudi finestra">
+        <Button variant="ghost" onClick={onClose} aria-label="Close dialog">
           <X size={20} />
         </Button>
       </div>

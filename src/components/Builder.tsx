@@ -45,30 +45,30 @@ export default function Builder({
   return (
     <>
       <SectionHeading
-        eyebrow={`OFFICINA / ${isSquad ? "SQUAD" : "TACTICS"}`}
+        eyebrow={`WORKSHOP / ${isSquad ? "SQUAD" : "TACTICS"}`}
         title={isSquad ? "SQUAD BUILDER" : "TACTICS DECK BUILDER"}
       >
         <Button onClick={() => onCreate(kind)}>
           <Plus size={16} />
-          {isSquad ? "Nuova squadra" : "Nuovo deck"}
+          {isSquad ? "New squad" : "New deck"}
         </Button>
       </SectionHeading>
       <p className="page-intro">
         {isSquad
-          ? "Dai un nome alla tua squadra, poi aggiungi le unità dal catalogo."
-          : "Dai un nome al tuo deck, poi aggiungi le tattiche dal catalogo."}{" "}
-        Le modifiche vengono salvate automaticamente.
+          ? "Name your squad, then add units from the catalog."
+          : "Name your deck, then add tactics from the catalog."}{" "}
+        Changes are saved automatically.
       </p>
       {!build ? (
         <div className="start-build">
           <div className="empty-icon">
             {isSquad ? <Blocks size={30} /> : <Command size={30} />}
           </div>
-          <h2>Il prossimo progetto inizia qui.</h2>
-          <p>Crea una build vuota e prepara il tuo spazio di lavoro.</p>
+          <h2>Your next project starts here.</h2>
+          <p>Create an empty build and set up your workspace.</p>
           <Button variant="primary" onClick={() => onCreate(kind)}>
             <Plus size={16} />
-            {isSquad ? "Crea una squadra" : "Crea un tactics deck"}
+            {isSquad ? "Create a squad" : "Create a tactics deck"}
           </Button>
         </div>
       ) : (
@@ -76,7 +76,7 @@ export default function Builder({
           <div>
             <div className="panel-title">
               <span className="eyebrow">
-                {isSquad ? "UNITÀ DISPONIBILI" : "TATTICHE DISPONIBILI"}
+                {isSquad ? "AVAILABLE UNITS" : "AVAILABLE TACTICS"}
               </span>
               <span className="live-dot" />
             </div>
@@ -92,12 +92,12 @@ export default function Builder({
           <aside className="build-panel">
             <div className="panel-title">
               <span className="eyebrow">
-                LA TUA {isSquad ? "SQUADRA" : "SELEZIONE"}
+                YOUR {isSquad ? "SQUAD" : "SELECTION"}
               </span>
-              <span className="badge">BOZZA</span>
+              <span className="badge">DRAFT</span>
             </div>
             <label className="field-label" htmlFor="build-name">
-              Nome della build
+              Build name
             </label>
             <input
               id="build-name"
@@ -116,7 +116,7 @@ export default function Builder({
               onBlur={() => setName(name.trim() || build.name)}
             />
             <div className="build-total">
-              <span>{isSquad ? "Unità selezionate" : "Carte selezionate"}</span>
+              <span>{isSquad ? "Selected units" : "Selected cards"}</span>
               <strong>{String(totalCards(build)).padStart(2, "0")}</strong>
             </div>
             <div className="build-entries">
@@ -137,14 +137,14 @@ export default function Builder({
                         )}
                         <small>
                           {card
-                            ? (card.code ?? "Codice non trascritto")
-                            : "Carta non risolta · riferimento conservato"}
+                            ? (card.code ?? "Code not transcribed")
+                            : "Unresolved card · reference preserved"}
                         </small>
                         {card && <CardFaction card={card} />}
                       </div>
                       <div className="quantity-control">
                         <button
-                          aria-label={`Riduci quantità di ${card?.name ?? entry.cardId}`}
+                          aria-label={`Decrease quantity of ${card?.name ?? entry.cardId}`}
                           onClick={() =>
                             onChange(
                               setQuantity(
@@ -160,7 +160,7 @@ export default function Builder({
                         <span>{entry.quantity}</span>
                         <button
                           disabled={entry.quantity >= 9999}
-                          aria-label={`Aumenta quantità di ${card?.name ?? entry.cardId}`}
+                          aria-label={`Increase quantity of ${card?.name ?? entry.cardId}`}
                           onClick={() =>
                             onChange(
                               setQuantity(
@@ -174,7 +174,7 @@ export default function Builder({
                           <Plus size={13} />
                         </button>
                         <button
-                          aria-label={`Rimuovi ${card?.name ?? entry.cardId}`}
+                          aria-label={`Remove ${card?.name ?? entry.cardId}`}
                           onClick={() =>
                             onChange(setQuantity(build, entry.cardId, 0))
                           }
@@ -189,22 +189,22 @@ export default function Builder({
                 <div className="selection-empty">
                   <Plus size={24} strokeWidth={1} />
                   <p>
-                    La tua selezione è vuota.
+                    Your selection is empty.
                     <br />
-                    Aggiungi una carta per iniziare.
+                    Add a card to get started.
                   </p>
                 </div>
               )}
             </div>
             <label className="field-label" htmlFor="build-notes">
-              Note personali
+              Personal notes
             </label>
             <textarea
               id="build-notes"
               className="text-input"
               rows={3}
               maxLength={10000}
-              placeholder="Idee, combinazioni, prossimi test…"
+              placeholder="Ideas, combinations, next tests…"
               value={build.notes}
               onChange={(event) =>
                 onChange({
@@ -217,7 +217,7 @@ export default function Builder({
             <div className="validation">
               <div>
                 <TriangleAlert size={16} />
-                <strong>Verifica della build</strong>
+                <strong>Build validation</strong>
               </div>
               {issues.map((issue, index) => (
                 <p
@@ -235,7 +235,7 @@ export default function Builder({
               }
             >
               <Download size={16} />
-              Esporta JSON
+              Export JSON
             </Button>
           </aside>
         </div>

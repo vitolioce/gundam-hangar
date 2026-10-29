@@ -8,7 +8,7 @@ export const sourceSchema = z
       .url()
       .refine(
         (url) => url.startsWith("https://"),
-        "La fonte deve usare HTTPS.",
+        "The source must use HTTPS.",
       ),
     checkedAt: z.iso.date(),
     kind: z.enum(["official", "community-wiki", "personal"]).optional(),
@@ -34,7 +34,7 @@ export const cardImageSchema = z.object({
     ? /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(image.src)
     : /^\/images\/bandai\/(?:st|pa|ex)\d{2}-[ut]\d{2}\.webp$/.test(image.src) &&
       image.sourceUrl.startsWith("https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/");
-  if (!valid) ctx.addIssue({code:"custom", path:["src"], message:"Immagine personale incorporata o file Bandai locale con fonte ufficiale richiesto."});
+  if (!valid) ctx.addIssue({code:"custom", path:["src"], message:"Expected an embedded personal image or a local Bandai file with an official source."});
 });
 
 const commonCard = {
@@ -96,7 +96,7 @@ export const catalogSchema = z
       if (ids.has(card.id))
         ctx.addIssue({
           code: "custom",
-          message: "ID carta duplicato.",
+          message: "Duplicate card ID.",
           path: ["cards", index, "id"],
         });
       ids.add(card.id);
@@ -129,7 +129,7 @@ export const buildSchema = z
     if (new Set(ids).size !== ids.length)
       ctx.addIssue({
         code: "custom",
-        message: "Riferimenti carta duplicati: usa quantity.",
+        message: "Duplicate card references: use quantity.",
       });
   });
 export const archiveSchema = z
@@ -144,7 +144,7 @@ export const archiveSchema = z
       new Set(value.builds.map((build) => build.id)).size !==
       value.builds.length
     )
-      ctx.addIssue({ code: "custom", message: "ID delle build duplicati." });
+      ctx.addIssue({ code: "custom", message: "Duplicate build IDs." });
   });
 
 export type Card = z.infer<typeof cardSchema>;

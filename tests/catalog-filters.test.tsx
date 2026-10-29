@@ -43,9 +43,9 @@ describe("filtri statistiche", () => {
   });
   it("mostra i tre valori come controlli filtro accessibili senza cambiare il testo della fonte", () => {
     const html=renderToStaticMarkup(<CardStats card={buster} filters={{...emptyFilters,vp:"7"}} onFilter={()=>{}}/>);
-    expect(html).toContain('aria-label="Filtra per HP: 12"');
-    expect(html).toContain('aria-label="Filtra per VP: 07" aria-pressed="true"');
-    expect(html).toContain('aria-label="Filtra per Timeline: 03"');
+    expect(html).toContain('aria-label="Filter by HP: 12"');
+    expect(html).toContain('aria-label="Filter by VP: 07" aria-pressed="true"');
+    expect(html).toContain('aria-label="Filter by Timeline: 03"');
   });
 });
 
@@ -74,11 +74,11 @@ describe("DEMO nei set", () => {
     const units=renderToStaticMarkup(<CatalogBrowser {...props} cards={cards} kind="unit"/>);
     const tactics=renderToStaticMarkup(<CatalogBrowser {...props} cards={cards} kind="tactics"/>);
     for (const html of [units,tactics]) {
-      expect(html).not.toContain("Tutte le versioni");
-      expect(html).not.toContain("Versione della fonte");
+      expect(html).not.toContain("All versions");
+      expect(html).not.toContain("Source version");
       expect(html).not.toContain("DEMO</option>");
     }
-    expect(units).toContain('aria-label="Filtri statistiche"');
-    expect(tactics).not.toContain('aria-label="Filtri statistiche"');
+    expect(units).toContain('aria-label="Stat filters"');
+    expect(tactics).not.toContain('aria-label="Stat filters"');
   });
 });

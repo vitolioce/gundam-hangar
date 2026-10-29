@@ -14,7 +14,7 @@ export function useArchive() {
     } catch {
       setBlocked(true);
       setError(
-        "Archivio locale non leggibile. I dati originali non sono stati sovrascritti. Esportali prima di reinizializzare.",
+        "Unable to read the local archive. The original data has not been overwritten. Export it before resetting.",
       );
     }
     setReady(true);
@@ -22,16 +22,16 @@ export function useArchive() {
   function update(next: Build[]) {
     if (!ready || blocked)
       throw new Error(
-        "Archivio non disponibile. Recupera o reinizializza il salvataggio prima di continuare.",
+        "Archive unavailable. Recover or reset the saved data before continuing.",
       );
     // Non si aggiorna lo stato se il browser rifiuta il salvataggio: nessun falso successo.
     try {
       saveBuilds(window.localStorage, next);
     } catch {
       setError(
-        "Salvataggio non riuscito: memoria piena o localStorage non disponibile. Esporta l’archivio e verifica le impostazioni del browser.",
+        "Unable to save: storage is full or localStorage is unavailable. Export your archive and check your browser settings.",
       );
-      throw new Error("Salvataggio locale non riuscito.");
+      throw new Error("Unable to save locally.");
     }
     setBuilds(next);
     setError("");
@@ -44,7 +44,7 @@ export function useArchive() {
       );
     } catch {
       setError(
-        "Il browser impedisce anche la lettura del salvataggio. Verifica le impostazioni di archiviazione locale.",
+        "The browser also prevents reading the saved data. Check your local storage settings.",
       );
     }
   }
@@ -56,7 +56,7 @@ export function useArchive() {
       setError("");
     } catch {
       setError(
-        "Impossibile inizializzare localStorage. Abilita il salvataggio locale nelle impostazioni del browser.",
+        "Unable to initialize localStorage. Enable local storage in your browser settings.",
       );
     }
   }

@@ -24,7 +24,7 @@ function ArtworkFrame({ card, detail }: { card: Card; detail: boolean }) {
       {image && !failed ? <Artwork image={image} onError={() => setFailed(true)} /> : <>
         {card.kind === "unit" ? <Shield size={48} strokeWidth={0.7} aria-hidden="true" />
           : <Layers size={48} strokeWidth={0.7} aria-hidden="true" />}
-        <span>Immagine non disponibile</span>
+        <span>Image unavailable</span>
       </>}
     </div>
   );
@@ -40,15 +40,15 @@ export function CardImageDetails({ card }: { card: Card }) {
   const filename = `${(card.code ?? card.id).replace(/[^a-zA-Z0-9_-]/g, "_")}.${image.src.startsWith("data:image/jpeg") ? "jpg" : image.src.startsWith("data:image/webp") || image.src.endsWith(".webp") ? "webp" : "png"}`;
   return (
     <figure className="card-image-details">
-      <a href={image.src} download={filename} aria-label={`Scarica immagine originale di ${card.name}`}>
+      <a href={image.src} download={filename} aria-label={`Download original image of ${card.name}`}>
         <CardArtwork card={card} detail />
       </a>
       <figcaption>
-        <span className="badge">{image.category === "official-bandai" ? "IMMAGINE UFFICIALE BANDAI" : "IMMAGINE PERSONALE"}</span>
+        <span className="badge">{image.category === "official-bandai" ? "OFFICIAL BANDAI IMAGE" : "PERSONAL IMAGE"}</span>
         <p>{image.caption}</p>
         <div className="card-image-links">
-          <a className="text-link" href={image.src} download={filename}>Scarica immagine</a>
-          <a className="text-link" href={image.sourceUrl} target="_blank" rel="noreferrer">Fonte dell’immagine</a>
+          <a className="text-link" href={image.src} download={filename}>Download image</a>
+          <a className="text-link" href={image.sourceUrl} target="_blank" rel="noreferrer">Image source</a>
         </div>
       </figcaption>
     </figure>

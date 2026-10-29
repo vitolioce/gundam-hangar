@@ -111,7 +111,7 @@ describe("build e regole", () => {
       validateBuild(build, [unit]).some((issue) => issue.severity === "error"),
     ).toBe(false);
     expect(validateBuild(build, [unit])[0].message).toContain(
-      "Legalità non verificata",
+      "Legality unverified",
     );
   });
   it("rileva carte del tipo errato e conserva riferimenti non risolti", () => {
@@ -120,7 +120,7 @@ describe("build e regole", () => {
       validateBuild(build, [unit]).some((issue) => issue.severity === "error"),
     ).toBe(true);
     expect(validateBuild(build, [])[1].message).toContain(
-      "Riferimento conservato",
+      "Reference preserved",
     );
     expect(build.entries[0].cardId).toBe(unit.id);
   });
@@ -144,7 +144,7 @@ describe("import/export", () => {
     expect(merged[1]).toEqual(build);
   });
   it("rifiuta file corrotti, versioni sconosciute, quantità errate e riferimenti duplicati", () => {
-    expect(() => parseArchive("not json")).toThrow("JSON non valido");
+    expect(() => parseArchive("not json")).toThrow("Invalid HANGAR JSON");
     expect(() =>
       parseArchive(
         JSON.stringify({
@@ -168,14 +168,14 @@ describe("import/export", () => {
       }),
     ).toThrow();
     expect(() => parseArchive(" ".repeat(2_000_001))).toThrow(
-      "File troppo grande",
+      "File too large",
     );
   });
   it("rifiuta import oltre la capienza tecnica senza cambiare i dati", () => {
     const existing = Array.from({ length: 500 }, () => createBuild("deck"));
     expect(() =>
       mergeArchive(existing, makeArchive([createBuild("deck")])),
-    ).toThrow("Archivio pieno");
+    ).toThrow("Archive full");
     expect(existing).toHaveLength(500);
   });
 });
@@ -212,7 +212,7 @@ describe("persistenza", () => {
       notes: "x".repeat(10000),
     }));
     expect(() => saveBuilds(storage, oversized)).toThrow(
-      "Archivio troppo grande",
+      "Archive too large",
     );
     expect(loadBuilds(storage)).toEqual(original);
   });

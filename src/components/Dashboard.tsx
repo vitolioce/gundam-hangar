@@ -35,28 +35,28 @@ export default function Dashboard({
     {
       title: "UNIT CARDS",
       value: cards.filter((card) => card.kind === "unit").length,
-      caption: "Unità nel catalogo",
+      caption: "Units in the catalog",
       icon: Shield,
       view: "units" as View,
     },
     {
       title: "TACTICS CARDS",
       value: cards.filter((card) => card.kind === "tactics").length,
-      caption: "Tattiche nel catalogo",
+      caption: "Tactics in the catalog",
       icon: Layers,
       view: "tactics" as View,
     },
     {
-      title: "LE TUE SQUADRE",
+      title: "YOUR SQUADS",
       value: builds.filter((build) => build.kind === "squad").length,
-      caption: "Schieramenti salvati",
+      caption: "Saved squads",
       icon: Blocks,
       view: "library" as View,
     },
     {
-      title: "I TUOI DECK",
+      title: "YOUR DECKS",
       value: builds.filter((build) => build.kind === "deck").length,
-      caption: "Tactics deck salvati",
+      caption: "Saved tactics decks",
       icon: Command,
       view: "library" as View,
     },
@@ -65,34 +65,33 @@ export default function Dashboard({
     <>
       <div className="welcome-line">
         <div>
-          <span className="eyebrow">IL TUO CENTRO DI COMANDO</span>
-          <p>Benvenuto nell’hangar.</p>
+          <span className="eyebrow">YOUR COMMAND CENTER</span>
+          <p>Welcome to the hangar.</p>
         </div>
         <span className="version-tag">WORKSPACE / 001</span>
       </div>
       <section className="hero">
         <div className="hero-copy">
           <div className="hero-kicker">
-            <span /> PREPARA LA TUA PROSSIMA BATTAGLIA
+            <span /> PREPARE FOR YOUR NEXT BATTLE
           </div>
           <h1>
-            OGNI SQUADRA.
+            EVERY SQUAD.
             <br />
-            UNA <em>STRATEGIA.</em>
+            ONE <em>STRATEGY.</em>
           </h1>
           <p>
-            Esplora le carte, assembla la tua squadra e
-            <br className="desktop-break" /> costruisci il tuo prossimo Tactics
-            Deck.
+            Explore the cards, assemble your squad, and
+            <br className="desktop-break" /> build your next Tactics Deck.
           </p>
           <div className="hero-buttons">
             <Button variant="primary" onClick={() => create("squad")}>
               <Plus size={17} />
-              Crea una squadra
+              Create a squad
               <ArrowUpRight size={16} />
             </Button>
             <Button variant="ghost" onClick={() => navigate("units")}>
-              Esplora il catalogo
+              Explore the catalog
               <ArrowRight size={16} />
             </Button>
           </div>
@@ -123,8 +122,8 @@ export default function Dashboard({
         ))}
       </div>
       <div className="dashboard-section-title">
-        <h2>DAL PROGETTO AL CAMPO.</h2>
-        <span className="eyebrow">SCEGLI DA DOVE INIZIARE</span>
+        <h2>FROM WORKSHOP TO BATTLEFIELD.</h2>
+        <span className="eyebrow">CHOOSE WHERE TO START</span>
       </div>
       <div className="quick-grid">
         <button className="quick-card" onClick={() => create("squad")}>
@@ -134,14 +133,14 @@ export default function Dashboard({
             </span>
             <span className="mono">01 / SQUAD</span>
           </div>
-          <h3>Assembla la tua squadra</h3>
+          <h3>Assemble your squad</h3>
           <p>
-            Seleziona le Unit Cards e dai forma
+            Choose your Unit Cards and shape
             <br />
-            al tuo prossimo schieramento.
+            your next squad.
           </p>
           <span className="quick-link">
-            Apri Squad Builder
+            Open Squad Builder
             <ArrowRight size={17} />
           </span>
           <span className="card-corner" />
@@ -153,14 +152,14 @@ export default function Dashboard({
             </span>
             <span className="mono">02 / TACTICS</span>
           </div>
-          <h3>Pianifica ogni mossa</h3>
+          <h3>Plan every move</h3>
           <p>
-            Raccogli le Tactics Cards in un deck
+            Build a deck of Tactics Cards
             <br />
-            da affiancare alla tua strategia.
+            to support your strategy.
           </p>
           <span className="quick-link">
-            Apri Tactics Deck Builder
+            Open Tactics Deck Builder
             <ArrowRight size={17} />
           </span>
           <span className="card-corner" />
@@ -172,23 +171,23 @@ export default function Dashboard({
             </span>
             <span className="mono">03 / IMPORT</span>
           </div>
-          <h3>Riparti dalla tua build</h3>
+          <h3>Pick up where you left off</h3>
           <p>
-            Importa un file JSON di HANGAR.
+            Import a HANGAR JSON file.
             <br />
-            Le tue idee, sempre con te.
+            Your ideas, wherever you go.
           </p>
           <span className="quick-link">
-            Importa un file
+            Import a file
             <ArrowDownToLine size={17} />
           </span>
           <span className="card-corner" />
         </button>
       </div>
       <div className="recent-heading">
-        <h2>IL TUO ARCHIVIO</h2>
+        <h2>YOUR ARCHIVE</h2>
         <button className="text-link" onClick={() => navigate("library")}>
-          Vedi tutto
+          View all
           <ArrowRight size={15} />
         </button>
       </div>
@@ -207,7 +206,7 @@ export default function Dashboard({
               )}
               <strong>{build.name}</strong>
               <span>
-                {totalCards(build)} {build.kind === "squad" ? "unità" : "carte"}
+                {totalCards(build)} {build.kind === "squad" ? "units" : "carte"}
               </span>
               <ArrowUpRight size={16} />
             </button>
@@ -217,22 +216,19 @@ export default function Dashboard({
         <div className="archive-preview">
           <Folder size={23} strokeWidth={1.2} />
           <div>
-            <strong>Spazio alle tue prossime idee.</strong>
-            <p>Le squadre e i deck che crei appariranno qui.</p>
+            <strong>Room for your next ideas.</strong>
+            <p>The squads and decks you create will appear here.</p>
           </div>
-          <span className="mono">NESSUNA BUILD, PER ORA</span>
+          <span className="mono">NO BUILDS YET</span>
         </div>
       )}
       <div className="data-notice">
         <span className="notice-mark">i</span>
         <p>
-          <strong>Fonti tracciabili, nessuna supposizione.</strong> I cataloghi
-          includono {cards.filter(card => card.source.kind === "official" && !card.locallyEdited).length} schede dai dettagli web ufficiali Bandai, con fonte e data.
-          Ogni codice Bandai ha una sola scheda con immagine ufficiale locale.
-          I campi non ancora trascritti sono segnalati nei dettagli.
+          <strong>Traceable sources, no assumptions.</strong> The catalogs include {cards.filter(card => card.source.kind === "official" && !card.locallyEdited).length} cards from Bandai’s official web details, with sources and dates. Each Bandai code has a single entry with a local official image. Fields not yet transcribed are flagged in the details.
         </p>
         <button onClick={() => navigate("guide")}>
-          Scopri di più
+          Learn more
           <ArrowUpRight size={14} />
         </button>
       </div>

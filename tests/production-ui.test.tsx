@@ -8,10 +8,10 @@ describe("interfaccia pubblica e sviluppo locale", () => {
   it("nasconde tutti gli accessi all’editor e non presenta login al pubblico", () => {
     const html=renderToStaticMarkup(<><Sidebar view="overview" navigate={()=>{}} count={0} adminEnabled={false}/><Guide adminEnabled={false}/></>);
     expect(html).not.toContain("#admin");
-    expect(html).not.toContain("Amministrazione");
-    expect(html).not.toMatch(/login|autenticazione|password|registrati|accedi/i);
+    expect(html).not.toContain("Administration");
+    expect(html).not.toMatch(/login|authentication|password|sign up|sign in/i);
     expect(html).toContain("Squad Builder");
-    expect(html).toContain("Guida &amp; fonti");
+    expect(html).toContain("Guide &amp; sources");
   });
   it("mantiene l’editor in locale e respinge il collegamento diretto in produzione", () => {
     const html=renderToStaticMarkup(<Sidebar view="admin" navigate={()=>{}} count={0} adminEnabled/>);

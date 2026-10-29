@@ -9,7 +9,7 @@ export const siteUpdateSchema = catalogSchema.safeExtend({
   const codes = new Set<string>();
   for (const [index, card] of catalog.cards.entries()) {
     const code = card.code?.trim().toUpperCase();
-    if (code && codes.has(code)) ctx.addIssue({code:"custom",path:["cards",index,"code"],message:"Codice carta duplicato nell’aggiornamento del sito."});
+    if (code && codes.has(code)) ctx.addIssue({code:"custom",path:["cards",index,"code"],message:"Duplicate card code in the site update."});
     if (code) codes.add(code);
   }
 });

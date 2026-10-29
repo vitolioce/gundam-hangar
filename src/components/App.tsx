@@ -82,7 +82,7 @@ export default function App() {
       action();
     } catch (error) {
       setMessage(
-        error instanceof Error ? error.message : "Operazione non riuscita.",
+        error instanceof Error ? error.message : "The operation could not be completed.",
       );
     }
   }
@@ -100,7 +100,7 @@ export default function App() {
   function create(kind: BuildKind) {
     safe(() => {
       if (archive.builds.length >= 500)
-        throw new Error("Archivio pieno: esporta o elimina una build.");
+        throw new Error("Archive full: export or delete a build.");
       const build = createBuild(kind);
       archive.update([build, ...archive.builds]);
       open(build);
@@ -113,8 +113,8 @@ export default function App() {
         name: build.name.trim()
           ? build.name
           : build.kind === "squad"
-            ? "Nuova squadra"
-            : "Nuovo tactics deck",
+            ? "New squad"
+            : "New tactics deck",
       };
       archive.update(
         archive.builds.map((item) =>
@@ -128,7 +128,7 @@ export default function App() {
       const kind: BuildKind = card.kind === "unit" ? "squad" : "deck";
       const existing = active(kind);
       if (!existing && archive.builds.length >= 500)
-        throw new Error("Archivio pieno.");
+        throw new Error("Archive full.");
       const build = existing ?? createBuild(kind);
       const updated = setQuantity(
         build,
@@ -150,7 +150,7 @@ export default function App() {
   async function importFile(file?: File) {
     if (!file) return;
     if (file.size > 2_000_000) {
-      setMessage("File troppo grande: massimo 2 MB.");
+      setMessage("File too large: maximum 2 MB.");
       return;
     }
     try {
@@ -158,11 +158,11 @@ export default function App() {
       archive.update(mergeArchive(archive.builds, incoming));
       navigate("library");
       setMessage(
-        `${incoming.builds.length} build importate. Le build esistenti sono state conservate.`,
+        `${incoming.builds.length} builds imported. Existing builds have been preserved.`,
       );
     } catch (error) {
       setMessage(
-        error instanceof Error ? error.message : "Impossibile leggere il file.",
+        error instanceof Error ? error.message : "Unable to read the file.",
       );
     }
   }
@@ -181,7 +181,7 @@ export default function App() {
           document.getElementById("main-content")?.scrollIntoView();
         }}
       >
-        Vai al contenuto
+        Skip to content
       </a>
       <Sidebar view={view} navigate={navigate} count={archive.builds.length} adminEnabled={ADMIN_ENABLED} />
       <div className="main-shell">
@@ -197,14 +197,14 @@ export default function App() {
             >
               <span className="live-dot" />
               {!archive.ready || !catalog.ready
-                ? "CARICAMENTO"
+                ? "LOADING"
                 : archive.error || catalog.error
-                  ? "SALVATAGGIO DA VERIFICARE"
-                  : "DATI IN LOCALE"}
+                  ? "CHECK SAVED DATA"
+                  : "SAVED LOCALLY"}
             </span>
             <button
               className="help-button"
-              aria-label="Apri guida e fonti"
+              aria-label="Open guide and sources"
               onClick={() => navigate("guide")}
             >
               <CircleHelp size={18} />
@@ -212,7 +212,7 @@ export default function App() {
           </div>
         </header>
         <main id="main-content" className="main-content" tabIndex={-1}>
-          {ADMIN_ENABLED && catalog.error && view !== "admin" && <div className="storage-alert" role="alert"><p>{catalog.error}</p><Button onClick={() => navigate("admin")}>Apri amministrazione</Button></div>}
+          {ADMIN_ENABLED && catalog.error && view !== "admin" && <div className="storage-alert" role="alert"><p>{catalog.error}</p><Button onClick={() => navigate("admin")}>Open administration</Button></div>}
           {archive.error && (
             <div className="storage-alert" role="alert">
               <p>{archive.error}</p>
@@ -221,11 +221,11 @@ export default function App() {
                   <>
                     <Button onClick={archive.recoverRaw}>
                       <Download size={14} />
-                      Esporta dati originali
+                      Export original data
                     </Button>
                     <Button onClick={() => setResetOpen(true)}>
                       <RotateCcw size={14} />
-                      Reinizializza archivio
+                      Reset archive
                     </Button>
                   </>
                 ) : (
@@ -233,11 +233,11 @@ export default function App() {
                     onClick={() =>
                       downloadJson(
                         makeArchive(archive.builds),
-                        "hangar-recupero.json",
+                        "hangar-recovery.json",
                       )
                     }
                   >
-                    Esporta archivio
+                    Export archive
                   </Button>
                 )}
               </div>
@@ -295,27 +295,27 @@ export default function App() {
                       makeArchive([
                         {
                           ...build,
-                          name: `${build.name.slice(0, 92)} (copia)`,
+                          name: `${build.name.slice(0, 92)} (copy)`,
                           createdAt: new Date().toISOString(),
                           updatedAt: new Date().toISOString(),
                         },
                       ]),
                     ),
                   );
-                  setMessage("Copia creata nell’archivio.");
+                  setMessage("Copy created in your archive.");
                 })
               }
             />
           )}
           {view === "guide" && <Guide adminEnabled={ADMIN_ENABLED} />}
-          {ADMIN_ENABLED && view === "admin" && Admin && <Suspense fallback={<p>Caricamento editor…</p>}><Admin baseCards={baseCards} manager={catalog} builds={archive.builds} onDirtyChange={dirty => { catalogDirty.current = dirty; }} /></Suspense>}
+          {ADMIN_ENABLED && view === "admin" && Admin && <Suspense fallback={<p>Loading editor…</p>}><Admin baseCards={baseCards} manager={catalog} builds={archive.builds} onDirtyChange={dirty => { catalogDirty.current = dirty; }} /></Suspense>}
         </main>
         <footer className="footer">
           <span>
-            HANGAR <i /> PROGETTO INDIPENDENTE PER GUNDAM ASSEMBLE
+            HANGAR <i /> AN INDEPENDENT GUNDAM ASSEMBLE PROJECT
           </span>
           <span>
-            <HardDrive size={12} /> COSTRUITO PER RESTARE LOCALE
+            <HardDrive size={12} /> BUILT TO STAY LOCAL
             <ArrowUpRight size={12} />
           </span>
         </footer>
@@ -325,7 +325,7 @@ export default function App() {
         type="file"
         accept=".json,application/json"
         className="sr-only"
-        aria-label="Importa archivio JSON"
+        aria-label="Import archive JSON"
         onChange={(event) => {
           void importFile(event.target.files?.[0]);
           event.target.value = "";
@@ -342,22 +342,21 @@ export default function App() {
         <div className="toast" role="status">
           <Upload size={17} />
           <span>{message}</span>
-          <button aria-label="Chiudi messaggio" onClick={() => setMessage("")}>
+          <button aria-label="Dismiss message" onClick={() => setMessage("")}>
             <X size={17} />
           </button>
         </div>
       )}
       {resetOpen && (
         <Dialog
-          title="Reinizializzare l’archivio?"
+          title="Reset the archive?"
           onClose={() => setResetOpen(false)}
         >
           <p className="dialog-copy">
-            Questa azione sostituisce i dati locali non leggibili con un
-            archivio vuoto. Esporta i dati originali prima di procedere.
+            This replaces unreadable local data with an empty archive. Export the original data before continuing.
           </p>
           <div className="flex flex-wrap gap-2">
-            <Button onClick={archive.recoverRaw}>Esporta dati originali</Button>
+            <Button onClick={archive.recoverRaw}>Export original data</Button>
             <Button
               variant="danger"
               onClick={() => {
@@ -365,13 +364,13 @@ export default function App() {
                 setResetOpen(false);
               }}
             >
-              Reinizializza
+              Reset
             </Button>
-            <Button onClick={() => setResetOpen(false)}>Annulla</Button>
+            <Button onClick={() => setResetOpen(false)}>Cancel</Button>
           </div>
         </Dialog>
       )}
-      {pendingNavigation && <Dialog title="Lasciare le modifiche non salvate?" onClose={() => setPendingNavigation(null)}><p className="dialog-copy">Il pannello contiene modifiche non salvate alle schede o ai colori. Torna al pannello per salvarle oppure scartale prima di proseguire.</p><div className="admin-toolbar"><Button onClick={() => setPendingNavigation(null)}>Resta nel pannello</Button><Button variant="danger" onClick={() => { catalogDirty.current = false; window.location.hash = pendingNavigation; setPendingNavigation(null); }}>Scarta e prosegui</Button></div></Dialog>}
+      {pendingNavigation && <Dialog title="Leave without saving?" onClose={() => setPendingNavigation(null)}><p className="dialog-copy">There are unsaved card or color changes in the panel. Return to save them, or discard them before continuing.</p><div className="admin-toolbar"><Button onClick={() => setPendingNavigation(null)}>Stay in the panel</Button><Button variant="danger" onClick={() => { catalogDirty.current = false; window.location.hash = pendingNavigation; setPendingNavigation(null); }}>Discard and continue</Button></div></Dialog>}
     </div>
     </FactionColorsProvider>
   );

@@ -147,7 +147,7 @@ export default function HangarGraphic() {
       </svg>
       <div className="graphic-coordinate">
         <span className="live-dot" />
-        HANGAR OPERATIVO <span>01 / ∞</span>
+        HANGAR ONLINE <span>01 / ∞</span>
       </div>
     </div>
   );

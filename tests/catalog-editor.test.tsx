@@ -68,7 +68,7 @@ describe("editor locale del catalogo", () => {
     const wrongType: Card = {...tactic,id:unit.id};
     expect(()=>mergeCatalogImport(cards,edits,[edited,wrongType])).toThrow();
     expect(edits.cards).toEqual([]);
-    expect(()=>mergeCatalogImport(cards,edits,[wrongType])).toThrow(/tipo/);
+    expect(()=>mergeCatalogImport(cards,edits,[wrongType])).toThrow(/type/);
     expect(()=>parseCatalogImport(JSON.stringify({schemaVersion:1,game:"gundam-card-game",cards:[]}))).toThrow();
     expect(()=>parseCatalogImport(JSON.stringify(exportCatalog([unit])).replace('"source":','"unknown":'))).toThrow();
   });
@@ -116,16 +116,16 @@ describe("campi e immagini", () => {
     expect(cardImageSchema.safeParse({...image,src:"https://cdn.discordapp.com/attachments/card.png"}).success).toBe(false);
     expect(cardImageSchema.safeParse({...image,src:"data:image/svg+xml;base64,aGVsbG8="}).success).toBe(false);
     expect(cardImageSchema.safeParse({...image,category:"official-bandai",src:"/images/bandai/../../secret.webp"}).success).toBe(false);
-    expect(renderToStaticMarkup(<CardArtwork card={{...unit,images:[]}} />)).toContain("Immagine non disponibile");
+    expect(renderToStaticMarkup(<CardArtwork card={{...unit,images:[]}} />)).toContain("Image unavailable");
     const html=renderToStaticMarkup(<CardImageDetails card={unit} />);
-    expect(html).toContain("IMMAGINE UFFICIALE BANDAI");
+    expect(html).toContain("OFFICIAL BANDAI IMAGE");
     expect(html).toContain(unit.images![0].src);
     expect(html).toContain(`download="${unit.code}.webp"`);
   });
   it("offre campi delle unità e delle tattiche nel modulo", () => {
     const props={isNew:false,disabled:false,onSave:()=>{},onCancel:()=>{},onDirty:()=>{}};
-    expect(renderToStaticMarkup(<CardEditor {...props} card={unit} />)).toContain("Statistiche");
+    expect(renderToStaticMarkup(<CardEditor {...props} card={unit} />)).toContain("Stats");
     expect(renderToStaticMarkup(<CardEditor {...props} card={tactic} />)).toContain("Timing");
-    expect(renderToStaticMarkup(<CardEditor {...props} card={unit} />)).toContain("Salva scheda");
+    expect(renderToStaticMarkup(<CardEditor {...props} card={unit} />)).toContain("Save card");
   });
 });

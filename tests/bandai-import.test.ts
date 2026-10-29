@@ -53,13 +53,13 @@ describe("aggiornamento ufficiale Bandai", () => {
       expect(createHash("sha256").update(bytes).digest("hex")).toBe(record.sha256);
     }
     const official=[...officialUnits,...officialTactics];
-    expect(()=>attachBandaiImages(official,{...imageManifest,images:imageManifest.images.slice(1)})).toThrow("incompleto");
-    expect(()=>attachBandaiImages(official,{...imageManifest,images:imageManifest.images.map((record,i)=>i===0?{...record,sourceUrl:imageManifest.images[1].sourceUrl}:record)})).toThrow("discordante");
+    expect(()=>attachBandaiImages(official,{...imageManifest,images:imageManifest.images.slice(1)})).toThrow("incomplete");
+    expect(()=>attachBandaiImages(official,{...imageManifest,images:imageManifest.images.map((record,i)=>i===0?{...record,sourceUrl:imageManifest.images[1].sourceUrl}:record)})).toThrow("mismatch");
   });
   it("rifiuta catture incomplete, duplicate o reindirizzate prima dell’importazione", () => {
-    expect(() => importBandaiSnapshot({...unitsSnapshot, pages:unitsSnapshot.pages.slice(1)}, "unit", identities.unit)).toThrow("incompleta");
-    expect(() => importBandaiSnapshot({...unitsSnapshot, pages:[...unitsSnapshot.pages, unitsSnapshot.pages[0]]}, "unit", identities.unit)).toThrow("duplicato");
-    expect(() => importBandaiSnapshot({...unitsSnapshot, pages:[{...unitsSnapshot.pages[0], url:unitsSnapshot.sourceCategory}]}, "unit", identities.unit)).toThrow("URL dettaglio");
+    expect(() => importBandaiSnapshot({...unitsSnapshot, pages:unitsSnapshot.pages.slice(1)}, "unit", identities.unit)).toThrow("Incomplete");
+    expect(() => importBandaiSnapshot({...unitsSnapshot, pages:[...unitsSnapshot.pages, unitsSnapshot.pages[0]]}, "unit", identities.unit)).toThrow("duplicate");
+    expect(() => importBandaiSnapshot({...unitsSnapshot, pages:[{...unitsSnapshot.pages[0], url:unitsSnapshot.sourceCategory}]}, "unit", identities.unit)).toThrow("detail URL");
     expect(() => importBandaiSnapshot({...unitsSnapshot, pages:[{...unitsSnapshot.pages[0], html:"<main>errore</main>"}]}, "unit", identities.unit)).toThrow();
   });
 });

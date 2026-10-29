@@ -8,9 +8,9 @@ for (const card of cards) {
   for (const image of card.images ?? []) {
     if (image.category !== "official-bandai") continue;
     const bytes=await readFile(new URL(`../public${image.src}`,import.meta.url));
-    if(bytes.toString("ascii",0,4)!=="RIFF" || bytes.toString("ascii",8,12)!=="WEBP") throw Error(`Immagine locale non valida: ${image.src}`);
+    if(bytes.toString("ascii",0,4)!=="RIFF" || bytes.toString("ascii",8,12)!=="WEBP") throw Error(`Invalid local image: ${image.src}`);
   }
 }
 console.log(
-  `Cataloghi validi: ${cards.filter((card) => card.kind === "unit").length} Unit Cards, ${cards.filter((card) => card.kind === "tactics").length} Tactics Cards.`,
+  `Catalogs valid: ${cards.filter((card) => card.kind === "unit").length} Unit Cards, ${cards.filter((card) => card.kind === "tactics").length} Tactics Cards.`,
 );
