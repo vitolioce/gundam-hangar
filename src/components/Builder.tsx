@@ -17,6 +17,7 @@ import {
 } from "../domain/builds";
 import {
   additionIssue,
+  canCreateDeck,
   linkedSquad,
   requiredDeckSize,
   tacticsEligibility,
@@ -30,6 +31,7 @@ import { Button, EmptyState, SectionHeading } from "./ui";
 export default function Builder({
   kind,
   build,
+  workspaceSquad,
   cards,
   builds,
   onOpen,
@@ -37,9 +39,12 @@ export default function Builder({
   onCreate,
   onGuide,
   onDetails,
+  onStageChange = () => {},
+  onSelectSquad = onOpen,
 }: {
   kind: BuildKind;
   build?: Build;
+  workspaceSquad?: Build;
   cards: Card[];
   builds: Build[];
   onOpen: (build: Build) => void;
@@ -47,14 +52,21 @@ export default function Builder({
   onCreate: (kind: BuildKind, squadId?: string) => void;
   onGuide: () => void;
   onDetails: (card: Card) => void;
+  onStageChange?: (kind: BuildKind) => void;
+  onSelectSquad?: (squad: Build) => void;
 }) {
   const isSquad = kind === "squad";
   const [name, setName] = useState(build?.name ?? "");
   const [showUnavailable, setShowUnavailable] = useState(false);
   const issues = build ? validateBuild(build, cards, builds) : [];
-  const squad = build && (isSquad ? build : linkedSquad(build, builds));
+  const squad = isSquad
+    ? build
+    : build
+      ? linkedSquad(build, builds)
+      : workspaceSquad;
+  const deckReady = canCreateDeck(squad, cards);
   const relatedDecks = builds.filter(
-    (item) => item.kind === "deck" && item.squadId === build?.id,
+    (item) => item.kind === "deck" && item.squadId === squad?.id,
   );
   const availableCards =
     isSquad || showUnavailable
@@ -69,230 +81,318 @@ export default function Builder({
   const needsReview = issues.some((issue) => issue.code !== "gameplay-data");
   function add(card: Card) {
     if (!build || getAddIssue(card)) return;
-    const quantity =
-      build.entries.find((entry) => entry.cardId === card.id)?.quantity ?? 0;
-    onChange(setQuantity(build, card.id, quantity + 1));
+    onChange(
+      setQuantity(
+        build,
+        card.id,
+        (build.entries.find((entry) => entry.cardId === card.id)?.quantity ??
+          0) + 1,
+      ),
+    );
+  }
+  function chooseSquad(id: string) {
+    const next = builds.find((item) => item.id === id && item.kind === "squad");
+    if (!next) return;
+    if (!isSquad && build)
+      onChange({
+        ...build,
+        squadId: next.id,
+        updatedAt: new Date().toISOString(),
+      });
+    onSelectSquad(next);
+  }
+  function changeScenario(changes: Partial<NonNullable<Build["scenario"]>>) {
+    if (!build || !isSquad) return;
+    onChange({
+      ...build,
+      scenario: { name: "", phases: 2, ...build.scenario, ...changes },
+      updatedAt: new Date().toISOString(),
+    });
   }
   return (
     <>
       <SectionHeading
-        eyebrow={`WORKSHOP / ${isSquad ? "SQUAD" : "TACTICS"}`}
-        title={isSquad ? "SQUAD BUILDER" : "TACTICS DECK BUILDER"}
+        eyebrow="WORKSHOP / SQUAD & TACTICS"
+        title="SQUAD & TACTICS BUILDER"
       >
-        <Button onClick={() => onCreate(kind)}>
+        <Button onClick={() => onCreate("squad")}>
           <Plus size={16} />
-          {isSquad ? "New squad" : "New deck"}
+          New squad
         </Button>
       </SectionHeading>
       <p className="page-intro">
-        {isSquad
-          ? "Name your squad, then add units from the catalog."
-          : "Link a squad to unlock its Signature and trait tactics, then complete the deck."}{" "}
-        Changes are saved automatically.
+        Choose your units first, then build their tactics deck. Generic tactics
+        and cards unlocked by your squad are shown automatically. Changes are
+        saved locally.
       </p>
+      <nav className="builder-steps" aria-label="Build steps">
+        <button
+          type="button"
+          aria-pressed={isSquad}
+          onClick={() => onStageChange("squad")}
+        >
+          <Blocks size={18} />
+          <span>1. Squad</span>
+          <small>
+            {squad ? `${totalCards(squad)} units` : "Choose units first"}
+          </small>
+        </button>
+        <button
+          type="button"
+          aria-pressed={!isSquad}
+          disabled={isSquad && !deckReady}
+          title={
+            !deckReady
+              ? "Select a squad with at least one available unit first."
+              : undefined
+          }
+          onClick={() => onStageChange("deck")}
+        >
+          <Command size={18} />
+          <span>2. Tactics</span>
+          <small>
+            {deckReady
+              ? `${requiredDeckSize(squad)} cards required`
+              : "Requires a squad"}
+          </small>
+        </button>
+      </nav>
+      <section className="force-context" aria-label="Squad and deck workspace">
+        <div className="workspace-selectors">
+          <label htmlFor="linked-squad">
+            {isSquad ? "Current squad" : "Linked squad"}
+            <select
+              className="text-input"
+              id="linked-squad"
+              value={squad?.id ?? ""}
+              onChange={(event) => chooseSquad(event.target.value)}
+            >
+              <option value="" disabled>
+                Choose a squad…
+              </option>
+              {!isSquad && build?.squadId && !squad && (
+                <option value="">Missing squad — choose another</option>
+              )}
+              {builds
+                .filter((item) => item.kind === "squad")
+                .map((item) => (
+                  <option value={item.id} key={item.id}>
+                    {item.name}
+                  </option>
+                ))}
+            </select>
+          </label>
+          {!isSquad && !!relatedDecks.length && (
+            <label htmlFor="workspace-deck">
+              Tactics deck
+              <select
+                className="text-input"
+                id="workspace-deck"
+                value={build?.id ?? ""}
+                onChange={(event) => {
+                  const next = relatedDecks.find(
+                    (item) => item.id === event.target.value,
+                  );
+                  if (next) onOpen(next);
+                }}
+              >
+                <option value="" disabled>
+                  Choose an existing deck…
+                </option>
+                {relatedDecks.map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {item.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+        </div>
+        {squad ? (
+          <p>
+            {squad.entries
+              .map(
+                (entry) =>
+                  `${entry.quantity}× ${cards.find((card) => card.id === entry.cardId)?.name ?? entry.cardId}`,
+              )
+              .join(" · ") ||
+              "Add at least one available unit before creating a tactics deck."}
+          </p>
+        ) : (
+          <p>Select or create a squad before creating a tactics deck.</p>
+        )}
+        {!isSquad && squad && (
+          <div className="linked-build-actions">
+            <Button onClick={() => onOpen(squad)}>Edit squad</Button>
+            {build && (
+              <Button
+                disabled={!deckReady}
+                onClick={() => onCreate("deck", squad.id)}
+              >
+                <Plus size={15} />
+                New linked deck
+              </Button>
+            )}
+          </div>
+        )}
+      </section>
       {!build ? (
         <div className="start-build">
           <div className="empty-icon">
             {isSquad ? <Blocks size={30} /> : <Command size={30} />}
           </div>
-          <h2>Your next project starts here.</h2>
-          <p>Create an empty build and set up your workspace.</p>
-          <Button variant="primary" onClick={() => onCreate(kind)}>
-            <Plus size={16} />
-            {isSquad ? "Create a squad" : "Create a tactics deck"}
-          </Button>
+          <h2>
+            {isSquad
+              ? "Start with your squad."
+              : "Create a deck for your squad."}
+          </h2>
+          <p>
+            {isSquad
+              ? "Create a squad, choose its units, then continue to tactics."
+              : deckReady
+                ? `The deck will be linked to “${squad!.name}”. Only generic tactics and cards unlocked by its units will appear.`
+                : "Choose a squad with at least one available unit first. You can return to step 1 to add units."}
+          </p>
+          {isSquad ? (
+            <Button variant="primary" onClick={() => onCreate("squad")}>
+              <Plus size={16} />
+              Create a squad
+            </Button>
+          ) : (
+            <>
+              <Button
+                variant="primary"
+                disabled={!deckReady}
+                onClick={() => {
+                  if (deckReady) onCreate("deck", squad!.id);
+                }}
+              >
+                <Plus size={16} />
+                Create linked deck
+              </Button>
+              <Button onClick={() => onStageChange("squad")}>
+                Choose squad units
+              </Button>
+            </>
+          )}
         </div>
       ) : (
         <div className="builder-layout">
           <div>
-            <section
-              className="force-context"
-              aria-label={
-                isSquad ? "Scenario and linked decks" : "Linked squad"
-              }
-            >
-              <h2>
-                {isSquad
-                  ? "Scenario & tactics decks"
-                  : "Build around your squad"}
-              </h2>
-              {isSquad ? (
-                <>
-                  <p>
-                    The scenario sets your unit count (often 3 or 5). Factions
-                    may be mixed. Check scenario-specific restrictions and
-                    Carriers separately.
-                  </p>
-                  <div className="scenario-fields">
-                    <label>
-                      Scenario name (optional)
-                      <input
-                        className="text-input"
-                        maxLength={200}
-                        value={build.scenario?.name ?? ""}
-                        onChange={(event) =>
-                          onChange({
-                            ...build,
-                            scenario: {
-                              name: event.target.value,
-                              phases: build.scenario?.phases ?? 2,
-                              unitCount: build.scenario?.unitCount,
-                            },
-                            updatedAt: new Date().toISOString(),
-                          })
-                        }
-                      />
-                    </label>
-                    <label>
-                      Required units
-                      <input
-                        className="text-input"
-                        type="number"
-                        min={1}
-                        max={9999}
-                        placeholder="Set from scenario"
-                        value={build.scenario?.unitCount ?? ""}
-                        onChange={(event) => {
-                          const value = event.target.valueAsNumber;
-                          if (
-                            event.target.value === "" ||
-                            (Number.isInteger(value) &&
-                              value >= 1 &&
-                              value <= 9999)
-                          )
-                            onChange({
-                              ...build,
-                              scenario: {
-                                name: build.scenario?.name ?? "",
-                                phases: build.scenario?.phases ?? 2,
-                                unitCount:
-                                  event.target.value === "" ? undefined : value,
-                              },
-                              updatedAt: new Date().toISOString(),
-                            });
-                        }}
-                      />
-                    </label>
-                    <label>
-                      Game phases
-                      <input
-                        className="text-input"
-                        type="number"
-                        min={2}
-                        max={9999}
-                        value={build.scenario?.phases ?? 2}
-                        onChange={(event) => {
-                          const value = event.target.valueAsNumber;
-                          if (
-                            Number.isInteger(value) &&
-                            value >= 2 &&
-                            value <= 9999
-                          )
-                            onChange({
-                              ...build,
-                              scenario: {
-                                name: build.scenario?.name ?? "",
-                                unitCount: build.scenario?.unitCount,
-                                phases: value,
-                              },
-                              updatedAt: new Date().toISOString(),
-                            });
-                        }}
-                      />
-                    </label>
-                  </div>
-                  <p>
-                    {requiredDeckSize(build)} tactics cards per linked deck.
-                    Signature cards are optional; every selected card must be
-                    eligible.
-                  </p>
-                  <div className="linked-build-actions">
-                    {relatedDecks.map((deck) => (
-                      <Button key={deck.id} onClick={() => onOpen(deck)}>
-                        Open {deck.name}
-                      </Button>
-                    ))}
-                    <Button onClick={() => onCreate("deck", build.id)}>
-                      <Plus size={15} />
-                      Create linked deck
-                    </Button>
-                  </div>
-                </>
-              ) : (
-                <>
-                  <label className="field-label" htmlFor="linked-squad">
-                    Linked squad
-                  </label>
-                  <select
-                    className="text-input"
-                    id="linked-squad"
-                    value={build.squadId ?? ""}
-                    onChange={(event) =>
-                      onChange({
-                        ...build,
-                        squadId: event.target.value || undefined,
-                        updatedAt: new Date().toISOString(),
-                      })
-                    }
-                  >
-                    <option value="">Choose a squad…</option>
-                    {build.squadId && !squad && (
-                      <option value={build.squadId}>
-                        Missing squad — choose another
-                      </option>
-                    )}
-                    {builds
-                      .filter((item) => item.kind === "squad")
-                      .map((item) => (
-                        <option value={item.id} key={item.id}>
-                          {item.name}
-                        </option>
-                      ))}
-                  </select>
-                  {squad ? (
-                    <>
-                      <p>
-                        {squad.entries
-                          .map(
-                            (entry) =>
-                              `${entry.quantity}× ${cards.find((card) => card.id === entry.cardId)?.name ?? entry.cardId}`,
-                          )
-                          .join(" · ") || "This squad has no units yet."}
-                      </p>
-                      <p>
-                        {squad.scenario?.phases ?? 2} phases · exactly{" "}
-                        {requiredDeckSize(squad)} different tactics. Changes to
-                        the squad immediately update eligibility; existing
-                        selections are preserved and flagged.
-                      </p>
-                      <Button onClick={() => onOpen(squad)}>
-                        Edit linked squad
-                      </Button>
-                    </>
-                  ) : (
-                    <p>
-                      Choose or create a squad first. Tactics are unlocked by
-                      its exact signature titles and traits.
-                    </p>
-                  )}
-                  {!builds.some((item) => item.kind === "squad") && (
-                    <Button onClick={() => onCreate("squad")}>
-                      Create a squad
-                    </Button>
-                  )}
-                  <label className="availability-toggle">
+            {isSquad ? (
+              <section
+                className="force-context"
+                aria-label="Scenario and linked decks"
+              >
+                <h2>Scenario & tactics decks</h2>
+                <p>
+                  The scenario sets your unit count (often 3 or 5). Factions may
+                  be mixed. Check scenario-specific restrictions and Carriers
+                  separately.
+                </p>
+                <div className="scenario-fields">
+                  <label>
+                    Scenario name (optional)
                     <input
-                      type="checkbox"
-                      checked={showUnavailable}
+                      className="text-input"
+                      maxLength={200}
+                      value={build.scenario?.name ?? ""}
                       onChange={(event) =>
-                        setShowUnavailable(event.target.checked)
+                        changeScenario({ name: event.target.value })
                       }
                     />
-                    Show unavailable tactics and their requirements
                   </label>
-                </>
-              )}
-            </section>
+                  <label>
+                    Required units
+                    <input
+                      className="text-input"
+                      type="number"
+                      min={1}
+                      max={9999}
+                      placeholder="Set from scenario"
+                      value={build.scenario?.unitCount ?? ""}
+                      onChange={(event) => {
+                        const value = event.target.valueAsNumber;
+                        if (
+                          event.target.value === "" ||
+                          (Number.isInteger(value) &&
+                            value >= 1 &&
+                            value <= 9999)
+                        )
+                          changeScenario({
+                            unitCount:
+                              event.target.value === "" ? undefined : value,
+                          });
+                      }}
+                    />
+                  </label>
+                  <label>
+                    Game phases
+                    <input
+                      className="text-input"
+                      type="number"
+                      min={2}
+                      max={9999}
+                      value={build.scenario?.phases ?? 2}
+                      onChange={(event) => {
+                        const value = event.target.valueAsNumber;
+                        if (
+                          Number.isInteger(value) &&
+                          value >= 2 &&
+                          value <= 9999
+                        )
+                          changeScenario({ phases: value });
+                      }}
+                    />
+                  </label>
+                </div>
+                <p>
+                  {requiredDeckSize(build)} different tactics per deck.
+                  Signature cards are optional.
+                </p>
+                <div className="linked-build-actions">
+                  {relatedDecks.map((deck) => (
+                    <Button key={deck.id} onClick={() => onOpen(deck)}>
+                      Open {deck.name}
+                    </Button>
+                  ))}
+                  <Button
+                    disabled={!deckReady}
+                    title={
+                      !deckReady
+                        ? "Add at least one available unit first."
+                        : undefined
+                    }
+                    onClick={() => onCreate("deck", build.id)}
+                  >
+                    <Plus size={15} />
+                    Create linked deck
+                  </Button>
+                </div>
+              </section>
+            ) : (
+              <section
+                className="tactics-availability"
+                aria-label="Tactics eligibility"
+              >
+                <p>
+                  Showing generic tactics, matching Signature cards, and tactics
+                  unlocked by your squad’s traits. Changes to units immediately
+                  recheck this deck; incompatible selections are preserved and
+                  flagged.
+                </p>
+                <label className="availability-toggle">
+                  <input
+                    type="checkbox"
+                    checked={showUnavailable}
+                    onChange={(event) =>
+                      setShowUnavailable(event.target.checked)
+                    }
+                  />
+                  Show unavailable tactics and their requirements
+                </label>
+              </section>
+            )}
             <div className="panel-title">
               <span className="eyebrow">
                 {isSquad ? "AVAILABLE UNITS" : "AVAILABLE TACTICS"}

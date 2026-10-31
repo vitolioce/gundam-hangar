@@ -1,0 +1,177 @@
+import { describe, expect, it } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import { parseFragment } from "parse5";
+import { cards } from "./fixtures/bandai";
+import { CardFaction } from "../src/components/CardFaction";
+import { CardDetails, CatalogBrowser } from "../src/components/Catalog";
+import Builder from "../src/components/Builder";
+import Sidebar from "../src/components/Sidebar";
+import { createBuild, setQuantity } from "../src/domain/builds";
+import { canCreateDeck, unitTactics } from "../src/domain/rules";
+const card = (code: string) => cards.find((item) => item.code === code)!;
+const callbacks = {
+  onOpen: () => {},
+  onChange: () => {},
+  onCreate: () => {},
+  onGuide: () => {},
+  onDetails: () => {},
+};
+
+describe("unit faction badge filters", () => {
+  it("exposes a separate toggle per faction and keeps passive badges in details", () => {
+    const unit = card("EX01-U03");
+    const html = renderToStaticMarkup(
+      <CardFaction
+        card={unit}
+        selectedFaction=" londo bell "
+        onFilter={() => {}}
+      />,
+    );
+    expect(html).toContain(
+      'aria-label="Filter by faction: Earth Federation" aria-pressed="false"',
+    );
+    expect(html).toContain(
+      'aria-label="Filter by faction: Londo Bell" aria-pressed="true"',
+    );
+    expect(renderToStaticMarkup(<CardFaction card={unit} />)).not.toContain(
+      "<button",
+    );
+  });
+  it("keeps filter buttons outside the card detail button", () => {
+    const html = renderToStaticMarkup(
+      <CatalogBrowser
+        cards={[card("EX01-U03")]}
+        kind="unit"
+        onDetails={() => {}}
+        onGuide={() => {}}
+      />,
+    );
+    const tree = parseFragment(html);
+    let toggles = 0;
+    function visit(node: any, insideButton = false) {
+      const button = node.tagName === "button";
+      const label =
+        node.attrs?.find((attr: any) => attr.name === "aria-label")?.value ??
+        "";
+      if (label.startsWith("Filter by faction:")) {
+        toggles++;
+        expect(insideButton).toBe(false);
+      }
+      for (const child of node.childNodes ?? [])
+        visit(child, insideButton || button);
+    }
+    visit(tree);
+    expect(toggles).toBe(2);
+  });
+});
+
+describe("tactics in unit details", () => {
+  it("uses exact Signature titles for two units named Gundam and separates shared trait cards", () => {
+    const hero = unitTactics(card("ST01-U01"), cards);
+    const elite = unitTactics(card("PA01-U01"), cards);
+    expect(hero.exclusive.map((item) => item.code)).toEqual(["ST01-T01"]);
+    expect(elite.exclusive.map((item) => item.code)).toEqual(["PA01-T01"]);
+    expect(hero.shared.map((item) => item.code)).toContain("PA01-T04");
+    expect(hero.shared.map((item) => item.code)).not.toContain("ST01-T09");
+    expect(
+      unitTactics({ ...card("ST01-U01"), metadata: {} }, cards).exclusive,
+    ).toEqual([]);
+  });
+  it("shows exclusive artwork and lets the user open a tactic without another nested dialog", () => {
+    const html = renderToStaticMarkup(
+      <CardDetails
+        card={card("PA01-U01")}
+        catalog={cards}
+        onClose={() => {}}
+        onRelatedDetails={() => {}}
+      />,
+    );
+    expect(html).toContain("Exclusive Signature tactics");
+    expect(html).toContain("Protective Shot");
+    expect(html).toContain("/images/bandai/pa01-t01.webp");
+    expect(html).not.toContain("Epic Shot");
+    expect(html).toContain("Shared trait tactics");
+    expect(html.match(/<dialog/g)).toHaveLength(1);
+    const tactic = renderToStaticMarkup(
+      <CardDetails
+        card={card("PA01-T01")}
+        onClose={() => {}}
+        onBackToUnit={() => {}}
+      />,
+    );
+    expect(tactic).toContain("Back to unit");
+    expect(tactic).not.toContain("Exclusive Signature tactics");
+  });
+});
+
+describe("single squad and tactics workspace", () => {
+  it("requires at least one available unit before creating a deck", () => {
+    const empty = createBuild("squad");
+    expect(canCreateDeck(undefined, cards)).toBe(false);
+    expect(canCreateDeck(empty, cards)).toBe(false);
+    expect(canCreateDeck(setQuantity(empty, "unknown-unit", 1), cards)).toBe(
+      false,
+    );
+    expect(
+      canCreateDeck(setQuantity(empty, card("ST01-T01").id, 1), cards),
+    ).toBe(false);
+    expect(
+      canCreateDeck(setQuantity(empty, card("ST01-U01").id, 1), cards),
+    ).toBe(true);
+    expect(
+      canCreateDeck(
+        setQuantity(createBuild("deck"), card("ST01-U01").id, 1),
+        cards,
+      ),
+    ).toBe(false);
+  });
+  it("shows squad selection before deck creation and withholds the tactics catalog until creation", () => {
+    const empty = createBuild("squad");
+    const html = renderToStaticMarkup(
+      <Builder
+        {...callbacks}
+        kind="deck"
+        workspaceSquad={empty}
+        cards={cards}
+        builds={[empty]}
+      />,
+    );
+    expect(html).toContain('aria-label="Build steps"');
+    expect(html).toContain("SQUAD &amp; TACTICS BUILDER");
+    expect(html).toContain('id="linked-squad"');
+    expect(html).toContain("Create linked deck");
+    expect(html).toMatch(/<button\b[^>]*disabled=""[^>]*>(?:(?!<\/button>)[\s\S])*Create linked deck/);
+    expect(html).not.toContain('class="catalog-browser');
+    const ready = setQuantity(empty, card("ST01-U01").id, 1);
+    const available = renderToStaticMarkup(
+      <Builder
+        {...callbacks}
+        kind="deck"
+        workspaceSquad={ready}
+        cards={cards}
+        builds={[ready]}
+      />,
+    );
+    expect(available).toContain(
+      "Only generic tactics and cards unlocked by its units will appear.",
+    );
+    expect(available).not.toMatch(/<button\b[^>]*disabled=""[^>]*>(?:(?!<\/button>)[\s\S])*Create linked deck/);
+  });
+  it("shows a single builder navigation item and marks it active in either step", () => {
+    for (const view of ["squad", "deck"] as const) {
+      const html = renderToStaticMarkup(
+        <Sidebar
+          view={view}
+          count={0}
+          navigate={() => {}}
+          adminEnabled={false}
+        />,
+      );
+      expect(html).toContain(
+        'href="#squad" class="nav-item active" aria-current="page"',
+      );
+      expect(html).not.toContain('href="#deck"');
+    }
+  });
+});
+

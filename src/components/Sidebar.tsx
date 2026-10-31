@@ -2,7 +2,6 @@ import {
   Blocks,
   BookOpen,
   ChevronRight,
-  Command,
   Database,
   Folder,
   LayoutDashboard,
@@ -16,8 +15,7 @@ const navigation = [
   { view: "overview", label: "Overview", icon: LayoutDashboard },
   { view: "units", label: "Unit Cards", icon: Shield },
   { view: "tactics", label: "Tactics Cards", icon: Layers },
-  { view: "squad", label: "Squad Builder", icon: Blocks },
-  { view: "deck", label: "Tactics Deck Builder", icon: Command },
+  { view: "squad", label: "Squad & Tactics Builder", icon: Blocks },
   { view: "library", label: "My archive", icon: Folder },
   ...(import.meta.env.DEV ? [{ view: "admin", label: "Administration", icon: SlidersHorizontal } as const] : []),
 ] as const;
@@ -51,14 +49,14 @@ export default function Sidebar({
           <a
             key={target}
             href={`#${target}`}
-            className={`nav-item ${view === target ? "active" : ""}`}
-            aria-current={view === target ? "page" : undefined}
+            className={`nav-item ${view === target || (target === "squad" && view === "deck") ? "active" : ""}`}
+            aria-current={view === target || (target === "squad" && view === "deck") ? "page" : undefined}
           >
             <Icon size={18} strokeWidth={1.6} />
             <span>{label}</span>
             {target === "library" && count > 0 ? (
               <span className="nav-count">{count}</span>
-            ) : view === target ? (
+            ) : view === target || (target === "squad" && view === "deck") ? (
               <ChevronRight size={14} />
             ) : null}
           </a>

@@ -135,12 +135,12 @@ export default function Dashboard({
           </div>
           <h3>Assemble your squad</h3>
           <p>
-            Choose your Unit Cards and shape
+            Choose your Unit Cards and shape{" "}
             <br />
             your next squad.
           </p>
           <span className="quick-link">
-            Open Squad Builder
+            Choose squad units
             <ArrowRight size={17} />
           </span>
           <span className="card-corner" />
@@ -154,12 +154,12 @@ export default function Dashboard({
           </div>
           <h3>Plan every move</h3>
           <p>
-            Build a deck of Tactics Cards
+            Choose a squad, then its Tactics Cards{" "}
             <br />
             to support your strategy.
           </p>
           <span className="quick-link">
-            Open Tactics Deck Builder
+            Continue to tactics
             <ArrowRight size={17} />
           </span>
           <span className="card-corner" />
@@ -173,7 +173,7 @@ export default function Dashboard({
           </div>
           <h3>Pick up where you left off</h3>
           <p>
-            Import a HANGAR JSON file.
+            Import a HANGAR JSON file.{" "}
             <br />
             Your ideas, wherever you go.
           </p>

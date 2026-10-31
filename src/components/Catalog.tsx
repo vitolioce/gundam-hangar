@@ -6,6 +6,7 @@ import { Button, Dialog, EmptyState, ExternalLink, SectionHeading } from "./ui";
 import { CardArtwork, CardImageDetails } from "./CardArtwork";
 import { CardFaction } from "./CardFaction";
 import { CardStats } from "./CardStats";
+import { unitTactics } from "../domain/rules";
 
 function CardFlags({ card }: { card: Card }) {
   return (
@@ -32,14 +33,22 @@ export function CardDetails({
   onClose,
   onAdd,
   addIssue,
+  catalog = [],
+  onRelatedDetails,
+  onBackToUnit,
 }: {
   card: Card;
   onClose: () => void;
   onAdd?: (card: Card) => void;
   addIssue?: string;
+  catalog?: Card[];
+  onRelatedDetails?: (card: Card) => void;
+  onBackToUnit?: () => void;
 }) {
+  const related = unitTactics(card, catalog);
   return (
     <Dialog title={card.name} onClose={onClose}>
+      {onBackToUnit && <Button onClick={onBackToUnit}>Back to unit</Button>}
       <div className="detail-type">
         <span className="badge">
           {card.kind === "unit" ? "UNIT CARD" : "TACTICS CARD"}
@@ -48,6 +57,18 @@ export function CardDetails({
       </div>
       <CardFlags card={card} />
       <CardImageDetails card={card} />
+      {card.kind === "unit" && <section className="unit-tactics detail-section" aria-label="Tactics unlocked by this unit">
+        <h3>Exclusive Signature tactics</h3>
+        <p>These cards require this exact signature title. Add this unit to your squad to unlock them in the builder.</p>
+        {related.exclusive.length ? <div className="unit-tactics-grid">{related.exclusive.map(tactic => <article key={tactic.id}>
+          <CardArtwork card={tactic}/><strong>{tactic.name}</strong><small>{tactic.code}</small>
+          {onRelatedDetails && <Button onClick={() => onRelatedDetails(tactic)}>View {tactic.name}</Button>}
+        </article>)}</div> : <p>No matching Signature tactics in this catalog.</p>}
+        {!!related.shared.length && <details className="shared-tactics"><summary>Shared trait tactics ({related.shared.length})</summary><p>Also unlocked by this unit’s traits. These are shared with other units that have a matching trait.</p><div className="unit-tactics-grid">{related.shared.map(tactic => <article key={tactic.id}>
+          <CardArtwork card={tactic}/><strong>{tactic.name}</strong><small>{tactic.code}</small>
+          {onRelatedDetails && <Button onClick={() => onRelatedDetails(tactic)}>View {tactic.name}</Button>}
+        </article>)}</div></details>}
+      </section>}
       {card.locallyEdited ? (
         <p className="source-caution">Card edited in the local panel. The stated source is a reference; this edit does not certify official data or rules.</p>
       ) : card.source.kind === "community-wiki" && (
@@ -322,10 +343,10 @@ export function CatalogBrowser({
               >
                 <h3>{card.name}</h3>
                 <CardArtwork card={card} />
-                <CardFaction card={card} />
                 {card.code && <span className="eyebrow card-code">{card.code}</span>}
                 <p>{card.series ?? "Series not transcribed"}</p>
               </button>
+              <CardFaction card={card} selectedFaction={filters.faction} onFilter={card.kind === "unit" ? faction => setFilters(current => ({...current,faction})) : undefined}/>
               {card.kind === "unit" && <CardStats card={card} filters={filters} onFilter={(field,value) => setFilters(current => ({ ...current, [unitStatFilters[field]]: value }))} />}
               <button type="button" className="text-link card-details-link" aria-label={`Details for ${card.name}`} onClick={() => onDetails(card)}>
                 Details <ArrowRight size={15}/>

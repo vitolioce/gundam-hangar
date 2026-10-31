@@ -10,7 +10,8 @@ describe("interfaccia pubblica e sviluppo locale", () => {
     expect(html).not.toContain("#admin");
     expect(html).not.toContain("Administration");
     expect(html).not.toMatch(/login|authentication|password|sign up|sign in/i);
-    expect(html).toContain("Squad Builder");
+    expect(html).toContain("Squad &amp; Tactics Builder");
+    expect(html).not.toContain('href="#deck"');
     expect(html).toContain("Guide &amp; sources");
   });
   it("mantiene l’editor in locale e respinge il collegamento diretto in produzione", () => {

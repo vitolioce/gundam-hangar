@@ -33,7 +33,7 @@ Il lockfile registra le versioni installate. Dopo il primo setup, usa `npm ci` p
 
 - Dashboard con accesso rapido e conteggi reali, senza numeri dimostrativi.
 - Cataloghi separati **Unit Cards** e **Tactics Cards**, ricerca per nome/codice/testo/tratti, filtri su serie/fazione/set e dettagli con fonte.
-- **Squad Builder** e **Tactics Deck Builder**, nome, note, selezione, quantità e rimozione.
+- **Squad & Tactics Builder** unico: prima la squadra, poi il suo mazzo filtrato. Nome, note, selezione, quantità e rimozione.
 - Salvataggio automatico delle build in localStorage, archivio con ricerca, filtro, duplicazione ed eliminazione con conferma.
 - Import/export JSON di una build o dell'intero archivio. Un import crea copie con nuovi ID e non sovrascrive build esistenti.
 - Carte sconosciute preservate come riferimenti non risolti; nessuna perdita silenziosa di selezioni.
@@ -60,7 +60,9 @@ Il vecchio comando `npm run import:wiki` delega all’importatore Bandai e non l
 
 `src/data/rules.json` registra l’edizione e l’hash del Core Rulebook v1.0 (14 settembre 2026). I builder applicano i vincoli di composizione delle pp. 39–41: numero di unità impostato dallo scenario, copie unità solo se Mass Produced, 9 tattiche diverse per due fasi (+3 per fase aggiuntiva), Signature con titolo esatto e tattiche di tratto sbloccate dalla squadra. Non esiste un budget VP universale. Restrizioni specifiche dello scenario, Carrier e bersagli degli effetti vanno verificati dal giocatore. Analisi e riferimenti: `data-sources/CORE-RULEBOOK-REPORT.md`.
 
-Dal builder squadra imposta “Required units” e “Game phases”, poi usa “Create linked deck”. Ogni mazzo conserva un `squadId` e può essere ricollegato dal menu “Linked squad”. I cambi alla squadra rivalidano le tattiche senza cancellare selezioni incompatibili. Esportazione e duplicazione includono le build collegate; l’import rimappa i collegamenti verso i nuovi ID. I vecchi archivi v1 restano leggibili e richiedono di collegare i mazzi. Eliminare una squadra preserva i suoi mazzi, segnalando il collegamento mancante.
+Nel builder unico scegli la squadra al passo “1. Squad”, imposta “Required units” e “Game phases”, aggiungi almeno un’unità disponibile e continua a “2. Tactics”. “Create linked deck” crea il mazzo solo dopo aver scelto una squadra con unità. Il mazzo mostra automaticamente tattiche generiche, Signature e tattiche di tratto ammesse. Dal selettore puoi scegliere mazzi alternativi della stessa squadra. Ogni mazzo conserva un `squadId` e può essere ricollegato dal menu “Linked squad”. I cambi alla squadra rivalidano le tattiche senza cancellare selezioni incompatibili. Esportazione e duplicazione includono le build collegate; l’import rimappa i collegamenti verso i nuovi ID. I vecchi archivi v1 e i link `#squad` / `#deck` restano utilizzabili. Eliminare una squadra preserva i suoi mazzi, segnalando il collegamento mancante.
+
+I badge fazione nell’elenco unità sono filtri attivabili/disattivabili con mouse e tastiera. Il modale di ogni unità mostra le tattiche Signature esclusive e, separatamente, quelle condivise tramite un tratto. Le carte correlate si aprono nello stesso modale, con ritorno all’unità.
 
 ## Popolare i cataloghi
 

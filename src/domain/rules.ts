@@ -14,6 +14,42 @@ export const signatureTitle = (card: Card) =>
 export const isMassProduced = (card: Card) =>
   card.kind === "unit" &&
   card.traits.some((trait) => key(trait) === "mass produced");
+export function unitTactics(unit: Card, catalog: Card[]) {
+  if (unit.kind !== "unit") return { exclusive: [], shared: [] };
+  const title = signatureTitle(unit);
+  const exclusive = catalog.filter(
+    (card) =>
+      card.kind === "tactics" &&
+      title &&
+      signatureTitle(card) &&
+      key(signatureTitle(card)!) === key(title),
+  );
+  const shared = catalog.filter(
+    (card) =>
+      card.kind === "tactics" &&
+      !signatureTitle(card) &&
+      card.traits.length &&
+      card.traits.some((required) =>
+        unit.traits.some((trait) => key(trait) === key(required)),
+      ),
+  );
+  return { exclusive, shared };
+}
+export function canCreateDeck(
+  squad: Build | undefined,
+  catalog: Card[],
+): boolean {
+  return Boolean(
+    squad?.kind === "squad" &&
+    squad.entries.some(
+      (entry) =>
+        entry.quantity > 0 &&
+        catalog.some(
+          (card) => card.id === entry.cardId && card.kind === "unit",
+        ),
+    ),
+  );
+}
 export function linkedSquad(deck: Build, builds: Build[]): Build | undefined {
   return builds.find(
     (build) => build.kind === "squad" && build.id === deck.squadId,

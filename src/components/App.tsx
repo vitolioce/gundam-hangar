@@ -18,7 +18,7 @@ import {
   setQuantity,
   linkedBuilds,
 } from "../domain/builds";
-import { additionIssue, tacticsEligibility } from "../domain/rules";
+import { additionIssue, canCreateDeck } from "../domain/rules";
 import type { Build, BuildKind, Card } from "../domain/schemas";
 import { useArchive } from "../hooks/useArchive";
 import { useCatalog } from "../hooks/useCatalog";
@@ -47,6 +47,8 @@ export default function App() {
     {},
   );
   const [detail, setDetail] = useState<Card | null>(null);
+  const [detailUnit, setDetailUnit] = useState<Card | null>(null);
+  const [preparingDeck, setPreparingDeck] = useState(false);
   const [message, setMessage] = useState("");
   const [resetOpen, setResetOpen] = useState(false);
   const input = useRef<HTMLInputElement>(null);
@@ -88,22 +90,30 @@ export default function App() {
       );
     }
   }
-  function active(kind: BuildKind) {
+  function active(kind: BuildKind): Build | undefined {
     return (
       archive.builds.find(
         (build) => build.id === selected[kind] && build.kind === kind,
-      ) ?? archive.builds.find((build) => build.kind === kind)
+      ) ?? archive.builds.find((build) => build.kind === kind && (kind === "squad" || build.squadId === active("squad")?.id))
     );
   }
   function open(build: Build) {
-    setSelected((current) => ({ ...current, [build.kind]: build.id }));
+    setPreparingDeck(false);
+    setSelected(build.kind === "deck" ? {deck:build.id,squad:build.squadId} : {squad:build.id,deck:archive.builds.find(item => item.kind === "deck" && item.squadId === build.id)?.id});
     navigate(build.kind);
   }
   function create(kind: BuildKind, squadId?: string) {
+    if (kind === "deck" && !squadId) {
+      setPreparingDeck(true);
+      navigate("deck");
+      return;
+    }
     safe(() => {
+      if (kind === "deck" && !canCreateDeck(archive.builds.find(item => item.id === squadId && item.kind === "squad"),cards))
+        throw new Error("Choose a squad with at least one available unit before creating a tactics deck.");
       if (archive.builds.length >= 500)
         throw new Error("Archive full: export or delete a build.");
-      const build = { ...createBuild(kind), ...(kind === "deck" ? {squadId:squadId ?? active("squad")?.id} : {}) };
+      const build = { ...createBuild(kind), ...(kind === "deck" ? {squadId} : {}) };
       archive.update([build, ...archive.builds]);
       open(build);
     });
@@ -126,12 +136,10 @@ export default function App() {
     });
   }
   function detailAdditionIssue(card: Card) {
+    if (card.kind === "tactics" && preparingDeck) return "Choose a squad and create its linked deck in the builder first.";
     const build = active(card.kind === "unit" ? "squad" : "deck");
     if (build) return additionIssue(build,card,cards,archive.builds);
-    if (card.kind === "tactics") {
-      const eligible = tacticsEligibility(card,active("squad"),cards);
-      if (!eligible.allowed) return eligible.reason;
-    }
+    if (card.kind === "tactics") return "Choose a squad and create its linked deck in the builder first.";
     return undefined;
   }
   function addFromDetail(card: Card) {
@@ -142,7 +150,7 @@ export default function App() {
       const existing = active(kind);
       if (!existing && archive.builds.length >= 500)
         throw new Error("Archive full.");
-      const build = existing ?? {...createBuild(kind), ...(kind === "deck" ? {squadId:active("squad")?.id} : {})};
+      const build = existing ?? createBuild(kind);
       const updated = setQuantity(
         build,
         card.id,
@@ -157,6 +165,7 @@ export default function App() {
           : [updated, ...archive.builds],
       );
       setDetail(null);
+      setDetailUnit(null);
       open(updated);
     });
   }
@@ -270,7 +279,7 @@ export default function App() {
             <Catalog
               kind={view === "units" ? "unit" : "tactics"}
               cards={cards}
-              onDetails={setDetail}
+              onDetails={card => {setDetailUnit(null);setDetail(card);}}
               onAdd={addFromDetail}
               onGuide={() => navigate("guide")}
               getAddIssue={detailAdditionIssue}
@@ -278,16 +287,19 @@ export default function App() {
           )}
           {(view === "squad" || view === "deck") && (
             <Builder
-              key={`${view}-${active(view)?.id ?? "empty"}`}
+              key={`${view}-${view === "deck" && preparingDeck ? "new" : active(view)?.id ?? "empty"}`}
               kind={view}
-              build={active(view)}
+              build={view === "deck" && preparingDeck ? undefined : active(view)}
+              workspaceSquad={active("squad")}
               cards={cards}
               builds={archive.builds}
               onOpen={open}
               onChange={change}
               onCreate={create}
               onGuide={() => navigate("guide")}
-              onDetails={setDetail}
+              onDetails={card => {setDetailUnit(null);setDetail(card);}}
+              onStageChange={kind => {setPreparingDeck(false);navigate(kind);}}
+              onSelectSquad={squad => setSelected({squad:squad.id,deck:view === "deck" && !preparingDeck ? active("deck")?.id : archive.builds.find(item => item.kind === "deck" && item.squadId === squad.id)?.id})}
             />
           )}
           {view === "library" && (
@@ -346,10 +358,14 @@ export default function App() {
       />
       {detail && (
         <CardDetails
+          key={detail.id}
           card={detail}
-          onClose={() => setDetail(null)}
+          onClose={() => {setDetail(null);setDetailUnit(null);}}
           onAdd={addFromDetail}
           addIssue={detailAdditionIssue(detail)}
+          catalog={cards}
+          onRelatedDetails={card => {setDetailUnit(detail);setDetail(card);}}
+          onBackToUnit={detailUnit ? () => {setDetail(detailUnit);setDetailUnit(null);} : undefined}
         />
       )}
       {message && (
