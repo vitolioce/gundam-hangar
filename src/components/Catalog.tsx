@@ -7,6 +7,7 @@ import { CardArtwork, CardImageDetails } from "./CardArtwork";
 import { CardFaction } from "./CardFaction";
 import { CardStats } from "./CardStats";
 import { unitTactics } from "../domain/rules";
+import { isGenericTactic, signatureTitle } from "../domain/card-affiliations";
 
 function CardFlags({ card }: { card: Card }) {
   return (
@@ -19,7 +20,7 @@ function CardFlags({ card }: { card: Card }) {
         <span className="badge">WIKI · UNVERIFIED</span>
       )}
       {card.isDemo && <span className="badge badge-warning">{card.source.kind === "community-wiki" ? "DEMO (WIKI)" : "DEMO"}</span>}
-      {!!card.dataWarnings?.length && (
+      {!!card.dataWarnings?.length && !isGenericTactic(card) && (
         <span className="badge badge-warning">
           INCOMPLETE / CONFLICTING DATA
         </span>
@@ -57,17 +58,24 @@ export function CardDetails({
       </div>
       <CardFlags card={card} />
       <CardImageDetails card={card} />
-      {card.kind === "unit" && <section className="unit-tactics detail-section" aria-label="Tactics unlocked by this unit">
+      {card.kind === "unit" && <section className="unit-tactics detail-section" aria-label="Tactics associated with this unit">
         <h3>Exclusive Signature tactics</h3>
         <p>These cards require this exact signature title. Add this unit to your squad to unlock them in the builder.</p>
         {related.exclusive.length ? <div className="unit-tactics-grid">{related.exclusive.map(tactic => <article key={tactic.id}>
           <CardArtwork card={tactic}/><strong>{tactic.name}</strong><small>{tactic.code}</small>
           {onRelatedDetails && <Button onClick={() => onRelatedDetails(tactic)}>View {tactic.name}</Button>}
         </article>)}</div> : <p>No matching Signature tactics in this catalog.</p>}
-        {!!related.shared.length && <details className="shared-tactics"><summary>Shared trait tactics ({related.shared.length})</summary><p>Also unlocked by this unit’s traits. These are shared with other units that have a matching trait.</p><div className="unit-tactics-grid">{related.shared.map(tactic => <article key={tactic.id}>
+        {!!related.shared.length && <section className="shared-tactics" aria-label="Shared faction and trait tactics"><h3>Shared faction and trait tactics ({related.shared.length})</h3><p>These cards match this unit’s factions or traits. Check each card’s effect for targeting restrictions. Generic tactics are also available in the builder.</p><div className="unit-tactics-grid">{related.shared.map(tactic => <article key={tactic.id}>
           <CardArtwork card={tactic}/><strong>{tactic.name}</strong><small>{tactic.code}</small>
+          <CardFaction card={tactic}/>
           {onRelatedDetails && <Button onClick={() => onRelatedDetails(tactic)}>View {tactic.name}</Button>}
-        </article>)}</div></details>}
+        </article>)}</div></section>}
+        {!!related.factionSignatures.length && <section className="shared-tactics" aria-label="Other Signature tactics in these factions"><h3>Other Signature tactics in these factions ({related.factionSignatures.length})</h3><p>These cards appear under the same faction filters, but this unit does not unlock them. Add a unit with the required Signature Tag to your squad.</p><div className="unit-tactics-grid">{related.factionSignatures.map(tactic => <article key={tactic.id}>
+          <CardArtwork card={tactic}/><strong>{tactic.name}</strong><small>{tactic.code}</small>
+          <CardFaction card={tactic}/>
+          <p>Requires Signature Tag: {signatureTitle(tactic)}</p>
+          {onRelatedDetails && <Button onClick={() => onRelatedDetails(tactic)}>View {tactic.name}</Button>}
+        </article>)}</div></section>}
       </section>}
       {card.locallyEdited ? (
         <p className="source-caution">Card edited in the local panel. The stated source is a reference; this edit does not certify official data or rules.</p>
@@ -94,7 +102,7 @@ export function CardDetails({
           ...(card.kind === "tactics" ? [["Timing", card.timing]] : []),
         ].map(([label, value]) => (
           <div key={label}>
-            <dt>{label}</dt>
+            <dt>{label === "Faction" ? card.kind === "unit" ? "Faction / Signature Tag / Trait" : "Faction / Signature Tag" : label}</dt>
             <dd>{label === "Faction" ? <CardFaction card={card} /> : value ?? "Not transcribed"}</dd>
           </div>
         ))}
@@ -103,7 +111,7 @@ export function CardDetails({
         <div className="detail-section">
           <h3>{card.source.kind === "community-wiki" && !card.locallyEdited ? "Information from the wiki" : "Card information"}</h3>
           <dl className="details-grid">
-            {Object.entries(card.metadata ?? {}).map(([key, value]) => (
+            {Object.entries(card.metadata ?? {}).filter(([key]) => key !== "Signature Tag").map(([key, value]) => (
               <div key={key}>
                 <dt>{key}</dt>
                 <dd className="whitespace-pre-wrap">
@@ -142,7 +150,7 @@ export function CardDetails({
         <p className="whitespace-pre-wrap">
           {card.text ?? "Text unavailable in the source."}
         </p>
-        {card.traits.length > 0 && (
+        {card.kind === "tactics" && card.traits.length > 0 && (
           <div className="tags">
             {card.traits.map((trait) => (
               <span className="badge" key={trait}>
@@ -213,6 +221,7 @@ export function CatalogBrowser({
   compact = false,
   getAddIssue,
   getCardNote,
+  catalogContext = cards,
 }: {
   cards: Card[];
   kind: Card["kind"];
@@ -222,11 +231,12 @@ export function CatalogBrowser({
   compact?: boolean;
   getAddIssue?: (card: Card) => string | undefined;
   getCardNote?: (card: Card) => string;
+  catalogContext?: Card[];
 }) {
   const [filters, setFilters] = useState(emptyFilters);
   const id = useId();
   const relevant = cards.filter((card) => card.kind === kind);
-  const filtered = filterCards(relevant, filters);
+  const filtered = filterCards(relevant, filters, catalogContext);
   const active = Object.values(filters).some(Boolean);
   return (
     <div className={compact ? "catalog-browser compact" : "catalog-browser"}>
@@ -268,7 +278,7 @@ export function CatalogBrowser({
               {field === "series"
                 ? "Series"
                 : field === "faction"
-                  ? "Faction"
+                  ? kind === "unit" ? "Faction / Signature Tag / Trait" : "Faction / Signature Tag"
                   : "Set"}
             </span>
             <select
@@ -282,10 +292,10 @@ export function CatalogBrowser({
                 {field === "series"
                   ? "All series"
                   : field === "faction"
-                    ? "All factions"
+                    ? kind === "unit" ? "All factions / Signature Tags / Traits" : "All factions / Signature Tags"
                     : "All sets"}
               </option>
-              {filterOptions(relevant, field).map((value) => (
+              {filterOptions(relevant, field, catalogContext).map((value) => (
                 <option key={value}>{value}</option>
               ))}
             </select>
@@ -346,7 +356,7 @@ export function CatalogBrowser({
                 {card.code && <span className="eyebrow card-code">{card.code}</span>}
                 <p>{card.series ?? "Series not transcribed"}</p>
               </button>
-              <CardFaction card={card} selectedFaction={filters.faction} onFilter={card.kind === "unit" ? faction => setFilters(current => ({...current,faction})) : undefined}/>
+              <CardFaction card={card} selectedFaction={filters.faction} onFilter={faction => setFilters(current => ({...current,faction}))}/>
               {card.kind === "unit" && <CardStats card={card} filters={filters} onFilter={(field,value) => setFilters(current => ({ ...current, [unitStatFilters[field]]: value }))} />}
               <button type="button" className="text-link card-details-link" aria-label={`Details for ${card.name}`} onClick={() => onDetails(card)}>
                 Details <ArrowRight size={15}/>

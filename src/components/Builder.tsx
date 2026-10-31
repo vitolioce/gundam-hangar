@@ -3,6 +3,7 @@ import {
   Blocks,
   Command,
   Download,
+  Save,
   Minus,
   Plus,
   Trash2,
@@ -41,6 +42,8 @@ export default function Builder({
   onDetails,
   onStageChange = () => {},
   onSelectSquad = onOpen,
+  onBattle,
+  onSave,
 }: {
   kind: BuildKind;
   build?: Build;
@@ -54,10 +57,48 @@ export default function Builder({
   onDetails: (card: Card) => void;
   onStageChange?: (kind: BuildKind) => void;
   onSelectSquad?: (squad: Build) => void;
+  onBattle?: (squad: Build) => void;
+  onSave?: (build: Build) => boolean;
 }) {
   const isSquad = kind === "squad";
   const [name, setName] = useState(build?.name ?? "");
   const [showUnavailable, setShowUnavailable] = useState(false);
+  const [saveFeedback, setSaveFeedback] = useState<{
+    fingerprint: string;
+    success: boolean;
+    message: string;
+  } | null>(null);
+  const fingerprint = (item: Build) =>
+    JSON.stringify({
+      id: item.id,
+      name: item.name,
+      notes: item.notes,
+      entries: item.entries,
+      scenario: item.scenario,
+      squadId: item.squadId,
+    });
+  function saveSelection() {
+    if (!build || !onSave) return;
+    const next = {
+      ...build,
+      name: name.trim() || build.name,
+      updatedAt: new Date().toISOString(),
+    };
+    let success = false;
+    try {
+      success = onSave(next);
+    } catch {
+      success = false;
+    }
+    if (success) setName(next.name);
+    setSaveFeedback({
+      fingerprint: fingerprint(success ? next : build),
+      success,
+      message: success
+        ? `${isSquad ? "Squad" : "Deck"} saved to My archive on this browser.`
+        : "Unable to save locally. Your selection is still visible; check browser storage and export a backup.",
+    });
+  }
   const issues = build ? validateBuild(build, cards, builds) : [];
   const squad = isSquad
     ? build
@@ -79,6 +120,10 @@ export default function Builder({
   const getAddIssue = (card: Card) =>
     build ? additionIssue(build, card, cards, builds) : "Create a build first.";
   const needsReview = issues.some((issue) => issue.code !== "gameplay-data");
+  const visibleSaveFeedback =
+    build && saveFeedback?.fingerprint === fingerprint(build)
+      ? saveFeedback
+      : null;
   function add(card: Card) {
     if (!build || getAddIssue(card)) return;
     onChange(
@@ -115,16 +160,39 @@ export default function Builder({
         eyebrow="WORKSHOP / SQUAD & TACTICS"
         title="SQUAD & TACTICS BUILDER"
       >
-        <Button onClick={() => onCreate("squad")}>
-          <Plus size={16} />
-          New squad
-        </Button>
+        <div className="builder-toolbar">
+          <Button onClick={() => onCreate("squad")}>
+            <Plus size={16} />
+            New squad
+          </Button>
+          {build && onSave && (
+            <Button variant="primary" onClick={saveSelection}>
+              <Save size={16} />
+              {isSquad ? "Save squad" : "Save deck"}
+            </Button>
+          )}
+          {onBattle && squad && (
+            <Button disabled={!deckReady} onClick={() => onBattle(squad)}>
+              Start battle
+            </Button>
+          )}
+        </div>
       </SectionHeading>
       <p className="page-intro">
         Choose your units first, then build their tactics deck. Generic tactics
         and cards unlocked by your squad are shown automatically. Changes are
         saved locally.
       </p>
+      {visibleSaveFeedback && (
+        <p
+          className={
+            visibleSaveFeedback.success ? "save-feedback" : "error-text"
+          }
+          role={visibleSaveFeedback.success ? "status" : "alert"}
+        >
+          {visibleSaveFeedback.message}
+        </p>
+      )}
       <nav className="builder-steps" aria-label="Build steps">
         <button
           type="button"
@@ -408,6 +476,7 @@ export default function Builder({
               <CatalogBrowser
                 compact
                 cards={availableCards}
+                catalogContext={cards}
                 kind={isSquad ? "unit" : "tactics"}
                 onDetails={onDetails}
                 onAdd={add}
@@ -599,6 +668,29 @@ export default function Builder({
                 Composition rules & sources
               </button>
             </div>
+            {onSave && (
+              <div className="builder-save-actions">
+                <Button
+                  className="w-full"
+                  variant="primary"
+                  onClick={saveSelection}
+                >
+                  <Save size={16} />
+                  {isSquad ? "Save squad" : "Save deck"}
+                </Button>
+                {visibleSaveFeedback && (
+                  <p
+                    className={
+                      visibleSaveFeedback.success
+                        ? "save-feedback"
+                        : "error-text"
+                    }
+                  >
+                    {visibleSaveFeedback.message}
+                  </p>
+                )}
+              </div>
+            )}
             <Button
               className="w-full"
               onClick={() =>

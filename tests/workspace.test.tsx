@@ -89,8 +89,9 @@ describe("tactics in unit details", () => {
     expect(html).toContain("Exclusive Signature tactics");
     expect(html).toContain("Protective Shot");
     expect(html).toContain("/images/bandai/pa01-t01.webp");
-    expect(html).not.toContain("Epic Shot");
-    expect(html).toContain("Shared trait tactics");
+    expect(html).toContain("Epic Shot");
+    expect(html).toContain("Requires Signature Tag: ");
+    expect(html).toContain("Shared faction and trait tactics");
     expect(html.match(/<dialog/g)).toHaveLength(1);
     const tactic = renderToStaticMarkup(
       <CardDetails
@@ -101,6 +102,26 @@ describe("tactics in unit details", () => {
     );
     expect(tactic).toContain("Back to unit");
     expect(tactic).not.toContain("Exclusive Signature tactics");
+  });
+  it("shows all Londo Bell cards for Delta Plus without treating another unit’s Signature as unlocked", () => {
+    const delta = card("EX01-U03");
+    const related = unitTactics(delta, cards);
+    expect(related.exclusive.map(item => item.code)).toEqual(["EX01-T03"]);
+    expect(related.shared.map(item => item.code)).toEqual(expect.arrayContaining([
+      "EX01-T04", "EX01-T05", "EX01-T06", "EX01-T07", "EX01-T08",
+    ]));
+    expect(related.factionSignatures.map(item => item.code)).toContain("EX01-T01");
+    expect(related.shared.map(item => item.code)).not.toContain("EX01-T01");
+    const html = renderToStaticMarkup(<CardDetails card={delta} catalog={cards} onClose={() => {}} onRelatedDetails={() => {}}/>);
+    for (const code of ["EX01-T01", "EX01-T03", "EX01-T04", "EX01-T05", "EX01-T06", "EX01-T07", "EX01-T08"])
+      expect(html).toContain(card(code).name);
+    const tree = parseFragment(html);
+    function visit(node: any, collapsed = false) {
+      const hidden = collapsed || (node.tagName === "details" && !node.attrs?.some((attr: any) => attr.name === "open"));
+      if (node.attrs?.some((attr: any) => attr.name === "aria-label" && attr.value === "Shared faction and trait tactics")) expect(hidden).toBe(false);
+      for (const child of node.childNodes ?? []) visit(child, hidden);
+    }
+    visit(tree);
   });
 });
 

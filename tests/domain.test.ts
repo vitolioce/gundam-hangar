@@ -65,7 +65,7 @@ describe("cataloghi", () => {
       filterCards([unit], { ...emptyFilters, faction: "non presente" }),
     ).toEqual([]);
     expect(filterOptions([unit, unit], "series")).toEqual(["TEST SERIES"]);
-    expect(filterOptions([unit], "faction")).toEqual([]);
+    expect(filterOptions([unit], "faction")).toEqual(["test"]);
   });
   it("rifiuta ID duplicati, TCG e carte senza fonte", () => {
     expect(() =>

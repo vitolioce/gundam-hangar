@@ -1,7 +1,8 @@
 import unitData from "../data/units.json";
 import tacticsData from "../data/tactics.json";
 import { catalogSchema, type Card } from "./schemas";
-import { factionKey, listFactions, splitFactions } from "./factions";
+import { factionKey } from "./factions";
+import { affiliationOptions, cardFilterAffiliations } from "./card-affiliations";
 
 const units = catalogSchema.parse(unitData).cards;
 const tactics = catalogSchema.parse(tacticsData).cards;
@@ -75,7 +76,7 @@ export function tacticsTypeOptions(catalog: Card[]): string[] {
   }
   return [...types.values()].sort();
 }
-export function filterCards(catalog: Card[], filters: CardFilters): Card[] {
+export function filterCards(catalog: Card[], filters: CardFilters, context: Card[] = catalog): Card[] {
   const query = normalize(filters.query.trim());
   return catalog
     .filter(
@@ -98,7 +99,7 @@ export function filterCards(catalog: Card[], filters: CardFilters): Card[] {
               .join(" "),
           ).includes(query)) &&
         (!filters.series || card.series === filters.series) &&
-        (!filters.faction || splitFactions(card.faction).some(faction => factionKey(faction) === factionKey(filters.faction))) &&
+        (!filters.faction || cardFilterAffiliations(card, context).some(({name}) => factionKey(name) === factionKey(filters.faction))) &&
         (!filters.set || (filters.set === DEMO_SET ? isDemoSet(card) : card.set === filters.set)) &&
         unitStatFields.every(field => !filters[unitStatFilters[field]] ||
           (card.kind === "unit" && statFilterValue(unitStatValue(card,field)) === filters[unitStatFilters[field]])) &&
@@ -109,8 +110,9 @@ export function filterCards(catalog: Card[], filters: CardFilters): Card[] {
 export function filterOptions(
   catalog: Card[],
   field: "series" | "faction" | "set",
+  context: Card[] = catalog,
 ): string[] {
-  if (field === "faction") return listFactions(catalog);
+  if (field === "faction") return affiliationOptions(catalog, context);
   if (field === "set") {
     const sets = catalog.map(card => card.set?.trim().toUpperCase() === DEMO_SET ? DEMO_SET : card.set).filter((value): value is string => Boolean(value));
     if (catalog.some(isDemoSet)) sets.push(DEMO_SET);

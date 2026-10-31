@@ -5,11 +5,12 @@ import privacy from "../src/data/privacy.json";
 const root = new URL("../dist/",import.meta.url);
 const files = await readdir(root,{recursive:true});
 const notice = await readFile(new URL("privacy/index.html",root),"utf8");
-for (const required of [privacy.controller, privacy.email, "hangar.archive.v1", "hangar.catalog.v1", "Your rights"]) {
+for (const required of [privacy.controller, privacy.email, "hangar.archive.v1", "hangar.catalog.v1", "hangar.match.v1", "Your rights"]) {
   if (!required || !notice.includes(required)) throw new Error("The static privacy notice is missing required content.");
 }
 const home = await readFile(new URL("index.html",root),"utf8");
 if (!home.includes('href="/privacy/"')) throw new Error("Privacy notice link missing from the public home page.");
+if (!home.includes('href="#match"')) throw new Error("Battle Companion link missing from the public home page.");
 const forbidden = ["DATA MANAGEMENT / LOCAL", "Export site update", "Save card", "@vite/client"];
 for (const file of files.filter(file=>/\.(?:html|js)$/.test(file))) {
   const content = await readFile(new URL(file.replaceAll("\\","/"),root),"utf8");

@@ -5,6 +5,7 @@ export const viewLabels = {
   squad: "Squad & Tactics Builder",
   deck: "Squad & Tactics Builder",
   library: "My archive",
+  match: "Battle Companion",
   guide: "Guide & sources",
   admin: "Administration",
 } as const;

@@ -1,5 +1,8 @@
 import type { Build, Card } from "./schemas";
 import { cardMatchesBuild, totalCards } from "./builds";
+import { cardFilterAffiliations, signatureTitle } from "./card-affiliations";
+import { splitFactions } from "./factions";
+export { signatureTitle } from "./card-affiliations";
 
 export interface ValidationIssue {
   severity: "warning" | "error";
@@ -9,14 +12,16 @@ export interface ValidationIssue {
 const key = (value: string) =>
   value.normalize("NFKC").trim().replace(/\s+/g, " ").toLowerCase();
 const identity = (card: Card) => key(card.code || card.id);
-export const signatureTitle = (card: Card) =>
-  card.metadata?.["Signature Tag"]?.trim() || null;
 export const isMassProduced = (card: Card) =>
   card.kind === "unit" &&
   card.traits.some((trait) => key(trait) === "mass produced");
 export function unitTactics(unit: Card, catalog: Card[]) {
-  if (unit.kind !== "unit") return { exclusive: [], shared: [] };
+  if (unit.kind !== "unit") return { exclusive: [], shared: [], factionSignatures: [] };
   const title = signatureTitle(unit);
+  const factions = splitFactions(unit.faction).map(key);
+  const sameFaction = (card: Card) => cardFilterAffiliations(card, catalog).some(
+    affiliation => affiliation.kind === "faction" && factions.includes(key(affiliation.name)),
+  );
   const exclusive = catalog.filter(
     (card) =>
       card.kind === "tactics" &&
@@ -28,12 +33,15 @@ export function unitTactics(unit: Card, catalog: Card[]) {
     (card) =>
       card.kind === "tactics" &&
       !signatureTitle(card) &&
-      card.traits.length &&
-      card.traits.some((required) =>
+      (sameFaction(card) || card.traits.some((required) =>
         unit.traits.some((trait) => key(trait) === key(required)),
-      ),
+      )),
   );
-  return { exclusive, shared };
+  const factionSignatures = catalog.filter(card =>
+    card.kind === "tactics" && signatureTitle(card) &&
+    !exclusive.some(item => item.id === card.id) && sameFaction(card),
+  );
+  return { exclusive, shared, factionSignatures };
 }
 export function canCreateDeck(
   squad: Build | undefined,

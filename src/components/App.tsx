@@ -29,13 +29,18 @@ import Catalog, { CardDetails } from "./Catalog";
 import Builder from "./Builder";
 import Library from "./Library";
 import Guide from "./Guide";
-import { resolveView, viewLabels as labels, type View } from "../domain/navigation";
+import {
+  resolveView,
+  viewLabels as labels,
+  type View,
+} from "../domain/navigation";
 import { FactionColorsProvider } from "./FactionColorsContext";
 import { Button, Dialog } from "./ui";
 
 export type { View } from "../domain/navigation";
 // Vite removes this import entirely from production builds, including previews.
 const Admin = import.meta.env.DEV ? lazy(() => import("./Admin")) : null;
+const BattleCompanion = lazy(() => import("./BattleCompanion"));
 const ADMIN_ENABLED = import.meta.env.DEV;
 function hashView(): View {
   return resolveView(window.location.hash, ADMIN_ENABLED);
@@ -49,6 +54,7 @@ export default function App() {
   const [detail, setDetail] = useState<Card | null>(null);
   const [detailUnit, setDetailUnit] = useState<Card | null>(null);
   const [preparingDeck, setPreparingDeck] = useState(false);
+  const [battleSquadId, setBattleSquadId] = useState<string | undefined>();
   const [message, setMessage] = useState("");
   const [resetOpen, setResetOpen] = useState(false);
   const input = useRef<HTMLInputElement>(null);
@@ -60,6 +66,7 @@ export default function App() {
   useEffect(() => {
     const handle = () => {
       const target = hashView();
+      if (target !== "match") setBattleSquadId(undefined);
       if (!ADMIN_ENABLED && window.location.hash === "#admin") {
         window.history.replaceState(null, "", "#overview");
       }
@@ -84,22 +91,40 @@ export default function App() {
   function safe(action: () => void) {
     try {
       action();
+      return true;
     } catch (error) {
       setMessage(
-        error instanceof Error ? error.message : "The operation could not be completed.",
+        error instanceof Error
+          ? error.message
+          : "The operation could not be completed.",
       );
+      return false;
     }
   }
   function active(kind: BuildKind): Build | undefined {
     return (
       archive.builds.find(
         (build) => build.id === selected[kind] && build.kind === kind,
-      ) ?? archive.builds.find((build) => build.kind === kind && (kind === "squad" || build.squadId === active("squad")?.id))
+      ) ??
+      archive.builds.find(
+        (build) =>
+          build.kind === kind &&
+          (kind === "squad" || build.squadId === active("squad")?.id),
+      )
     );
   }
   function open(build: Build) {
     setPreparingDeck(false);
-    setSelected(build.kind === "deck" ? {deck:build.id,squad:build.squadId} : {squad:build.id,deck:archive.builds.find(item => item.kind === "deck" && item.squadId === build.id)?.id});
+    setSelected(
+      build.kind === "deck"
+        ? { deck: build.id, squad: build.squadId }
+        : {
+            squad: build.id,
+            deck: archive.builds.find(
+              (item) => item.kind === "deck" && item.squadId === build.id,
+            )?.id,
+          },
+    );
     navigate(build.kind);
   }
   function create(kind: BuildKind, squadId?: string) {
@@ -109,17 +134,30 @@ export default function App() {
       return;
     }
     safe(() => {
-      if (kind === "deck" && !canCreateDeck(archive.builds.find(item => item.id === squadId && item.kind === "squad"),cards))
-        throw new Error("Choose a squad with at least one available unit before creating a tactics deck.");
+      if (
+        kind === "deck" &&
+        !canCreateDeck(
+          archive.builds.find(
+            (item) => item.id === squadId && item.kind === "squad",
+          ),
+          cards,
+        )
+      )
+        throw new Error(
+          "Choose a squad with at least one available unit before creating a tactics deck.",
+        );
       if (archive.builds.length >= 500)
         throw new Error("Archive full: export or delete a build.");
-      const build = { ...createBuild(kind), ...(kind === "deck" ? {squadId} : {}) };
+      const build = {
+        ...createBuild(kind),
+        ...(kind === "deck" ? { squadId } : {}),
+      };
       archive.update([build, ...archive.builds]);
       open(build);
     });
   }
   function change(build: Build) {
-    safe(() => {
+    return safe(() => {
       const normalized = {
         ...build,
         name: build.name.trim()
@@ -136,10 +174,12 @@ export default function App() {
     });
   }
   function detailAdditionIssue(card: Card) {
-    if (card.kind === "tactics" && preparingDeck) return "Choose a squad and create its linked deck in the builder first.";
+    if (card.kind === "tactics" && preparingDeck)
+      return "Choose a squad and create its linked deck in the builder first.";
     const build = active(card.kind === "unit" ? "squad" : "deck");
-    if (build) return additionIssue(build,card,cards,archive.builds);
-    if (card.kind === "tactics") return "Choose a squad and create its linked deck in the builder first.";
+    if (build) return additionIssue(build, card, cards, archive.builds);
+    if (card.kind === "tactics")
+      return "Choose a squad and create its linked deck in the builder first.";
     return undefined;
   }
   function addFromDetail(card: Card) {
@@ -193,215 +233,321 @@ export default function App() {
   );
   return (
     <FactionColorsProvider colors={catalog.edits.factionColors}>
-    <div className="app-shell">
-      <a
-        className="skip-link"
-        href="#main-content"
-        onClick={(event) => {
-          event.preventDefault();
-          document.getElementById("main-content")?.focus();
-          document.getElementById("main-content")?.scrollIntoView();
-        }}
-      >
-        Skip to content
-      </a>
-      <Sidebar view={view} navigate={navigate} count={archive.builds.length} adminEnabled={ADMIN_ENABLED} />
-      <div className="main-shell">
-        <header className="topbar">
-          <div className="breadcrumb">
-            <span>WORKSPACE</span>
-            <ChevronRight size={12} />
-            <strong>{labels[view]}</strong>
-          </div>
-          <div className="topbar-actions">
-            <span
-              className={`storage-status ${archive.error || catalog.error ? "storage-error" : ""}`}
-            >
-              <span className="live-dot" />
-              {!archive.ready || !catalog.ready
-                ? "LOADING"
-                : archive.error || catalog.error
-                  ? "CHECK SAVED DATA"
-                  : "SAVED LOCALLY"}
+      <div className="app-shell">
+        <a
+          className="skip-link"
+          href="#main-content"
+          onClick={(event) => {
+            event.preventDefault();
+            document.getElementById("main-content")?.focus();
+            document.getElementById("main-content")?.scrollIntoView();
+          }}
+        >
+          Skip to content
+        </a>
+        <Sidebar
+          view={view}
+          navigate={navigate}
+          count={archive.builds.length}
+          adminEnabled={ADMIN_ENABLED}
+        />
+        <div className="main-shell">
+          <header className="topbar">
+            <div className="breadcrumb">
+              <span>WORKSPACE</span>
+              <ChevronRight size={12} />
+              <strong>{labels[view]}</strong>
+            </div>
+            <div className="topbar-actions">
+              <span
+                className={`storage-status ${archive.error || catalog.error ? "storage-error" : ""}`}
+              >
+                <span className="live-dot" />
+                {!archive.ready || !catalog.ready
+                  ? "LOADING"
+                  : archive.error || catalog.error
+                    ? "CHECK SAVED DATA"
+                    : "SAVED LOCALLY"}
+              </span>
+              <button
+                className="help-button"
+                aria-label="Open guide and sources"
+                onClick={() => navigate("guide")}
+              >
+                <CircleHelp size={18} />
+              </button>
+            </div>
+          </header>
+          <main id="main-content" className="main-content" tabIndex={-1}>
+            {ADMIN_ENABLED && catalog.error && view !== "admin" && (
+              <div className="storage-alert" role="alert">
+                <p>{catalog.error}</p>
+                <Button onClick={() => navigate("admin")}>
+                  Open administration
+                </Button>
+              </div>
+            )}
+            {archive.error && (
+              <div className="storage-alert" role="alert">
+                <p>{archive.error}</p>
+                <div className="flex flex-wrap gap-2">
+                  {archive.blocked ? (
+                    <>
+                      <Button onClick={archive.recoverRaw}>
+                        <Download size={14} />
+                        Export original data
+                      </Button>
+                      <Button onClick={() => setResetOpen(true)}>
+                        <RotateCcw size={14} />
+                        Reset archive
+                      </Button>
+                    </>
+                  ) : (
+                    <Button
+                      onClick={() =>
+                        downloadJson(
+                          makeArchive(archive.builds),
+                          "hangar-recovery.json",
+                        )
+                      }
+                    >
+                      Export archive
+                    </Button>
+                  )}
+                </div>
+              </div>
+            )}
+            {view === "overview" && (
+              <Dashboard
+                cards={cards}
+                builds={sortedBuilds}
+                navigate={navigate}
+                create={create}
+                open={open}
+                onImport={() => input.current?.click()}
+              />
+            )}
+            {(view === "units" || view === "tactics") && (
+              <Catalog
+                kind={view === "units" ? "unit" : "tactics"}
+                cards={cards}
+                onDetails={(card) => {
+                  setDetailUnit(null);
+                  setDetail(card);
+                }}
+                onGuide={() => navigate("guide")}
+              />
+            )}
+            {(view === "squad" || view === "deck") && (
+              <Builder
+                key={`${view}-${view === "deck" && preparingDeck ? "new" : (active(view)?.id ?? "empty")}`}
+                kind={view}
+                build={
+                  view === "deck" && preparingDeck ? undefined : active(view)
+                }
+                workspaceSquad={active("squad")}
+                cards={cards}
+                builds={archive.builds}
+                onOpen={open}
+                onChange={change}
+                onSave={change}
+                onCreate={create}
+                onGuide={() => navigate("guide")}
+                onDetails={(card) => {
+                  setDetailUnit(null);
+                  setDetail(card);
+                }}
+                onStageChange={(kind) => {
+                  setPreparingDeck(false);
+                  navigate(kind);
+                }}
+                onSelectSquad={(squad) =>
+                  setSelected({
+                    squad: squad.id,
+                    deck:
+                      view === "deck" && !preparingDeck
+                        ? active("deck")?.id
+                        : archive.builds.find(
+                            (item) =>
+                              item.kind === "deck" && item.squadId === squad.id,
+                          )?.id,
+                  })
+                }
+                onBattle={(squad) => {
+                  setBattleSquadId(squad.id);
+                  navigate("match");
+                }}
+              />
+            )}
+            {view === "match" && (
+              <Suspense fallback={<p>Loading Battle Companion…</p>}>
+                <BattleCompanion
+                  builds={archive.builds}
+                  cards={cards}
+                  preferredSquadId={battleSquadId}
+                  onDetails={(card) => {
+                    setDetailUnit(null);
+                    setDetail(card);
+                  }}
+                />
+              </Suspense>
+            )}
+            {view === "library" && (
+              <Library
+                builds={archive.builds}
+                onOpen={open}
+                onCreate={create}
+                onImport={() => input.current?.click()}
+                onDelete={(id) =>
+                  safe(() =>
+                    archive.update(
+                      archive.builds.filter((build) => build.id !== id),
+                    ),
+                  )
+                }
+                onDuplicate={(build) =>
+                  safe(() => {
+                    archive.update(
+                      mergeArchive(
+                        archive.builds,
+                        makeArchive(
+                          linkedBuilds(build, archive.builds).map((item) => ({
+                            ...item,
+                            name: `${item.name.slice(0, 92)} (copy)`,
+                            createdAt: new Date().toISOString(),
+                            updatedAt: new Date().toISOString(),
+                          })),
+                        ),
+                      ),
+                    );
+                    setMessage("Linked builds copied to your archive.");
+                  })
+                }
+              />
+            )}
+            {view === "guide" && <Guide adminEnabled={ADMIN_ENABLED} />}
+            {ADMIN_ENABLED && view === "admin" && Admin && (
+              <Suspense fallback={<p>Loading editor…</p>}>
+                <Admin
+                  baseCards={baseCards}
+                  manager={catalog}
+                  builds={archive.builds}
+                  onDirtyChange={(dirty) => {
+                    catalogDirty.current = dirty;
+                  }}
+                />
+              </Suspense>
+            )}
+          </main>
+          <footer className="footer">
+            <span>
+              HANGAR <i /> AN INDEPENDENT GUNDAM ASSEMBLE PROJECT
             </span>
-            <button
-              className="help-button"
-              aria-label="Open guide and sources"
-              onClick={() => navigate("guide")}
-            >
-              <CircleHelp size={18} />
+            <a className="footer-privacy" href="/privacy/">
+              Privacy &amp; Local Storage
+            </a>
+            <span>
+              <HardDrive size={12} /> BUILT TO STAY LOCAL
+              <ArrowUpRight size={12} />
+            </span>
+          </footer>
+        </div>
+        <input
+          ref={input}
+          type="file"
+          accept=".json,application/json"
+          className="sr-only"
+          aria-label="Import archive JSON"
+          onChange={(event) => {
+            void importFile(event.target.files?.[0]);
+            event.target.value = "";
+          }}
+        />
+        {detail && (
+          <CardDetails
+            key={detail.id}
+            card={detail}
+            onClose={() => {
+              setDetail(null);
+              setDetailUnit(null);
+            }}
+            onAdd={view === "squad" || view === "deck" ? addFromDetail : undefined}
+            addIssue={detailAdditionIssue(detail)}
+            catalog={cards}
+            onRelatedDetails={(card) => {
+              setDetailUnit(detail);
+              setDetail(card);
+            }}
+            onBackToUnit={
+              detailUnit
+                ? () => {
+                    setDetail(detailUnit);
+                    setDetailUnit(null);
+                  }
+                : undefined
+            }
+          />
+        )}
+        {message && (
+          <div className="toast" role="status">
+            <Upload size={17} />
+            <span>{message}</span>
+            <button aria-label="Dismiss message" onClick={() => setMessage("")}>
+              <X size={17} />
             </button>
           </div>
-        </header>
-        <main id="main-content" className="main-content" tabIndex={-1}>
-          {ADMIN_ENABLED && catalog.error && view !== "admin" && <div className="storage-alert" role="alert"><p>{catalog.error}</p><Button onClick={() => navigate("admin")}>Open administration</Button></div>}
-          {archive.error && (
-            <div className="storage-alert" role="alert">
-              <p>{archive.error}</p>
-              <div className="flex flex-wrap gap-2">
-                {archive.blocked ? (
-                  <>
-                    <Button onClick={archive.recoverRaw}>
-                      <Download size={14} />
-                      Export original data
-                    </Button>
-                    <Button onClick={() => setResetOpen(true)}>
-                      <RotateCcw size={14} />
-                      Reset archive
-                    </Button>
-                  </>
-                ) : (
-                  <Button
-                    onClick={() =>
-                      downloadJson(
-                        makeArchive(archive.builds),
-                        "hangar-recovery.json",
-                      )
-                    }
-                  >
-                    Export archive
-                  </Button>
-                )}
-              </div>
+        )}
+        {resetOpen && (
+          <Dialog
+            title="Reset the archive?"
+            onClose={() => setResetOpen(false)}
+          >
+            <p className="dialog-copy">
+              This replaces unreadable local data with an empty archive. Export
+              the original data before continuing.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <Button onClick={archive.recoverRaw}>Export original data</Button>
+              <Button
+                variant="danger"
+                onClick={() => {
+                  archive.reset();
+                  setResetOpen(false);
+                }}
+              >
+                Reset
+              </Button>
+              <Button onClick={() => setResetOpen(false)}>Cancel</Button>
             </div>
-          )}
-          {view === "overview" && (
-            <Dashboard
-              cards={cards}
-              builds={sortedBuilds}
-              navigate={navigate}
-              create={create}
-              open={open}
-              onImport={() => input.current?.click()}
-            />
-          )}
-          {(view === "units" || view === "tactics") && (
-            <Catalog
-              kind={view === "units" ? "unit" : "tactics"}
-              cards={cards}
-              onDetails={card => {setDetailUnit(null);setDetail(card);}}
-              onAdd={addFromDetail}
-              onGuide={() => navigate("guide")}
-              getAddIssue={detailAdditionIssue}
-            />
-          )}
-          {(view === "squad" || view === "deck") && (
-            <Builder
-              key={`${view}-${view === "deck" && preparingDeck ? "new" : active(view)?.id ?? "empty"}`}
-              kind={view}
-              build={view === "deck" && preparingDeck ? undefined : active(view)}
-              workspaceSquad={active("squad")}
-              cards={cards}
-              builds={archive.builds}
-              onOpen={open}
-              onChange={change}
-              onCreate={create}
-              onGuide={() => navigate("guide")}
-              onDetails={card => {setDetailUnit(null);setDetail(card);}}
-              onStageChange={kind => {setPreparingDeck(false);navigate(kind);}}
-              onSelectSquad={squad => setSelected({squad:squad.id,deck:view === "deck" && !preparingDeck ? active("deck")?.id : archive.builds.find(item => item.kind === "deck" && item.squadId === squad.id)?.id})}
-            />
-          )}
-          {view === "library" && (
-            <Library
-              builds={archive.builds}
-              onOpen={open}
-              onCreate={create}
-              onImport={() => input.current?.click()}
-              onDelete={(id) =>
-                safe(() =>
-                  archive.update(
-                    archive.builds.filter((build) => build.id !== id),
-                  ),
-                )
-              }
-              onDuplicate={(build) =>
-                safe(() => {
-                  archive.update(
-                    mergeArchive(
-                      archive.builds,
-                      makeArchive(linkedBuilds(build, archive.builds).map(item => ({...item,
-                        name: `${item.name.slice(0, 92)} (copy)`,
-                        createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(),
-                      }))),
-                    ),
-                  );
-                  setMessage("Linked builds copied to your archive.");
-                })
-              }
-            />
-          )}
-          {view === "guide" && <Guide adminEnabled={ADMIN_ENABLED} />}
-          {ADMIN_ENABLED && view === "admin" && Admin && <Suspense fallback={<p>Loading editor…</p>}><Admin baseCards={baseCards} manager={catalog} builds={archive.builds} onDirtyChange={dirty => { catalogDirty.current = dirty; }} /></Suspense>}
-        </main>
-        <footer className="footer">
-          <span>
-            HANGAR <i /> AN INDEPENDENT GUNDAM ASSEMBLE PROJECT
-          </span>
-          <a className="footer-privacy" href="/privacy/">Privacy &amp; Local Storage</a>
-          <span>
-            <HardDrive size={12} /> BUILT TO STAY LOCAL
-            <ArrowUpRight size={12} />
-          </span>
-        </footer>
+          </Dialog>
+        )}
+        {pendingNavigation && (
+          <Dialog
+            title="Leave without saving?"
+            onClose={() => setPendingNavigation(null)}
+          >
+            <p className="dialog-copy">
+              There are unsaved card or color changes in the panel. Return to
+              save them, or discard them before continuing.
+            </p>
+            <div className="admin-toolbar">
+              <Button onClick={() => setPendingNavigation(null)}>
+                Stay in the panel
+              </Button>
+              <Button
+                variant="danger"
+                onClick={() => {
+                  catalogDirty.current = false;
+                  window.location.hash = pendingNavigation;
+                  setPendingNavigation(null);
+                }}
+              >
+                Discard and continue
+              </Button>
+            </div>
+          </Dialog>
+        )}
       </div>
-      <input
-        ref={input}
-        type="file"
-        accept=".json,application/json"
-        className="sr-only"
-        aria-label="Import archive JSON"
-        onChange={(event) => {
-          void importFile(event.target.files?.[0]);
-          event.target.value = "";
-        }}
-      />
-      {detail && (
-        <CardDetails
-          key={detail.id}
-          card={detail}
-          onClose={() => {setDetail(null);setDetailUnit(null);}}
-          onAdd={addFromDetail}
-          addIssue={detailAdditionIssue(detail)}
-          catalog={cards}
-          onRelatedDetails={card => {setDetailUnit(detail);setDetail(card);}}
-          onBackToUnit={detailUnit ? () => {setDetail(detailUnit);setDetailUnit(null);} : undefined}
-        />
-      )}
-      {message && (
-        <div className="toast" role="status">
-          <Upload size={17} />
-          <span>{message}</span>
-          <button aria-label="Dismiss message" onClick={() => setMessage("")}>
-            <X size={17} />
-          </button>
-        </div>
-      )}
-      {resetOpen && (
-        <Dialog
-          title="Reset the archive?"
-          onClose={() => setResetOpen(false)}
-        >
-          <p className="dialog-copy">
-            This replaces unreadable local data with an empty archive. Export the original data before continuing.
-          </p>
-          <div className="flex flex-wrap gap-2">
-            <Button onClick={archive.recoverRaw}>Export original data</Button>
-            <Button
-              variant="danger"
-              onClick={() => {
-                archive.reset();
-                setResetOpen(false);
-              }}
-            >
-              Reset
-            </Button>
-            <Button onClick={() => setResetOpen(false)}>Cancel</Button>
-          </div>
-        </Dialog>
-      )}
-      {pendingNavigation && <Dialog title="Leave without saving?" onClose={() => setPendingNavigation(null)}><p className="dialog-copy">There are unsaved card or color changes in the panel. Return to save them, or discard them before continuing.</p><div className="admin-toolbar"><Button onClick={() => setPendingNavigation(null)}>Stay in the panel</Button><Button variant="danger" onClick={() => { catalogDirty.current = false; window.location.hash = pendingNavigation; setPendingNavigation(null); }}>Discard and continue</Button></div></Dialog>}
-    </div>
     </FactionColorsProvider>
   );
 }
