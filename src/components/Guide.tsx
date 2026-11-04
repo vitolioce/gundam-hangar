@@ -159,10 +159,10 @@ export default function Guide({
             card copies.
           </p>
           <p>
-            Open Squad &amp; Tactics Builder. In step 1, choose a squad, add its
-            units, and set the number required by your scenario. In step 2,
-            create a deck explicitly linked to that squad. At least one
-            available unit is required before deck creation. Different factions
+            Open Squad &amp; Tactics Builder. In Units, choose a squad. After adding just one unit,
+            switch to Tactics to start its linked deck. Move freely between
+            the two tabs as you explore combinations; each keeps its filters.
+            Different factions
             may be mixed. A unit card number can appear once, unless the unit
             has the Mass Produced trait; repeated units and their Timeline
             tokens must be physically distinguishable.
@@ -173,10 +173,13 @@ export default function Guide({
             for four). Signature tactics need a squad unit with the exact
             matching signature title. Trait tactics need at least one squad unit
             with a matching trait. Unrestricted tactics can be chosen for any
-            squad. Signature cards are optional.
+            squad. Signature cards are optional. While building, you can collect
+            more tactics than required and save the draft at any size. The
+            counter shows how many cards to add or remove before play;
+            composition checks still require the exact scenario size.
           </p>
           <p>
-            In step 2, generic tactics and cards unlocked by the selected squad
+            In Tactics, generic tactics and cards unlocked by the selected squad
             appear automatically; “Show unavailable tactics” explains what other
             cards require. Use the deck selector to switch between alternative
             decks for the same squad. Changing the squad immediately rechecks

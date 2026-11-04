@@ -1,6 +1,6 @@
 import { useId, useState } from "react";
-import { ArrowRight, Filter, Plus, Search } from "lucide-react";
-import { emptyFilters, filterCards, filterOptions, MISSING_STAT, statFilterOptions, tacticsTypeOptions, unitStatFields, unitStatFilters } from "../domain/catalog";
+import { ArrowRight, ChevronDown, Filter, Plus, Search } from "lucide-react";
+import { emptyFilters, filterCards, filterOptions, MISSING_STAT, statFilterOptions, tacticsTypeOptions, unitStatFields, unitStatFilters, type CardFilters } from "../domain/catalog";
 import type { Card } from "../domain/schemas";
 import { Button, Dialog, EmptyState, ExternalLink, SectionHeading } from "./ui";
 import { CardArtwork, CardImageDetails } from "./CardArtwork";
@@ -8,6 +8,7 @@ import { CardFaction } from "./CardFaction";
 import { CardStats } from "./CardStats";
 import { unitTactics } from "../domain/rules";
 import { isGenericTactic, signatureTitle } from "../domain/card-affiliations";
+import { useMediaQuery } from "../hooks/useMediaQuery";
 
 function CardFlags({ card }: { card: Card }) {
   return (
@@ -222,6 +223,8 @@ export function CatalogBrowser({
   getAddIssue,
   getCardNote,
   catalogContext = cards,
+  filters: controlledFilters,
+  onFiltersChange,
 }: {
   cards: Card[];
   kind: Card["kind"];
@@ -232,12 +235,19 @@ export function CatalogBrowser({
   getAddIssue?: (card: Card) => string | undefined;
   getCardNote?: (card: Card) => string;
   catalogContext?: Card[];
+  filters?: CardFilters;
+  onFiltersChange?: (filters: CardFilters) => void;
 }) {
-  const [filters, setFilters] = useState(emptyFilters);
+  const [localFilters, setLocalFilters] = useState(emptyFilters);
+  const compactFilters = useMediaQuery("(max-width: 700px)");
+  const [filtersExpanded, setFiltersExpanded] = useState(false);
+  const filters = controlledFilters ?? localFilters;
+  const setFilters = onFiltersChange ?? setLocalFilters;
   const id = useId();
   const relevant = cards.filter((card) => card.kind === kind);
   const filtered = filterCards(relevant, filters, catalogContext);
   const active = Object.values(filters).some(Boolean);
+  const activeFilterCount = Object.entries(filters).filter(([key, value]) => key !== "query" && Boolean(value)).length;
   return (
     <div className={compact ? "catalog-browser compact" : "catalog-browser"}>
       {relevant.some((card) => card.source.kind === "community-wiki") && (
@@ -264,6 +274,17 @@ export function CatalogBrowser({
             placeholder="Search name, code, or text…"
           />
         </label>
+        <details className="catalog-filters" open={!compactFilters || filtersExpanded}>
+          <summary onClick={(event) => {
+            event.preventDefault();
+            setFiltersExpanded((previous) => !previous);
+          }}>
+            <Filter size={17} />
+            <span>Filters</span>
+            {activeFilterCount > 0 && <span className="badge">{activeFilterCount} active</span>}
+            <ChevronDown size={17} aria-hidden="true" />
+          </summary>
+          <div className="catalog-filter-fields">
         <span className="filter-label">
           <Filter size={15} />
           Filter by
@@ -322,12 +343,14 @@ export function CatalogBrowser({
           <span className="stat-filter-heading">Stats</span>
           {unitStatFields.map(field => <label className="filter-select stat-filter-select" key={field}>
             <span>{field}</span>
-            <select value={filters[unitStatFilters[field]]} onChange={event => setFilters(current => ({ ...current, [unitStatFilters[field]]: event.target.value }))}>
+            <select value={filters[unitStatFilters[field]]} onChange={event => setFilters({ ...filters, [unitStatFilters[field]]: event.target.value })}>
               <option value="">Any</option>
               {statFilterOptions(relevant,field).map(value => <option value={value} key={value} title={value === MISSING_STAT ? "Not available" : value}>{value === MISSING_STAT ? "N/A" : value}</option>)}
             </select>
           </label>)}
         </div>}
+          </div>
+        </details>
       </div>
       <div className="catalog-count">
         <span>
@@ -356,8 +379,8 @@ export function CatalogBrowser({
                 {card.code && <span className="eyebrow card-code">{card.code}</span>}
                 <p>{card.series ?? "Series not transcribed"}</p>
               </button>
-              <CardFaction card={card} selectedFaction={filters.faction} onFilter={faction => setFilters(current => ({...current,faction}))}/>
-              {card.kind === "unit" && <CardStats card={card} filters={filters} onFilter={(field,value) => setFilters(current => ({ ...current, [unitStatFilters[field]]: value }))} />}
+              <CardFaction card={card} selectedFaction={filters.faction} onFilter={faction => setFilters({...filters,faction})}/>
+              {card.kind === "unit" && <CardStats card={card} filters={filters} onFilter={(field,value) => setFilters({ ...filters, [unitStatFilters[field]]: value })} />}
               <button type="button" className="text-link card-details-link" aria-label={`Details for ${card.name}`} onClick={() => onDetails(card)}>
                 Details <ArrowRight size={15}/>
               </button>

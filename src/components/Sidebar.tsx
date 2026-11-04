@@ -10,6 +10,8 @@ import {
   SlidersHorizontal,
   Swords,
   WifiOff,
+  PanelLeftClose,
+  X,
 } from "lucide-react";
 import type { View } from "./App";
 const navigation = [
@@ -26,22 +28,38 @@ export default function Sidebar({
   navigate,
   count,
   adminEnabled = import.meta.env.DEV,
+  hidden = false,
+  onClose,
+  onNavigate,
+  mobile = false,
 }: {
   view: View;
   navigate: (view: View) => void;
   count: number;
   adminEnabled?: boolean;
+  hidden?: boolean;
+  onClose?: () => void;
+  onNavigate?: () => void;
+  mobile?: boolean;
 }) {
   return (
-    <aside className="sidebar">
-      <a className="brand" href="#overview" aria-label="HANGAR, overview">
-        <div className="brand-mark">
-          H<span />
-        </div>
-        <div>
-          HANGAR<small>GUNDAM ASSEMBLE BUILDER</small>
-        </div>
-      </a>
+    <aside id="workspace-navigation" className="sidebar" hidden={hidden}>
+      <div className="sidebar-heading">
+        <a className="brand" href="#overview" aria-label="HANGAR, overview" onClick={onNavigate}>
+          <div className="brand-mark">
+            H<span />
+          </div>
+          <div>
+            HANGAR<small>GUNDAM ASSEMBLE BUILDER</small>
+          </div>
+        </a>
+        {onClose && (
+          <button type="button" className="navigation-toggle" onClick={onClose}
+            aria-label={mobile ? "Close navigation" : "Hide navigation"}>
+            {mobile ? <X size={20} /> : <PanelLeftClose size={20} />}
+          </button>
+        )}
+      </div>
       <div className="workspace-tag">
         <span className="live-dot" /> LOCAL WORKSPACE <span>V.01</span>
       </div>
@@ -51,6 +69,7 @@ export default function Sidebar({
           <a
             key={target}
             href={`#${target}`}
+            onClick={onNavigate}
             className={`nav-item ${view === target || (target === "squad" && view === "deck") ? "active" : ""}`}
             aria-current={view === target || (target === "squad" && view === "deck") ? "page" : undefined}
           >
@@ -67,7 +86,7 @@ export default function Sidebar({
       <div className="sidebar-bottom">
         <button
           className={`nav-item ${view === "guide" ? "active" : ""}`}
-          onClick={() => navigate("guide")}
+          onClick={() => { navigate("guide"); onNavigate?.(); }}
         >
           <BookOpen size={18} />
           <span>Guide & sources</span>

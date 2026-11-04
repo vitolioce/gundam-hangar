@@ -172,9 +172,7 @@ describe("Core Rulebook v1.0, pages 39–41", () => {
     expect(additionIssue(tactics, card("ST01-T01"), cards, [force])).toContain(
       "one copy",
     );
-    expect(additionIssue(tactics, card("ST01-T13"), cards, [force])).toContain(
-      "required size",
-    );
+    expect(additionIssue(tactics, card("ST01-T13"), cards, [force])).toBeUndefined();
     const duplicate = setQuantity(
       setQuantity(tactics, card("ST01-T02").id, 0),
       card("ST01-T01").id,
@@ -186,6 +184,23 @@ describe("Core Rulebook v1.0, pages 39–41", () => {
         issue.message.includes("one copy"),
       ),
     ).toBe(true);
+  });
+  it("allows an oversized draft, preserves it in the archive, and validates it after trimming", () => {
+    const force = squad();
+    let tactics = deck(force);
+    for (const code of ["ST01-T13", "ST01-T14", "ST01-T15"]) {
+      expect(additionIssue(tactics, card(code), cards, [force])).toBeUndefined();
+      tactics = setQuantity(tactics, card(code).id, 1);
+    }
+    expect(totalCards(tactics)).toBe(12);
+    expect(errors(tactics, cards, [force]).map(issue => issue.message)).toContain(
+      "Deck requires exactly 9 tactics cards for 2 phases; selected 12.",
+    );
+    expect(parseArchive(JSON.stringify(makeArchive([force, tactics]))).builds).toEqual([force, tactics]);
+    expect(additionIssue(tactics, card("ST01-T13"), cards, [force])).toContain("one copy");
+    for (const code of ["ST01-T13", "ST01-T14", "ST01-T15"])
+      tactics = setQuantity(tactics, card(code).id, 0);
+    expect(errors(tactics, cards, [force])).toEqual([]);
   });
   it("requires 12/15 cards for 3/4 phases and rechecks linked decks when phases change", () => {
     expect(requiredDeckSize(squad([], 3))).toBe(12);
@@ -288,6 +303,22 @@ describe("linked archive compatibility", () => {
 });
 
 describe("builder presentation", () => {
+  it("explains how to refine oversized drafts using the scenario target", () => {
+    for (const phases of [2, 3]) {
+      const force = squad(undefined, phases);
+      let tactics = deck(force);
+      for (const code of ["ST01-T13", "ST01-T14", "ST01-T15"])
+        tactics = setQuantity(tactics, card(code).id, 1);
+      const html = renderToStaticMarkup(
+        <Builder kind="deck" build={tactics} cards={cards} builds={[force, tactics]}
+          onOpen={() => {}} onChange={() => {}} onCreate={() => {}}
+          onGuide={() => {}} onDetails={() => {}} onSave={() => true} />,
+      );
+      expect(html).toContain(phases === 2 ? "Remove 3 cards to reach 9." : "Target size reached.");
+      expect(html).toContain("You can save your draft at any size.");
+      expect(html).toContain("Save deck");
+    }
+  });
   it("shows eligible tactics, squad linking, targets, and linked export", () => {
     const force = squad(["PA01-U01"]);
     const tactics = { ...createBuild("deck"), squadId: force.id };

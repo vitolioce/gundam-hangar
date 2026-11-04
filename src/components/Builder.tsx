@@ -8,8 +8,10 @@ import {
   Plus,
   Trash2,
   TriangleAlert,
+  ChevronDown,
 } from "lucide-react";
 import type { Build, BuildKind, Card } from "../domain/schemas";
+import type { CardFilters } from "../domain/catalog";
 import {
   setQuantity,
   totalCards,
@@ -25,6 +27,7 @@ import {
   validateBuild,
 } from "../domain/rules";
 import { downloadJson } from "../lib/files";
+import { useMediaQuery } from "../hooks/useMediaQuery";
 import { CatalogBrowser } from "./Catalog";
 import { CardFaction } from "./CardFaction";
 import { Button, EmptyState, SectionHeading } from "./ui";
@@ -33,6 +36,11 @@ export default function Builder({
   kind,
   build,
   workspaceSquad,
+  workspaceDeck,
+  filters,
+  onFiltersChange,
+  showUnavailable: controlledShowUnavailable,
+  onShowUnavailableChange,
   cards,
   builds,
   onOpen,
@@ -48,6 +56,11 @@ export default function Builder({
   kind: BuildKind;
   build?: Build;
   workspaceSquad?: Build;
+  workspaceDeck?: Build;
+  filters?: CardFilters;
+  onFiltersChange?: (filters: CardFilters) => void;
+  showUnavailable?: boolean;
+  onShowUnavailableChange?: (show: boolean) => void;
   cards: Card[];
   builds: Build[];
   onOpen: (build: Build) => void;
@@ -61,8 +74,13 @@ export default function Builder({
   onSave?: (build: Build) => boolean;
 }) {
   const isSquad = kind === "squad";
+  const compactSelection = useMediaQuery("(max-width: 950px)");
+  const [selectionExpanded, setSelectionExpanded] = useState(false);
+  const [contextExpanded, setContextExpanded] = useState(false);
   const [name, setName] = useState(build?.name ?? "");
-  const [showUnavailable, setShowUnavailable] = useState(false);
+  const [localShowUnavailable, setLocalShowUnavailable] = useState(false);
+  const showUnavailable = controlledShowUnavailable ?? localShowUnavailable;
+  const setShowUnavailable = onShowUnavailableChange ?? setLocalShowUnavailable;
   const [saveFeedback, setSaveFeedback] = useState<{
     fingerprint: string;
     success: boolean;
@@ -109,6 +127,13 @@ export default function Builder({
   const relatedDecks = builds.filter(
     (item) => item.kind === "deck" && item.squadId === squad?.id,
   );
+  const tactics = isSquad
+    ? workspaceDeck?.squadId === squad?.id ? workspaceDeck : relatedDecks[0]
+    : build;
+  const tacticsAccessible = deckReady || relatedDecks.length > 0;
+  const targetSize = requiredDeckSize(squad);
+  const selectedCount = build ? totalCards(build) : 0;
+  const excessCards = selectedCount - targetSize;
   const availableCards =
     isSquad || showUnavailable
       ? cards
@@ -146,14 +171,6 @@ export default function Builder({
       });
     onSelectSquad(next);
   }
-  function changeScenario(changes: Partial<NonNullable<Build["scenario"]>>) {
-    if (!build || !isSquad) return;
-    onChange({
-      ...build,
-      scenario: { name: "", phases: 2, ...build.scenario, ...changes },
-      updatedAt: new Date().toISOString(),
-    });
-  }
   return (
     <>
       <SectionHeading
@@ -178,10 +195,13 @@ export default function Builder({
           )}
         </div>
       </SectionHeading>
-      <p className="page-intro">
-        Choose your units first, then build their tactics deck. Generic tactics
-        and cards unlocked by your squad are shown automatically. Changes are
-        saved locally.
+      <p className="page-intro builder-intro">
+        <span className="desktop-copy">
+        Build your squad and tactics together. Add a unit, explore its tactics,
+        and switch between tabs as you find new combinations. Changes are saved
+        locally, including unfinished drafts.
+        </span>
+        <span className="mobile-copy">Switch between units and tactics as you build. Drafts save locally.</span>
       </p>
       {visibleSaveFeedback && (
         <p
@@ -193,39 +213,47 @@ export default function Builder({
           {visibleSaveFeedback.message}
         </p>
       )}
-      <nav className="builder-steps" aria-label="Build steps">
+      <nav className="builder-tabs" aria-label="Builder sections">
         <button
           type="button"
           aria-pressed={isSquad}
           onClick={() => onStageChange("squad")}
         >
           <Blocks size={18} />
-          <span>1. Squad</span>
+          <span>Units</span>
           <small>
-            {squad ? `${totalCards(squad)} units` : "Choose units first"}
+            {squad ? `${totalCards(squad)} ${totalCards(squad) === 1 ? "unit" : "units"} selected` : "Create a squad"}
           </small>
         </button>
         <button
           type="button"
           aria-pressed={!isSquad}
-          disabled={isSquad && !deckReady}
+          disabled={isSquad && !tacticsAccessible}
           title={
-            !deckReady
-              ? "Select a squad with at least one available unit first."
+            !tacticsAccessible
+              ? "Add one unit to start exploring tactics. No need to complete your squad."
               : undefined
           }
           onClick={() => onStageChange("deck")}
         >
           <Command size={18} />
-          <span>2. Tactics</span>
+          <span>Tactics</span>
           <small>
-            {deckReady
-              ? `${requiredDeckSize(squad)} cards required`
-              : "Requires a squad"}
+            {tactics
+              ? `${totalCards(tactics)} / ${targetSize} cards`
+              : deckReady ? "Explore & add cards" : "Unlocks after your first unit"}
           </small>
         </button>
       </nav>
-      <section className="force-context" aria-label="Squad and deck workspace">
+      <details className="force-context workspace-context" aria-label="Squad and deck workspace"
+        open={!compactSelection || contextExpanded}>
+        <summary onClick={(event) => {
+          event.preventDefault();
+          setContextExpanded((previous) => !previous);
+        }}>
+          <span><strong>{squad?.name ?? "Choose a squad"}</strong><small>{isSquad ? "Change squad" : "Change squad or deck"}</small></span>
+          <ChevronDown size={18} aria-hidden="true" />
+        </summary>
         <div className="workspace-selectors">
           <label htmlFor="linked-squad">
             {isSquad ? "Current squad" : "Linked squad"}
@@ -291,7 +319,7 @@ export default function Builder({
         )}
         {!isSquad && squad && (
           <div className="linked-build-actions">
-            <Button onClick={() => onOpen(squad)}>Edit squad</Button>
+            <Button onClick={() => onStageChange("squad")}>Edit squad</Button>
             {build && (
               <Button
                 disabled={!deckReady}
@@ -303,7 +331,7 @@ export default function Builder({
             )}
           </div>
         )}
-      </section>
+      </details>
       {!build ? (
         <div className="start-build">
           <div className="empty-icon">
@@ -311,15 +339,15 @@ export default function Builder({
           </div>
           <h2>
             {isSquad
-              ? "Start with your squad."
+              ? "Start with one unit."
               : "Create a deck for your squad."}
           </h2>
           <p>
             {isSquad
-              ? "Create a squad, choose its units, then continue to tactics."
+              ? "Create a squad and add a unit. You can explore tactics straight away and choose the rest of your units as you go."
               : deckReady
                 ? `The deck will be linked to “${squad!.name}”. Only generic tactics and cards unlocked by its units will appear.`
-                : "Choose a squad with at least one available unit first. You can return to step 1 to add units."}
+                : "Choose a squad with at least one available unit first. Switch to Units to add one."}
           </p>
           {isSquad ? (
             <Button variant="primary" onClick={() => onCreate("squad")}>
@@ -347,98 +375,7 @@ export default function Builder({
       ) : (
         <div className="builder-layout">
           <div>
-            {isSquad ? (
-              <section
-                className="force-context"
-                aria-label="Scenario and linked decks"
-              >
-                <h2>Scenario & tactics decks</h2>
-                <p>
-                  The scenario sets your unit count (often 3 or 5). Factions may
-                  be mixed. Check scenario-specific restrictions and Carriers
-                  separately.
-                </p>
-                <div className="scenario-fields">
-                  <label>
-                    Scenario name (optional)
-                    <input
-                      className="text-input"
-                      maxLength={200}
-                      value={build.scenario?.name ?? ""}
-                      onChange={(event) =>
-                        changeScenario({ name: event.target.value })
-                      }
-                    />
-                  </label>
-                  <label>
-                    Required units
-                    <input
-                      className="text-input"
-                      type="number"
-                      min={1}
-                      max={9999}
-                      placeholder="Set from scenario"
-                      value={build.scenario?.unitCount ?? ""}
-                      onChange={(event) => {
-                        const value = event.target.valueAsNumber;
-                        if (
-                          event.target.value === "" ||
-                          (Number.isInteger(value) &&
-                            value >= 1 &&
-                            value <= 9999)
-                        )
-                          changeScenario({
-                            unitCount:
-                              event.target.value === "" ? undefined : value,
-                          });
-                      }}
-                    />
-                  </label>
-                  <label>
-                    Game phases
-                    <input
-                      className="text-input"
-                      type="number"
-                      min={2}
-                      max={9999}
-                      value={build.scenario?.phases ?? 2}
-                      onChange={(event) => {
-                        const value = event.target.valueAsNumber;
-                        if (
-                          Number.isInteger(value) &&
-                          value >= 2 &&
-                          value <= 9999
-                        )
-                          changeScenario({ phases: value });
-                      }}
-                    />
-                  </label>
-                </div>
-                <p>
-                  {requiredDeckSize(build)} different tactics per deck.
-                  Signature cards are optional.
-                </p>
-                <div className="linked-build-actions">
-                  {relatedDecks.map((deck) => (
-                    <Button key={deck.id} onClick={() => onOpen(deck)}>
-                      Open {deck.name}
-                    </Button>
-                  ))}
-                  <Button
-                    disabled={!deckReady}
-                    title={
-                      !deckReady
-                        ? "Add at least one available unit first."
-                        : undefined
-                    }
-                    onClick={() => onCreate("deck", build.id)}
-                  >
-                    <Plus size={15} />
-                    Create linked deck
-                  </Button>
-                </div>
-              </section>
-            ) : (
+            {!isSquad && (
               <section
                 className="tactics-availability"
                 aria-label="Tactics eligibility"
@@ -448,6 +385,11 @@ export default function Builder({
                   unlocked by your squad’s traits. Changes to units immediately
                   recheck this deck; incompatible selections are preserved and
                   flagged.
+                </p>
+                <p>
+                  Collect as many different tactics as you like, then trim your
+                  selection to {targetSize} cards before play. You can save your
+                  draft at any size.
                 </p>
                 <label className="availability-toggle">
                   <input
@@ -477,6 +419,8 @@ export default function Builder({
                 compact
                 cards={availableCards}
                 catalogContext={cards}
+                filters={filters}
+                onFiltersChange={onFiltersChange}
                 kind={isSquad ? "unit" : "tactics"}
                 onDetails={onDetails}
                 onAdd={add}
@@ -490,7 +434,17 @@ export default function Builder({
               />
             )}
           </div>
-          <aside className="build-panel">
+          <details className="build-panel" open={!compactSelection || selectionExpanded}>
+            <summary className="selection-summary" onClick={(event) => {
+              event.preventDefault();
+              setSelectionExpanded((previous) => !previous);
+            }}>
+              <span>{isSquad ? "Your squad" : "Your tactics"}</span>
+              <strong>{selectedCount}{isSquad
+                ? build.scenario?.unitCount ? ` / ${build.scenario.unitCount}` : ""
+                : ` / ${targetSize}`}</strong>
+              <ChevronDown size={18} aria-hidden="true" />
+            </summary>
             <div className="panel-title">
               <span className="eyebrow">
                 YOUR {isSquad ? "SQUAD" : "SELECTION"}
@@ -529,6 +483,27 @@ export default function Builder({
                   : ` / ${requiredDeckSize(squad)}`}
               </strong>
             </div>
+            {!isSquad && (
+              <div
+                className={`deck-progress${excessCards > 0 ? " deck-progress-over" : ""}`}
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+              >
+                <strong>
+                  {excessCards > 0
+                    ? `Remove ${excessCards} ${excessCards === 1 ? "card" : "cards"} to reach ${targetSize}.`
+                    : excessCards < 0
+                      ? `Add ${-excessCards} more ${excessCards === -1 ? "card" : "cards"} to reach ${targetSize}.`
+                      : "Target size reached."}
+                </strong>
+                <p>
+                  {excessCards === 0
+                    ? "You can keep exploring and add more options. Check composition below before play."
+                    : "You can save this draft and keep exploring. Refine your selection before play."}
+                </p>
+              </div>
+            )}
             <div className="build-entries">
               {build.entries.length ? (
                 build.entries.map((entry) => {
@@ -703,7 +678,7 @@ export default function Builder({
               <Download size={16} />
               Export linked builds
             </Button>
-          </aside>
+          </details>
         </div>
       )}
     </>

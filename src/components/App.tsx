@@ -8,8 +8,11 @@ import {
   RotateCcw,
   Upload,
   X,
+  Menu,
+  PanelLeftClose,
+  PanelLeftOpen,
 } from "lucide-react";
-import { cards as baseCards } from "../domain/catalog";
+import { cards as baseCards, emptyFilters, type CardFilters } from "../domain/catalog";
 import {
   createBuild,
   makeArchive,
@@ -22,6 +25,7 @@ import { additionIssue, canCreateDeck } from "../domain/rules";
 import type { Build, BuildKind, Card } from "../domain/schemas";
 import { useArchive } from "../hooks/useArchive";
 import { useCatalog } from "../hooks/useCatalog";
+import { useMediaQuery } from "../hooks/useMediaQuery";
 import { downloadJson } from "../lib/files";
 import Sidebar from "./Sidebar";
 import Dashboard from "./Dashboard";
@@ -48,12 +52,39 @@ function hashView(): View {
 
 export default function App() {
   const [view, setView] = useState<View>("overview");
+  const compactNavigation = useMediaQuery("(max-width: 950px)");
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [navigationOpen, setNavigationOpen] = useState(false);
+  const navigationDialog = useRef<HTMLDialogElement>(null);
+  const navigationToggle = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!compactNavigation || !navigationOpen) return;
+    const dialog = navigationDialog.current;
+    const previousOverflow = document.body.style.overflow;
+    dialog?.showModal();
+    dialog?.querySelector<HTMLButtonElement>("button")?.focus();
+    document.body.style.overflow = "hidden";
+    return () => {
+      dialog?.close();
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [compactNavigation, navigationOpen]);
+  useEffect(() => { setNavigationOpen(false); }, [compactNavigation]);
+  function closeNavigation() {
+    setNavigationOpen(false);
+    navigationToggle.current?.focus();
+  }
   const [selected, setSelected] = useState<Partial<Record<BuildKind, string>>>(
     {},
   );
   const [detail, setDetail] = useState<Card | null>(null);
   const [detailUnit, setDetailUnit] = useState<Card | null>(null);
   const [preparingDeck, setPreparingDeck] = useState(false);
+  const [builderFilters, setBuilderFilters] = useState<Record<BuildKind, CardFilters>>({
+    squad: { ...emptyFilters },
+    deck: { ...emptyFilters },
+  });
+  const [showUnavailableTactics, setShowUnavailableTactics] = useState(false);
   const [battleSquadId, setBattleSquadId] = useState<string | undefined>();
   const [message, setMessage] = useState("");
   const [resetOpen, setResetOpen] = useState(false);
@@ -233,7 +264,7 @@ export default function App() {
   );
   return (
     <FactionColorsProvider colors={catalog.edits.factionColors}>
-      <div className="app-shell">
+      <div className={`app-shell${sidebarCollapsed ? " sidebar-collapsed" : ""}`}>
         <a
           className="skip-link"
           href="#main-content"
@@ -245,14 +276,30 @@ export default function App() {
         >
           Skip to content
         </a>
-        <Sidebar
+        {!compactNavigation ? <Sidebar
           view={view}
           navigate={navigate}
           count={archive.builds.length}
           adminEnabled={ADMIN_ENABLED}
-        />
+          hidden={sidebarCollapsed}
+          onClose={() => { setSidebarCollapsed(true); navigationToggle.current?.focus(); }}
+        /> : (
+          <dialog ref={navigationDialog} id="navigation-drawer" className="navigation-drawer"
+            aria-label="Navigation" onCancel={closeNavigation}
+            onClick={(event) => { if (event.target === event.currentTarget) closeNavigation(); }}>
+            <Sidebar view={view} navigate={navigate} count={archive.builds.length}
+              adminEnabled={ADMIN_ENABLED} mobile onClose={closeNavigation} onNavigate={closeNavigation} />
+          </dialog>
+        )}
         <div className="main-shell">
           <header className="topbar">
+            <button ref={navigationToggle} type="button" className="navigation-toggle"
+              aria-label={compactNavigation ? "Open navigation" : sidebarCollapsed ? "Show navigation" : "Hide navigation"}
+              aria-expanded={compactNavigation ? navigationOpen : !sidebarCollapsed}
+              aria-controls={compactNavigation ? "navigation-drawer" : "workspace-navigation"}
+              onClick={() => compactNavigation ? setNavigationOpen(true) : setSidebarCollapsed((previous) => !previous)}>
+              {compactNavigation ? <Menu size={21} /> : sidebarCollapsed ? <PanelLeftOpen size={21} /> : <PanelLeftClose size={21} />}
+            </button>
             <div className="breadcrumb">
               <span>WORKSPACE</span>
               <ChevronRight size={12} />
@@ -263,11 +310,11 @@ export default function App() {
                 className={`storage-status ${archive.error || catalog.error ? "storage-error" : ""}`}
               >
                 <span className="live-dot" />
-                {!archive.ready || !catalog.ready
+                <span className="storage-status-label">{!archive.ready || !catalog.ready
                   ? "LOADING"
                   : archive.error || catalog.error
                     ? "CHECK SAVED DATA"
-                    : "SAVED LOCALLY"}
+                    : "SAVED LOCALLY"}</span>
               </span>
               <button
                 className="help-button"
@@ -346,6 +393,13 @@ export default function App() {
                   view === "deck" && preparingDeck ? undefined : active(view)
                 }
                 workspaceSquad={active("squad")}
+                workspaceDeck={active("deck")}
+                filters={builderFilters[view]}
+                onFiltersChange={(filters) =>
+                  setBuilderFilters((previous) => ({ ...previous, [view]: filters }))
+                }
+                showUnavailable={showUnavailableTactics}
+                onShowUnavailableChange={setShowUnavailableTactics}
                 cards={cards}
                 builds={archive.builds}
                 onOpen={open}
@@ -358,6 +412,11 @@ export default function App() {
                   setDetail(card);
                 }}
                 onStageChange={(kind) => {
+                  const squad = active("squad");
+                  if (kind === "deck" && !active("deck") && canCreateDeck(squad, cards)) {
+                    create("deck", squad!.id);
+                    return;
+                  }
                   setPreparingDeck(false);
                   navigate(kind);
                 }}

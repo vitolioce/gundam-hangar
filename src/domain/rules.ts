@@ -148,8 +148,8 @@ export function additionIssue(
     const squad = linkedSquad(build, builds);
     const eligibility = tacticsEligibility(card, squad, catalog);
     if (!eligibility.allowed) return eligibility.reason;
-    if (totalCards(build) >= requiredDeckSize(squad))
-      return "The tactics deck has reached its required size.";
+    // Drafts may exceed the scenario size while the player compares options.
+    // validateBuild still checks the final deck size before play.
   }
   return undefined;
 }

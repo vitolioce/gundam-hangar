@@ -157,7 +157,7 @@ describe("single squad and tactics workspace", () => {
         builds={[empty]}
       />,
     );
-    expect(html).toContain('aria-label="Build steps"');
+    expect(html).toContain('aria-label="Builder sections"');
     expect(html).toContain("SQUAD &amp; TACTICS BUILDER");
     expect(html).toContain('id="linked-squad"');
     expect(html).toContain("Create linked deck");
@@ -177,6 +177,22 @@ describe("single squad and tactics workspace", () => {
       "Only generic tactics and cards unlocked by its units will appear.",
     );
     expect(available).not.toMatch(/<button\b[^>]*disabled=""[^>]*>(?:(?!<\/button>)[\s\S])*Create linked deck/);
+  });
+  it("unlocks tactics with one unit in a three-unit squad and shows the current deck count", () => {
+    const squad = {
+      ...setQuantity(createBuild("squad"), card("ST01-U01").id, 1),
+      scenario: { name: "Three units", unitCount: 3, phases: 2 },
+    };
+    const deck = { ...createBuild("deck"), squadId: squad.id };
+    const html = renderToStaticMarkup(
+      <Builder {...callbacks} kind="squad" build={squad} workspaceDeck={deck}
+        cards={cards} builds={[squad, deck]} />,
+    );
+    expect(html).toContain("1 unit selected");
+    expect(html).toContain("0 / 9 cards");
+    expect(html).not.toContain("1. Squad");
+    expect(html).not.toContain("2. Tactics");
+    expect(html).not.toMatch(/<button\b[^>]*disabled=""[^>]*>(?:(?!<\/button>)[\s\S])*<span>Tactics<\/span>/);
   });
   it("shows a single builder navigation item and marks it active in either step", () => {
     for (const view of ["squad", "deck"] as const) {
