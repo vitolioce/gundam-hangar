@@ -7,7 +7,7 @@ export { signatureTitle } from "./card-affiliations";
 export interface ValidationIssue {
   severity: "warning" | "error";
   message: string;
-  code?: "gameplay-data" | "scenario-size-unset";
+  code?: "gameplay-data";
 }
 const key = (value: string) =>
   value.normalize("NFKC").trim().replace(/\s+/g, " ").toLowerCase();
@@ -63,8 +63,21 @@ export function linkedSquad(deck: Build, builds: Build[]): Build | undefined {
     (build) => build.kind === "squad" && build.id === deck.squadId,
   );
 }
+export function gamePhases(squad?: Build): number {
+  return squad?.phases ?? squad?.scenario?.phases ?? 2;
+}
+export function tacticsCountForPhases(phases = 2): number {
+  return 9 + Math.max(0, phases - 2) * 3;
+}
 export function requiredDeckSize(squad?: Build): number {
-  return 9 + 3 * ((squad?.scenario?.phases ?? 2) - 2);
+  return tacticsCountForPhases(gamePhases(squad));
+}
+export function requiredSquadSize(squad?: Build): 3 | 5 {
+  if (squad?.squadSize) return squad.squadSize;
+  // Read older archives without changing or discarding their selections.
+  const previousSize = squad?.scenario?.unitCount;
+  if (previousSize === 3 || previousSize === 5) return previousSize;
+  return squad && totalCards(squad) > 3 ? 5 : 3;
 }
 function squadUnits(squad: Build, catalog: Card[]) {
   return squad.entries.flatMap((entry) => {
@@ -139,16 +152,13 @@ export function additionIssue(
       ? "Only one copy of each tactics card is allowed."
       : "Only Mass Produced units can have multiple copies of the same card number.";
   if (build.kind === "squad") {
-    if (
-      build.scenario?.unitCount &&
-      totalCards(build) >= build.scenario.unitCount
-    )
-      return "The squad has reached the scenario’s unit count.";
+    if (totalCards(build) >= requiredSquadSize(build))
+      return `The squad has reached its ${requiredSquadSize(build)}-unit limit.`;
   } else {
     const squad = linkedSquad(build, builds);
     const eligibility = tacticsEligibility(card, squad, catalog);
     if (!eligibility.allowed) return eligibility.reason;
-    // Drafts may exceed the scenario size while the player compares options.
+    // Drafts may exceed the target size while the player compares options.
     // validateBuild still checks the final deck size before play.
   }
   return undefined;
@@ -208,18 +218,14 @@ export function validateBuild(
     }
   }
   if (build.kind === "squad") {
-    if (!build.scenario?.unitCount)
-      warning(
-        "Set the number of units required by your scenario (often 3 or 5). Squad size is not yet checked.",
-        "scenario-size-unset",
-      );
-    else if (totalCards(build) !== build.scenario.unitCount)
+    if (totalCards(build) !== requiredSquadSize(build))
       error(
-        `Scenario requires ${build.scenario.unitCount} units; selected ${totalCards(build)}.`,
+        `Squad requires ${requiredSquadSize(build)} units; selected ${totalCards(build)}.`,
       );
     if (!build.entries.length) error("The squad is empty.");
   } else {
     const squad = linkedSquad(build, builds);
+    const targetSize = requiredDeckSize(squad);
     if (!squad)
       error(
         build.squadId
@@ -230,28 +236,24 @@ export function validateBuild(
       const squadIssues = validateBuild(squad, catalog);
       if (squadIssues.some((issue) => issue.severity === "error"))
         error(
-          "The linked squad has composition errors. Open it to resolve them.",
+          totalCards(squad) !== requiredSquadSize(squad)
+            ? `The linked squad requires ${requiredSquadSize(squad)} units; selected ${totalCards(squad)}. Complete it in Units.`
+            : "The linked squad has composition errors. Open Units to resolve them.",
         );
       if (
         squadIssues.some(
           (issue) =>
             issue.severity === "warning" &&
-            issue.code !== "gameplay-data" &&
-            issue.code !== "scenario-size-unset",
+            issue.code !== "gameplay-data",
         )
       )
         warning(
           "The linked squad has source or setup warnings. Review its units before play.",
         );
-      if (!squad.scenario?.unitCount)
-        warning(
-          "Set the scenario’s unit count in the linked squad to check the complete force.",
-          "scenario-size-unset",
-        );
     }
-    if (totalCards(build) !== requiredDeckSize(squad))
+    if (totalCards(build) !== targetSize)
       error(
-        `Deck requires exactly ${requiredDeckSize(squad)} tactics cards for ${squad?.scenario?.phases ?? 2} phases; selected ${totalCards(build)}.`,
+        `Deck requires exactly ${targetSize} tactics cards for ${gamePhases(squad)} game phases; selected ${totalCards(build)}.`,
       );
   }
   if (incomplete)

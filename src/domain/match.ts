@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { Build, Card } from "./schemas";
 import { GAME } from "./schemas";
+import { gamePhases } from "./rules";
 
 export const sideSchema = z.enum(["me", "opponent"]);
 export type Side = z.infer<typeof sideSchema>;
@@ -239,7 +240,7 @@ export function createMatch(
     createdAt: now,
     updatedAt: now,
     finished: false,
-    phases: options.phases ?? squad.scenario?.phases ?? 2,
+    phases: options.phases ?? gamePhases(squad),
     phase: 1,
     round: 1,
     squadId: squad.id,

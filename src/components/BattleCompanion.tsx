@@ -13,7 +13,8 @@ import {
 } from "lucide-react";
 import {
   canCreateDeck,
-  requiredDeckSize,
+  tacticsCountForPhases,
+  gamePhases,
   validateBuild,
 } from "../domain/rules";
 import {
@@ -61,7 +62,7 @@ function MatchSetup({
     [opponentId, setOpponentId] = useState(""),
     [deckId, setDeckId] = useState("");
   const [name, setName] = useState("New battle"),
-    [phases, setPhases] = useState(initial?.scenario?.phases ?? 2),
+    [phases, setPhases] = useState(gamePhases(initial)),
     [first, setFirst] = useState("");
   const [error, setError] = useState("");
   const squad = squads.find((build) => build.id === squadId),
@@ -73,6 +74,7 @@ function MatchSetup({
   const planningSquad = squad
     ? {
         ...squad,
+        phases: Number.isInteger(phases) ? phases : 2,
         scenario: {
           ...squad.scenario,
           name: squad.scenario?.name ?? "",
@@ -133,7 +135,7 @@ function MatchSetup({
           }}
         >
           <p>
-            Prepare {requiredDeckSize(planningSquad)} different tactics cards
+            Prepare {tacticsCountForPhases(phases)} different tactics cards
             for this match length (+3 per phase beyond two). Deck composition
             warnings are shown below.
           </p>
@@ -157,8 +159,7 @@ function MatchSetup({
                   setSquadId(event.target.value);
                   setDeckId("");
                   setPhases(
-                    squads.find((build) => build.id === event.target.value)
-                      ?.scenario?.phases ?? 2,
+                    gamePhases(squads.find((build) => build.id === event.target.value)),
                   );
                 }}
               >

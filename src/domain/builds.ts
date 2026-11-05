@@ -14,6 +14,7 @@ export function createBuild(kind: BuildKind): Build {
   return {
     id: crypto.randomUUID(),
     kind,
+    ...(kind === "squad" ? { squadSize: 3 as const, phases: 2 } : {}),
     name: kind === "squad" ? "New squad" : "New tactics deck",
     notes: "",
     entries: [],

@@ -13,6 +13,9 @@ import {
 import {
   additionIssue,
   requiredDeckSize,
+  requiredSquadSize,
+  tacticsCountForPhases,
+  gamePhases,
   tacticsEligibility,
   validateBuild,
 } from "../src/domain/rules";
@@ -30,6 +33,8 @@ function squad(
       createBuild("squad"),
     ),
     scenario: { name: "Test scenario", unitCount: codes.length, phases },
+    squadSize: codes.length > 3 ? 5 : 3,
+    phases,
   };
 }
 function deck(
@@ -66,15 +71,16 @@ describe("Core Rulebook v1.0, pages 39–41", () => {
     expect(errors(force)).toEqual([]);
     expect(errors(tactics, cards, [force, tactics])).toEqual([]);
   });
-  it("checks scenario size without inventing a fixed size or a VP cap", () => {
+  it("checks the selected squad size without a VP cap", () => {
     const force = squad();
     expect(errors({ ...force, scenario: undefined })).toEqual([]);
     expect(
       errors({
         ...force,
+        squadSize: 5,
         scenario: { name: "Five", phases: 2, unitCount: 5 },
       }).map((issue) => issue.message),
-    ).toContain("Scenario requires 5 units; selected 3.");
+    ).toContain("Squad requires 5 units; selected 3.");
     expect(
       errors(
         squad(["EX01-U02", "ST01-U01", "PA01-U01", "ST01-U02", "ST01-U03"]),
@@ -83,7 +89,7 @@ describe("Core Rulebook v1.0, pages 39–41", () => {
   });
   it("allows different Gundam card numbers but rejects repeated non-Mass Produced numbers across IDs", () => {
     const force = squad(["ST01-U01", "PA01-U01"]);
-    expect(errors(force)).toEqual([]);
+    expect(errors(force).map(issue => issue.message)).toEqual(["Squad requires 3 units; selected 2."]);
     const alternate = { ...card("ST01-U01"), id: "alternate-print-id" };
     const duplicate = setQuantity(force, alternate.id, 1);
     expect(
@@ -107,7 +113,7 @@ describe("Core Rulebook v1.0, pages 39–41", () => {
       ),
     ).toBe(true);
     expect(additionIssue(force, card("EX01-U02"), cards)).toContain(
-      "unit count",
+      "3-unit limit",
     );
   });
   it("matches exact signature titles, not the Gundam name or Earth Federation trait", () => {
@@ -194,7 +200,7 @@ describe("Core Rulebook v1.0, pages 39–41", () => {
     }
     expect(totalCards(tactics)).toBe(12);
     expect(errors(tactics, cards, [force]).map(issue => issue.message)).toContain(
-      "Deck requires exactly 9 tactics cards for 2 phases; selected 12.",
+      "Deck requires exactly 9 tactics cards for 2 game phases; selected 12.",
     );
     expect(parseArchive(JSON.stringify(makeArchive([force, tactics]))).builds).toEqual([force, tactics]);
     expect(additionIssue(tactics, card("ST01-T13"), cards, [force])).toContain("one copy");
@@ -202,16 +208,26 @@ describe("Core Rulebook v1.0, pages 39–41", () => {
       tactics = setQuantity(tactics, card(code).id, 0);
     expect(errors(tactics, cards, [force])).toEqual([]);
   });
-  it("requires 12/15 cards for 3/4 phases and rechecks linked decks when phases change", () => {
-    expect(requiredDeckSize(squad([], 3))).toBe(12);
-    expect(requiredDeckSize(squad([], 4))).toBe(15);
+  it("derives tactics counts from phases independently of squad size", () => {
+    for (const size of [3, 5] as const) {
+      for (const [phases, expected] of [[2, 9], [3, 12], [4, 15], [5, 18]]) {
+        expect(requiredDeckSize({ ...squad(), squadSize: size, phases })).toBe(expected);
+        expect(tacticsCountForPhases(phases)).toBe(expected);
+      }
+    }
+    expect(tacticsCountForPhases(1)).toBe(9);
+    expect(tacticsCountForPhases(0)).toBe(9);
+  });
+  it("revalidates the same draft when phases change without changing its entries", () => {
     const force = squad();
-    const tactics = deck(force);
-    expect(
-      errors(tactics, cards, [
-        { ...force, scenario: { ...force.scenario!, phases: 3 } },
-      ]).some((issue) => issue.message.includes("exactly 12")),
-    ).toBe(true);
+    let tactics = deck(force);
+    for (const code of ["ST01-T13", "ST01-T14", "ST01-T15"])
+      tactics = setQuantity(tactics, card(code).id, 1);
+    const before = structuredClone(tactics);
+    expect(errors(tactics, cards, [force]).some(issue => issue.message.includes("exactly 9"))).toBe(true);
+    expect(errors(tactics, cards, [{ ...force, phases: 3 }])).toEqual([]);
+    expect(errors(tactics, cards, [{ ...force, phases: 4 }]).some(issue => issue.message.includes("exactly 15"))).toBe(true);
+    expect(tactics).toEqual(before);
   });
   it("rechecks incompatible selections without mutating them when units are removed", () => {
     const force = squad();
@@ -247,13 +263,36 @@ describe("Core Rulebook v1.0, pages 39–41", () => {
     expect(
       errors(tactics, cards, [setQuantity(force, card("ST01-U01").id, 2)]).some(
         (issue) =>
-          issue.message.includes("linked squad has composition errors"),
+          issue.message.includes("linked squad requires 3 units"),
       ),
     ).toBe(true);
   });
 });
 
 describe("linked archive compatibility", () => {
+  it("reads legacy squad sizes and round-trips the new format without losing selections", () => {
+    const three = squad();
+    const five = squad(["EX01-U02", "ST01-U01", "PA01-U01", "ST01-U02", "ST01-U03"]);
+    expect(requiredSquadSize(createBuild("squad"))).toBe(3);
+    expect(requiredSquadSize({ ...five, squadSize: undefined })).toBe(5);
+    expect(requiredSquadSize({ ...five, squadSize: undefined, scenario: undefined })).toBe(5);
+    expect(requiredSquadSize({ ...three, squadSize: undefined, scenario: undefined })).toBe(3);
+    expect(requiredSquadSize({ ...five, squadSize: 3 })).toBe(3);
+    const smaller = { ...five, squadSize: 3 as const };
+    expect(smaller.entries).toEqual(five.entries);
+    expect(errors(smaller).map(issue => issue.message)).toContain("Squad requires 3 units; selected 5.");
+    const archive = parseArchive(JSON.stringify(makeArchive([three, five])));
+    expect(archive.builds).toEqual([three, five]);
+    expect(() => buildSchema.parse({ ...five, squadSize: 4 })).toThrow();
+    expect(() => buildSchema.parse({ ...createBuild("deck"), squadSize: 3 })).toThrow();
+    const configured = { ...five, phases: 5 };
+    expect(parseArchive(JSON.stringify(makeArchive([configured]))).builds).toEqual([configured]);
+    expect(gamePhases({ ...five, phases: undefined, scenario: { name: "Legacy", phases: 4 } })).toBe(4);
+    expect(gamePhases({ ...five, phases: 3, scenario: { name: "Legacy", phases: 4 } })).toBe(3);
+    expect(gamePhases({ ...five, phases: undefined, scenario: undefined })).toBe(2);
+    expect(() => buildSchema.parse({ ...five, phases: 1 })).toThrow();
+    expect(() => buildSchema.parse({ ...createBuild("deck"), phases: 3 })).toThrow();
+  });
   it("loads old v1 builds and round-trips scenario settings and links", () => {
     const legacy = createBuild("deck");
     expect(parseArchive(JSON.stringify(makeArchive([legacy]))).builds).toEqual([
@@ -303,9 +342,24 @@ describe("linked archive compatibility", () => {
 });
 
 describe("builder presentation", () => {
-  it("explains how to refine oversized drafts using the scenario target", () => {
-    for (const phases of [2, 3]) {
-      const force = squad(undefined, phases);
+  it("offers squad formats only in Units and removes scenario configuration messages from Tactics", () => {
+    const force = { ...squad(), scenario: undefined };
+    const tactics = deck(force);
+    const common = { cards, builds: [force, tactics], onOpen: () => {}, onChange: () => {},
+      onCreate: () => {}, onGuide: () => {}, onDetails: () => {} };
+    const units = renderToStaticMarkup(<Builder {...common} kind="squad" build={force} />);
+    expect(units).toContain("Squad size");
+    expect(units).toMatch(/type="radio" name="squad-size" checked="" value="3"/);
+    expect(units).toContain('value="5"');
+    const html = renderToStaticMarkup(<Builder {...common} kind="deck" build={tactics} />);
+    expect(html).not.toMatch(/scenario/i);
+    expect(html).not.toContain('name="squad-size"');
+    expect(html).toContain("Core composition checks passed.");
+  });
+  it("shows phase-based draft targets for both squad formats", () => {
+    for (const squadSize of [3, 5] as const) {
+      for (const [phases, target] of [[2, 9], [3, 12], [4, 15], [5, 18]]) {
+      const force = { ...squad(undefined, phases), squadSize };
       let tactics = deck(force);
       for (const code of ["ST01-T13", "ST01-T14", "ST01-T15"])
         tactics = setQuantity(tactics, card(code).id, 1);
@@ -314,9 +368,14 @@ describe("builder presentation", () => {
           onOpen={() => {}} onChange={() => {}} onCreate={() => {}}
           onGuide={() => {}} onDetails={() => {}} onSave={() => true} />,
       );
-      expect(html).toContain(phases === 2 ? "Remove 3 cards to reach 9." : "Target size reached.");
+      expect(html).toContain(`12 / ${target}`);
+      expect(html).toContain('id="game-phases"');
+      expect(html).toContain(`${target} tactics cards`);
+      expect(html).toContain(phases === 2 ? "Remove 3 cards to reach 9." : phases === 3 ? "Target size reached." : `Add ${target - 12} more cards to reach ${target}.`);
+      expect(html).not.toMatch(/scenario/i);
       expect(html).toContain("You can save your draft at any size.");
       expect(html).toContain("Save deck");
+      }
     }
   });
   it("shows eligible tactics, squad linking, targets, and linked export", () => {

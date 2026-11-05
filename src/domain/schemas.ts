@@ -111,6 +111,8 @@ export const buildSchema = z
     notes: z.string().max(10000),
     // Optional fields keep existing v1 archives readable.
     squadId: z.string().min(1).max(160).optional(),
+    squadSize: z.union([z.literal(3), z.literal(5)]).optional(),
+    phases: z.number().int().min(2).max(9999).optional(),
     scenario: z.object({
       name: z.string().max(200),
       unitCount: z.number().int().min(1).max(9999).optional(),
@@ -132,8 +134,8 @@ export const buildSchema = z
   })
   .strict()
   .superRefine((value, ctx) => {
-    if ((value.kind === "squad" && value.squadId) || (value.kind === "deck" && value.scenario))
-      ctx.addIssue({ code: "custom", message: "Scenario settings belong to squads; squad links belong to decks." });
+    if ((value.kind === "squad" && value.squadId) || (value.kind === "deck" && (value.scenario || value.squadSize || value.phases)))
+      ctx.addIssue({ code: "custom", message: "Squad size and setup belong to squads; squad links belong to decks." });
     const ids = value.entries.map((entry) => entry.cardId);
     if (new Set(ids).size !== ids.length)
       ctx.addIssue({

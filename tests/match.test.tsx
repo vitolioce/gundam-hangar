@@ -130,6 +130,12 @@ describe("match setup and snapshots", () => {
     ).toThrow("50");
     expect(() => createMatch(squad(), cards, { phases: 1 })).toThrow();
   });
+  it("uses the builder phase setting with legacy fallback and explicit match overrides", () => {
+    const force = squad();
+    expect(createMatch({ ...force, phases: 4 }, cards).phases).toBe(4);
+    expect(createMatch({ ...force, phases: 4 }, cards, { phases: 3 }).phases).toBe(3);
+    expect(createMatch({ ...force, phases: undefined, scenario: { name: "Legacy", phases: 5 } }, cards).phases).toBe(5);
+  });
 });
 
 describe("Timeline and activation rules (pp. 9–14)", () => {

@@ -23,6 +23,8 @@ import {
   canCreateDeck,
   linkedSquad,
   requiredDeckSize,
+  gamePhases,
+  requiredSquadSize,
   tacticsEligibility,
   validateBuild,
 } from "../domain/rules";
@@ -94,6 +96,8 @@ export default function Builder({
       entries: item.entries,
       scenario: item.scenario,
       squadId: item.squadId,
+      squadSize: item.squadSize,
+      phases: item.phases,
     });
   function saveSelection() {
     if (!build || !onSave) return;
@@ -131,7 +135,9 @@ export default function Builder({
     ? workspaceDeck?.squadId === squad?.id ? workspaceDeck : relatedDecks[0]
     : build;
   const tacticsAccessible = deckReady || relatedDecks.length > 0;
+  const phases = gamePhases(squad);
   const targetSize = requiredDeckSize(squad);
+  const squadSize = requiredSquadSize(squad);
   const selectedCount = build ? totalCards(build) : 0;
   const excessCards = selectedCount - targetSize;
   const availableCards =
@@ -332,6 +338,40 @@ export default function Builder({
           </div>
         )}
       </details>
+      {squad && (
+        <div className="builder-configuration">
+          {isSquad && build && (
+            <fieldset className="squad-format">
+              <legend>Squad size</legend>
+              <div className="squad-format-options">
+                {([3, 5] as const).map((size) => (
+                  <label key={size} className={squadSize === size ? "selected" : ""}>
+                    <input type="radio" name="squad-size" value={size}
+                      checked={squadSize === size}
+                      onChange={() => onChange({ ...build, squadSize: size, updatedAt: new Date().toISOString() })} />
+                    <span>{size} units</span>
+                  </label>
+                ))}
+              </div>
+              <p>You can explore tactics before completing your squad.</p>
+            </fieldset>
+          )}
+          <fieldset className="game-format">
+            <legend>Game phases</legend>
+            <div className="game-format-control">
+              <label className="sr-only" htmlFor="game-phases">Number of game phases</label>
+              <select id="game-phases" className="text-input" value={phases}
+                onChange={(event) => onChange({ ...squad, phases: Number(event.target.value), updatedAt: new Date().toISOString() })}>
+                {[...new Set([2, 3, 4, 5, phases])].sort((a, b) => a - b).map((count) => (
+                  <option key={count} value={count}>{count} phases</option>
+                ))}
+              </select>
+              <strong>{targetSize} tactics cards</strong>
+            </div>
+            <p>Deck size follows game phases, independently of squad size.</p>
+          </fieldset>
+        </div>
+      )}
       {!build ? (
         <div className="start-build">
           <div className="empty-icon">
@@ -440,9 +480,7 @@ export default function Builder({
               setSelectionExpanded((previous) => !previous);
             }}>
               <span>{isSquad ? "Your squad" : "Your tactics"}</span>
-              <strong>{selectedCount}{isSquad
-                ? build.scenario?.unitCount ? ` / ${build.scenario.unitCount}` : ""
-                : ` / ${targetSize}`}</strong>
+              <strong>{selectedCount} / {isSquad ? squadSize : targetSize}</strong>
               <ChevronDown size={18} aria-hidden="true" />
             </summary>
             <div className="panel-title">
@@ -476,11 +514,7 @@ export default function Builder({
               <span>{isSquad ? "Selected units" : "Selected cards"}</span>
               <strong>
                 {totalCards(build)}
-                {isSquad
-                  ? build.scenario?.unitCount
-                    ? ` / ${build.scenario.unitCount}`
-                    : ""
-                  : ` / ${requiredDeckSize(squad)}`}
+                {` / ${isSquad ? squadSize : targetSize}`}
               </strong>
             </div>
             {!isSquad && (
@@ -626,18 +660,12 @@ export default function Builder({
               ))}
               {!issues.some((issue) => issue.severity === "error") && (
                 <p>
-                  {(
-                    isSquad
-                      ? build.scenario?.unitCount
-                      : squad?.scenario?.unitCount
-                  )
-                    ? "Core composition checks passed."
-                    : "No detected copy or eligibility errors. Scenario size still needs review."}
+                  Core composition checks passed.
                 </p>
               )}
               <p>
-                Core Rulebook v1.0, pp. 39–41. Scenario-specific rules,
-                Carriers, and effect targeting require manual review.
+                Core Rulebook v1.0, pp. 39–41. Check Carriers and card effect
+                targeting before play.
               </p>
               <button className="text-link" onClick={onGuide}>
                 Composition rules & sources

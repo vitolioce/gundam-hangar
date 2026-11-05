@@ -159,7 +159,8 @@ export default function Guide({
             card copies.
           </p>
           <p>
-            Open Squad &amp; Tactics Builder. In Units, choose a squad. After adding just one unit,
+            Open Squad &amp; Tactics Builder. In Units, choose a squad and select
+            its 3-unit or 5-unit format. After adding just one unit,
             switch to Tactics to start its linked deck. Move freely between
             the two tabs as you explore combinations; each keeps its filters.
             Different factions
@@ -168,15 +169,17 @@ export default function Guide({
             tokens must be physically distinguishable.
           </p>
           <p>
-            A standard two-phase game requires exactly nine different tactics
-            cards. Add three cards per phase beyond two (12 for three phases, 15
-            for four). Signature tactics need a squad unit with the exact
+            Squad size and game phases are independent settings. Select Game
+            phases in either builder tab: 2 phases require 9 different tactics,
+            3 require 12, 4 require 15, and 5 require 18. Each phase beyond the
+            second adds 3 cards. Your selected units determine which cards are
+            available. Signature tactics need a squad unit with the exact
             matching signature title. Trait tactics need at least one squad unit
             with a matching trait. Unrestricted tactics can be chosen for any
             squad. Signature cards are optional. While building, you can collect
             more tactics than required and save the draft at any size. The
             counter shows how many cards to add or remove before play;
-            composition checks still require the exact scenario size.
+            composition checks still require the linked squad’s target size.
           </p>
           <p>
             In Tactics, generic tactics and cards unlocked by the selected squad
