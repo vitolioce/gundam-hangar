@@ -21,7 +21,8 @@ export default function Guide({
           <FileJson />
           <h2>Save, reset and close a match</h2>
           <p>
-            Changes save automatically. “Save match” writes the current state
+            Changes save automatically. Open “Match options” for save, reset,
+            close, import and export controls. “Save match” writes the current state
             again and confirms that it is saved in this browser. “Export match”
             creates a separate downloadable backup.
           </p>
@@ -159,10 +160,12 @@ export default function Guide({
             card copies.
           </p>
           <p>
-            Open Squad &amp; Tactics Builder. In Units, choose a squad and select
+            Open Squad &amp; Tactics Builder. Open its settings summary to choose a squad and select
             its 3-unit or 5-unit format. After adding just one unit,
             switch to Tactics to start its linked deck. Move freely between
             the two tabs as you explore combinations; each keeps its filters.
+            On a phone, the selection button at the bottom opens your cards,
+            name, notes and composition checks. Close it to return to the catalog.
             Different factions
             may be mixed. A unit card number can appear once, unless the unit
             has the Mass Produced trait; repeated units and their Timeline
@@ -170,7 +173,7 @@ export default function Guide({
           </p>
           <p>
             Squad size and game phases are independent settings. Select Game
-            phases in either builder tab: 2 phases require 9 different tactics,
+            phases in the settings of either builder tab: 2 phases require 9 different tactics,
             3 require 12, 4 require 15, and 5 require 18. Each phase beyond the
             second adds 3 cards. Your selected units determine which cards are
             available. Signature tactics need a squad unit with the exact
@@ -192,6 +195,10 @@ export default function Guide({
             unit.
           </p>
           <p>
+            Switch between Cards and Compact to compare artwork or concise
+            card information. Compact is the default on phones. In card details,
+            use “Enlarge card image” to read values in the original; sources and
+            technical metadata are under “Source, data notes &amp; card information”.
             Unit Cards and Tactics Cards are browsing pages; add cards in the
             builder. Click a faction or Signature Tag badge to toggle the
             combined filter, just like the unit stat buttons. In Tactics Cards,

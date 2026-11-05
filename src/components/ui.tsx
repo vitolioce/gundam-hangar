@@ -6,6 +6,7 @@ import {
   type ReactNode,
 } from "react";
 import { ArrowUpRight, X, ScanLine } from "lucide-react";
+import { lockBodyScroll } from "../lib/scroll-lock";
 
 export function Button({
   children,
@@ -68,24 +69,32 @@ export function Dialog({
   title,
   children,
   onClose,
+  className = "",
 }: {
   title: string;
   children: ReactNode;
   onClose: () => void;
+  className?: string;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   useEffect(() => {
     const node = ref.current;
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const unlockScroll = lockBodyScroll();
     node?.showModal();
-    return () => node?.close();
+    return () => {
+      node?.close();
+      unlockScroll();
+      if (previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
+    };
   }, []);
   return (
     <dialog
       ref={ref}
-      className="modal"
+      className={["modal", className].filter(Boolean).join(" ")}
       aria-labelledby={titleId}
-      onCancel={onClose}
+      onCancel={(event) => { event.preventDefault(); onClose(); }}
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}

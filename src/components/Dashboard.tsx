@@ -1,237 +1,69 @@
-import {
-  ArrowDownToLine,
-  ArrowRight,
-  ArrowUpRight,
-  Blocks,
-  Command,
-  FileJson,
-  Folder,
-  Layers,
-  Plus,
-  Shield,
-} from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowRight, ArrowUpRight, Blocks, Command, Folder, Layers, Plus, Shield, Swords, Upload } from "lucide-react";
 import type { Build, BuildKind, Card } from "../domain/schemas";
-import { totalCards } from "../domain/builds";
+import type { Match } from "../domain/match";
+import { loadMatch } from "../lib/match-storage";
 import type { View } from "./App";
-import HangarGraphic from "./HangarGraphic";
+import { BuildPreview, BuildProgress } from "./BuildPreview";
 import { Button } from "./ui";
+import "../styles/home-archive.css";
 
-export default function Dashboard({
-  cards,
-  builds,
-  navigate,
-  create,
-  open,
-  onImport,
-}: {
-  cards: Card[];
-  builds: Build[];
-  navigate: (view: View) => void;
-  create: (kind: BuildKind) => void;
-  open: (build: Build) => void;
-  onImport: () => void;
+export default function Dashboard({ cards, builds, navigate, create, open, onImport }: {
+  cards: Card[]; builds: Build[]; navigate: (view: View) => void;
+  create: (kind: BuildKind) => void; open: (build: Build) => void; onImport: () => void;
 }) {
+  const [savedBattle, setSavedBattle] = useState<Match | null>(null);
+  useEffect(() => {
+    try { setSavedBattle(loadMatch(window.localStorage)?.match ?? null); }
+    catch { /* Battle Companion provides recovery for unreadable match data. */ }
+  }, []);
+  const recent = [...builds].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+  const latest = recent[0];
   const stats = [
-    {
-      title: "UNIT CARDS",
-      value: cards.filter((card) => card.kind === "unit").length,
-      caption: "Units in the catalog",
-      icon: Shield,
-      view: "units" as View,
-    },
-    {
-      title: "TACTICS CARDS",
-      value: cards.filter((card) => card.kind === "tactics").length,
-      caption: "Tactics in the catalog",
-      icon: Layers,
-      view: "tactics" as View,
-    },
-    {
-      title: "YOUR SQUADS",
-      value: builds.filter((build) => build.kind === "squad").length,
-      caption: "Saved squads",
-      icon: Blocks,
-      view: "library" as View,
-    },
-    {
-      title: "YOUR DECKS",
-      value: builds.filter((build) => build.kind === "deck").length,
-      caption: "Saved tactics decks",
-      icon: Command,
-      view: "library" as View,
-    },
+    { label: "Unit cards", value: cards.filter(card => card.kind === "unit").length, icon: Shield, view: "units" as View },
+    { label: "Tactics cards", value: cards.filter(card => card.kind === "tactics").length, icon: Layers, view: "tactics" as View },
+    { label: "Your squads", value: builds.filter(build => build.kind === "squad").length, icon: Blocks, view: "library" as View },
+    { label: "Your decks", value: builds.filter(build => build.kind === "deck").length, icon: Command, view: "library" as View },
   ];
-  return (
-    <>
-      <div className="welcome-line">
-        <div>
-          <span className="eyebrow">YOUR COMMAND CENTER</span>
-          <p>Welcome to the hangar.</p>
-        </div>
-        <span className="version-tag">WORKSPACE / 001</span>
-      </div>
-      <section className="hero">
-        <div className="hero-copy">
-          <div className="hero-kicker">
-            <span /> PREPARE FOR YOUR NEXT BATTLE
-          </div>
-          <h1>
-            EVERY SQUAD.
-            <br />
-            ONE <em>STRATEGY.</em>
-          </h1>
-          <p>
-            Explore the cards, assemble your squad, and
-            <br className="desktop-break" /> build your next Tactics Deck.
-          </p>
-          <div className="hero-buttons">
-            <Button variant="primary" onClick={() => create("squad")}>
-              <Plus size={17} />
-              Create a squad
-              <ArrowUpRight size={16} />
-            </Button>
-            <Button variant="ghost" onClick={() => navigate("units")}>
-              Explore the catalog
-              <ArrowRight size={16} />
-            </Button>
-          </div>
-          <div className="hero-footnote">
-            <span>GUNDAM ASSEMBLE</span>
-            <i /> MINIATURES TABLETOP GAME
-          </div>
-        </div>
-        <HangarGraphic />
-      </section>
-      <div className="stats-grid">
-        {stats.map(({ title, value, caption, icon: Icon, view }) => (
-          <button
-            className="stat-card"
-            key={title}
-            onClick={() => navigate(view)}
-          >
-            <div>
-              <span className="eyebrow">{title}</span>
-              <Icon size={18} strokeWidth={1.5} />
-            </div>
-            <strong>{String(value).padStart(2, "0")}</strong>
-            <div>
-              <span>{caption}</span>
-              <ArrowUpRight size={15} />
-            </div>
-          </button>
-        ))}
-      </div>
-      <div className="dashboard-section-title">
-        <h2>FROM WORKSHOP TO BATTLEFIELD.</h2>
-        <span className="eyebrow">CHOOSE WHERE TO START</span>
-      </div>
-      <div className="quick-grid">
-        <button className="quick-card" onClick={() => create("squad")}>
-          <div className="quick-top">
-            <span className="quick-icon">
-              <Blocks size={24} strokeWidth={1.4} />
-            </span>
-            <span className="mono">01 / SQUAD</span>
-          </div>
-          <h3>Assemble your squad</h3>
-          <p>
-            Choose your Unit Cards and shape{" "}
-            <br />
-            your next squad.
-          </p>
-          <span className="quick-link">
-            Choose squad units
-            <ArrowRight size={17} />
-          </span>
-          <span className="card-corner" />
-        </button>
-        <button className="quick-card" onClick={() => create("deck")}>
-          <div className="quick-top">
-            <span className="quick-icon">
-              <Command size={24} strokeWidth={1.4} />
-            </span>
-            <span className="mono">02 / TACTICS</span>
-          </div>
-          <h3>Plan every move</h3>
-          <p>
-            Choose a squad, then its Tactics Cards{" "}
-            <br />
-            to support your strategy.
-          </p>
-          <span className="quick-link">
-            Continue to tactics
-            <ArrowRight size={17} />
-          </span>
-          <span className="card-corner" />
-        </button>
-        <button className="quick-card import-card" onClick={onImport}>
-          <div className="quick-top">
-            <span className="quick-icon">
-              <FileJson size={24} strokeWidth={1.4} />
-            </span>
-            <span className="mono">03 / IMPORT</span>
-          </div>
-          <h3>Pick up where you left off</h3>
-          <p>
-            Import a HANGAR JSON file.{" "}
-            <br />
-            Your ideas, wherever you go.
-          </p>
-          <span className="quick-link">
-            Import a file
-            <ArrowDownToLine size={17} />
-          </span>
-          <span className="card-corner" />
-        </button>
-      </div>
-      <div className="recent-heading">
-        <h2>YOUR ARCHIVE</h2>
-        <button className="text-link" onClick={() => navigate("library")}>
-          View all
-          <ArrowRight size={15} />
-        </button>
-      </div>
-      {builds.length ? (
-        <div className="recent-list">
-          {builds.slice(0, 3).map((build) => (
-            <button
-              className="recent-build"
-              key={build.id}
-              onClick={() => open(build)}
-            >
-              {build.kind === "squad" ? (
-                <Blocks size={19} />
-              ) : (
-                <Command size={19} />
-              )}
-              <strong>{build.name}</strong>
-              <span>
-                {totalCards(build)} {build.kind === "squad" ? "units" : "cards"}
-              </span>
-              <ArrowUpRight size={16} />
-            </button>
-          ))}
-        </div>
-      ) : (
-        <div className="archive-preview">
-          <Folder size={23} strokeWidth={1.2} />
-          <div>
-            <strong>Room for your next ideas.</strong>
-            <p>The squads and decks you create will appear here.</p>
-          </div>
-          <span className="mono">NO BUILDS YET</span>
-        </div>
-      )}
-      <div className="data-notice">
-        <span className="notice-mark">i</span>
-        <p>
-          <strong>Traceable sources, no assumptions.</strong> The catalogs include {cards.filter(card => card.source.kind === "official" && !card.locallyEdited).length} cards from Bandai’s official web details, with sources and dates. Each Bandai code has a single entry with a local official image. Fields not yet transcribed are flagged in the details.
-        </p>
-        <button onClick={() => navigate("guide")}>
-          Learn more
-          <ArrowUpRight size={14} />
-        </button>
-      </div>
-    </>
-  );
+  return <div className="home-workspace">
+    <div className="home-workspace-heading">
+      <div><p className="eyebrow">YOUR COMMAND CENTER</p><h1>{latest ? "BACK IN THE HANGAR." : "YOUR NEXT SQUAD STARTS HERE."}</h1>
+        <p>{latest ? "Pick up your latest build or prepare something new." : "Choose your units, explore their tactics, and make the strategy yours."}</p></div>
+      {latest && <Button onClick={() => create("squad")}><Plus size={16} />New squad</Button>}
+    </div>
+    <div className="home-resume-grid">
+      {latest ? <section className="home-resume-card" aria-label="Continue your latest build">
+        <div className="home-resume-label"><span className="eyebrow">CONTINUE BUILDING</span><span>{latest.kind === "squad" ? "SQUAD" : "TACTICS DECK"}</span></div>
+        <h2>{latest.name}</h2>
+        <BuildProgress build={latest} cards={cards} builds={builds} />
+        <BuildPreview build={latest} cards={cards} builds={builds} />
+        <div className="home-resume-actions"><Button variant="primary" onClick={() => open(latest)}>Resume {latest.kind === "squad" ? "squad" : "deck"}<ArrowRight size={16} /></Button>
+          <button className="text-link" onClick={() => navigate("library")}>My archive<Folder size={15} /></button></div>
+      </section> : <section className="home-resume-card home-first-build" aria-label="Create your first squad">
+        <span className="home-empty-mark"><Blocks size={32} strokeWidth={1.2} /></span><h2>Room for your first idea.</h2>
+        <p>Start with one unit. Switch to tactics whenever you want to explore a combination.</p>
+        <div className="home-resume-actions"><Button variant="primary" onClick={() => create("squad")}><Plus size={16} />Create a squad</Button><Button onClick={onImport}><Upload size={16} />Import a build</Button></div>
+      </section>}
+      {savedBattle && <section className="home-battle-card" aria-label="Saved battle">
+        <Swords size={24} /><span className="eyebrow">{savedBattle.closedAt || savedBattle.finished ? "LATEST BATTLE" : "BATTLE IN PROGRESS"}</span>
+        <h2>{savedBattle.name}</h2><p>{savedBattle.squadName}</p>
+        <div className="home-battle-score"><strong>{savedBattle.scores.me}<span>YOU</span></strong><span>:</span><strong>{savedBattle.scores.opponent}<span>OPPONENT</span></strong></div>
+        <p>Phase {savedBattle.phase}/{savedBattle.phases} · round {savedBattle.round}/10</p>
+        <Button onClick={() => navigate("match")}>{savedBattle.closedAt || savedBattle.finished ? "View battle" : "Resume battle"}<ArrowRight size={16} /></Button>
+      </section>}
+    </div>
+    {recent.length > 1 && <section className="home-recent" aria-label="Recent builds">
+      <div className="home-section-heading"><h2>RECENT BUILDS</h2><button className="text-link" onClick={() => navigate("library")}>View all<ArrowRight size={15} /></button></div>
+      <div className="home-recent-grid">{recent.slice(1, 4).map(build => <button key={build.id} className="home-recent-card" onClick={() => open(build)}>
+        <span className="home-recent-kind">{build.kind === "squad" ? <Blocks size={16} /> : <Command size={16} />}{build.kind === "squad" ? "Squad" : "Tactics deck"}<ArrowUpRight size={16} /></span>
+        <strong>{build.name}</strong><BuildProgress build={build} cards={cards} builds={builds} /><BuildPreview build={build} cards={cards} builds={builds} />
+      </button>)}</div>
+    </section>}
+    <section className="home-tools" aria-label="Explore and manage">
+      <div className="home-section-heading"><h2>EXPLORE & PREPARE</h2></div>
+      <div className="home-tool-grid">{stats.map(({ label, value, icon: Icon, view }) => <button key={label} onClick={() => navigate(view)}><Icon size={19} /><span>{label}</span><strong>{value}</strong><ArrowUpRight size={15} /></button>)}</div>
+      <div className="home-secondary-actions"><Button onClick={() => create("deck")}><Command size={16} />New tactics deck</Button><Button onClick={onImport}><Upload size={16} />Import JSON</Button><button className="text-link" onClick={() => navigate("guide")}>Guide & sources<ArrowRight size={15} /></button></div>
+    </section>
+    <p className="home-storage-note">Your builds stay in this browser. Export a backup from My archive to keep a separate copy.</p>
+  </div>;
 }

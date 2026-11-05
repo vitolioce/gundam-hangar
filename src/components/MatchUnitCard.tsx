@@ -27,7 +27,7 @@ export function MatchCounter({
 }) {
   return (
     <div className="match-counter">
-      <span>{label}</span>
+      <span>{label.split(" — ")[0]}</span>
       <div>
         <button
           type="button"

@@ -31,10 +31,13 @@ Il lockfile registra le versioni installate. Dopo il primo setup, usa `npm ci` p
 
 ## Funzionalità
 
-- Dashboard con accesso rapido e conteggi reali, senza numeri dimostrativi.
+- Home operativa con ripresa dell’ultima build, miniature delle unità, build recenti e accesso alla partita salvata. Conteggi ricavati dai dati reali.
 - Cataloghi separati **Unit Cards** e **Tactics Cards** in sola consultazione; aggiunta delle carte nel builder. Ricerca per nome/codice/testo/tratti, filtri su serie/fazione + Signature Tag/set e dettagli con fonte. Nelle tattiche, il filtro fazione include le Signature associate alle unità di quella fazione, senza modificare i dati Bandai o l’ammissibilità del mazzo. I badge nei cataloghi, nei dettagli e nel builder mostrano esclusivamente fazioni/Signature della carta: la fazione dell’unità associata è usata solo per la ricerca. Le tattiche senza fazione e Signature Tag sono “Generic”, selezionabili dal filtro, e non mostrano il badge “Incomplete / Conflicting Data”; le note della fonte restano nei dettagli.
 - Le **Unit Cards** mostrano tutti i tag originali, senza duplicati: fazioni, Signature e altri tratti (piloti, “Mass Produced”). Tutti i badge sono selezionabili nel filtro combinato delle unità; i nomi dei piloti non vengono aggiunti ai badge delle tattiche.
 - **Squad & Tactics Builder** unico: scelta del formato da 3 o 5 unità nella scheda Units, passaggio libero a Tactics dopo la prima unità e filtri conservati separatamente durante la sessione. Bozze del mazzo salvabili anche oltre il numero richiesto di tattiche, con contatore per rifinire la selezione. Nome, note, selezione, quantità e rimozione.
+- Cataloghi con viste Cards/Compact, anteprima degli effetti disponibili, indicatori di selezione e immagine originale ingrandibile. Su telefono la vista compatta è predefinita; fonti e metadati dei dettagli sono richiudibili.
+- Builder con riepilogo impostazioni richiudibile, selezione sticky su desktop e pulsante persistente che apre il pannello di selezione mobile. Stati di composizione coerenti in builder, home e archivio: Draft, Composition ready e Needs correction; le note sui dati restano separate dalle correzioni necessarie.
+- Archivio organizzato per squadra e mazzi collegati, con anteprime e recupero esplicito dei mazzi senza squadra. Nel Battle Companion, riepilogo sticky di VP/fase/round/turno, azione successiva in evidenza, Undo vicino allo stato corrente e comandi di gestione in Match options.
 - Salvataggio automatico delle build in localStorage, archivio con ricerca, filtro, duplicazione ed eliminazione con conferma.
 - Import/export JSON di una build o dell'intero archivio. Un import crea copie con nuovi ID e non sovrascrive build esistenti.
 - Carte sconosciute preservate come riferimenti non risolti; nessuna perdita silenziosa di selezioni.

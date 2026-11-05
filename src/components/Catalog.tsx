@@ -1,5 +1,5 @@
 import { useId, useState } from "react";
-import { ArrowRight, ChevronDown, Filter, Plus, Search } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Filter, Grid2X2, List, Plus, Search } from "lucide-react";
 import { emptyFilters, filterCards, filterOptions, MISSING_STAT, statFilterOptions, tacticsTypeOptions, unitStatFields, unitStatFilters, type CardFilters } from "../domain/catalog";
 import type { Card } from "../domain/schemas";
 import { Button, Dialog, EmptyState, ExternalLink, SectionHeading } from "./ui";
@@ -9,35 +9,36 @@ import { CardStats } from "./CardStats";
 import { unitTactics } from "../domain/rules";
 import { isGenericTactic, signatureTitle } from "../domain/card-affiliations";
 import { useMediaQuery } from "../hooks/useMediaQuery";
+import "../styles/catalog-workspace.css";
 
-function CardFlags({ card }: { card: Card }) {
+function imageOnlyData(card: Card): boolean {
+  return Boolean(card.dataWarnings?.length) && card.dataWarnings!.every(note =>
+    /card image/i.test(note) && /transcribed/i.test(note),
+  );
+}
+
+function CardFlags({ card, provenance = false }: { card: Card; provenance?: boolean }) {
+  if (!card.locallyEdited && card.source.kind !== "personal" && card.source.kind !== "community-wiki" &&
+      !card.isDemo && !(provenance && card.source.verifiedAgainstOfficial) &&
+      !(card.dataWarnings?.length && !isGenericTactic(card))) return null;
   return (
     <div className="card-flags">
       {card.locallyEdited && <span className="badge badge-warning">LOCAL EDIT</span>}
       {card.source.kind === "personal" && <span className="badge">CUSTOM DATA</span>}
-      {card.source.verifiedAgainstOfficial === true ? (
+      {provenance && card.source.verifiedAgainstOfficial === true && (
         <span className="badge">{card.source.kind === "official" && !card.locallyEdited ? "BANDAI SOURCE" : "VERIFIED BY EDITOR"}</span>
-      ) : card.source.kind === "community-wiki" && (
-        <span className="badge">WIKI · UNVERIFIED</span>
       )}
+      {card.source.kind === "community-wiki" && <span className="badge badge-warning">WIKI · UNVERIFIED</span>}
       {card.isDemo && <span className="badge badge-warning">{card.source.kind === "community-wiki" ? "DEMO (WIKI)" : "DEMO"}</span>}
       {!!card.dataWarnings?.length && !isGenericTactic(card) && (
-        <span className="badge badge-warning">
-          INCOMPLETE / CONFLICTING DATA
-        </span>
+        <span className="card-data-note">{imageOnlyData(card) ? "Image-only values" : "Data notes available"}</span>
       )}
     </div>
   );
 }
 
 export function CardDetails({
-  card,
-  onClose,
-  onAdd,
-  addIssue,
-  catalog = [],
-  onRelatedDetails,
-  onBackToUnit,
+  card, onClose, onAdd, addIssue, catalog = [], onRelatedDetails, onBackToUnit,
 }: {
   card: Card;
   onClose: () => void;
@@ -48,17 +49,54 @@ export function CardDetails({
   onBackToUnit?: () => void;
 }) {
   const related = unitTactics(card, catalog);
+  const type = card.kind === "tactics" ? card.metadata?.Type : undefined;
   return (
     <Dialog title={card.name} onClose={onClose}>
+      <div className="card-detail-workspace">
       {onBackToUnit && <Button onClick={onBackToUnit}>Back to unit</Button>}
       <div className="detail-type">
-        <span className="badge">
-          {card.kind === "unit" ? "UNIT CARD" : "TACTICS CARD"}
-        </span>
+        <span className="badge">{card.kind === "unit" ? "UNIT CARD" : "TACTICS CARD"}</span>
         <span className="mono">{card.code ?? "Code not transcribed"}</span>
+        {type && <span className="card-type-label">{type}</span>}
       </div>
-      <CardFlags card={card} />
-      <CardImageDetails card={card} />
+      <CardFaction card={card} />
+      {onAdd && <div className="card-detail-add">
+        <Button variant="primary" disabled={Boolean(addIssue)} title={addIssue} onClick={() => onAdd(card)}>
+          <Plus size={16} />Add to builder
+        </Button>
+        {addIssue && <p className="card-add-explanation">{addIssue}</p>}
+      </div>}
+      {card.kind === "unit" && (
+        <section className="detail-gameplay-section" aria-label="Unit statistics">
+          <h3>Stats</h3>
+          {Object.keys(card.stats).length ? <dl className="details-grid detail-stat-grid">
+            {Object.entries(card.stats).map(([key, value]) => <div key={key}>
+              <dt>{key}</dt><dd>{value ?? "Not transcribed"}</dd>
+            </div>)}
+          </dl> : <p>Read the original image for this unit’s statistics.</p>}
+        </section>
+      )}
+      <section className="detail-gameplay-section" aria-label="Card effect and text">
+        <h3>{card.source.kind === "community-wiki" && !card.locallyEdited
+          ? card.kind === "unit" ? "Wiki description" : "Effect reported by the wiki"
+          : card.kind === "tactics" ? "Card effect" : "Card text"}</h3>
+        <p className="whitespace-pre-wrap">{card.text ?? "Read the original card image for the complete text."}</p>
+        {card.kind === "tactics" && card.timing && <p className="detail-timing"><strong>Timing:</strong> {card.timing}</p>}
+      </section>
+      {(["attack", "ability"] as const).map(category => {
+        const sections = card.sections?.filter(section => section.category === category) ?? [];
+        return sections.length > 0 && <section className="detail-gameplay-section" key={category}>
+          <h3>{category === "attack" ? "Weapons and attacks" : "Abilities"}</h3>
+          {sections.map((section, index) => <details className="card-section" key={`${section.name}-${index}`} open>
+            <summary>{section.name}</summary><p>{section.text ?? "Read the original image for these values."}</p>
+          </details>)}
+        </section>;
+      })}
+      <section className="detail-gameplay-section card-original-section" aria-label="Original card image">
+        <h3>Original card</h3>
+        {imageOnlyData(card) && <p className="image-values-notice">Some costs and values are available only in this image.</p>}
+        <CardImageDetails card={card} />
+      </section>
       {card.kind === "unit" && <section className="unit-tactics detail-section" aria-label="Tactics associated with this unit">
         <h3>Exclusive Signature tactics</h3>
         <p>These cards require this exact signature title. Add this unit to your squad to unlock them in the builder.</p>
@@ -78,138 +116,36 @@ export function CardDetails({
           {onRelatedDetails && <Button onClick={() => onRelatedDetails(tactic)}>View {tactic.name}</Button>}
         </article>)}</div></section>}
       </section>}
-      {card.locallyEdited ? (
-        <p className="source-caution">Card edited in the local panel. The stated source is a reference; this edit does not certify official data or rules.</p>
-      ) : card.source.kind === "community-wiki" && (
-        <p className="source-caution">
-          Community wiki transcription, not yet checked against the official card. Source names, values, and typos are preserved.
-        </p>
-      )}
-      {!!card.dataWarnings?.length && (
-        <div className="validation">
+      <details className="card-reference-details">
+        <summary>Source, data notes & card information<ChevronDown size={17} aria-hidden="true" /></summary>
+        <CardFlags card={card} provenance />
+        {card.locallyEdited ? <p className="source-caution">Card edited in the local panel. Its source is a reference; this edit does not certify official data or rules.</p>
+          : card.source.kind === "community-wiki" && <p className="source-caution">Community wiki transcription, not yet checked against the official card. Source names, values, and typos are preserved.</p>}
+        {!!card.dataWarnings?.length && <div className="card-source-notes">
           <strong>Source warnings</strong>
-          <ul>
-            {card.dataWarnings.map((warning) => (
-              <li key={warning}>{warning}</li>
-            ))}
-          </ul>
-        </div>
-      )}
-      <dl className="details-grid">
-        {[
-          ["Series", card.series],
-          ["Faction", card.faction?.trim() || "Not specified"],
-          ["Set", card.set],
-          ...(card.kind === "tactics" ? [["Timing", card.timing]] : []),
-        ].map(([label, value]) => (
-          <div key={label}>
-            <dt>{label === "Faction" ? card.kind === "unit" ? "Faction / Signature Tag / Trait" : "Faction / Signature Tag" : label}</dt>
-            <dd>{label === "Faction" ? <CardFaction card={card} /> : value ?? "Not transcribed"}</dd>
-          </div>
-        ))}
-      </dl>
-      {!!Object.keys(card.metadata ?? {}).length && (
-        <div className="detail-section">
+          <ul>{card.dataWarnings.map(note => <li key={note}>{note}</li>)}</ul>
+        </div>}
+        <dl className="details-grid">
+          {[["Series", card.series], ["Set", card.set]].map(([label, value]) => <div key={label}>
+            <dt>{label}</dt><dd>{value ?? "Not transcribed"}</dd>
+          </div>)}
+        </dl>
+        {!!Object.keys(card.metadata ?? {}).length && <section className="detail-section">
           <h3>{card.source.kind === "community-wiki" && !card.locallyEdited ? "Information from the wiki" : "Card information"}</h3>
-          <dl className="details-grid">
-            {Object.entries(card.metadata ?? {}).filter(([key]) => key !== "Signature Tag").map(([key, value]) => (
-              <div key={key}>
-                <dt>{key}</dt>
-                <dd className="whitespace-pre-wrap">
-                  {value ?? "Not available"}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <dl className="details-grid">{Object.entries(card.metadata ?? {}).filter(([key]) => key !== "Signature Tag").map(([key, value]) => <div key={key}>
+            <dt>{key}</dt><dd className="whitespace-pre-wrap">{value ?? "Not available"}</dd>
+          </div>)}</dl>
+        </section>}
+        <div className="source-box">
+          <span className="eyebrow">TRANSCRIPTION SOURCE</span>
+          <ExternalLink href={card.source.url}>{card.source.title}</ExternalLink>
+          <small>Checked on {card.source.checkedAt}. Source recorded locally; HANGAR does not run online verification.</small>
+          {card.source.attribution && <small>{card.source.attribution}</small>}
+          {card.source.historyUrl && <ExternalLink href={card.source.historyUrl}>Page authors and revision history</ExternalLink>}
+          {card.source.license && <ExternalLink href={card.source.license.url}>{card.source.license.name}</ExternalLink>}
         </div>
-      )}
-      {card.kind === "unit" && (
-        <div className="detail-section">
-          <h3>Stats</h3>
-          {Object.keys(card.stats).length ? (
-            <dl className="details-grid">
-              {Object.entries(card.stats).map(([key, value]) => (
-                <div key={key}>
-                  <dt>{key}</dt>
-                  <dd>{value ?? "Not transcribed"}</dd>
-                </div>
-              ))}
-            </dl>
-          ) : (
-            <p>Stats have not been transcribed yet.</p>
-          )}
-        </div>
-      )}
-      <div className="detail-section">
-        <h3>
-          {card.source.kind === "community-wiki" && !card.locallyEdited
-            ? card.kind === "unit"
-              ? "Wiki description"
-              : "Effect reported by the wiki"
-            : "Card text"}
-        </h3>
-        <p className="whitespace-pre-wrap">
-          {card.text ?? "Text unavailable in the source."}
-        </p>
-        {card.kind === "tactics" && card.traits.length > 0 && (
-          <div className="tags">
-            {card.traits.map((trait) => (
-              <span className="badge" key={trait}>
-                {trait}
-              </span>
-            ))}
-          </div>
-        )}
+      </details>
       </div>
-      {(["attack", "ability"] as const).map((category) => {
-        const sections =
-          card.sections?.filter((section) => section.category === category) ??
-          [];
-        return (
-          sections.length > 0 && (
-            <div className="detail-section" key={category}>
-              <h3>{category === "attack" ? "Weapons and attacks" : "Abilities"}</h3>
-              {sections.map((section, index) => (
-                <details
-                  className="card-section"
-                  key={`${section.name}-${index}`}
-                  open
-                >
-                  <summary>{section.name}</summary>
-                  <p className="whitespace-pre-wrap">
-                    {section.text ?? "Text unavailable."}
-                  </p>
-                </details>
-              ))}
-            </div>
-          )
-        );
-      })}
-      <div className="source-box">
-        <span className="eyebrow">TRANSCRIPTION SOURCE</span>
-        <ExternalLink href={card.source.url}>{card.source.title}</ExternalLink>
-        <small>
-          Checked on {card.source.checkedAt}. The source is recorded in the local file; HANGAR does not run online verification.
-        </small>
-        {card.source.attribution && <small>{card.source.attribution}</small>}
-        {card.source.historyUrl && (
-          <ExternalLink href={card.source.historyUrl}>
-            Page authors and revision history
-          </ExternalLink>
-        )}
-        {card.source.license && (
-          <ExternalLink href={card.source.license.url}>
-            {card.source.license.name}
-          </ExternalLink>
-        )}
-      </div>
-      {onAdd && (
-        <Button variant="primary" disabled={Boolean(addIssue)} title={addIssue} onClick={() => onAdd(card)}>
-          <Plus size={16} />
-          Add to builder
-        </Button>
-      )}
-      {onAdd && addIssue && <p className="error-text">{addIssue}</p>}
     </Dialog>
   );
 }
@@ -222,6 +158,7 @@ export function CatalogBrowser({
   compact = false,
   getAddIssue,
   getCardNote,
+  getSelectedQuantity,
   catalogContext = cards,
   filters: controlledFilters,
   onFiltersChange,
@@ -234,6 +171,7 @@ export function CatalogBrowser({
   compact?: boolean;
   getAddIssue?: (card: Card) => string | undefined;
   getCardNote?: (card: Card) => string;
+  getSelectedQuantity?: (card: Card) => number;
   catalogContext?: Card[];
   filters?: CardFilters;
   onFiltersChange?: (filters: CardFilters) => void;
@@ -241,6 +179,8 @@ export function CatalogBrowser({
   const [localFilters, setLocalFilters] = useState(emptyFilters);
   const compactFilters = useMediaQuery("(max-width: 700px)");
   const [filtersExpanded, setFiltersExpanded] = useState(false);
+  const [chosenLayout, setChosenLayout] = useState<"cards" | "list" | null>(null);
+  const layout = chosenLayout ?? (compactFilters ? "list" : "cards");
   const filters = controlledFilters ?? localFilters;
   const setFilters = onFiltersChange ?? setLocalFilters;
   const id = useId();
@@ -249,7 +189,7 @@ export function CatalogBrowser({
   const active = Object.values(filters).some(Boolean);
   const activeFilterCount = Object.entries(filters).filter(([key, value]) => key !== "query" && Boolean(value)).length;
   return (
-    <div className={compact ? "catalog-browser compact" : "catalog-browser"}>
+    <div className={`catalog-browser catalog-workspace${compact ? " compact" : ""} layout-${layout}`}>
       {relevant.some((card) => card.source.kind === "community-wiki") && (
         <div className="catalog-source-notice">
           <span>CATALOG SOURCES</span>
@@ -364,12 +304,23 @@ export function CatalogBrowser({
             Clear filters
           </button>
         )}
-        <span className="mono">ALPHABETICAL ORDER</span>
+        <div className="catalog-layout-switch" role="group" aria-label="Card layout">
+          <button type="button" aria-label="Card grid view" aria-pressed={layout === "cards"} onClick={() => setChosenLayout("cards")}>
+            <Grid2X2 size={16} /><span>Cards</span>
+          </button>
+          <button type="button" aria-label="Compact list view" aria-pressed={layout === "list"} onClick={() => setChosenLayout("list")}>
+            <List size={17} /><span>Compact</span>
+          </button>
+        </div>
       </div>
       {filtered.length ? (
         <div className="card-grid">
-          {filtered.map((card) => (
-            <article className="catalog-card" key={card.id}>
+          {filtered.map((card) => {
+            const quantity = getSelectedQuantity?.(card) ?? 0;
+            const issue = getAddIssue?.(card);
+            const note = getCardNote?.(card);
+            return (
+            <article className={`catalog-card${quantity > 0 ? " is-selected" : ""}`} key={card.id}>
               <button
                 className="card-detail-button"
                 onClick={() => onDetails(card)}
@@ -377,24 +328,33 @@ export function CatalogBrowser({
                 <h3>{card.name}</h3>
                 <CardArtwork card={card} />
                 {card.code && <span className="eyebrow card-code">{card.code}</span>}
-                <p>{card.series ?? "Series not transcribed"}</p>
+                {card.series && <p>{card.series}</p>}
               </button>
+              <div className="catalog-card-content">
+              {quantity > 0 && <span className="catalog-selected"><Check size={14} />Selected{quantity > 1 ? ` · ${quantity}` : ""}</span>}
               <CardFaction card={card} selectedFaction={filters.faction} onFilter={faction => setFilters({...filters,faction})}/>
               {card.kind === "unit" && <CardStats card={card} filters={filters} onFilter={(field,value) => setFilters({ ...filters, [unitStatFilters[field]]: value })} />}
+              {card.kind === "tactics" && <div className="tactics-card-summary">
+                {card.metadata?.Type && <span className="card-type-label">{card.metadata.Type}</span>}
+                {card.text && <p className="card-effect-preview">{card.text}</p>}
+              </div>}
+              <div className="catalog-card-actions">
               <button type="button" className="text-link card-details-link" aria-label={`Details for ${card.name}`} onClick={() => onDetails(card)}>
                 Details <ArrowRight size={15}/>
               </button>
-              <CardFlags card={card} />
-              {getCardNote && <p className="card-rule-note">{getCardNote(card)}</p>}
-              {getAddIssue?.(card) && getAddIssue(card) !== getCardNote?.(card) && <p className="card-rule-note error-text">{getAddIssue(card)}</p>}
               {onAdd && (
-                <Button disabled={Boolean(getAddIssue?.(card))} title={getAddIssue?.(card)} onClick={() => onAdd(card)}>
-                  <Plus size={15} />
-                  Add
+                <Button disabled={Boolean(issue)} title={issue} onClick={() => onAdd(card)}>
+                  {quantity > 0 && issue ? <Check size={15} /> : <Plus size={15} />}
+                  {quantity > 0 && issue ? "Selected" : quantity > 0 ? "Add another" : "Add"}
                 </Button>
               )}
+              </div>
+              {note && <p className="card-rule-note">{note}</p>}
+              {issue && issue !== note && !(quantity > 0 && /one copy/i.test(issue)) && <p className="card-rule-note error-text">{issue}</p>}
+              <CardFlags card={card} />
+              </div>
             </article>
-          ))}
+          );})}
         </div>
       ) : (
         <EmptyState

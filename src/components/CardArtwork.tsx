@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Layers, Shield } from "lucide-react";
+import { useId, useState } from "react";
+import { Layers, Shield, ZoomIn, ZoomOut } from "lucide-react";
 import type { Card, CardImage } from "../domain/schemas";
 
 function Artwork({ image, onError }: { image: CardImage; onError: () => void }) {
@@ -35,21 +35,32 @@ export function CardArtwork({ card, detail = false }: { card: Card; detail?: boo
 }
 
 export function CardImageDetails({ card }: { card: Card }) {
+  const [zoomed, setZoomed] = useState(false);
+  const imageId = useId();
   const image = card.images?.[0];
   if (!image) return <CardArtwork card={card} detail />;
   const filename = `${(card.code ?? card.id).replace(/[^a-zA-Z0-9_-]/g, "_")}.${image.src.startsWith("data:image/jpeg") ? "jpg" : image.src.startsWith("data:image/webp") || image.src.endsWith(".webp") ? "webp" : "png"}`;
   return (
-    <figure className="card-image-details">
-      <a href={image.src} download={filename} aria-label={`Download original image of ${card.name}`}>
+    <figure className={`card-image-details${zoomed ? " is-enlarged" : ""}`}>
+      <button type="button" className="text-link card-image-zoom" aria-expanded={zoomed} aria-controls={imageId}
+        onClick={() => setZoomed(previous => !previous)}>
+        {zoomed ? <ZoomOut size={17} /> : <ZoomIn size={17} />}
+        {zoomed ? "Fit card to view" : "Enlarge card image"}
+      </button>
+      <div id={imageId} className="card-image-viewport" tabIndex={zoomed ? 0 : undefined}
+        role={zoomed ? "region" : undefined} aria-label={zoomed ? "Enlarged card image. Scroll to inspect." : undefined}>
         <CardArtwork card={card} detail />
-      </a>
+      </div>
       <figcaption>
-        <span className="badge">{image.category === "official-bandai" ? "OFFICIAL BANDAI IMAGE" : "PERSONAL IMAGE"}</span>
-        <p>{image.caption}</p>
-        <div className="card-image-links">
-          <a className="text-link" href={image.src} download={filename}>Download image</a>
-          <a className="text-link" href={image.sourceUrl} target="_blank" rel="noreferrer">Image source</a>
-        </div>
+        <details className="card-image-credits">
+          <summary>Image credits & downloads</summary>
+          <span className="badge">{image.category === "official-bandai" ? "OFFICIAL BANDAI IMAGE" : "PERSONAL IMAGE"}</span>
+          <p>{image.caption}</p>
+          <div className="card-image-links">
+            <a className="text-link" href={image.src} download={filename}>Download image</a>
+            <a className="text-link" href={image.sourceUrl} target="_blank" rel="noreferrer">Image source</a>
+          </div>
+        </details>
       </figcaption>
     </figure>
   );

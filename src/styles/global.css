@@ -413,6 +413,9 @@ p {
   padding: 33px 40px 34px;
   flex: 1;
 }
+.main-content:focus {
+  outline: none;
+}
 .eyebrow {
   font-size: 10px;
   font-weight: 500;

@@ -251,7 +251,7 @@ describe("Generic tactics and catalog actions", () => {
           kind="tactics"
         />,
       ),
-    ).toContain("INCOMPLETE / CONFLICTING DATA");
+    ).toContain("Image-only values");
   });
   it("keeps public catalogs read-only and the builder Add action available", () => {
     for (const kind of ["unit", "tactics"] as const) {

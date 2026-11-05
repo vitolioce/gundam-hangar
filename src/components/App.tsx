@@ -27,6 +27,7 @@ import { useArchive } from "../hooks/useArchive";
 import { useCatalog } from "../hooks/useCatalog";
 import { useMediaQuery } from "../hooks/useMediaQuery";
 import { downloadJson } from "../lib/files";
+import { lockBodyScroll } from "../lib/scroll-lock";
 import Sidebar from "./Sidebar";
 import Dashboard from "./Dashboard";
 import Catalog, { CardDetails } from "./Catalog";
@@ -60,13 +61,12 @@ export default function App() {
   useEffect(() => {
     if (!compactNavigation || !navigationOpen) return;
     const dialog = navigationDialog.current;
-    const previousOverflow = document.body.style.overflow;
+    const unlockScroll = lockBodyScroll();
     dialog?.showModal();
     dialog?.querySelector<HTMLButtonElement>("button")?.focus();
-    document.body.style.overflow = "hidden";
     return () => {
       dialog?.close();
-      document.body.style.overflow = previousOverflow;
+      unlockScroll();
     };
   }, [compactNavigation, navigationOpen]);
   useEffect(() => { setNavigationOpen(false); }, [compactNavigation]);
@@ -115,6 +115,7 @@ export default function App() {
   }, []);
   useEffect(() => {
     document.title = `${labels[view]} — HANGAR`;
+    document.getElementById("main-content")?.focus({ preventScroll: true });
   }, [view]);
   function navigate(target: View) {
     window.location.hash = resolveView(target, ADMIN_ENABLED);
@@ -454,6 +455,7 @@ export default function App() {
             {view === "library" && (
               <Library
                 builds={archive.builds}
+                cards={cards}
                 onOpen={open}
                 onCreate={create}
                 onImport={() => input.current?.click()}

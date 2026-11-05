@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import {
   Check,
+  ChevronDown,
+  SlidersHorizontal,
   ChevronRight,
   Download,
   Flag,
@@ -29,6 +31,7 @@ import {
   phaseEndTick,
   positionAt,
   sideName,
+  startIssue,
   type Match,
   type MatchAction,
   type MatchUnit,
@@ -39,6 +42,7 @@ import { useMatch } from "../hooks/useMatch";
 import { downloadJson } from "../lib/files";
 import MatchUnitCard from "./MatchUnitCard";
 import { Button, Dialog, SectionHeading } from "./ui";
+import "../styles/battle-focus.css";
 
 function MatchSetup({
   builds,
@@ -303,6 +307,11 @@ function ActivationPanel({
         {sideName(unit.side).toUpperCase()} / ACTIVATING
       </span>
       <h2>{unit.name}</h2>
+      <div className="activation-vitals">
+        <span><strong>{unit.hp}/{unit.maxHp}</strong> HP</span>
+        <span><strong>{unit.energy}</strong> Energy</span>
+        <span><strong>{match.active.spent}</strong> TL paid</span>
+      </div>
       <div className="activation-summary">
         <span>{match.active.spent} TL paid this activation</span>
         <span>
@@ -311,10 +320,6 @@ function ActivationPanel({
             : "One primary action required"}
         </span>
       </div>
-      <p>
-        Pay TL when declaring each action. Enter the actual cost after
-        modifiers; weapon costs are read from the card image, never inferred.
-      </p>
       <div className="match-primary-actions">
         <label>
           Primary action
@@ -396,12 +401,15 @@ function ActivationPanel({
           <Check size={15} />
         </Button>
       </div>
-      <small>
-        Quick buttons use the core 2-TL cost. Use the actual-cost fields for
-        modified primary actions and resolve additional effects manually. A 0-TL
-        action is additional, not the required primary action. Check Objective
-        control when ending the activation.
-      </small>
+      <details className="battle-inline-help">
+        <summary>Action costs & timing</summary>
+        <p>Pay TL when declaring each action. Enter the actual cost after modifiers;
+          weapon costs are read from the card image, never inferred.</p>
+        <p>Quick buttons use the core 2-TL cost. Use actual-cost fields for modified
+          primary actions and resolve additional effects manually. A 0-TL action is
+          additional, not the required primary action. Check Objective control when
+          ending the activation.</p>
+      </details>
     </section>
   );
 }
@@ -498,6 +506,47 @@ function PhaseDialog({
     </Dialog>
   );
 }
+export function BattleStatus({
+  match,
+  canUndo,
+  onUndo,
+  onScoring,
+}: {
+  match: Match;
+  canUndo: boolean;
+  onUndo: () => void;
+  onScoring: () => void;
+}) {
+  const active = match.units.find((unit) => unit.id === match.active?.unitId);
+  const nextSide = actingSide(match);
+  const result = matchResult(match);
+  const resultText = result === "unresolved" ? "Tie · last player not recorded"
+    : result === "me" ? "You win" : "Opponent wins";
+  const turn = match.closedAt ? `${resultText} · closed, read-only`
+    : match.finished ? `${resultText} · match finished`
+    : active ? `${sideName(active.side)} activating · ${active.name}`
+    : dueUnits(match).length ? nextSide ? `${sideName(nextSide)} to activate` : "Opening tie · choose first player"
+    : "No tokens here · advance Timeline";
+  return (
+    <section className="battle-status" aria-label="Live match summary">
+      <button type="button" className="battle-status-score" onClick={onScoring}
+        aria-label={match.finished ? "View final match score" : "Record victory points"}>
+        <span className="me"><small>You</small><strong>{match.scores.me}</strong></span>
+        <span className="battle-score-divider">:</span>
+        <span className="opponent"><small>Opponent</small><strong>{match.scores.opponent}</strong></span>
+      </button>
+      <div className="battle-status-turn" aria-live="polite" aria-atomic="true">
+        <span>Phase {match.phase}/{match.phases} <i /> Round {match.round}/10</span>
+        <strong>{turn}</strong>
+      </div>
+      <Button variant="secondary" disabled={!canUndo || Boolean(match.closedAt)}
+        aria-label="Undo last action" onClick={onUndo}>
+        <RotateCcw size={17} /><span>Undo</span>
+      </Button>
+    </section>
+  );
+}
+
 export default function BattleCompanion({
   builds,
   cards,
@@ -524,7 +573,17 @@ export default function BattleCompanion({
     [amount, setAmount] = useState("1"),
     [reason, setReason] = useState("");
   const input = useRef<HTMLInputElement>(null);
+  const [scoringOpen, setScoringOpen] = useState(false);
+  const scoringPanel = useRef<HTMLDetailsElement>(null);
+  const timelinePanel = useRef<HTMLElement>(null);
   const match = saved.match;
+  const nextUnit = match && !match.active && !match.finished
+    ? dueUnits(match).find((unit) => !startIssue(match, unit))
+    : undefined;
+  function revealScoring() {
+    setScoringOpen(true);
+    requestAnimationFrame(() => scoringPanel.current?.scrollIntoView({ block: "start" }));
+  }
   function safe(work: () => void): boolean {
     setNotice("");
     try {
@@ -562,8 +621,23 @@ export default function BattleCompanion({
     }
   }
   return (
-    <>
+    <div className="battle-workspace">
       <SectionHeading eyebrow="TABLETOP / LIVE PLAY" title="BATTLE COMPANION">
+        <details className="match-options" onKeyDown={(event) => {
+          if (event.key === "Escape") {
+            event.currentTarget.open = false;
+            event.currentTarget.querySelector<HTMLElement>("summary")?.focus();
+          }
+        }}>
+          <summary><SlidersHorizontal size={16} /> Match options <ChevronDown size={15} /></summary>
+          <div className="match-options-content" onClick={(event) => {
+            if (!(event.target instanceof Element) || !event.target.closest("button")) return;
+            const menu = event.currentTarget.closest("details");
+            if (menu) {
+              menu.open = false;
+              menu.querySelector<HTMLElement>("summary")?.focus();
+            }
+          }}>
         <div className="match-toolbar">
           <Button
             disabled={!saved.ready || saved.blocked}
@@ -594,12 +668,47 @@ export default function BattleCompanion({
             </Button>
           )}
         </div>
+            {match && (
+          <div className="match-lifecycle" aria-label="Match controls">
+            <Button
+              variant="primary"
+              onClick={() => {
+                if (safe(saved.saveCurrent))
+                  setNotice(
+                    "Match saved locally. You can leave this page and resume it from Battle Companion.",
+                  );
+              }}
+            >
+              <Save size={15} />
+              Save match
+            </Button>
+            <Button onClick={() => setRestartDialog(true)}>
+              <RotateCcw size={15} />
+              Reset match
+            </Button>
+            <Button
+              variant="danger"
+              disabled={Boolean(match.closedAt)}
+              onClick={() => {
+                setClosingActor(match.lastActor);
+                setCloseDialog(true);
+              }}
+            >
+              <Flag size={15} />
+              Close match
+            </Button>
+            <small>
+              Changes are also saved automatically. Export match creates a
+              separate file backup.
+            </small>
+          </div>
+            )}
+          </div>
+        </details>
       </SectionHeading>
-      <p className="page-intro">
-        Your squad, victory points, and Timeline in one place. Saved in this
-        browser. Core Rulebook v1.0; resolve card effects and scenario
-        exceptions at the table.
-      </p>
+      {(!match || showSetup) && <p className="page-intro">
+        Choose your squads and keep the next activation, Timeline and score within reach.
+      </p>}
       {message && (
         <div className="storage-alert" role="alert">
           {message}
@@ -656,52 +765,7 @@ export default function BattleCompanion({
                   : ""}
               </p>
             </div>
-            <div className="match-toolbar">
-              <span className="badge">
-                Phase {match.phase} / {match.phases} · round {match.round} / 10
-              </span>
-              <Button
-                disabled={!saved.canUndo}
-                onClick={() => safe(saved.undo)}
-              >
-                <RotateCcw size={15} />
-                Undo last action
-              </Button>
-            </div>
           </section>
-          <div className="match-lifecycle" aria-label="Match controls">
-            <Button
-              variant="primary"
-              onClick={() => {
-                if (safe(saved.saveCurrent))
-                  setNotice(
-                    "Match saved locally. You can leave this page and resume it from Battle Companion.",
-                  );
-              }}
-            >
-              <Save size={15} />
-              Save match
-            </Button>
-            <Button onClick={() => setRestartDialog(true)}>
-              <RotateCcw size={15} />
-              Reset match
-            </Button>
-            <Button
-              variant="danger"
-              disabled={Boolean(match.closedAt)}
-              onClick={() => {
-                setClosingActor(match.lastActor);
-                setCloseDialog(true);
-              }}
-            >
-              <Flag size={15} />
-              Close match
-            </Button>
-            <small>
-              Changes are also saved automatically. Export match creates a
-              separate file backup.
-            </small>
-          </div>
           {match.closedAt && (
             <p className="match-caution">
               This match is permanently closed. The result is saved and
@@ -709,104 +773,6 @@ export default function BattleCompanion({
               Reset match to start a new game with the same setup.
             </p>
           )}
-          <div
-            className="match-scoreboard"
-            aria-label="Victory point scoreboard"
-          >
-            {(["me", "opponent"] as const).map((side) => (
-              <section className={`match-score ${side}`} key={side}>
-                <span className="eyebrow">
-                  {side === "me" ? "YOUR" : "OPPONENT"} VICTORY POINTS
-                </span>
-                <strong aria-label={`${sideName(side)} victory points`}>
-                  {match.scores[side]}
-                </strong>
-                <Button
-                  disabled={match.finished}
-                  onClick={() =>
-                    act({
-                      type: "score",
-                      side,
-                      amount: 2,
-                      reason: "Enemy Garrison defeated",
-                    })
-                  }
-                >
-                  Garrison defeated · +2 VP
-                </Button>
-              </section>
-            ))}
-            <section className="match-score-entry">
-              <h3>
-                <Trophy size={17} />
-                {match.finished
-                  ? matchResult(match) === "unresolved"
-                    ? "Tie: last player to act not recorded"
-                    : `${sideName(matchResult(match) as Side)} win${matchResult(match) === "me" ? "" : "s"}`
-                  : "Record Objective / other VP"}
-              </h3>
-              {match.finished ? (
-                <p>
-                  Highest VP wins; ties go to the last player to act.{" "}
-                  {match.closedAt
-                    ? "This result is closed and read-only."
-                    : "Use Undo to correct the final phase, or Close match to lock the result."}
-                </p>
-              ) : (
-                <form
-                  onSubmit={(event) => {
-                    event.preventDefault();
-                    act({
-                      type: "score",
-                      side: scoreSide,
-                      amount: Number(amount),
-                      reason:
-                        reason || "Scenario Objective / manual correction",
-                    });
-                  }}
-                >
-                  <label>
-                    Scoring player
-                    <select
-                      className="text-input"
-                      value={scoreSide}
-                      onChange={(event) =>
-                        setScoreSide(event.target.value as Side)
-                      }
-                    >
-                      <option value="me">You</option>
-                      <option value="opponent">Opponent</option>
-                    </select>
-                  </label>
-                  <label>
-                    VP change
-                    <input
-                      className="text-input"
-                      type="number"
-                      min={-9999}
-                      max={9999}
-                      required
-                      value={amount}
-                      onChange={(event) => setAmount(event.target.value)}
-                    />
-                  </label>
-                  <label>
-                    Reason
-                    <input
-                      className="text-input"
-                      maxLength={200}
-                      value={reason}
-                      placeholder="Objective, goal, correction…"
-                      onChange={(event) => setReason(event.target.value)}
-                    />
-                  </label>
-                  <Button type="submit" variant="primary">
-                    Record VP
-                  </Button>
-                </form>
-              )}
-            </section>
-          </div>
           {!match.units.some((unit) => unit.side === "opponent") && (
             <div className="match-caution">
               <p>
@@ -822,7 +788,24 @@ export default function BattleCompanion({
               </Button>
             </div>
           )}
+          <BattleStatus match={match} canUndo={saved.canUndo} onUndo={() => safe(saved.undo)} onScoring={revealScoring} />
+          {!match.finished && !match.active && (
+            <section className="battle-next-action" aria-label="Next activation">
+              <div>
+                <span className="eyebrow">NEXT ACTION</span>
+                <h2>{nextUnit ? nextUnit.name : dueUnits(match).length ? actingSide(match) ? "Review the next token" : "Resolve the opening tie" : "Advance the Timeline"}</h2>
+                <p>{nextUnit ? `${sideName(nextUnit.side)} · ${nextUnit.deployed ? "On the battlefield" : "In Reserve"} · ${nextUnit.hp} HP`
+                  : dueUnits(match).length ? startIssue(match, dueUnits(match)[0])
+                  : "Use Next occupied round, or end the phase when all activations are resolved."}</p>
+              </div>
+              {nextUnit && <Button variant="primary" onClick={() => act({type:"start", unitId:nextUnit.id})}>
+                {nextUnit.deployed ? "Activate" : "Deploy & activate"}<ChevronRight size={16} />
+              </Button>}
+            </section>
+          )}
+          <ActivationPanel match={match} onAction={act} />
           <section
+            ref={timelinePanel}
             className="match-timeline-section"
             aria-label="Timeline track"
           >
@@ -930,11 +913,13 @@ export default function BattleCompanion({
                 ))}
               </div>
             </div>
+            <details className="battle-inline-help"><summary>How Timeline order works</summary>
             <p className="match-timeline-hint">
               Top token acts first. When both players have tokens here,
               alternate; the most recent player acts last. TL costs wrap past 10
               into the next phase; tokens are not reset at phase end.
             </p>
+            </details>
             {!!match.units.filter(
               (unit) => positionAt(unit.nextTick).phase > match.phase,
             ).length && (
@@ -954,7 +939,113 @@ export default function BattleCompanion({
               </div>
             )}
           </section>
-          <ActivationPanel match={match} onAction={act} />
+          <details ref={scoringPanel} className="battle-score-tools" open={scoringOpen}
+            onToggle={(event) => setScoringOpen(event.currentTarget.open)}>
+            <summary><Trophy size={18} /><span>{match.finished ? "Match result & score" : "Record victory points"}</span>
+              <strong>{match.scores.me} — {match.scores.opponent}</strong><ChevronDown size={18} /></summary>
+          <div
+            className="match-scoreboard"
+            aria-label="Victory point scoreboard"
+          >
+            {(["me", "opponent"] as const).map((side) => (
+              <section className={`match-score ${side}`} key={side}>
+                <span className="eyebrow">
+                  {side === "me" ? "YOUR" : "OPPONENT"} VICTORY POINTS
+                </span>
+                <strong aria-label={`${sideName(side)} victory points`}>
+                  {match.scores[side]}
+                </strong>
+                <Button
+                  disabled={match.finished}
+                  onClick={() =>
+                    act({
+                      type: "score",
+                      side,
+                      amount: 2,
+                      reason: "Enemy Garrison defeated",
+                    })
+                  }
+                >
+                  Garrison defeated · +2 VP
+                </Button>
+              </section>
+            ))}
+            <section className="match-score-entry">
+              <h3>
+                <Trophy size={17} />
+                {match.finished
+                  ? matchResult(match) === "unresolved"
+                    ? "Tie: last player to act not recorded"
+                    : `${sideName(matchResult(match) as Side)} win${matchResult(match) === "me" ? "" : "s"}`
+                  : "Record Objective / other VP"}
+              </h3>
+              {match.finished ? (
+                <p>
+                  Highest VP wins; ties go to the last player to act.{" "}
+                  {match.closedAt
+                    ? "This result is closed and read-only."
+                    : "Use Undo to correct the final phase, or Close match to lock the result."}
+                </p>
+              ) : (
+                <form
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    act({
+                      type: "score",
+                      side: scoreSide,
+                      amount: Number(amount),
+                      reason:
+                        reason || "Scenario Objective / manual correction",
+                    });
+                  }}
+                >
+                  <label>
+                    Scoring player
+                    <select
+                      className="text-input"
+                      value={scoreSide}
+                      onChange={(event) =>
+                        setScoreSide(event.target.value as Side)
+                      }
+                    >
+                      <option value="me">You</option>
+                      <option value="opponent">Opponent</option>
+                    </select>
+                  </label>
+                  <label>
+                    VP change
+                    <input
+                      className="text-input"
+                      type="number"
+                      min={-9999}
+                      max={9999}
+                      required
+                      value={amount}
+                      onChange={(event) => setAmount(event.target.value)}
+                    />
+                  </label>
+                  <label>
+                    Reason
+                    <input
+                      className="text-input"
+                      maxLength={200}
+                      value={reason}
+                      placeholder="Objective, goal, correction…"
+                      onChange={(event) => setReason(event.target.value)}
+                    />
+                  </label>
+                  <Button type="submit" variant="primary">
+                    Record VP
+                  </Button>
+                </form>
+              )}
+            </section>
+          </div>
+            <Button variant="ghost" onClick={() => {
+              setScoringOpen(false);
+              timelinePanel.current?.scrollIntoView({ block: "start" });
+            }}>Back to Timeline</Button>
+          </details>
           <div className="match-rosters">
             {(["me", "opponent"] as const).map((side) => {
               const units = match.units.filter((unit) => unit.side === side);
@@ -1318,6 +1409,6 @@ export default function BattleCompanion({
           </div>
         </Dialog>
       )}
-    </>
+    </div>
   );
 }

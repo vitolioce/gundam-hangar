@@ -7,7 +7,8 @@ export { signatureTitle } from "./card-affiliations";
 export interface ValidationIssue {
   severity: "warning" | "error";
   message: string;
-  code?: "gameplay-data";
+  code?: "gameplay-data" | "composition-size" | "empty-build" | "linked-squad-size" |
+    "linked-squad-invalid" | "missing-squad" | "missing-card" | "wrong-type" | "duplicate" | "eligibility";
 }
 const key = (value: string) =>
   value.normalize("NFKC").trim().replace(/\s+/g, " ").toLowerCase();
@@ -171,8 +172,8 @@ export function validateBuild(
   builds: Build[] = [],
 ): ValidationIssue[] {
   const issues: ValidationIssue[] = [];
-  const error = (message: string) =>
-    issues.push({ severity: "error", message });
+  const error = (message: string, code?: ValidationIssue["code"]) =>
+    issues.push({ severity: "error", message, code });
   const warning = (message: string, code?: ValidationIssue["code"]) =>
     issues.push({ severity: "warning", message, code });
   const counts = new Map<string, number>();
@@ -182,11 +183,12 @@ export function validateBuild(
     if (!card) {
       error(
         `Card missing from the local catalog: ${entry.cardId}. Reference preserved; composition cannot be checked.`,
+        "missing-card",
       );
       continue;
     }
     if (!cardMatchesBuild(card, build.kind)) {
-      error(`${card.name}: card type incompatible with this builder.`);
+      error(`${card.name}: card type incompatible with this builder.`, "wrong-type");
       continue;
     }
     const count = (counts.get(identity(card)) ?? 0) + entry.quantity;
@@ -194,6 +196,7 @@ export function validateBuild(
     if (count > 1 && (build.kind === "deck" || !isMassProduced(card)))
       error(
         `${card.name}: ${build.kind === "deck" ? "only one copy of each tactics card is allowed" : "duplicate unit card numbers require Mass Produced"}.`,
+        "duplicate",
       );
     if (build.kind === "squad" && count > 1 && isMassProduced(card))
       warning(
@@ -214,15 +217,16 @@ export function validateBuild(
         linkedSquad(build, builds),
         catalog,
       );
-      if (!eligibility.allowed) error(`${card.name}: ${eligibility.reason}`);
+      if (!eligibility.allowed) error(`${card.name}: ${eligibility.reason}`, "eligibility");
     }
   }
   if (build.kind === "squad") {
     if (totalCards(build) !== requiredSquadSize(build))
       error(
         `Squad requires ${requiredSquadSize(build)} units; selected ${totalCards(build)}.`,
+        "composition-size",
       );
-    if (!build.entries.length) error("The squad is empty.");
+    if (!build.entries.length) error("The squad is empty.", "empty-build");
   } else {
     const squad = linkedSquad(build, builds);
     const targetSize = requiredDeckSize(squad);
@@ -231,6 +235,7 @@ export function validateBuild(
         build.squadId
           ? "The linked squad is missing. Link another squad to check this deck."
           : "Link this deck to a squad before choosing tactics.",
+        "missing-squad",
       );
     else {
       const squadIssues = validateBuild(squad, catalog);
@@ -239,6 +244,8 @@ export function validateBuild(
           totalCards(squad) !== requiredSquadSize(squad)
             ? `The linked squad requires ${requiredSquadSize(squad)} units; selected ${totalCards(squad)}. Complete it in Units.`
             : "The linked squad has composition errors. Open Units to resolve them.",
+          squadIssues.some(issue => issue.severity === "error" && issue.code !== "composition-size" && issue.code !== "empty-build")
+            ? "linked-squad-invalid" : "linked-squad-size",
         );
       if (
         squadIssues.some(
@@ -254,6 +261,7 @@ export function validateBuild(
     if (totalCards(build) !== targetSize)
       error(
         `Deck requires exactly ${targetSize} tactics cards for ${gamePhases(squad)} game phases; selected ${totalCards(build)}.`,
+        "composition-size",
       );
   }
   if (incomplete)

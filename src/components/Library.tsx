@@ -1,208 +1,71 @@
 import { useState } from "react";
-import {
-  Blocks,
-  Command,
-  Copy,
-  Download,
-  Folder,
-  Plus,
-  Search,
-  Trash2,
-  Upload,
-  ArrowUpRight,
-} from "lucide-react";
-import type { Build, BuildKind } from "../domain/schemas";
-import { makeArchive, totalCards, linkedBuilds } from "../domain/builds";
+import { ArrowUpRight, Blocks, Command, Copy, Download, Folder, Plus, Search, Trash2, Upload } from "lucide-react";
+import type { Build, BuildKind, Card } from "../domain/schemas";
+import { makeArchive, linkedBuilds } from "../domain/builds";
 import { downloadJson } from "../lib/files";
+import { BuildPreview, BuildProgress } from "./BuildPreview";
 import { Button, Dialog, EmptyState, SectionHeading } from "./ui";
-export default function Library({
-  builds,
-  onOpen,
-  onCreate,
-  onDelete,
-  onDuplicate,
-  onImport,
-}: {
-  builds: Build[];
-  onOpen: (build: Build) => void;
-  onCreate: (kind: BuildKind) => void;
-  onDelete: (id: string) => void;
-  onDuplicate: (build: Build) => void;
-  onImport: () => void;
+import "../styles/home-archive.css";
+
+export default function Library({ builds, cards = [], onOpen, onCreate, onDelete, onDuplicate, onImport }: {
+  builds: Build[]; cards?: Card[]; onOpen: (build: Build) => void; onCreate: (kind: BuildKind) => void;
+  onDelete: (id: string) => void; onDuplicate: (build: Build) => void; onImport: () => void;
 }) {
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState("all");
   const [deleting, setDeleting] = useState<Build | null>(null);
-  const filtered = builds
-    .filter(
-      (build) =>
-        (kind === "all" || build.kind === kind) &&
-        build.name
-          .toLocaleLowerCase("en")
-          .includes(query.toLocaleLowerCase("en")),
-    )
-    .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
-  return (
-    <>
-      <SectionHeading
-        eyebrow="YOUR IDEAS / ALWAYS WITHIN REACH"
-        title="MY ARCHIVE"
-      >
-        <div className="flex flex-wrap gap-2">
-          <Button onClick={onImport}>
-            <Upload size={16} />
-            Import
-          </Button>
-          <Button
-            disabled={!builds.length}
-            onClick={() =>
-              downloadJson(makeArchive(builds), "hangar-archive.json")
-            }
-          >
-            <Download size={16} />
-            Export all
-          </Button>
-        </div>
-      </SectionHeading>
-      <p className="page-intro">
-        Squads and tactics decks saved in this browser. Export a backup to take them with you.
-      </p>
-      <div className="catalog-toolbar">
-        <label className="search-field">
-          <Search size={17} />
-          <span className="sr-only">Search builds</span>
-          <input
-            placeholder="Search for a build…"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-          />
-        </label>
-        <label className="filter-select">
-          <span className="sr-only">Build type</span>
-          <select
-            value={kind}
-            onChange={(event) => setKind(event.target.value)}
-          >
-            <option value="all">All builds</option>
-            <option value="squad">Squads</option>
-            <option value="deck">Tactics deck</option>
-          </select>
-        </label>
-        <span className="mono">{filtered.length} BUILD</span>
-      </div>
-      {!filtered.length ? (
-        <EmptyState
-          title={
-            builds.length ? "No builds found" : "Your archive is ready"
-          }
-          description={
-            builds.length
-              ? "Change the search or filter to find your build."
-              : "Create a squad, prepare a deck, or import a HANGAR JSON file."
-          }
-        >
-          <Button variant="primary" onClick={() => onCreate("squad")}>
-            <Plus size={16} />
-            Create a squad
-          </Button>
-          <Button onClick={() => onCreate("deck")}>
-            <Plus size={16} />
-            Create a deck
-          </Button>
-        </EmptyState>
-      ) : (
-        <div className="library-grid">
-          {filtered.map((build) => (
-            <article className="library-card" key={build.id}>
-              <div className="library-card-top">
-                {build.kind === "squad" ? (
-                  <Blocks size={24} />
-                ) : (
-                  <Command size={24} />
-                )}
-                <span className="badge">
-                  {build.kind === "squad" ? "SQUAD" : "TACTICS DECK"}
-                </span>
-              </div>
-              <button className="library-name" onClick={() => onOpen(build)}>
-                <h2>{build.name}</h2>
-                <ArrowUpRight size={18} />
-              </button>
-              <p>
-                {totalCards(build)} {build.kind === "squad" ? "units" : "cards"}
-                <span>·</span>{build.kind === "deck" ? (builds.find(item => item.id === build.squadId && item.kind === "squad")?.name ?? "Squad link required") : `${builds.filter(item => item.kind === "deck" && item.squadId === build.id).length} linked decks`}
-              </p>
-              <small>
-                Last updated{" "}
-                {new Date(build.updatedAt).toLocaleDateString("en-GB")}
-              </small>
-              <div className="library-actions">
-                <Button onClick={() => onOpen(build)}>
-                  <Folder size={15} />
-                  Open
-                </Button>
-                <Button
-                  variant="ghost"
-                  title="Duplicate build and linked builds"
-                  aria-label={`Duplicate ${build.name}`}
-                  onClick={() => onDuplicate(build)}
-                >
-                  <Copy size={16} />
-                </Button>
-                <Button
-                  variant="ghost"
-                  title="Export build"
-                  aria-label={`Export ${build.name}`}
-                  onClick={() =>
-                    downloadJson(makeArchive(linkedBuilds(build,builds)), "hangar-build.json")
-                  }
-                >
-                  <Download size={16} />
-                </Button>
-                <Button
-                  variant="ghost"
-                  title="Delete build"
-                  aria-label={`Delete ${build.name}`}
-                  onClick={() => setDeleting(build)}
-                >
-                  <Trash2 size={16} />
-                </Button>
-              </div>
-            </article>
-          ))}
-        </div>
-      )}
-      {deleting && (
-        <Dialog
-          title="Delete this build?"
-          onClose={() => setDeleting(null)}
-        >
-          <p className="dialog-copy">
-            «{deleting.name}” will be removed from your local archive. You can export it before continuing.
-            {deleting.kind === "squad" && " Its decks will be preserved and will need a new squad link."}
-          </p>
-          <div className="flex flex-wrap gap-2">
-            <Button
-              onClick={() =>
-                downloadJson(makeArchive(linkedBuilds(deleting,builds)), "hangar-build.json")
-              }
-            >
-              <Download size={16} />
-              Export first
-            </Button>
-            <Button
-              variant="danger"
-              onClick={() => {
-                onDelete(deleting.id);
-                setDeleting(null);
-              }}
-            >
-              Delete build
-            </Button>
-            <Button onClick={() => setDeleting(null)}>Cancel</Button>
-          </div>
-        </Dialog>
-      )}
-    </>
-  );
+  const matches = (build: Build) => build.name.toLocaleLowerCase("en").includes(query.trim().toLocaleLowerCase("en"));
+  const squads = builds.filter(build => build.kind === "squad");
+  const decks = builds.filter(build => build.kind === "deck");
+  const filtered = builds.filter(build => (kind === "all" || build.kind === kind) && matches(build));
+  const groups = squads.map(squad => {
+    const linked = decks.filter(deck => deck.squadId === squad.id);
+    const visibleDecks = kind === "squad" ? [] : linked.filter(deck => matches(deck) || (kind === "all" && matches(squad)));
+    const visible = (kind !== "deck" && matches(squad)) || visibleDecks.length > 0;
+    return { squad, decks: visibleDecks, visible, updatedAt: [squad.updatedAt, ...visibleDecks.map(deck => deck.updatedAt)].sort().at(-1)! };
+  }).filter(group => group.visible).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+  const orphans = decks.filter(deck => !squads.some(squad => squad.id === deck.squadId) && kind !== "squad" && matches(deck));
+  function actions(build: Build, showOpen = true) {
+    return <div className="archive-build-actions">
+      {showOpen && <Button onClick={() => onOpen(build)}><Folder size={15} />{build.kind === "deck" ? "Open deck" : "Open squad"}</Button>}
+      <Button variant="ghost" title="Duplicate build and linked builds" aria-label={`Duplicate ${build.name}`} onClick={() => onDuplicate(build)}><Copy size={16} /></Button>
+      <Button variant="ghost" title="Export build and linked builds" aria-label={`Export ${build.name}`} onClick={() => downloadJson(makeArchive(linkedBuilds(build, builds)), "hangar-build.json")}><Download size={16} /></Button>
+      <Button variant="ghost" title="Delete build" aria-label={`Delete ${build.name}`} onClick={() => setDeleting(build)}><Trash2 size={16} /></Button>
+    </div>;
+  }
+  return <div className="archive-workspace">
+    <SectionHeading eyebrow="YOUR IDEAS / ALWAYS WITHIN REACH" title="MY ARCHIVE"><div className="archive-toolbar-actions">
+      <Button variant="primary" onClick={() => onCreate("squad")}><Plus size={16} />New squad</Button>
+      <Button onClick={onImport}><Upload size={16} />Import</Button>
+      <Button disabled={!builds.length} onClick={() => downloadJson(makeArchive(builds), "hangar-archive.json")}><Download size={16} />Export all</Button>
+    </div></SectionHeading>
+    <p className="page-intro">Your squads and their tactics decks, together. Saved in this browser.</p>
+    <div className="catalog-toolbar archive-search">
+      <label className="search-field"><Search size={17} /><span className="sr-only">Search builds</span><input placeholder="Search a squad or tactics deck…" value={query} onChange={event => setQuery(event.target.value)} /></label>
+      <label className="filter-select"><span className="sr-only">Build type</span><select value={kind} onChange={event => setKind(event.target.value)}><option value="all">All builds</option><option value="squad">Squads</option><option value="deck">Tactics decks</option></select></label>
+      <span className="archive-result-count">{filtered.length} {filtered.length === 1 ? "build" : "builds"}</span>
+    </div>
+    {!groups.length && !orphans.length ? <EmptyState title={builds.length ? "No builds found" : "Your archive is ready"} description={builds.length ? "Change the search or filter to find your build." : "Create a squad or import a HANGAR JSON file to get started."}>
+      <Button variant="primary" onClick={() => onCreate("squad")}><Plus size={16} />Create a squad</Button><Button onClick={() => onCreate("deck")}><Command size={16} />Create a deck</Button>
+    </EmptyState> : <div className="archive-groups">
+      {groups.map(({ squad, decks: linked }) => <article key={squad.id} className="archive-squad-group">
+        <div className="archive-squad-heading"><div className="archive-squad-information"><span className="archive-build-kind"><Blocks size={17} />SQUAD</span>
+          <button className="archive-build-name" onClick={() => onOpen(squad)}><h2>{squad.name}</h2><ArrowUpRight size={17} /></button>
+          <BuildProgress build={squad} cards={cards} builds={builds} /><small>Updated {new Date(squad.updatedAt).toLocaleDateString("en-GB")}</small>
+        </div><BuildPreview build={squad} cards={cards} builds={builds} /></div>
+        {actions(squad)}
+        {kind !== "squad" && <div className="archive-linked-decks"><div className="archive-linked-label"><Command size={15} />{linked.length} linked {linked.length === 1 ? "deck" : "decks"}</div>
+          {linked.length ? linked.map(deck => <section className="archive-deck-row" key={deck.id} aria-label={`Tactics deck ${deck.name}`}><div>
+            <button className="archive-build-name" onClick={() => onOpen(deck)}><h3>{deck.name}</h3><ArrowUpRight size={15} /></button><BuildProgress build={deck} cards={cards} builds={builds} />
+          </div>{actions(deck)}</section>) : <p className="archive-no-decks">{query ? "No matching tactics decks." : "No tactics deck yet. Open this squad and switch to Tactics to start one."}</p>}
+        </div>}
+      </article>)}
+      {orphans.length > 0 && <section className="archive-orphans" aria-label="Decks needing a squad"><h2>DECKS NEEDING A SQUAD</h2><p>These decks are preserved. Open one to choose its linked squad.</p>
+        {orphans.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).map(deck => <article className="archive-deck-row" key={deck.id}><div><button className="archive-build-name" onClick={() => onOpen(deck)}><h3>{deck.name}</h3><ArrowUpRight size={16} /></button><BuildProgress build={deck} cards={cards} builds={builds} /></div><div className="archive-orphan-actions"><Button onClick={() => onOpen(deck)}>Choose squad<ArrowUpRight size={15} /></Button>{actions(deck, false)}</div></article>)}
+      </section>}
+    </div>}
+    {deleting && <Dialog title="Delete this build?" onClose={() => setDeleting(null)}><p className="dialog-copy">“{deleting.name}” will be removed from your local archive. You can export it before continuing.{deleting.kind === "squad" && " Its decks will be preserved and will need a new squad link."}</p>
+      <div className="flex flex-wrap gap-2"><Button onClick={() => downloadJson(makeArchive(linkedBuilds(deleting, builds)), "hangar-build.json")}><Download size={16} />Export first</Button><Button variant="danger" onClick={() => { onDelete(deleting.id); setDeleting(null); }}>Delete build</Button><Button onClick={() => setDeleting(null)}>Cancel</Button></div>
+    </Dialog>}
+  </div>;
 }

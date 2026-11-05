@@ -30,6 +30,7 @@ import {
   saveMatch,
 } from "../src/lib/match-storage";
 import MatchUnitCard from "../src/components/MatchUnitCard";
+import { BattleStatus } from "../src/components/BattleCompanion";
 import Sidebar from "../src/components/Sidebar";
 const card = (code: string) => cards.find((card) => card.code === code)!;
 function squad(codes = ["ST01-U06", "ST01-U01", "EX01-U01"]) {
@@ -634,6 +635,21 @@ it("exposes the companion in navigation and shows manual unit controls without f
     ),
   ).toContain('href="#match" class="nav-item active"');
   expect(tickAt(2, 2)).toBe(12);
+});
+
+it("keeps live score, turn and Undo together and makes closed results read-only", () => {
+  const match = start(one());
+  const callbacks = { onUndo: () => {}, onScoring: () => {} };
+  const active = renderToStaticMarkup(<BattleStatus {...callbacks} match={match} canUndo />);
+  expect(active).toContain('aria-label="Live match summary"');
+  expect(active).toContain("Phase 1/2");
+  expect(active).toContain("Round 1/10");
+  expect(active).toContain("You activating");
+  expect(active).toContain('aria-label="Record victory points"');
+  const closed = renderToStaticMarkup(<BattleStatus {...callbacks} match={closeMatch(match)} canUndo />);
+  expect(closed).toContain("closed, read-only");
+  expect(closed).toContain('aria-label="View final match score"');
+  expect(closed).toMatch(/disabled="" aria-label="Undo last action"/);
 });
 
 it("records modified primary costs while preserving the action effect", () => {
