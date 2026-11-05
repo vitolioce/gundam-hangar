@@ -1,0 +1,29 @@
+.active-unit-controls { margin:16px 0; padding:18px; border:1px solid #665547; border-radius:7px; background:var(--surface); min-width:0; }
+.active-unit-controls-heading { display:flex; gap:12px; align-items:center; justify-content:space-between; margin-bottom:14px; }
+.active-unit-controls-heading > div { min-width:0; }
+.active-unit-controls-heading h3 { margin-top:5px; font:600 24px/1.2 var(--font-display); overflow-wrap:anywhere; }
+.active-unit-controls-heading > svg { color:var(--secondary); flex-shrink:0; }
+.active-unit-counter-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.active-unit-controls .match-counter { margin:0; min-width:0; }
+.active-unit-controls .match-counter > span { font-size:12px; }
+.active-unit-controls .match-counter button { min-width:44px; min-height:44px; }
+.active-unit-controls .match-counter > div { justify-content:space-between; }
+.active-unit-controls-note { color:var(--muted); font-size:12px; line-height:1.7; margin:10px 0; }
+.active-unit-statuses { display:flex; gap:8px; flex-wrap:wrap; margin:12px 0; }
+.active-unit-statuses button { min-height:44px; padding:9px 14px; border:1px solid var(--line); border-radius:5px; font-size:13px; background:var(--bg); }
+.active-unit-statuses button[aria-pressed="true"] { border-color:var(--secondary); color:var(--secondary); background:#483b21; }
+.active-unit-upgrades { border-top:1px solid var(--line); margin-top:14px; }
+.active-unit-upgrades summary { display:flex; gap:8px; align-items:center; min-height:44px; list-style:none; font-size:13px; }
+.active-unit-upgrades summary::-webkit-details-marker { display:none; }
+.active-unit-upgrades summary > span { flex:1; }
+.active-unit-upgrades[open] summary > svg:last-child { transform:rotate(180deg); }
+.active-unit-upgrades .active-unit-counter-grid { margin-top:8px; }
+@media(max-width:700px) {
+  .active-unit-controls { padding:15px; }
+  .active-unit-counter-grid { grid-template-columns:1fr; gap:10px; }
+  .active-unit-controls .match-counter { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .active-unit-controls .match-counter > span { flex:1; }
+  .active-unit-controls .match-counter > div { flex:0 0 auto; }
+  .active-unit-controls .match-counter strong { min-width:32px; text-align:center; }
+  .active-unit-statuses button { flex:1 1 auto; padding-inline:9px; }
+}

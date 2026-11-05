@@ -11,20 +11,19 @@ import {
   type Side,
 } from "../domain/match";
 import {
-  MATCH_STORAGE_KEY,
-  clearMatchStorage,
-  loadMatch,
-  saveMatch,
-} from "../lib/match-storage";
+  MATCH_HISTORY_KEY, LEGACY_MATCH_KEY, emptyMatchHistory, loadMatchHistory,
+  saveMatchHistory, storeMatch, selectMatch, removeMatch, type MatchHistory,
+} from "../lib/match-history";
 import { downloadText } from "../lib/files";
 export function useMatch() {
-  const [store, setStore] = useState<MatchStore | null>(null);
+  const [historyStore, setHistoryStore] = useState<MatchHistory>(emptyMatchHistory);
+  const store = historyStore.records.find(record => record.match.id === historyStore.activeId) ?? null;
   const [ready, setReady] = useState(false);
   const [blocked, setBlocked] = useState(false);
   const [error, setError] = useState("");
   useEffect(() => {
     try {
-      setStore(loadMatch(window.localStorage));
+      setHistoryStore(loadMatchHistory(window.localStorage));
     } catch {
       setBlocked(true);
       setError(
@@ -33,32 +32,27 @@ export function useMatch() {
     }
     setReady(true);
   }, []);
-  function persist(next: MatchStore) {
+  function commit(next: MatchHistory) {
     if (!ready || blocked)
-      throw new Error("Recover or reset the saved match before continuing.");
+      throw new Error("Recover or reset match history before continuing.");
     try {
-      const saved = saveMatch(window.localStorage, next);
-      setStore(saved);
+      const saved = saveMatchHistory(window.localStorage, next);
+      setHistoryStore(saved);
       setError("");
-    } catch {
-      setError(
-        "Unable to save the match. Storage may be full or unavailable; export your match before leaving.",
-      );
-      throw new Error(
-        "The match could not be saved; the action was not applied.",
-      );
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Unable to save match history.";
+      setError(`${message} Your saved matches have been preserved.`);
+      throw new Error(`${message} The action was not applied.`);
     }
   }
+  function persist(next: MatchStore) { commit(storeMatch(historyStore, next)); }
   function start(match: Match) {
-    persist({
-      ...matchFile(match),
-      undo: match.closedAt
-        ? []
-        : store
-          ? [store.match, ...store.undo].slice(0, 20)
-          : [],
-    });
+    const candidate = historyStore.records.some(record => record.match.id === match.id)
+      ? { ...match, id: crypto.randomUUID() } : match;
+    persist({ ...matchFile(candidate), undo: [] });
   }
+  function resume(id: string) { commit(selectMatch(historyStore, id)); }
+  function deleteMatch(id: string) { commit(removeMatch(historyStore, id)); }
   function act(action: MatchAction) {
     if (!store) throw new Error("Start a match first.");
     persist({
@@ -97,31 +91,35 @@ export function useMatch() {
   }
   function recover() {
     try {
-      downloadText(
-        window.localStorage.getItem(MATCH_STORAGE_KEY) ?? "",
-        "hangar-match-original.json",
-      );
+      const history = window.localStorage.getItem(MATCH_HISTORY_KEY);
+      const legacy = window.localStorage.getItem(LEGACY_MATCH_KEY);
+      downloadText(JSON.stringify({ history, legacy }, null, 2), "hangar-match-history-original.json");
     } catch {
-      setError(
-        "The browser also prevents reading the match. Check your browser storage settings.",
-      );
+      setError("The browser also prevents reading match history. Check your browser storage settings.");
     }
   }
   function clearStorage() {
+    // Explicit recovery can replace unreadable history. A persisted empty envelope
+    // remains authoritative, so the retained legacy key cannot resurrect a game.
     try {
-      clearMatchStorage(window.localStorage);
-      setStore(null);
+      const saved = saveMatchHistory(window.localStorage, emptyMatchHistory());
+      setHistoryStore(saved);
       setBlocked(false);
       setError("");
     } catch {
-      setError("Unable to reset match storage.");
-      throw new Error(
-        "Unable to reset match storage. Original data has not been discarded by the app.",
-      );
+      setError("Unable to reset match history. Your original data has been preserved.");
+      throw new Error("Unable to reset match history. Your original data has been preserved.");
     }
+  }
+  function deleteCurrent() {
+    if (!ready || blocked || !store) throw new Error("No readable saved match is available to delete.");
+    deleteMatch(store.match.id);
   }
   return {
     match: store?.match,
+    history: historyStore.records.map(record => record.match).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)),
+    resume,
+    deleteMatch,
     ready,
     blocked,
     error,
@@ -135,5 +133,6 @@ export function useMatch() {
     importFile,
     recover,
     clearStorage,
+    deleteCurrent,
   };
 }

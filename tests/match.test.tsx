@@ -30,7 +30,7 @@ import {
   saveMatch,
 } from "../src/lib/match-storage";
 import MatchUnitCard from "../src/components/MatchUnitCard";
-import { BattleStatus } from "../src/components/BattleCompanion";
+import { BattleStatus, DeleteMatchDialog } from "../src/components/BattleCompanion";
 import Sidebar from "../src/components/Sidebar";
 const card = (code: string) => cards.find((card) => card.code === code)!;
 function squad(codes = ["ST01-U06", "ST01-U01", "EX01-U01"]) {
@@ -635,6 +635,20 @@ it("exposes the companion in navigation and shows manual unit controls without f
     ),
   ).toContain('href="#match" class="nav-item active"');
   expect(tickAt(2, 2)).toBe(12);
+});
+
+it("offers explicit permanent deletion and a backup for active and closed matches", () => {
+  const active = start(one());
+  for (const match of [active, closeMatch(active)]) {
+    const html = renderToStaticMarkup(<DeleteMatchDialog match={match} onClose={() => {}} onDelete={() => {}} />);
+    expect(html).toContain("Delete this match?");
+    expect(html).toContain("This cannot be undone.");
+    expect(html).toContain("Export before deleting");
+    expect(html).toContain("Delete match permanently");
+    expect(html).toContain("Cancel");
+    expect(html).toContain("will remain in My archive");
+    expect(html).not.toContain('disabled=""');
+  }
 });
 
 it("keeps live score, turn and Undo together and makes closed results read-only", () => {

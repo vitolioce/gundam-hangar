@@ -12,6 +12,7 @@ import {
   Swords,
   Trophy,
   Upload,
+  Trash2,
 } from "lucide-react";
 import {
   canCreateDeck,
@@ -41,6 +42,12 @@ import type { Build, Card } from "../domain/schemas";
 import { useMatch } from "../hooks/useMatch";
 import { downloadJson } from "../lib/files";
 import MatchUnitCard from "./MatchUnitCard";
+import MatchHistory from "./MatchHistory";
+import MatchSetupReview, { matchSetupReview } from "./MatchSetupReview";
+import CompactTimeline from "./CompactTimeline";
+import ActiveUnitControls from "./ActiveUnitControls";
+import QuickScoreDialog from "./QuickScoreDialog";
+import { useMediaQuery } from "../hooks/useMediaQuery";
 import { Button, Dialog, SectionHeading } from "./ui";
 import "../styles/battle-focus.css";
 
@@ -69,12 +76,15 @@ function MatchSetup({
     [phases, setPhases] = useState(gamePhases(initial)),
     [first, setFirst] = useState("");
   const [error, setError] = useState("");
+  const [practiceConfirmed, setPracticeConfirmed] = useState(false);
+  useEffect(() => { setPracticeConfirmed(false); }, [squadId, deckId, opponentId, phases]);
   const squad = squads.find((build) => build.id === squadId),
     opponent = squads.find((build) => build.id === opponentId),
     decks = builds.filter(
       (build) => build.kind === "deck" && build.squadId === squadId,
     ),
     deck = decks.find((build) => build.id === deckId);
+  const review = matchSetupReview({ squad, deck, opponent, phases, cards, builds });
   const planningSquad = squad
     ? {
         ...squad,
@@ -120,6 +130,8 @@ function MatchSetup({
             setError("");
             try {
               if (!squad) throw new Error("Choose your squad.");
+              if (!review.validPhases || review.mismatchedDeck) throw new Error("Review the selected game phases and tactics deck.");
+              if (review.needsPracticeConfirmation && !practiceConfirmed) throw new Error("Confirm practice mode or complete your selected builds before starting.");
               onStart(
                 createMatch(squad, cards, {
                   opponent,
@@ -244,6 +256,8 @@ function MatchSetup({
               a complete activation order.
             </p>
           )}
+          <MatchSetupReview squad={squad} deck={deck} opponent={opponent} phases={phases} cards={cards} builds={builds}
+            practiceConfirmed={practiceConfirmed} onPracticeChange={setPracticeConfirmed} />
           {!!issues.length && (
             <details className="match-rule-reference">
               <summary>Composition reminders ({issues.length})</summary>
@@ -268,7 +282,7 @@ function MatchSetup({
             <Button
               type="submit"
               variant="primary"
-              disabled={!squad || !canCreateDeck(squad, cards)}
+              disabled={!squad || !canCreateDeck(squad, cards) || !review.validPhases || review.mismatchedDeck || (review.needsPracticeConfirmation && !practiceConfirmed)}
             >
               <Swords size={16} />
               Start match
@@ -547,6 +561,27 @@ export function BattleStatus({
   );
 }
 
+export function DeleteMatchDialog({ match, onClose, onDelete }: {
+  match: Match;
+  onClose: () => void;
+  onDelete: () => void;
+}) {
+  return <Dialog title="Delete this match?" onClose={onClose}>
+    <p className="dialog-copy">
+      Delete “{match.name}” from this browser, including its score,
+      Timeline, notes and Undo history. This cannot be undone.
+      Your saved squads and tactics decks will remain in My archive.
+    </p>
+    <div className="match-toolbar">
+      <Button onClick={() => downloadJson(matchFile(match), "hangar-match-before-delete.json")}>
+        <Download size={15} />Export before deleting
+      </Button>
+      <Button variant="danger" onClick={onDelete}><Trash2 size={15} />Delete match permanently</Button>
+      <Button onClick={onClose}>Cancel</Button>
+    </div>
+  </Dialog>;
+}
+
 export default function BattleCompanion({
   builds,
   cards,
@@ -559,6 +594,10 @@ export default function BattleCompanion({
   onDetails: (card: Card) => void;
 }) {
   const saved = useMatch();
+  const compactTimeline = useMediaQuery("(max-width: 700px)");
+  const [fullTimeline, setFullTimeline] = useState(false);
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const [quickScoreOpen, setQuickScoreOpen] = useState(false);
   const [showSetup, setShowSetup] = useState(Boolean(preferredSquadId)),
     [message, setMessage] = useState(""),
     [pending, setPending] = useState<Match | null>(null),
@@ -567,6 +606,7 @@ export default function BattleCompanion({
     [reset, setReset] = useState(false),
     [restartDialog, setRestartDialog] = useState(false),
     [closeDialog, setCloseDialog] = useState(false),
+    [deleteDialog, setDeleteDialog] = useState(false),
     [closingActor, setClosingActor] = useState<Side | null>(null),
     [notice, setNotice] = useState("");
   const [scoreSide, setScoreSide] = useState<Side>("me"),
@@ -577,12 +617,22 @@ export default function BattleCompanion({
   const scoringPanel = useRef<HTMLDetailsElement>(null);
   const timelinePanel = useRef<HTMLElement>(null);
   const match = saved.match;
+  useEffect(() => { setFullTimeline(false); setScoringOpen(false); setQuickScoreOpen(false); }, [match?.id]);
+  function deleteStoredMatch(id: string) {
+    if (!safe(() => saved.deleteMatch(id))) return false;
+    if (id === match?.id) {
+      setPending(null);
+      setShowSetup(false);
+      setScoringOpen(false);
+    }
+    setNotice("Match deleted from this browser. Other matches, squads and decks are kept.");
+    return true;
+  }
   const nextUnit = match && !match.active && !match.finished
     ? dueUnits(match).find((unit) => !startIssue(match, unit))
     : undefined;
   function revealScoring() {
-    setScoringOpen(true);
-    requestAnimationFrame(() => scoringPanel.current?.scrollIntoView({ block: "start" }));
+    setQuickScoreOpen(true);
   }
   function safe(work: () => void): boolean {
     setNotice("");
@@ -623,6 +673,8 @@ export default function BattleCompanion({
   return (
     <div className="battle-workspace">
       <SectionHeading eyebrow="TABLETOP / LIVE PLAY" title="BATTLE COMPANION">
+        <div className="match-heading-actions">
+        <Button disabled={!saved.ready || saved.blocked} onClick={() => setHistoryOpen(true)}>Match history ({saved.history.length})</Button>
         <details className="match-options" onKeyDown={(event) => {
           if (event.key === "Escape") {
             event.currentTarget.open = false;
@@ -697,6 +749,9 @@ export default function BattleCompanion({
               <Flag size={15} />
               Close match
             </Button>
+            <Button variant="danger" onClick={() => setDeleteDialog(true)}>
+              <Trash2 size={15} />Delete match
+            </Button>
             <small>
               Changes are also saved automatically. Export match creates a
               separate file backup.
@@ -705,6 +760,7 @@ export default function BattleCompanion({
             )}
           </div>
         </details>
+        </div>
       </SectionHeading>
       {(!match || showSetup) && <p className="page-intro">
         Choose your squads and keep the next activation, Timeline and score within reach.
@@ -804,6 +860,7 @@ export default function BattleCompanion({
             </section>
           )}
           <ActivationPanel match={match} onAction={act} />
+          <ActiveUnitControls match={match} onAction={act} onDefeat={setDefeat} />
           <section
             ref={timelinePanel}
             className="match-timeline-section"
@@ -874,7 +931,9 @@ export default function BattleCompanion({
                 </select>
               </label>
             )}
-            <div
+            {compactTimeline && !fullTimeline && <CompactTimeline match={match} onShowFull={() => setFullTimeline(true)}
+              onDetails={(id) => { const card = cards.find(item => item.id === id); if (card) onDetails(card); }} />}
+            {(!compactTimeline || fullTimeline) && <div
               className="timeline-scroll"
               role="region"
               aria-label="Ten Timeline rounds"
@@ -912,7 +971,8 @@ export default function BattleCompanion({
                   </div>
                 ))}
               </div>
-            </div>
+            </div>}
+            {compactTimeline && fullTimeline && <Button onClick={() => setFullTimeline(false)}>Show compact Timeline</Button>}
             <details className="battle-inline-help"><summary>How Timeline order works</summary>
             <p className="match-timeline-hint">
               Top token acts first. When both players have tokens here,
@@ -1219,15 +1279,13 @@ export default function BattleCompanion({
       />
       {pending && (
         <Dialog
-          title="Replace the current match?"
+          title="Open this match?"
           onClose={() => setPending(null)}
         >
           <p className="dialog-copy">
             Start “{pending.name}” with {pending.units.length} unit tokens? The
-            current match can be exported first.{" "}
-            {pending.closedAt
-              ? "This imported result is closed and read-only; it clears Undo history, so export the current match before continuing."
-              : "Undo can also restore its previous state."}
+            current match remains available in Match history with its own Undo history.{" "}
+            {pending.closedAt && "This imported result is closed and read-only."}
           </p>
           <div className="match-toolbar">
             {match && (
@@ -1290,11 +1348,24 @@ export default function BattleCompanion({
           </div>
         </Dialog>
       )}
+      {quickScoreOpen && match && <QuickScoreDialog match={match}
+        onClose={() => setQuickScoreOpen(false)}
+        onRecord={(side, amount, reason) => {
+          if (!safe(() => saved.act({ type: "score", side, amount, reason }))) return false;
+          setNotice(`${amount > 0 ? "+" : ""}${amount} VP · ${sideName(side)} · ${reason}. Use Undo to correct this entry.`);
+          return true;
+        }} />}
+      {historyOpen && <MatchHistory matches={saved.history} activeId={match?.id}
+        onClose={() => setHistoryOpen(false)} onDelete={deleteStoredMatch}
+        onResume={(id) => {
+          if (!safe(() => saved.resume(id))) return false;
+          setShowSetup(false); setPending(null); setNotice("Saved match opened."); return true;
+        }} />}
       {reset && (
         <Dialog title="Reset saved match data?" onClose={() => setReset(false)}>
           <p className="dialog-copy">
-            Export the unreadable original first. This removes only match data;
-            squads and decks are preserved.
+            Export the unreadable original first. This removes ALL saved matches
+            and their Undo histories from the active storage. Squads and decks are preserved.
           </p>
           <div className="match-toolbar">
             <Button onClick={saved.recover}>Export original match data</Button>
@@ -1324,7 +1395,7 @@ export default function BattleCompanion({
           </p>
           <p>
             The squad/deck snapshots are kept even if the catalog has changed.
-            The previous state can be restored with Undo.
+            The previous match remains available in Match history.
           </p>
           <div className="match-toolbar">
             <Button
@@ -1351,6 +1422,18 @@ export default function BattleCompanion({
             <Button onClick={() => setRestartDialog(false)}>Cancel</Button>
           </div>
         </Dialog>
+      )}
+      {deleteDialog && match && (
+        <DeleteMatchDialog match={match} onClose={() => setDeleteDialog(false)}
+            onDelete={() => {
+              if (deleteStoredMatch(match.id)) {
+                setDeleteDialog(false);
+                setPending(null);
+                setShowSetup(false);
+                setScoringOpen(false);
+                setNotice("Match deleted from this browser. Choose a squad to start a new one.");
+              }
+            }} />
       )}
       {closeDialog && match && (
         <Dialog

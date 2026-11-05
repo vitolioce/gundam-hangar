@@ -1,0 +1,29 @@
+.compact-timeline { min-width:0; border:1px solid var(--line); border-radius:7px; padding:16px; background:var(--surface); margin:16px 0; }
+.compact-timeline-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.compact-timeline-heading > svg { color:var(--muted); flex-shrink:0; }
+.compact-timeline-heading h2 { font:600 25px/1.2 var(--font-display); margin-top:5px; }
+.compact-timeline-now { display:grid; gap:5px; margin:14px 0; padding:12px; border-left:3px solid var(--secondary); background:#f4d54409; font-size:13px; line-height:1.6; }
+.compact-timeline-now > strong { color:var(--secondary); }
+.compact-timeline-now > span { overflow-wrap:anywhere; }
+.compact-timeline-positions { display:grid; gap:10px; }
+.compact-timeline-position { border:1px solid var(--line); border-radius:5px; overflow:hidden; min-width:0; }
+.compact-timeline-position.is-current { border-color:#8c7735; }
+.compact-timeline-position > header { display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; padding:10px 12px; background:var(--surface-raised); font-size:12px; }
+.compact-timeline-position > header > span { color:var(--muted); font-size:11px; }
+.compact-timeline-position.is-current > header > span { color:var(--secondary); }
+.compact-timeline-stack { padding:10px 12px; }
+.compact-timeline-stack + .compact-timeline-stack { border-top:1px solid var(--line); }
+.compact-timeline-stack h3 { color:var(--muted); font-size:11px; font-weight:500; margin-bottom:6px; }
+.compact-timeline-stack ol { list-style:none; margin:0; padding:0; display:grid; gap:6px; }
+.compact-token { border-left:3px solid #74a9d6; background:#74a9d60b; }
+.compact-token-opponent { border-color:#d5829e; background:#d5829e0b; }
+.compact-token.is-active { outline:1px solid var(--secondary); outline-offset:1px; }
+.compact-token > button,.compact-token > div { display:flex; align-items:center; gap:9px; min-height:48px; width:100%; padding:8px; text-align:left; }
+.compact-token > button:hover { background:var(--surface-raised); }
+.compact-token-order { flex:0 0 22px; width:22px; height:22px; display:grid; place-items:center; border:1px solid var(--line); border-radius:50%; font-size:11px; color:var(--muted); }
+.compact-token-name { flex:1; min-width:0; font-size:13px; line-height:1.45; overflow-wrap:anywhere; }
+.compact-token-name small { display:block; font-size:11px; color:var(--muted); margin-top:3px; }
+.compact-token.is-active .compact-token-name small { color:var(--secondary); }
+.compact-token > button > svg { flex-shrink:0; color:var(--muted); }
+.compact-timeline-note,.compact-timeline-empty { color:var(--muted); font-size:12px; line-height:1.7; margin:12px 0; }
+.compact-timeline-full { width:100%; min-height:44px; justify-content:center; }

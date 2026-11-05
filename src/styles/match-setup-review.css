@@ -1,0 +1,26 @@
+.match-setup-review { margin:20px 0; padding:18px; border:1px solid var(--line); border-radius:7px; background:var(--surface); }
+.match-setup-review-ready { border-color:#52705d; }
+.match-setup-review-draft { border-color:#796543; }
+.match-setup-review-review { border-color:#a65c51; }
+.match-setup-review-heading { display:flex; align-items:center; gap:9px; margin-bottom:16px; }
+.match-setup-review-heading h3 { font-size:16px; font-weight:500; }
+.match-setup-review-ready .match-setup-review-heading { color:#aad7b8; }
+.match-setup-review-draft .match-setup-review-heading { color:#e8c78c; }
+.match-setup-review-review .match-setup-review-heading { color:#ffb6a5; }
+.match-setup-review-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 24px; margin:0; }
+.match-setup-review-grid > div { min-width:0; }
+.match-setup-review-grid dt { margin-bottom:6px; color:var(--muted); font-size:12px; }
+.match-setup-review-grid dd { display:flex; flex-direction:column; align-items:flex-start; gap:6px; margin:0; font-size:13px; line-height:1.6; overflow-wrap:anywhere; }
+.match-setup-review-grid strong { font-size:14px; font-weight:500; }
+.match-setup-review-grid dd > span:not(.build-status-badge) { color:var(--muted); }
+.match-setup-review-note { margin-top:16px; padding-top:12px; border-top:1px solid var(--line); color:var(--muted); font-size:12px; line-height:1.7; }
+.match-practice-choice { margin-top:16px; padding-top:14px; border-top:1px solid var(--line); }
+.match-practice-choice p { color:#e8c78c; font-size:13px; line-height:1.7; }
+.match-practice-choice label { display:flex; align-items:center; gap:10px; min-height:48px; padding:8px 0; cursor:pointer; font-size:13px; line-height:1.6; }
+.match-practice-choice input { flex:0 0 20px; width:20px; height:20px; accent-color:var(--secondary); }
+.match-setup-review-error { color:#ffb6a5; font-size:13px; line-height:1.7; }
+@media(max-width:600px) {
+  .match-setup-review { padding:15px; }
+  .match-setup-review-grid { grid-template-columns:minmax(0,1fr); gap:15px; }
+  .match-setup-review-grid > div + div { padding-top:12px; border-top:1px solid var(--line); }
+}

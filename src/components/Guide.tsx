@@ -22,7 +22,10 @@ export default function Guide({
           <h2>Save, reset and close a match</h2>
           <p>
             Changes save automatically. Open “Match options” for save, reset,
-            close, import and export controls. “Save match” writes the current state
+            close, delete, import and export controls. “Delete match” removes
+            the saved match and its Undo history after confirmation, while keeping
+            your squads and decks. Export it first if you want a backup.
+            “Save match” writes the current state
             again and confirms that it is saved in this browser. “Export match”
             creates a separate downloadable backup.
           </p>
@@ -31,8 +34,8 @@ export default function Guide({
             snapshots, scenario and phase count, without rereading the catalog.
             It resets scores, phase/round, Timeline, HP, Reserve, Energy,
             Upgrades, statuses, used tactics, notes and log. The opening tie
-            roll is cleared. Confirm the reset; Undo can restore the previous
-            state.
+            roll is cleared. The previous game stays in Match history, with its
+            own Undo history. New games and imported matches also keep earlier games.
           </p>
           <p>
             “Close match” permanently locks the current result after
@@ -40,8 +43,8 @@ export default function Guide({
             first. It adds no points or TL costs and ends an active activation.
             The result remains saved and exportable, while gameplay, notes and
             Undo are disabled. Resetting a closed match creates a new game; it
-            does not unlock the old result. Opening an imported closed result
-            also clears Undo history.
+            does not unlock the old result. An imported closed result stays read-only
+            in its own history entry.
           </p>
         </article>
         <article className="guide-card">
@@ -77,9 +80,10 @@ export default function Guide({
             activations and scores manually. Combat, card effects, distances,
             Carriers, and scenario exceptions remain table decisions. Undo
             restores the full previous state (20 actions); export/import a
-            separate match JSON. Match storage, including its recent log and
-            Undo states, stays in this browser under{" "}
-            <code>hangar.match.v1</code>.
+            separate match JSON. Use Match history to resume, export or delete individual games.
+            Up to 50 matches (10 MB total), each with its recent log and Undo states,
+            stay in this browser under <code>hangar.match-history.v1</code>.
+            Earlier <code>hangar.match.v1</code> saves remain readable.
           </p>
         </article>
         <article className="guide-card">
