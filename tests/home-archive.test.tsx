@@ -14,7 +14,7 @@ function squad(name: string): Build {
     name, phases: 3,
   };
 }
-const callbacks = { onOpen: () => {}, onCreate: () => {}, onDelete: () => {}, onDuplicate: () => {}, onImport: () => {} };
+const callbacks = { onOpen: () => {}, onEdit: () => {}, onCreate: () => {}, onDelete: () => {}, onDuplicate: () => {}, onImport: () => {} };
 
 describe("returning-player home and grouped archive", () => {
   it("puts the most recently edited build first and shows its real phase target", () => {

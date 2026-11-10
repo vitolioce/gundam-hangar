@@ -71,6 +71,7 @@
 .archive-orphans > p { margin-top:8px; }
 .archive-orphan-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
 .archive-orphan-actions > .button { min-height:44px; }
+@media (max-width:1100px) { .archive-deck-row { flex-wrap:wrap; } .archive-deck-row .archive-build-actions { flex-shrink:1; } }
 @media (max-width:1100px) { .home-tool-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .archive-squad-heading { flex-wrap:wrap; gap:4px; } .archive-squad-heading .workspace-miniatures { margin-bottom:0; } }
 @media (max-width:700px) {
   .home-workspace-heading { align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:18px; }

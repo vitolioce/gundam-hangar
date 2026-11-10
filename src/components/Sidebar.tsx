@@ -42,6 +42,7 @@ export default function Sidebar({
   onNavigate?: () => void;
   mobile?: boolean;
 }) {
+  const currentView = view === "summary" ? "library" : view === "deck" ? "squad" : view;
   return (
     <aside id="workspace-navigation" className="sidebar" hidden={hidden}>
       <div className="sidebar-heading">
@@ -70,14 +71,14 @@ export default function Sidebar({
             key={target}
             href={`#${target}`}
             onClick={onNavigate}
-            className={`nav-item ${view === target || (target === "squad" && view === "deck") ? "active" : ""}`}
-            aria-current={view === target || (target === "squad" && view === "deck") ? "page" : undefined}
+            className={`nav-item ${currentView === target ? "active" : ""}`}
+            aria-current={currentView === target ? "page" : undefined}
           >
             <Icon size={18} strokeWidth={1.6} />
             <span>{label}</span>
             {target === "library" && count > 0 ? (
               <span className="nav-count">{count}</span>
-            ) : view === target || (target === "squad" && view === "deck") ? (
+            ) : currentView === target ? (
               <ChevronRight size={14} />
             ) : null}
           </a>

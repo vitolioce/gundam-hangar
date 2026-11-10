@@ -33,9 +33,12 @@ import Dashboard from "./Dashboard";
 import Catalog, { CardDetails } from "./Catalog";
 import Builder from "./Builder";
 import Library from "./Library";
+import BuildSummary, { summaryComposition } from "./BuildSummary";
 import Guide from "./Guide";
 import {
   resolveView,
+  summaryBuildId,
+  summaryHash,
   viewLabels as labels,
   type View,
 } from "../domain/navigation";
@@ -53,6 +56,7 @@ function hashView(): View {
 
 export default function App() {
   const [view, setView] = useState<View>("overview");
+  const [summaryId, setSummaryId] = useState<string | undefined>();
   const compactNavigation = useMediaQuery("(max-width: 950px)");
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [navigationOpen, setNavigationOpen] = useState(false);
@@ -107,6 +111,7 @@ export default function App() {
         return;
       }
       setView(target);
+      setSummaryId(summaryBuildId(window.location.hash));
       window.scrollTo({ top: 0 });
     };
     handle();
@@ -116,7 +121,7 @@ export default function App() {
   useEffect(() => {
     document.title = `${labels[view]} — HANGAR`;
     document.getElementById("main-content")?.focus({ preventScroll: true });
-  }, [view]);
+  }, [view, summaryId]);
   function navigate(target: View) {
     window.location.hash = resolveView(target, ADMIN_ENABLED);
   }
@@ -158,6 +163,9 @@ export default function App() {
           },
     );
     navigate(build.kind);
+  }
+  function preview(build: Build) {
+    window.location.hash = summaryHash(build.id);
   }
   function create(kind: BuildKind, squadId?: string) {
     if (kind === "deck" && !squadId) {
@@ -263,6 +271,12 @@ export default function App() {
   const sortedBuilds = [...archive.builds].sort((a, b) =>
     b.updatedAt.localeCompare(a.updatedAt),
   );
+  const summaryBuild = archive.builds.find(build => build.id === summaryId);
+  const summary = summaryBuild ? summaryComposition(summaryBuild, archive.builds) : undefined;
+  const summaryCards = summary ? cards.filter(card =>
+    (summary.squad?.entries ?? []).some(entry => entry.cardId === card.id) ||
+    (summary.deck?.entries ?? []).some(entry => entry.cardId === card.id),
+  ) : [];
   return (
     <FactionColorsProvider colors={catalog.edits.factionColors}>
       <div className={`app-shell${sidebarCollapsed ? " sidebar-collapsed" : ""}`}>
@@ -456,7 +470,8 @@ export default function App() {
               <Library
                 builds={archive.builds}
                 cards={cards}
-                onOpen={open}
+                onOpen={preview}
+                onEdit={open}
                 onCreate={create}
                 onImport={() => input.current?.click()}
                 onDelete={(id) =>
@@ -485,6 +500,17 @@ export default function App() {
                   })
                 }
               />
+            )}
+            {view === "summary" && (
+              archive.ready ? <BuildSummary
+                build={summaryBuild}
+                builds={archive.builds}
+                cards={cards}
+                onEdit={open}
+                onOpen={preview}
+                onBack={() => navigate("library")}
+                onDetails={(card) => { setDetailUnit(null); setDetail(card); }}
+              /> : <p>Loading saved build…</p>
             )}
             {view === "guide" && <Guide adminEnabled={ADMIN_ENABLED} />}
             {ADMIN_ENABLED && view === "admin" && Admin && (
@@ -534,7 +560,7 @@ export default function App() {
             }}
             onAdd={view === "squad" || view === "deck" ? addFromDetail : undefined}
             addIssue={detailAdditionIssue(detail)}
-            catalog={cards}
+            catalog={view === "summary" ? summaryCards : cards}
             onRelatedDetails={(card) => {
               setDetailUnit(detail);
               setDetail(card);

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowUpRight, Blocks, Command, Copy, Download, Folder, Plus, Search, Trash2, Upload } from "lucide-react";
+import { ArrowUpRight, Blocks, Command, Copy, Download, Folder, Pencil, Plus, Search, Trash2, Upload } from "lucide-react";
 import type { Build, BuildKind, Card } from "../domain/schemas";
 import { makeArchive, linkedBuilds } from "../domain/builds";
 import { downloadJson } from "../lib/files";
@@ -7,8 +7,8 @@ import { BuildPreview, BuildProgress } from "./BuildPreview";
 import { Button, Dialog, EmptyState, SectionHeading } from "./ui";
 import "../styles/home-archive.css";
 
-export default function Library({ builds, cards = [], onOpen, onCreate, onDelete, onDuplicate, onImport }: {
-  builds: Build[]; cards?: Card[]; onOpen: (build: Build) => void; onCreate: (kind: BuildKind) => void;
+export default function Library({ builds, cards = [], onOpen, onEdit, onCreate, onDelete, onDuplicate, onImport }: {
+  builds: Build[]; cards?: Card[]; onOpen: (build: Build) => void; onEdit: (build: Build) => void; onCreate: (kind: BuildKind) => void;
   onDelete: (id: string) => void; onDuplicate: (build: Build) => void; onImport: () => void;
 }) {
   const [query, setQuery] = useState("");
@@ -28,6 +28,7 @@ export default function Library({ builds, cards = [], onOpen, onCreate, onDelete
   function actions(build: Build, showOpen = true) {
     return <div className="archive-build-actions">
       {showOpen && <Button onClick={() => onOpen(build)}><Folder size={15} />{build.kind === "deck" ? "Open deck" : "Open squad"}</Button>}
+      <Button aria-label={`Edit ${build.kind}: ${build.name}`} onClick={() => onEdit(build)}><Pencil size={15} />{build.kind === "deck" ? "Edit deck" : "Edit squad"}</Button>
       <Button variant="ghost" title="Duplicate build and linked builds" aria-label={`Duplicate ${build.name}`} onClick={() => onDuplicate(build)}><Copy size={16} /></Button>
       <Button variant="ghost" title="Export build and linked builds" aria-label={`Export ${build.name}`} onClick={() => downloadJson(makeArchive(linkedBuilds(build, builds)), "hangar-build.json")}><Download size={16} /></Button>
       <Button variant="ghost" title="Delete build" aria-label={`Delete ${build.name}`} onClick={() => setDeleting(build)}><Trash2 size={16} /></Button>
@@ -57,11 +58,11 @@ export default function Library({ builds, cards = [], onOpen, onCreate, onDelete
         {kind !== "squad" && <div className="archive-linked-decks"><div className="archive-linked-label"><Command size={15} />{linked.length} linked {linked.length === 1 ? "deck" : "decks"}</div>
           {linked.length ? linked.map(deck => <section className="archive-deck-row" key={deck.id} aria-label={`Tactics deck ${deck.name}`}><div>
             <button className="archive-build-name" onClick={() => onOpen(deck)}><h3>{deck.name}</h3><ArrowUpRight size={15} /></button><BuildProgress build={deck} cards={cards} builds={builds} />
-          </div>{actions(deck)}</section>) : <p className="archive-no-decks">{query ? "No matching tactics decks." : "No tactics deck yet. Open this squad and switch to Tactics to start one."}</p>}
+          </div>{actions(deck)}</section>) : <p className="archive-no-decks">{query ? "No matching tactics decks." : "No tactics deck yet. Edit this squad and switch to Tactics to start one."}</p>}
         </div>}
       </article>)}
-      {orphans.length > 0 && <section className="archive-orphans" aria-label="Decks needing a squad"><h2>DECKS NEEDING A SQUAD</h2><p>These decks are preserved. Open one to choose its linked squad.</p>
-        {orphans.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).map(deck => <article className="archive-deck-row" key={deck.id}><div><button className="archive-build-name" onClick={() => onOpen(deck)}><h3>{deck.name}</h3><ArrowUpRight size={16} /></button><BuildProgress build={deck} cards={cards} builds={builds} /></div><div className="archive-orphan-actions"><Button onClick={() => onOpen(deck)}>Choose squad<ArrowUpRight size={15} /></Button>{actions(deck, false)}</div></article>)}
+      {orphans.length > 0 && <section className="archive-orphans" aria-label="Decks needing a squad"><h2>DECKS NEEDING A SQUAD</h2><p>These decks are preserved. Edit one to choose its linked squad.</p>
+        {orphans.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).map(deck => <article className="archive-deck-row" key={deck.id}><div><button className="archive-build-name" onClick={() => onOpen(deck)}><h3>{deck.name}</h3><ArrowUpRight size={16} /></button><BuildProgress build={deck} cards={cards} builds={builds} /></div><div className="archive-orphan-actions"><Button onClick={() => onEdit(deck)}>Choose squad<ArrowUpRight size={15} /></Button>{actions(deck)}</div></article>)}
       </section>}
     </div>}
     {deleting && <Dialog title="Delete this build?" onClose={() => setDeleting(null)}><p className="dialog-copy">“{deleting.name}” will be removed from your local archive. You can export it before continuing.{deleting.kind === "squad" && " Its decks will be preserved and will need a new squad link."}</p>
