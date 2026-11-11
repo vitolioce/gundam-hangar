@@ -118,7 +118,7 @@ function MatchSetup({
       {!squads.length ? (
         <p>
           Create a squad in{" "}
-          <a className="text-link" href="#squad">
+          <a className="text-link" href="/squad-builder">
             Squad &amp; Tactics Builder
           </a>{" "}
           first.

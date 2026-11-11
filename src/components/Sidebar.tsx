@@ -13,7 +13,8 @@ import {
   PanelLeftClose,
   X,
 } from "lucide-react";
-import type { View } from "./App";
+import type { MouseEvent } from "react";
+import { viewPaths, type View } from "../domain/navigation";
 const navigation = [
   { view: "overview", label: "Overview", icon: LayoutDashboard },
   { view: "units", label: "Unit Cards", icon: Shield },
@@ -43,10 +44,16 @@ export default function Sidebar({
   mobile?: boolean;
 }) {
   const currentView = view === "summary" ? "library" : view === "deck" ? "squad" : view;
+  function follow(event: MouseEvent<HTMLAnchorElement>, target: View) {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    navigate(target);
+    onNavigate?.();
+  }
   return (
     <aside id="workspace-navigation" className="sidebar" hidden={hidden}>
       <div className="sidebar-heading">
-        <a className="brand" href="#overview" aria-label="HANGAR, overview" onClick={onNavigate}>
+        <a className="brand" href={viewPaths.overview} aria-label="HANGAR, overview" onClick={event => follow(event, "overview")}>
           <div className="brand-mark">
             H<span />
           </div>
@@ -69,8 +76,8 @@ export default function Sidebar({
         {navigation.filter(item => adminEnabled || item.view !== "admin").map(({ view: target, label, icon: Icon }) => (
           <a
             key={target}
-            href={`#${target}`}
-            onClick={onNavigate}
+            href={viewPaths[target]}
+            onClick={event => follow(event, target)}
             className={`nav-item ${currentView === target ? "active" : ""}`}
             aria-current={currentView === target ? "page" : undefined}
           >
@@ -85,14 +92,15 @@ export default function Sidebar({
         ))}
       </nav>
       <div className="sidebar-bottom">
-        <button
+        <a href={viewPaths.guide}
           className={`nav-item ${view === "guide" ? "active" : ""}`}
-          onClick={() => { navigate("guide"); onNavigate?.(); }}
+          aria-current={view === "guide" ? "page" : undefined}
+          onClick={event => follow(event, "guide")}
         >
           <BookOpen size={18} />
           <span>Guide & sources</span>
           <ChevronRight size={14} />
-        </button>
+        </a>
         <div className="local-card">
           <div className="local-icon">
             <Database size={18} />

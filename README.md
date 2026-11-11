@@ -29,6 +29,12 @@ npm run preview        # Serve localmente la build statica
 
 Il lockfile registra le versioni installate. Dopo il primo setup, usa `npm ci` per installazioni riproducibili.
 
+## Changelog e analytics
+
+Per aggiornare il changelog in home, aggiungi una voce all’inizio di [src/data/changelog.json](src/data/changelog.json) con data ISO, titolo e lista delle novità. La voce più recente è aperta in home.
+
+Dopo il deploy, in **Vercel → Analytics → Pages** puoi confrontare le visite a percorsi come `/unit-cards`, `/tactics-cards` e `/my-archive`. I vecchi link con hash continuano ad aprire la sezione corrispondente.
+
 ## Funzionalità
 
 - Home operativa con ripresa dell’ultima build, miniature delle unità, build recenti e accesso alla partita salvata. Conteggi ricavati dai dati reali.
@@ -44,7 +50,7 @@ Il lockfile registra le versioni installate. Dopo il primo setup, usa `npm ci` p
 - Carte sconosciute preservate come riferimenti non risolti; nessuna perdita silenziosa di selezioni.
 - Errori di storage, import non valido e dati locali corrotti segnalati nell'interfaccia. Un archivio corrotto non viene sovrascritto automaticamente; è disponibile l'esportazione dei dati originali e il reset esplicito.
 - Sidebar richiudibile su desktop e menu sovrapposto su tablet/telefono (fino a 950 px), con chiusura su navigazione, Escape, focus contenuto nel menu e ripristino del focus. Header fisso durante lo scorrimento sui dispositivi compatti.
-- Su mobile, filtri e selezione del builder sono richiudibili, i conteggi restano visibili e le schede Units/Tactics seguono lo scorrimento. Controlli touch da almeno 44 px e campi da 16 px per evitare lo zoom automatico sugli input del telefono. Navigazione con hash e cronologia del browser, tastiera, dialog nativi, link salta-contenuto e rispetto di `prefers-reduced-motion`.
+- Su mobile, filtri e selezione del builder sono richiudibili, i conteggi restano visibili e le schede Units/Tactics seguono lo scorrimento. Controlli touch da almeno 44 px e campi da 16 px per evitare lo zoom automatico sugli input del telefono. Percorsi dedicati e cronologia del browser, tastiera, dialog nativi, link salta-contenuto e rispetto di `prefers-reduced-motion`.
 
 ## Dati e regole: catalogo Bandai
 

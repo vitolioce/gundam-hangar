@@ -5,6 +5,7 @@ import { unitStatFields, unitStatValue } from "../domain/catalog";
 import { CardArtwork } from "./CardArtwork";
 import { CardFaction } from "./CardFaction";
 import { BuildProgress } from "./BuildPreview";
+import TacticsDraw from "./TacticsDraw";
 import { Button, EmptyState, SectionHeading } from "./ui";
 import "../styles/build-summary.css";
 
@@ -96,7 +97,11 @@ export default function BuildSummary({ build, builds, cards, onEdit, onOpen, onB
           if (next) onOpen(next);
         }}>{decks.map(item => <option value={item.id} key={item.id}>{item.name}</option>)}</select></label> : deck && <span>{deck.name}</span>}
       </div>
-      {deck ? <><SummaryCards build={deck} cards={cards} onDetails={onDetails} /><BuildNotes build={deck} /></> : <div className="summary-empty">
+      {deck ? <>
+        <TacticsDraw key={deck.id} deck={deck} cards={cards} phases={gamePhases(squad)} onDetails={onDetails} />
+        <SummaryCards build={deck} cards={cards} onDetails={onDetails} />
+        <BuildNotes build={deck} />
+      </> : <div className="summary-empty">
         <p>No tactics deck is linked to this squad yet.</p>
         {squad && <Button onClick={() => onEdit(squad)}><Pencil size={16} />Edit squad to build a deck</Button>}
       </div>}

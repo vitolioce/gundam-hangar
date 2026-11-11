@@ -1,0 +1,17 @@
+---
+import App from "../components/App";
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { viewLabels, viewPaths, type View } from "../domain/navigation";
+
+export function getStaticPaths() {
+  return (Object.keys(viewPaths) as View[])
+    .filter(view => view !== "overview" && (view !== "admin" || import.meta.env.DEV))
+    .map(view => ({ params: { section: viewPaths[view].slice(1) }, props: { view } }));
+}
+
+const { view } = Astro.props;
+---
+<SiteLayout title={`${viewLabels[view]} — HANGAR`}>
+  <App client:load initialView={view} />
+  <noscript>HANGAR requires JavaScript for its builders and browser storage. Enable JavaScript and reload the page.</noscript>
+</SiteLayout>

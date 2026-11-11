@@ -12,6 +12,34 @@ export const viewLabels = {
 } as const;
 export type View = keyof typeof viewLabels;
 
+export const viewPaths = {
+  overview: "/",
+  units: "/unit-cards",
+  tactics: "/tactics-cards",
+  squad: "/squad-builder",
+  deck: "/deck-builder",
+  library: "/my-archive",
+  summary: "/build-summary",
+  match: "/battle-companion",
+  guide: "/guide",
+  admin: "/admin",
+} as const satisfies Record<View, string>;
+
+export function viewFromPath(path: string, adminEnabled: boolean): View | undefined {
+  const normalized = path.replace(/\/$/, "") || "/";
+  return (Object.keys(viewPaths) as View[]).find(view =>
+    viewPaths[view] === normalized && (view !== "admin" || adminEnabled),
+  );
+}
+
+export function workspaceLocation(path: string, hash: string, adminEnabled: boolean) {
+  // Older bookmarks keep working when opened from the root page.
+  const view = viewFromPath(path, adminEnabled) ?? "overview";
+  const target = path === "/" && hash.startsWith("#") ? resolveView(hash, adminEnabled) : view;
+  const buildId = target === "summary" ? summaryBuildId(hash) : undefined;
+  return { view: target, buildId, href: viewPaths[target] + (buildId ? summaryHash(buildId) : "") };
+}
+
 export function resolveView(hash: string, adminEnabled: boolean): View {
   const value = hash.replace(/^#/, "");
   if (value.startsWith("summary/")) return "summary";

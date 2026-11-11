@@ -36,9 +36,10 @@ import Library from "./Library";
 import BuildSummary, { summaryComposition } from "./BuildSummary";
 import Guide from "./Guide";
 import {
-  resolveView,
-  summaryBuildId,
   summaryHash,
+  viewFromPath,
+  viewPaths,
+  workspaceLocation,
   viewLabels as labels,
   type View,
 } from "../domain/navigation";
@@ -50,12 +51,8 @@ export type { View } from "../domain/navigation";
 const Admin = import.meta.env.DEV ? lazy(() => import("./Admin")) : null;
 const BattleCompanion = lazy(() => import("./BattleCompanion"));
 const ADMIN_ENABLED = import.meta.env.DEV;
-function hashView(): View {
-  return resolveView(window.location.hash, ADMIN_ENABLED);
-}
-
-export default function App() {
-  const [view, setView] = useState<View>("overview");
+export default function App({ initialView = "overview" }: { initialView?: View }) {
+  const [view, setView] = useState<View>(initialView);
   const [summaryId, setSummaryId] = useState<string | undefined>();
   const compactNavigation = useMediaQuery("(max-width: 950px)");
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
@@ -97,33 +94,55 @@ export default function App() {
   const catalog = useCatalog(baseCards, ADMIN_ENABLED);
   const cards = catalog.cards;
   const catalogDirty = useRef(false);
-  const [pendingNavigation, setPendingNavigation] = useState<View | null>(null);
+  const [pendingNavigation, setPendingNavigation] = useState<string | null>(null);
+  const locationHandler = useRef<() => void>(() => {});
   useEffect(() => {
     const handle = () => {
-      const target = hashView();
-      if (target !== "match") setBattleSquadId(undefined);
-      if (!ADMIN_ENABLED && window.location.hash === "#admin") {
-        window.history.replaceState(null, "", "#overview");
-      }
-      if (catalogDirty.current && target !== "admin") {
-        window.history.replaceState(null, "", "#admin");
-        setPendingNavigation(target);
+      const { pathname, search, hash } = window.location;
+      const target = workspaceLocation(pathname, hash, ADMIN_ENABLED);
+      if (catalogDirty.current && target.view !== "admin") {
+        window.history.replaceState(null, "", viewPaths.admin);
+        setPendingNavigation(target.href);
         return;
       }
-      setView(target);
-      setSummaryId(summaryBuildId(window.location.hash));
-      window.scrollTo({ top: 0 });
+      // Preserve native anchors and campaign query parameters on page loads.
+      if (pathname === "/" && hash && target.href !== "/") {
+        const url = new URL(target.href, window.location.origin);
+        url.search = search;
+        window.history.replaceState(null, "", url);
+      }
+      if (target.view !== "match") setBattleSquadId(undefined);
+      setView(target.view);
+      setSummaryId(target.buildId);
+      if (!hash || target.href !== viewPaths[target.view] || (pathname === "/" && target.view !== "overview")) {
+        window.scrollTo({ top: 0 });
+      }
     };
+    locationHandler.current = handle;
     handle();
+    window.addEventListener("popstate", handle);
     window.addEventListener("hashchange", handle);
-    return () => window.removeEventListener("hashchange", handle);
+    return () => {
+      window.removeEventListener("popstate", handle);
+      window.removeEventListener("hashchange", handle);
+    };
   }, []);
   useEffect(() => {
     document.title = `${labels[view]} — HANGAR`;
     document.getElementById("main-content")?.focus({ preventScroll: true });
   }, [view, summaryId]);
   function navigate(target: View) {
-    window.location.hash = resolveView(target, ADMIN_ENABLED);
+    navigateTo(viewPaths[target === "admin" && !ADMIN_ENABLED ? "overview" : target]);
+  }
+  function navigateTo(href: string) {
+    const url = new URL(href, window.location.origin);
+    if (catalogDirty.current && viewFromPath(url.pathname, ADMIN_ENABLED) !== "admin") {
+      setPendingNavigation(href);
+      return;
+    }
+    if (window.location.href === url.href) return;
+    window.history.pushState(null, "", url);
+    locationHandler.current();
   }
   function safe(action: () => void) {
     try {
@@ -165,7 +184,7 @@ export default function App() {
     navigate(build.kind);
   }
   function preview(build: Build) {
-    window.location.hash = summaryHash(build.id);
+    navigateTo(viewPaths.summary + summaryHash(build.id));
   }
   function create(kind: BuildKind, squadId?: string) {
     if (kind === "deck" && !squadId) {
@@ -411,7 +430,19 @@ export default function App() {
                 workspaceDeck={active("deck")}
                 filters={builderFilters[view]}
                 onFiltersChange={(filters) =>
-                  setBuilderFilters((previous) => ({ ...previous, [view]: filters }))
+                  setBuilderFilters((previous) => {
+                    const other = view === "squad" ? "deck" : "squad";
+                    const otherFilters = previous[other];
+                    return {
+                      ...previous,
+                      [view]: filters,
+                      [other]: {
+                        ...otherFilters,
+                        hiddenSets: filters.hiddenSets,
+                        set: filters.hiddenSets?.includes(otherFilters.set) ? "" : otherFilters.set,
+                      },
+                    };
+                  })
                 }
                 showUnavailable={showUnavailableTactics}
                 onShowUnavailableChange={setShowUnavailableTactics}
@@ -625,7 +656,7 @@ export default function App() {
                 variant="danger"
                 onClick={() => {
                   catalogDirty.current = false;
-                  window.location.hash = pendingNavigation;
+                  navigateTo(pendingNavigation);
                   setPendingNavigation(null);
                 }}
               >

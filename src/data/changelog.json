@@ -1,0 +1,12 @@
+[
+  {
+    "date": "2026-11-11",
+    "title": "Dedicated pages and deck tools",
+    "changes": [
+      "Open each section directly from its own URL.",
+      "Review saved squads and decks from My archive, with shortcuts to edit either build.",
+      "Simulate draws of three tactics cards per phase from a saved deck.",
+      "Hide sets in the builder. The same exclusions apply to units and tactics."
+    ]
+  }
+]

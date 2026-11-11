@@ -43,6 +43,18 @@
 .summary-notes { margin-top: 18px; border: 1px solid var(--line); border-radius: 6px; padding: 0 16px; color: var(--muted); font-size: 13px; }
 .summary-notes summary { padding: 14px 0; cursor: pointer; }
 .summary-notes p { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.8; padding-bottom: 16px; }
+.tactics-draw { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; margin-bottom: 18px; padding: 18px; }
+.tactics-draw h3 { font: 600 23px/1.2 var(--font-display); margin-bottom: 6px; }
+.tactics-draw p { color: var(--muted); font-size: 13px; line-height: 1.6; }
+.tactics-draw-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.tactics-draw-actions:empty { display: none; }
+.tactics-draw-hand { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.tactics-draw-hand h4 { font-size: 14px; margin: 0 0 10px; }
+.tactics-draw-hand ul { display: grid; grid-template-columns: repeat(3, minmax(0, 140px)); gap: 8px; padding: 0; margin: 0; list-style: none; }
+.tactics-draw-hand button { width: 100%; height: 100%; text-align: left; background: var(--bg); border: 1px solid var(--line); border-radius: 5px; padding: 6px; }
+.tactics-draw-hand button:hover { border-color: var(--secondary); }
+.tactics-draw-hand .card-art { min-height: 0; height: clamp(65px, 18vw, 145px); margin: 0; }
+.tactics-draw-hand button > span { display: block; margin-top: 6px; font-size: 12px; overflow-wrap: anywhere; }
 @media (max-width: 700px) {
   .build-summary .section-heading { display: block; }
   .summary-edit-actions { margin-top: 16px; }

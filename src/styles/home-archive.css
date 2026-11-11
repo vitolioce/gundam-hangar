@@ -44,6 +44,11 @@
 .home-tool-grid button > strong { font:600 26px/1 var(--font-display); }
 .home-tool-grid button > svg:last-child { color:var(--muted); }
 .home-storage-note { border-top:1px solid var(--line); margin-top:28px; padding-top:16px; font-size:12px; color:var(--muted); line-height:1.8; }
+.home-changelog details { margin-top:8px; padding:0 16px; border:1px solid var(--line); border-radius:6px; background:var(--surface); }
+.home-changelog summary { padding:14px 0; font-size:14px; }
+.home-changelog time { margin-inline-start:12px; color:var(--muted); font-size:12px; white-space:nowrap; }
+.home-changelog ul { list-style:disc; padding:0 0 14px 20px; color:var(--muted); font-size:14px; line-height:1.7; }
+.home-changelog li + li { margin-top:4px; }
 .archive-toolbar-actions { display:flex; gap:8px; flex-wrap:wrap; }
 .archive-search { margin-bottom:22px; }
 .archive-result-count { font-size:12px; color:var(--muted); white-space:nowrap; }

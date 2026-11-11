@@ -1,6 +1,7 @@
 import { readFile, readdir } from "node:fs/promises";
 import { cards } from "../src/domain/catalog";
 import privacy from "../src/data/privacy.json";
+import { viewPaths } from "../src/domain/navigation";
 
 const root = new URL("../dist/",import.meta.url);
 const files = await readdir(root,{recursive:true});
@@ -10,12 +11,19 @@ for (const required of [privacy.controller, privacy.email, "hangar.archive.v1", 
 }
 const home = await readFile(new URL("index.html",root),"utf8");
 if (!home.includes('href="/privacy/"')) throw new Error("Privacy notice link missing from the public home page.");
-if (!home.includes('href="#match"')) throw new Error("Battle Companion link missing from the public home page.");
+if (!home.includes(`href="${viewPaths.match}"`)) throw new Error("Battle Companion link missing from the public home page.");
+if (!home.includes('id="changelog"')) throw new Error("Changelog missing from the public home page.");
+for (const [view, path] of Object.entries(viewPaths)) {
+  if (view === "overview" || view === "admin") continue;
+  const page = await readFile(new URL(`${path.slice(1)}/index.html`, root), "utf8");
+  if (!page.includes('id="main-content"')) throw new Error(`Workspace page missing at ${path}.`);
+}
+if (files.some(file => file.replaceAll("\\", "/") === "admin/index.html")) throw new Error("Administration page found in the public build.");
 const forbidden = ["DATA MANAGEMENT / LOCAL", "Export site update", "Save card", "@vite/client"];
 for (const file of files.filter(file=>/\.(?:html|js)$/.test(file))) {
   const content = await readFile(new URL(file.replaceAll("\\","/"),root),"utf8");
   for (const marker of forbidden) if (content.includes(marker)) throw new Error(`Public build contains development content: ${file} (${marker}).`);
-  if (file.endsWith(".html") && /href=["']#admin["']/.test(content)) throw new Error("Administration link found in the public page.");
+  if (file.endsWith(".html") && /href=["'](?:#admin|\/admin\/?)["']/.test(content)) throw new Error("Administration link found in the public page.");
 }
 for (const card of cards) {
   for (const image of card.images ?? []) {

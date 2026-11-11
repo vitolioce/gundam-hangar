@@ -52,7 +52,7 @@ export default function Guide({
           <h2>Battle Companion</h2>
           <p>
             Open{" "}
-            <a className="text-link" href="#match">
+            <a className="text-link" href="/battle-companion">
               Battle Companion
             </a>{" "}
             or choose “Start battle” in the builder. Select your squad, an
@@ -120,7 +120,7 @@ export default function Guide({
           {import.meta.env.DEV && adminEnabled && (
             <p>
               To add or correct cards, open{" "}
-              <a className="text-link" href="#admin">
+              <a className="text-link" href="/admin">
                 Administration
               </a>
               . Each card requires a source and date checked. Changes are saved

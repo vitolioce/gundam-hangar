@@ -22,6 +22,7 @@ export interface CardFilters {
   series: string;
   faction: string;
   set: string;
+  hiddenSets?: string[];
   hp: string;
   vp: string;
   timeline: string;
@@ -78,6 +79,7 @@ export function tacticsTypeOptions(catalog: Card[]): string[] {
 }
 export function filterCards(catalog: Card[], filters: CardFilters, context: Card[] = catalog): Card[] {
   const query = normalize(filters.query.trim());
+  const hiddenSets = new Set(filters.hiddenSets);
   return catalog
     .filter(
       (card) =>
@@ -101,6 +103,8 @@ export function filterCards(catalog: Card[], filters: CardFilters, context: Card
         (!filters.series || card.series === filters.series) &&
         (!filters.faction || cardFilterAffiliations(card, context).some(({name}) => factionKey(name) === factionKey(filters.faction))) &&
         (!filters.set || (filters.set === DEMO_SET ? isDemoSet(card) : card.set === filters.set)) &&
+        !(card.set && hiddenSets.has(card.set)) &&
+        !(hiddenSets.has(DEMO_SET) && isDemoSet(card)) &&
         unitStatFields.every(field => !filters[unitStatFilters[field]] ||
           (card.kind === "unit" && statFilterValue(unitStatValue(card,field)) === filters[unitStatFilters[field]])) &&
         (!filters.tacticsType || normalize(card.metadata?.Type?.trim() ?? "") === normalize(filters.tacticsType.trim())),

@@ -5,7 +5,6 @@ import '@fontsource/dm-sans/400.css';
 import '@fontsource/dm-sans/500.css';
 import '@fontsource/dm-sans/600.css';
 import '../styles/global.css';
-import Analytics from '@vercel/analytics/astro'
 interface Props { title?: string; description?: string; }
 const {
   title = 'HANGAR — Gundam Assemble Builder',
@@ -15,7 +14,19 @@ const {
 <!doctype html>
 <html lang="en">
   <head>
-    <Analytics />
+    <script>
+      import { inject } from "@vercel/analytics";
+      inject({
+        framework: "astro",
+        basePath: import.meta.env.PUBLIC_VERCEL_OBSERVABILITY_BASEPATH,
+        beforeSend(event) {
+          const url = new URL(event.url);
+          url.hash = "";
+          url.pathname = url.pathname.replace(/\/$/, "") || "/";
+          return { ...event, url: url.href };
+        },
+      }, import.meta.env.PUBLIC_VERCEL_OBSERVABILITY_CLIENT_CONFIG);
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#171416" />

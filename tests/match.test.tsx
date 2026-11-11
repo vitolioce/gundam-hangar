@@ -633,7 +633,7 @@ it("exposes the companion in navigation and shows manual unit controls without f
         adminEnabled={false}
       />,
     ),
-  ).toContain('href="#match" class="nav-item active"');
+  ).toContain('href="/battle-companion" class="nav-item active"');
   expect(tickAt(2, 2)).toBe(12);
 });
 

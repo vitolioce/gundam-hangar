@@ -1,5 +1,5 @@
 import { useId, useState } from "react";
-import { ArrowRight, Check, ChevronDown, Filter, Grid2X2, List, Plus, Search } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Filter, Grid2X2, List, Plus, Search, X } from "lucide-react";
 import { emptyFilters, filterCards, filterOptions, MISSING_STAT, statFilterOptions, tacticsTypeOptions, unitStatFields, unitStatFilters, type CardFilters } from "../domain/catalog";
 import type { Card } from "../domain/schemas";
 import { Button, Dialog, EmptyState, ExternalLink, SectionHeading } from "./ui";
@@ -149,6 +149,10 @@ export function CardDetails({
     </Dialog>
   );
 }
+function setLabel(set: string) {
+  return set.match(/\[([A-Z]+\d+)\]$/)?.[1] ?? set;
+}
+
 export function CatalogBrowser({
   cards,
   kind,
@@ -186,8 +190,17 @@ export function CatalogBrowser({
   const id = useId();
   const relevant = cards.filter((card) => card.kind === kind);
   const filtered = filterCards(relevant, filters, catalogContext);
-  const active = Object.values(filters).some(Boolean);
-  const activeFilterCount = Object.entries(filters).filter(([key, value]) => key !== "query" && Boolean(value)).length;
+  const hiddenSets = filters.hiddenSets ?? [];
+  const setOptions = onAdd ? filterOptions(catalogContext, "set") : [];
+  const activeFilterCount = Object.entries(filters).filter(([key, value]) =>
+    key !== "query" && (Array.isArray(value) ? value.length > 0 : Boolean(value)),
+  ).length;
+  const active = Boolean(filters.query) || activeFilterCount > 0;
+  const filterLabels = {
+    series: "Series",
+    faction: kind === "unit" ? "Faction, signature or trait" : "Faction or signature",
+    set: "Set",
+  };
   return (
     <div className={`catalog-browser catalog-workspace${compact ? " compact" : ""} layout-${layout}`}>
       {relevant.some((card) => card.source.kind === "community-wiki") && (
@@ -214,34 +227,21 @@ export function CatalogBrowser({
             placeholder="Search name, code, or text…"
           />
         </label>
-        <details className="catalog-filters" open={!compactFilters || filtersExpanded}>
-          <summary onClick={(event) => {
-            event.preventDefault();
-            setFiltersExpanded((previous) => !previous);
-          }}>
+          <button type="button" className="catalog-filter-toggle" aria-expanded={filtersExpanded}
+            aria-controls={`${id}-filters`} onClick={() => setFiltersExpanded(previous => !previous)}>
             <Filter size={17} />
             <span>Filters</span>
-            {activeFilterCount > 0 && <span className="badge">{activeFilterCount} active</span>}
+            {activeFilterCount > 0 && <span className="catalog-filter-badge">{activeFilterCount}<span className="sr-only"> active</span></span>}
             <ChevronDown size={17} aria-hidden="true" />
-          </summary>
-          <div className="catalog-filter-fields">
-        <span className="filter-label">
-          <Filter size={15} />
-          Filter by
-        </span>
+          </button>
+          <div id={`${id}-filters`} className="catalog-filter-fields" hidden={!filtersExpanded}>
         {(["series", "faction", "set"] as const).map((field) => (
           <label
             className="filter-select"
             key={field}
             htmlFor={`${id}-${field}`}
           >
-            <span className="sr-only">
-              {field === "series"
-                ? "Series"
-                : field === "faction"
-                  ? kind === "unit" ? "Faction / Signature Tag / Trait" : "Faction / Signature Tag"
-                  : "Set"}
-            </span>
+            <span className="catalog-filter-label">{filterLabels[field]}</span>
             <select
               id={`${id}-${field}`}
               value={filters[field]}
@@ -253,18 +253,18 @@ export function CatalogBrowser({
                 {field === "series"
                   ? "All series"
                   : field === "faction"
-                    ? kind === "unit" ? "All factions / Signature Tags / Traits" : "All factions / Signature Tags"
+                    ? "Any"
                     : "All sets"}
               </option>
-              {filterOptions(relevant, field, catalogContext).map((value) => (
-                <option key={value}>{value}</option>
+              {filterOptions(relevant, field, catalogContext).filter(value => field !== "set" || !hiddenSets.includes(value)).map((value) => (
+                <option key={value} value={value} title={value}>{field === "set" ? setLabel(value) : value}</option>
               ))}
             </select>
           </label>
         ))}
         {kind === "tactics" && (
           <label className="filter-select">
-            <span className="sr-only">Tactics type</span>
+            <span className="catalog-filter-label">Tactics type</span>
             <select
               value={filters.tacticsType ?? ""}
               onChange={(event) =>
@@ -289,8 +289,24 @@ export function CatalogBrowser({
             </select>
           </label>)}
         </div>}
+        {setOptions.length > 0 && <fieldset className="catalog-hidden-sets">
+          <legend>Hide sets</legend>
+          {setOptions.map(set => <label key={set} title={set}>
+            <input type="checkbox" aria-label={`Hide ${set}`} checked={hiddenSets.includes(set)} onChange={event => {
+              const next = event.target.checked ? [...hiddenSets, set] : hiddenSets.filter(value => value !== set);
+              setFilters({ ...filters, hiddenSets: next, set: next.includes(filters.set) ? "" : filters.set });
+            }} />
+            {setLabel(set)}
+          </label>)}
+        </fieldset>}
           </div>
-        </details>
+        {!filtersExpanded && hiddenSets.length > 0 && <div className="catalog-hidden-summary" role="group" aria-label="Hidden sets">
+          <span>Hidden sets</span>
+          {hiddenSets.map(set => <button type="button" key={set} aria-label={`Show ${set}`}
+            title={`Show ${set}`} onClick={() => setFilters({ ...filters, hiddenSets: hiddenSets.filter(value => value !== set) })}>
+            {setLabel(set)} <X size={14} aria-hidden="true" />
+          </button>)}
+        </div>}
       </div>
       <div className="catalog-count">
         <span>

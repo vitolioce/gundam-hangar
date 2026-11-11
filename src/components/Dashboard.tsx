@@ -6,6 +6,7 @@ import { loadMatch } from "../lib/match-storage";
 import type { View } from "./App";
 import { BuildPreview, BuildProgress } from "./BuildPreview";
 import { Button } from "./ui";
+import changelog from "../data/changelog.json";
 import "../styles/home-archive.css";
 
 export default function Dashboard({ cards, builds, navigate, create, open, onImport }: {
@@ -63,6 +64,15 @@ export default function Dashboard({ cards, builds, navigate, create, open, onImp
       <div className="home-section-heading"><h2>EXPLORE & PREPARE</h2></div>
       <div className="home-tool-grid">{stats.map(({ label, value, icon: Icon, view }) => <button key={label} onClick={() => navigate(view)}><Icon size={19} /><span>{label}</span><strong>{value}</strong><ArrowUpRight size={15} /></button>)}</div>
       <div className="home-secondary-actions"><Button onClick={() => create("deck")}><Command size={16} />New tactics deck</Button><Button onClick={onImport}><Upload size={16} />Import JSON</Button><button className="text-link" onClick={() => navigate("guide")}>Guide & sources<ArrowRight size={15} /></button></div>
+    </section>
+    <section id="changelog" className="home-changelog" aria-labelledby="changelog-heading">
+      <div className="home-section-heading"><h2 id="changelog-heading">CHANGELOG</h2></div>
+      {changelog.map(({ date, title, changes }, index) => (
+        <details key={`${date}-${title}`} open={index === 0}>
+          <summary><strong>{title}</strong><time dateTime={date}>{date}</time></summary>
+          <ul>{changes.map(change => <li key={change}>{change}</li>)}</ul>
+        </details>
+      ))}
     </section>
     <p className="home-storage-note">Your builds stay in this browser. Export a backup from My archive to keep a separate copy.</p>
   </div>;

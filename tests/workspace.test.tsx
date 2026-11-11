@@ -205,9 +205,9 @@ describe("single squad and tactics workspace", () => {
         />,
       );
       expect(html).toContain(
-        'href="#squad" class="nav-item active" aria-current="page"',
+        'href="/squad-builder" class="nav-item active" aria-current="page"',
       );
-      expect(html).not.toContain('href="#deck"');
+      expect(html).not.toContain('href="/deck-builder"');
     }
   });
 });
