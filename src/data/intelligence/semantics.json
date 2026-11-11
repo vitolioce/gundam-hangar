@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "rulebook": {
+    "version": "1.2",
+    "updatedAt": "2026-11-06",
+    "sha256": "79b4589fe767688122d263ef2d0d51cefd2245aac0bd46214f19f8fce404c288"
+  },
+  "records": [
+    {
+      "code": "PA01-U01",
+      "section": {"kind": "attack", "name": "Beam Saber"},
+      "catalogSha256": "e6c3b09292369fa01366c5d508de0ced5d4931c89874bf68a0291c2e42a0af83",
+      "imageSha256": "942595d65c1d90bd085eb5b2f16df4bacd2861aa43c6f98bb668e13062c7eb5f",
+      "pages": [20, 26, 29, 35],
+      "status": "verified",
+      "effect": {"kind": "attack", "criticalDamageBonus": 0, "criticalStatus": "Fracture"}
+    },
+    {
+      "code": "PA01-U01",
+      "section": {"kind": "attack", "name": "Beam Rifle"},
+      "catalogSha256": "e6c3b09292369fa01366c5d508de0ced5d4931c89874bf68a0291c2e42a0af83",
+      "imageSha256": "942595d65c1d90bd085eb5b2f16df4bacd2861aa43c6f98bb668e13062c7eb5f",
+      "pages": [20, 26, 29, 35],
+      "status": "verified",
+      "effect": {"kind": "attack", "criticalDamageBonus": 0, "criticalStatus": "Disarm"}
+    },
+    {
+      "code": "ST01-U04",
+      "section": {"kind": "attack", "name": "Heat Hawk"},
+      "catalogSha256": "ad818e8465f06a7b54147c9e3bab6465a622273391fb4316b85ee72ba2ca90df",
+      "imageSha256": "66420bba95dbdd346dacad2a2b59549cf967d1e23bea6877bd2db3d30f0f705b",
+      "pages": [20, 26, 29, 35],
+      "status": "verified",
+      "effect": {"kind": "attack", "criticalDamageBonus": 0, "criticalStatus": "Fracture"}
+    },
+    {
+      "code": "ST01-U04",
+      "section": {"kind": "attack", "name": "Zaku Bazooka"},
+      "catalogSha256": "ad818e8465f06a7b54147c9e3bab6465a622273391fb4316b85ee72ba2ca90df",
+      "imageSha256": "66420bba95dbdd346dacad2a2b59549cf967d1e23bea6877bd2db3d30f0f705b",
+      "pages": [14, 20, 26, 29],
+      "status": "verified",
+      "effect": {"kind": "attack", "criticalDamageBonus": 2, "afterDamageDash": true}
+    },
+    {
+      "code": "ST01-U05",
+      "section": {"kind": "attack", "name": "Heat Rod"},
+      "catalogSha256": "510def3b6153445f9e933e2a79acf6f44a3eb90b772a33c43049ec7331b7b955",
+      "imageSha256": "935b520c7063f21a6eaba038e03918c0a62774fe815be26f6f94a5cb09651198",
+      "pages": [20, 26, 29, 35, 36, 37],
+      "status": "verified",
+      "effect": {"kind": "attack", "criticalDamageBonus": 0, "criticalStatus": "Disarm", "optionalPull": true, "requiresStatusFreeTarget": true}
+    },
+    {
+      "code": "ST01-U05",
+      "section": {"kind": "attack", "name": "Beam Sword"},
+      "catalogSha256": "510def3b6153445f9e933e2a79acf6f44a3eb90b772a33c43049ec7331b7b955",
+      "imageSha256": "935b520c7063f21a6eaba038e03918c0a62774fe815be26f6f94a5cb09651198",
+      "pages": [20, 26, 29],
+      "status": "verified",
+      "effect": {"kind": "attack", "criticalDamageBonus": 1, "requiresStatusFreeTarget": true}
+    },
+    {
+      "code": "ST01-U06",
+      "section": { "kind": "attack", "name": "Burst Saber" },
+      "catalogSha256": "b4de000f0298265a8ba317461c2bd90328248e8be47698b98d0ec88f04bf91d4",
+      "imageSha256": "b50b7bfc2cf354c1f19be02cb5adbbf8516532a869c11657f59e71b1129fc4f3",
+      "pages": [20, 26, 28, 29, 37, 38],
+      "status": "verified",
+      "effect": { "kind": "attack", "criticalDamageBonus": 2 }
+    },
+    {
+      "code": "ST01-U02",
+      "section": { "kind": "ability", "name": "Full Power" },
+      "catalogSha256": "55c902ae704e871e207d237b3da549b0d8bd0d7797486ebc7ac20b2488cff9d6",
+      "imageSha256": "a8b587f36ba66ff0bede811e2782f563067b48f99578121147de392ee9f02079",
+      "pages": [14, 30, 34],
+      "status": "verified",
+      "effect": { "kind": "command-strength", "amount": 3, "duration": "activation" }
+    },
+    {
+      "code": "ST01-T16",
+      "section": { "kind": "tactic", "name": "Limiter Release" },
+      "catalogSha256": "3bc9c430c08435093109b5f7af1f2894ba3b3e89d423705a9f9e191436247bc6",
+      "imageSha256": "394515888502ce64ac86083eb2bd8e6fd53b318dc6c31e5e893c2ef1091c87e7",
+      "pages": [14, 26, 31],
+      "status": "verified",
+      "effect": { "kind": "response-strength", "amount": 3, "duration": "attack" }
+    },
+    {
+      "code": "ST01-T11",
+      "section": { "kind": "attack", "name": "Beam Sword" },
+      "catalogSha256": "9cde609cddc82cabd6c09a6bf7131c116b4fb4eb5d34d4cfdd29fc19ce9658d5",
+      "imageSha256": "695bcbf54a500c03567c3b579bcbef128f6561cd0487449dd908bfa19695f838",
+      "pages": [25, 26, 27],
+      "status": "pending",
+      "reason": "spatial-resolution",
+      "diagram": "printed-attack-diagram"
+    }
+  ]
+}

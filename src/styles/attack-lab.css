@@ -1,0 +1,238 @@
+.attack-lab {
+  max-width: 1160px;
+}
+
+.attack-lab-panel {
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+}
+
+.attack-lab h2,
+.attack-lab-distribution caption {
+  font: 600 24px/1.15 var(--font-display);
+}
+
+.attack-lab-fields,
+.attack-lab-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.attack-lab-field {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.attack-lab-field input,
+.attack-lab-field select {
+  min-width: 0;
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.attack-lab-stats {
+  margin: 0;
+}
+
+.attack-lab-stats > div {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.attack-lab-stats dt,
+.attack-lab-option small {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.attack-lab-stats dd {
+  margin: 4px 0 0;
+  font: 600 25px/1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.attack-lab-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.875rem;
+}
+
+.attack-lab-option input {
+  margin-top: 4px;
+  accent-color: var(--secondary);
+}
+
+.attack-lab-option small {
+  display: block;
+  margin-top: 4px;
+}
+
+.attack-lab-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.attack-lab-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.damage-configuration {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.damage-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+
+.damage-settings {
+  padding-block: 12px;
+}
+
+.damage-settings summary {
+  cursor: pointer;
+}
+
+.damage-settings summary small {
+  display: inline-block;
+  margin-inline-start: 8px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.damage-settings .attack-lab-fields,
+.damage-settings > p {
+  margin-top: 12px;
+}
+
+.damage-configurations {
+  margin-top: 16px;
+}
+
+.damage-selection {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.damage-compare {
+  align-items: center;
+}
+
+.damage-compare input {
+  margin-top: 0;
+}
+
+.damage-modifiers {
+  margin: 10px 0;
+}
+
+.damage-partial {
+  padding: 10px 12px;
+  border-inline-start: 3px solid var(--secondary);
+  background: var(--bg);
+}
+
+.damage-partial ul,
+.damage-tactical {
+  margin: 5px 0 0;
+  padding-inline-start: 18px;
+  list-style: disc;
+}
+
+.attack-lab-hits {
+  margin-top: 14px;
+  font-size: 0.875rem;
+}
+
+.attack-lab-hits summary {
+  cursor: pointer;
+  color: var(--secondary);
+}
+
+.attack-lab-distribution {
+  width: 100%;
+  padding: 0;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.attack-lab-distribution caption {
+  margin-bottom: 8px;
+  text-align: left;
+}
+
+.attack-lab-distribution th,
+.attack-lab-distribution td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.attack-lab-distribution thead {
+  color: var(--muted);
+}
+
+.attack-lab-distribution td {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.attack-lab-distribution td > span:last-child {
+  min-width: 6.8rem;
+  text-align: right;
+}
+
+.attack-lab-bar {
+  height: 12px;
+  border-radius: 2px;
+  background: var(--surface-raised);
+}
+
+.attack-lab-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--secondary);
+}
+
+@media (max-width: 760px) {
+  .attack-lab-pair {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 420px) {
+  .attack-lab-fields,
+  .damage-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .damage-view {
+    grid-column: 1 / -1;
+  }
+}

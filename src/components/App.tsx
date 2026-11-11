@@ -50,6 +50,7 @@ export type { View } from "../domain/navigation";
 // Vite removes this import entirely from production builds, including previews.
 const Admin = import.meta.env.DEV ? lazy(() => import("./Admin")) : null;
 const BattleCompanion = lazy(() => import("./BattleCompanion"));
+const AttackLab = lazy(() => import("./AttackLab"));
 const ADMIN_ENABLED = import.meta.env.DEV;
 export default function App({ initialView = "overview" }: { initialView?: View }) {
   const [view, setView] = useState<View>(initialView);
@@ -495,6 +496,11 @@ export default function App({ initialView = "overview" }: { initialView?: View }
                     setDetail(card);
                   }}
                 />
+              </Suspense>
+            )}
+            {view === "attackLab" && (
+              <Suspense fallback={<p>Loading Attack Lab…</p>}>
+                <AttackLab cards={cards} />
               </Suspense>
             )}
             {view === "library" && (

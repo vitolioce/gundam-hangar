@@ -1,0 +1,438 @@
+{
+  "schemaVersion": 1,
+  "rulebookVersion": "1.2",
+  "rulebookPages": [
+    20,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    34,
+    35,
+    37,
+    38,
+    48
+  ],
+  "cards": [
+    {
+      "code": "EX02-U03",
+      "catalogSha256": "4f1d4df905925f8c5247023c63bc594d68ebdc29a4bc8da13caf4e4f29278b04",
+      "imageSha256": "7fc9c6ed4108095d0d7393329cc4642dad2a831b566207772346aa328f0ab8fc",
+      "weapons": [
+        {
+          "name": "Shackle Claw",
+          "tactical": [
+            "Move 1 toward the target after rolling, ignoring terrain penalties.",
+            "Critical: Disarm."
+          ]
+        },
+        {
+          "name": "Beam Saber",
+          "missing": [
+            "The critical deals 2 separate damage to enemies adjacent to Iśvara B Type. Its recipients and their Shields depend on the board."
+          ]
+        }
+      ],
+      "tactical": [
+        "Sundering Strike applies Fracture separately. Iśvara B Type Direct deploys or repositions the component."
+      ]
+    },
+    {
+      "code": "EX02-U02",
+      "catalogSha256": "a7e0c4bf0169007d685825afc5b5f555df1d8cb9ca880169ae32b3bf5db3585c",
+      "imageSha256": "3b98d89ac67d6fcc0713d52347b367bb0b38cdbaa14b690d74bc75768d6e3cb5",
+      "weapons": [
+        {
+          "name": "Beak Foot",
+          "critical": {
+            "kind": "extra-dice",
+            "dice": 2
+          }
+        },
+        {
+          "name": "Beam Arquebus",
+          "stripShields": true,
+          "tactical": [
+            "Critical: move 2 after combat damage, ignoring Engagement."
+          ]
+        }
+      ],
+      "tactical": [
+        "Lockdown applies Slow when Corax is positioned correctly. Corax Direct and Hover concern positioning."
+      ]
+    },
+    {
+      "code": "EX02-U01",
+      "catalogSha256": "8c90346f8d1896a9a0223ffee287642d6af48b991afa27beed4f6b69a45cfd05",
+      "imageSha256": "2cc84fcc59a4f837f900ab88cd560e54f6821f87baa644e035588ea7d7ba3e22",
+      "weapons": [
+        {
+          "name": "Beam Sabers",
+          "modifiers": [
+            "permetBurst"
+          ],
+          "tactical": [
+            "Critical: a separate repeat attack at TL 0."
+          ]
+        },
+        {
+          "name": "Beam Rifle",
+          "modifiers": [
+            "aerialRws",
+            "permetBurst"
+          ],
+          "critical": {
+            "kind": "fixed",
+            "amount": 2
+          }
+        }
+      ],
+      "tactical": [
+        "BIT Stave Direct deploys or repositions a component. Challenge can swap the defender before the attack."
+      ]
+    },
+    {
+      "code": "EX01-U03",
+      "catalogSha256": "24f59e0054e5a0f9e250f1e479d166db294fdc81badb2f49ceef90ff1007c282",
+      "imageSha256": "77b411174e8e16e171a890d16acafd7e7426b51bc906ff30044e62e0dc5249ec",
+      "weapons": [
+        {
+          "name": "Twin-Barreled Grenade Launcher",
+          "tactical": [
+            "Critical: Slow."
+          ]
+        },
+        {
+          "name": "Beam Rifle",
+          "modifiers": [
+            "deltaSpeed"
+          ],
+          "tactical": [
+            "Critical: gain a Speed Upgrade."
+          ]
+        }
+      ],
+      "tactical": [
+        "Blitzing Slash deals separate damage after movement. Jet Through grants Hover when its Upgrade condition is met."
+      ]
+    },
+    {
+      "code": "EX01-U02",
+      "catalogSha256": "eaa911d4b8e3ae426cb9a8fdf0c32f663d2379cd0ff2efbfc8480589687d086e",
+      "imageSha256": "ef7828ab6fa08fbc62eaf92cac39b8005c8aec5b4b5d8be8b5239565e4793274",
+      "weapons": [
+        {
+          "name": "Armored Frame",
+          "critical": {
+            "kind": "counter",
+            "input": "shieldUpgrades",
+            "cap": 4
+          }
+        }
+      ],
+      "tactical": [
+        "Rescue Maneuver and Supply concern Garrison rescue and resource gain. Material Transfer redistributes Upgrades. Enter the resulting Upgrade count."
+      ]
+    },
+    {
+      "code": "EX01-U01",
+      "catalogSha256": "c194f43b97e7515a5deae699a731db32bbab866452bbde77a9bbc8c2b22d2baa",
+      "imageSha256": "733c1eded8f03145a9efe7c82265bc42369669a757a812aa0c1b6303e300a88a",
+      "weapons": [
+        {
+          "name": "Beam Saber",
+          "tactical": [
+            "Critical: gain a Strength Upgrade after combat damage.",
+            "Newtype Destroyer prevents enemy Responses during the attack."
+          ]
+        },
+        {
+          "name": "Beam Magnum",
+          "critical": {
+            "kind": "counter",
+            "input": "allUpgrades",
+            "cap": 4
+          },
+          "tactical": [
+            "Newtype Destroyer prevents enemy Responses during the attack."
+          ]
+        }
+      ],
+      "tactical": [
+        "Psycho-Frame Synchrony gives a Strength bonus to a different attacker. This allied modifier is outside the model."
+      ]
+    },
+    {
+      "code": "PA01-U03",
+      "catalogSha256": "752b89c36be3e76d20a60f023b2b2de3b7696e2edc75be0711dd7e6cb87de070",
+      "imageSha256": "5fa39e34a99f22ffd3d94b5a3547ffda8b588ce20165951094188be84bf9f8b0",
+      "weapons": [
+        {
+          "name": "120mm Low-Recoil Cannons",
+          "modifiers": [
+            "coordinatedPayload"
+          ],
+          "tactical": [
+            "Ignores line of sight.",
+            "Critical: Disarm."
+          ]
+        },
+        {
+          "name": "Quadruple Bop Missile",
+          "modifiers": [
+            "coordinatedPayload"
+          ],
+          "critical": {
+            "kind": "fixed",
+            "amount": 1
+          },
+          "multiTarget": true,
+          "tactical": [
+            "Area of effect. The web and card disagree about an additional targeting clause; the per-target damage uses the printed profile."
+          ]
+        }
+      ],
+      "tactical": [
+        "Crowd Control may draw a card after damaging multiple enemies."
+      ]
+    },
+    {
+      "code": "PA01-U02",
+      "catalogSha256": "5ae00151ff4fa70173769d7947874ca1e9f7f9a4396dfd7b12c78468722f4d34",
+      "imageSha256": "6e34703f27f5b78c090acc18bc17b8c72fa3fb93f310ec4cc2e87bd39fa830b2",
+      "weapons": [
+        {
+          "name": "240mm Low-Recoil Cannon",
+          "modifiers": [
+            "firingLine"
+          ],
+          "multiTarget": true,
+          "tactical": [
+            "Critical: Fracture after combat damage."
+          ]
+        },
+        {
+          "name": "Beam Rifle",
+          "modifiers": [
+            "firingLine"
+          ],
+          "critical": {
+            "kind": "fixed",
+            "amount": 1
+          },
+          "multiTarget": true,
+          "tactical": [
+            "Also targets enemies adjacent to the target."
+          ]
+        }
+      ],
+      "tactical": [
+        "Stunning Shot changes the Timeline of targets after damage."
+      ]
+    },
+    {
+      "code": "PA01-U01",
+      "catalogSha256": "e6c3b09292369fa01366c5d508de0ced5d4931c89874bf68a0291c2e42a0af83",
+      "imageSha256": "942595d65c1d90bd085eb5b2f16df4bacd2861aa43c6f98bb668e13062c7eb5f",
+      "weapons": [
+        {
+          "name": "Beam Saber",
+          "tactical": [
+            "Critical: Fracture after combat damage.",
+            "Toss Away can Push the target as a separate Response; collision damage is outside this distribution."
+          ]
+        },
+        {
+          "name": "Beam Rifle",
+          "tactical": [
+            "Critical: Disarm.",
+            "Toss Away can Push the target as a separate Response; collision damage is outside this distribution."
+          ]
+        }
+      ],
+      "tactical": [
+        "Challenge can swap the defender. Inspiring Presence is available as a direct modifier for a different eligible attacker."
+      ]
+    },
+    {
+      "code": "ST01-U06",
+      "catalogSha256": "b4de000f0298265a8ba317461c2bd90328248e8be47698b98d0ec88f04bf91d4",
+      "imageSha256": "b50b7bfc2cf354c1f19be02cb5adbbf8516532a869c11657f59e71b1129fc4f3",
+      "weapons": [
+        {
+          "name": "Handguns",
+          "modifiers": [
+            "alaya"
+          ],
+          "tactical": [
+            "Critical: a separate repeat attack at TL 0."
+          ]
+        },
+        {
+          "name": "Burst Saber",
+          "modifiers": [
+            "alaya"
+          ]
+        }
+      ],
+      "tactical": [
+        "Hunter's Edge deals separate damage and Pushes. Alaya-Vijnana Type E System includes movement. Only the declared Strength bonus enters the calculation."
+      ]
+    },
+    {
+      "code": "ST01-U05",
+      "catalogSha256": "510def3b6153445f9e933e2a79acf6f44a3eb90b772a33c43049ec7331b7b955",
+      "imageSha256": "935b520c7063f21a6eaba038e03918c0a62774fe815be26f6f94a5cb09651198",
+      "weapons": [
+        {
+          "name": "Heat Rod",
+          "modifiers": [
+            "exploitWeakness"
+          ],
+          "tactical": [
+            "Optional Pull before the roll; displacement and collision are outside the distribution.",
+            "Critical: Disarm."
+          ]
+        },
+        {
+          "name": "Beam Sword",
+          "modifiers": [
+            "exploitWeakness"
+          ]
+        }
+      ],
+      "tactical": [
+        "No Escape applies Slow separately. Hover changes movement."
+      ]
+    },
+    {
+      "code": "ST01-U04",
+      "catalogSha256": "ad818e8465f06a7b54147c9e3bab6465a622273391fb4316b85ee72ba2ca90df",
+      "imageSha256": "66420bba95dbdd346dacad2a2b59549cf967d1e23bea6877bd2db3d30f0f705b",
+      "weapons": [
+        {
+          "name": "Heat Hawk",
+          "modifiers": [
+            "checkmate"
+          ],
+          "tactical": [
+            "Critical: Fracture after combat damage."
+          ]
+        },
+        {
+          "name": "Zaku Bazooka",
+          "modifiers": [
+            "checkmate"
+          ],
+          "tactical": [
+            "Additional Dash at TL 0 after combat damage. Char Kick can then deal separate damage if its positioning condition is met."
+          ]
+        }
+      ],
+      "tactical": [
+        "Three-Times Faster changes Dash movement."
+      ]
+    },
+    {
+      "code": "ST01-U03",
+      "catalogSha256": "f10e1d065667aa7d78b277e6520cdcbaba0dc774df4122f625670fa811d34515",
+      "imageSha256": "48ced4b9c862b777b02f3dbe27e0167bfaed36fa236e0b7a6b1da991a7819bd8",
+      "weapons": [
+        {
+          "name": "Rex Claws",
+          "modifiers": [
+            "fightToEnd"
+          ],
+          "tactical": [
+            "Critical: Slow."
+          ]
+        },
+        {
+          "name": "Tail Blade",
+          "modifiers": [
+            "fightToEnd"
+          ],
+          "critical": {
+            "kind": "fixed",
+            "amount": 1
+          },
+          "tactical": [
+            "Optional Pull before the roll.",
+            "Annihilate can enable a separate Rex Claws attack."
+          ]
+        }
+      ],
+      "tactical": [
+        "Alaya-Vijnana Exertion causes self-damage and movement. Enter the resulting damage band for Fight to the End."
+      ]
+    },
+    {
+      "code": "ST01-U02",
+      "catalogSha256": "55c902ae704e871e207d237b3da549b0d8bd0d7797486ebc7ac20b2488cff9d6",
+      "imageSha256": "a8b587f36ba66ff0bede811e2782f563067b48f99578121147de392ee9f02079",
+      "weapons": [
+        {
+          "name": "Beam Saber",
+          "criticalFrom": 7,
+          "modifiers": [
+            "fullPower"
+          ],
+          "tactical": [
+            "Critical: move 2 after combat damage, ignoring Engagement."
+          ]
+        },
+        {
+          "name": "Twin Buster Rifle",
+          "criticalFrom": 7,
+          "modifiers": [
+            "fullPower"
+          ],
+          "critical": {
+            "kind": "per-critical",
+            "amount": 1,
+            "cap": 4
+          },
+          "multiTarget": true
+        }
+      ],
+      "tactical": [
+        "Hover changes movement."
+      ]
+    },
+    {
+      "code": "ST01-U01",
+      "catalogSha256": "a6abb89fb42918c02902f2257193c18102008ed9d59923d1d2fe6197f9894ff9",
+      "imageSha256": "6f57b7ace4d6229df166a56cd0b6d4c786e6ec0f9a66d0205badd52c293bab74",
+      "weapons": [
+        {
+          "name": "Vulcan Guns",
+          "critical": {
+            "kind": "extra-dice",
+            "dice": 2
+          }
+        },
+        {
+          "name": "Beam Saber",
+          "stripShields": true,
+          "modifiers": [
+            "frenziedCharge"
+          ],
+          "critical": {
+            "kind": "fixed",
+            "amount": 2
+          },
+          "tactical": [
+            "Frenzied Charge includes a movement step. Only its Strength bonus enters the calculation."
+          ]
+        }
+      ],
+      "tactical": [
+        "Escape from Side 7 grants Energy after a rescue."
+      ]
+    }
+  ]
+}

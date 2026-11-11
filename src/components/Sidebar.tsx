@@ -9,6 +9,7 @@ import {
   Shield,
   SlidersHorizontal,
   Swords,
+  Crosshair,
   WifiOff,
   PanelLeftClose,
   X,
@@ -21,6 +22,7 @@ const navigation = [
   { view: "tactics", label: "Tactics Cards", icon: Layers },
   { view: "squad", label: "Squad & Tactics Builder", icon: Blocks },
   { view: "match", label: "Battle Companion", icon: Swords },
+  { view: "attackLab", label: "Attack Lab", icon: Crosshair },
   { view: "library", label: "My archive", icon: Folder },
   ...(import.meta.env.DEV ? [{ view: "admin", label: "Administration", icon: SlidersHorizontal } as const] : []),
 ] as const;
