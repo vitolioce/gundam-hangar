@@ -56,8 +56,9 @@ describe("squad export formatting", () => {
   });
 
   it("generates safe, bounded filenames even for filesystem punctuation and non-Latin names", () => {
-    expect(squadExportFilename("  Équipe / 夜 #1*?. ")).toBe("gundam-hangar-equipe-1.png");
-    expect(squadExportFilename("夜 / !!!")).toBe("gundam-hangar-squad.png");
-    expect(squadExportFilename("x".repeat(100)).length).toBeLessThan(100);
+    const date = new Date(2026, 10, 12);
+    expect(squadExportFilename("  Équipe / 夜 #1*?. ", date)).toBe("equipe-1-20261112.png");
+    expect(squadExportFilename("夜 / !!!", new Date(2026, 0, 3))).toBe("squad-20260103.png");
+    expect(squadExportFilename("x".repeat(100), date).length).toBeLessThan(100);
   });
 });

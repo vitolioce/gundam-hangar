@@ -12,7 +12,7 @@ export default function SquadExport({ data }: { data: SquadExportData }) {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [manualText, setManualText] = useState("");
-  const [download, setDownload] = useState<{ url: string; filename: string }>();
+  const [download, setDownload] = useState<string>();
   const manual = useRef<HTMLTextAreaElement>(null);
   const live = useRef(false);
   useEffect(() => {
@@ -26,7 +26,7 @@ export default function SquadExport({ data }: { data: SquadExportData }) {
       manual.current?.select();
     }
   }, [manualText]);
-  useEffect(() => () => { if (download) URL.revokeObjectURL(download.url); }, [download]);
+  useEffect(() => () => { if (download) URL.revokeObjectURL(download); }, [download]);
 
   async function copy() {
     const value = squadExportText(data);
@@ -52,11 +52,10 @@ export default function SquadExport({ data }: { data: SquadExportData }) {
       const { blob, missingImages } = await renderSquadPng(data);
       if (!live.current) return;
       const url = URL.createObjectURL(blob);
-      const filename = squadExportFilename(data.name);
-      setDownload({ url, filename });
+      setDownload(url);
       const link = document.createElement("a");
       link.href = url;
-      link.download = filename;
+      link.download = squadExportFilename(data.name);
       document.body.append(link);
       link.click();
       link.remove();
@@ -85,7 +84,8 @@ export default function SquadExport({ data }: { data: SquadExportData }) {
         <p role="status">{message}</p>
         {error && <p role="alert">{error}</p>}
         {manualText && <textarea aria-label="Squad export text" rows={6} value={manualText} readOnly ref={manual} />}
-        {download && <a className="text-link" href={download.url} download={download.filename}>Download PNG</a>}
+        {download && <a className="text-link" href={download} download={squadExportFilename(data.name)}
+          onClick={event => { event.currentTarget.download = squadExportFilename(data.name); }}>Download PNG</a>}
       </div>
     </details>
     {mounted && createPortal(<PrintSheet data={data} />, document.body)}

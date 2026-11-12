@@ -71,8 +71,11 @@ export function squadExportText(data: SquadExportData) {
   ].join("\n");
 }
 
-export function squadExportFilename(name: string) {
+export function squadExportFilename(name: string, downloadedAt = new Date()) {
   const slug = name.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase()
     .replace(/[^a-z0-9]+/g, "-").slice(0, 72).replace(/^-+|-+$/g, "");
-  return `gundam-hangar-${slug || "squad"}.png`;
+  const year = String(downloadedAt.getFullYear()).padStart(4, "0");
+  const month = String(downloadedAt.getMonth() + 1).padStart(2, "0");
+  const day = String(downloadedAt.getDate()).padStart(2, "0");
+  return `${slug || "squad"}-${year}${month}${day}.png`;
 }
