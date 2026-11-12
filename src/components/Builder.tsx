@@ -3,6 +3,7 @@ import {
   Blocks,
   Command,
   Download,
+  Eye,
   Save,
   Minus,
   Plus,
@@ -58,6 +59,8 @@ export default function Builder({
   onSelectSquad = onOpen,
   onBattle,
   onSave,
+  onPreviewSummary,
+  previewName,
 }: {
   kind: BuildKind;
   build?: Build;
@@ -78,6 +81,8 @@ export default function Builder({
   onSelectSquad?: (squad: Build) => void;
   onBattle?: (squad: Build) => void;
   onSave?: (build: Build) => boolean;
+  onPreviewSummary?: (draft: Build, target: Build) => void;
+  previewName?: string;
 }) {
   const isSquad = kind === "squad";
   const compactSelection = useMediaQuery("(max-width: 950px)");
@@ -100,7 +105,7 @@ export default function Builder({
   function closeSelection() {
     setSelectionExpanded(false);
   }
-  const [name, setName] = useState(build?.name ?? "");
+  const [name, setName] = useState(previewName ?? build?.name ?? "");
   const [localShowUnavailable, setLocalShowUnavailable] = useState(false);
   const showUnavailable = controlledShowUnavailable ?? localShowUnavailable;
   const setShowUnavailable = onShowUnavailableChange ?? setLocalShowUnavailable;
@@ -424,6 +429,12 @@ export default function Builder({
           {onBattle && squad && (
             <Button disabled={!deckReady} onClick={() => onBattle(squad)}>
               Start battle
+            </Button>
+          )}
+          {onPreviewSummary && build && squad && (
+            <Button onClick={() => onPreviewSummary({ ...build, name: name.trim() || build.name }, tactics ?? squad)}>
+              <Eye size={16} />
+              Preview summary
             </Button>
           )}
         </div>

@@ -1,0 +1,94 @@
+.architect { max-width: 1160px; }
+.architect-panel {
+  min-width: 0;
+  padding: clamp(14px, 2.5vw, 24px);
+  margin-bottom: 16px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+}
+.architect-panel h2 { font: 600 28px/1.15 var(--font-display); }
+.architect-panel h3 { font: 600 22px/1.15 var(--font-display); }
+.architect-note { color: var(--muted); font-size: 0.875rem; }
+.architect-panel p, .architect-panel details, .architect-panel dl { margin-block: 8px; }
+.architect-panel ul { padding-inline-start: 18px; list-style: disc; }
+.architect-panel summary { cursor: pointer; color: var(--secondary); }
+.architect-filters, .architect-stats, .architect-costs, .architect-compositions {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+}
+.architect-filters label, .architect-draw-input { display: grid; gap: 4px; min-width: 0; }
+.architect select, .architect input[type="number"] {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--bg);
+  color: var(--text);
+}
+.architect :is(select, input, summary, button):focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 2px;
+}
+.architect input[type="checkbox"] { accent-color: var(--secondary); }
+.architect-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.architect-stats > div, .architect-costs > div, .architect-compositions > section {
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.architect-stats dt, .architect-costs dt { color: var(--muted); font-size: 0.875rem; }
+.architect-stats dd { margin: 4px 0 0; font: 600 23px/1.1 var(--font-display); }
+.architect-costs dd { margin: 4px 0 0; }
+.architect-explorer {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  align-items: start;
+}
+.architect-explorer article {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+  padding: 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.architect-art .card-art { min-height: 0; height: auto; aspect-ratio: 0.71; }
+.architect-art img { width: 100%; height: 100%; object-fit: contain; }
+.architect-effect { white-space: pre-line; }
+.architect-proposal, .architect-preview { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.architect-preview { display: grid; gap: 8px; justify-items: start; }
+.architect-compositions { width: 100%; }
+.architect-draw-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  border: 1px solid var(--line);
+  margin: 10px 0;
+  padding: 8px 12px;
+}
+.architect-draw-choices label { display: flex; align-items: center; gap: 6px; min-height: 30px; }
+.architect-draw-input { max-width: 240px; margin-bottom: 14px; }
+.architect-odds {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  table-layout: fixed;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+.architect-odds caption { margin-bottom: 6px; text-align: left; font-weight: 600; }
+.architect-odds th, .architect-odds td { padding: 6px; border-bottom: 1px solid var(--line); text-align: left; }
+.architect-odds th:first-child { width: 14%; }
+.architect-odds tr[data-selected="true"] { background: var(--surface-raised); }
+.architect-odds-bar { display: block; height: 5px; margin-top: 3px; background: var(--line); }
+.architect-odds-bar > span { display: block; height: 100%; background: var(--secondary); }
+@media (max-width: 400px) {
+  .architect-odds { font-size: 0.75rem; }
+  .architect-odds th, .architect-odds td { padding-inline: 3px; }
+}

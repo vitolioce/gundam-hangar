@@ -21,7 +21,7 @@ import {
   setQuantity,
   linkedBuilds,
 } from "../domain/builds";
-import { additionIssue, canCreateDeck } from "../domain/rules";
+import { additionIssue, canCreateDeck, validateBuild } from "../domain/rules";
 import type { Build, BuildKind, Card } from "../domain/schemas";
 import { useArchive } from "../hooks/useArchive";
 import { useCatalog } from "../hooks/useCatalog";
@@ -52,10 +52,12 @@ const Admin = import.meta.env.DEV ? lazy(() => import("./Admin")) : null;
 const BattleCompanion = lazy(() => import("./BattleCompanion"));
 const AttackLab = lazy(() => import("./AttackLab"));
 const SynergyAnalyzer = lazy(() => import("./SynergyAnalyzer"));
+const TacticsArchitect = lazy(() => import("./TacticsArchitect"));
 const ADMIN_ENABLED = import.meta.env.DEV;
 export default function App({ initialView = "overview" }: { initialView?: View }) {
   const [view, setView] = useState<View>(initialView);
   const [summaryId, setSummaryId] = useState<string | undefined>();
+  const [summaryDraft, setSummaryDraft] = useState<Build>();
   const compactNavigation = useMediaQuery("(max-width: 950px)");
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [navigationOpen, setNavigationOpen] = useState(false);
@@ -186,7 +188,23 @@ export default function App({ initialView = "overview" }: { initialView?: View }
     navigate(build.kind);
   }
   function preview(build: Build) {
+    if (view !== "summary") setSummaryDraft(undefined);
     navigateTo(viewPaths.summary + summaryHash(build.id));
+  }
+  function openTacticsProposal(proposal: Build) {
+    return safe(() => {
+      if (archive.builds.length >= 500) throw new Error("Archive full: export or delete a build.");
+      if (proposal.kind !== "deck" ||
+        validateBuild(proposal, cards, archive.builds).some(issue => issue.severity === "error")) {
+        throw new Error("This proposal no longer passes composition checks. Refresh the preview.");
+      }
+      const copy = {
+        ...createBuild("deck"), squadId: proposal.squadId, entries: proposal.entries,
+        name: `${proposal.name.slice(0, 83)} · Architect copy`,
+      };
+      archive.update([copy, ...archive.builds]);
+      open(copy);
+    });
   }
   function create(kind: BuildKind, squadId?: string) {
     if (kind === "deck" && !squadId) {
@@ -232,6 +250,7 @@ export default function App({ initialView = "overview" }: { initialView?: View }
           item.id === build.id ? normalized : item,
         ),
       );
+      if (summaryDraft?.id === build.id && summaryDraft.name === normalized.name) setSummaryDraft(undefined);
     });
   }
   function detailAdditionIssue(card: Card) {
@@ -292,8 +311,15 @@ export default function App({ initialView = "overview" }: { initialView?: View }
   const sortedBuilds = [...archive.builds].sort((a, b) =>
     b.updatedAt.localeCompare(a.updatedAt),
   );
-  const summaryBuild = archive.builds.find(build => build.id === summaryId);
-  const summary = summaryBuild ? summaryComposition(summaryBuild, archive.builds) : undefined;
+  const archivedSummary = archive.builds.find(build => build.id === summaryId);
+  const activeSummaryDraft = summaryDraft && (summaryDraft.id === summaryId ||
+    (summaryDraft.kind === "squad" && archivedSummary?.squadId === summaryDraft.id))
+    ? summaryDraft : undefined;
+  const summaryBuilds = activeSummaryDraft
+    ? archive.builds.map(build => build.id === activeSummaryDraft.id ? activeSummaryDraft : build)
+    : archive.builds;
+  const summaryBuild = summaryBuilds.find(build => build.id === summaryId);
+  const summary = summaryBuild ? summaryComposition(summaryBuild, summaryBuilds) : undefined;
   const summaryCards = summary ? cards.filter(card =>
     (summary.squad?.entries ?? []).some(entry => entry.cardId === card.id) ||
     (summary.deck?.entries ?? []).some(entry => entry.cardId === card.id),
@@ -453,6 +479,11 @@ export default function App({ initialView = "overview" }: { initialView?: View }
                 onOpen={open}
                 onChange={change}
                 onSave={change}
+                previewName={summaryDraft && summaryDraft.id === active(view)?.id ? summaryDraft.name : undefined}
+                onPreviewSummary={(draft, target) => {
+                  setSummaryDraft(draft);
+                  navigateTo(viewPaths.summary + summaryHash(target.id));
+                }}
                 onCreate={create}
                 onGuide={() => navigate("guide")}
                 onDetails={(card) => {
@@ -516,6 +547,15 @@ export default function App({ initialView = "overview" }: { initialView?: View }
                 />
               </Suspense>
             )}
+            {view === "architect" && (
+              <Suspense fallback={<p>Loading Tactics Architect…</p>}>
+                <TacticsArchitect cards={cards} builds={archive.builds}
+                  preferredSquadId={active("squad")?.id} preferredDeckId={active("deck")?.id}
+                  onDetails={card => { setDetailUnit(null); setDetail(card); }}
+                  onOpenProposal={openTacticsProposal}
+                />
+              </Suspense>
+            )}
             {view === "library" && (
               <Library
                 builds={archive.builds}
@@ -554,8 +594,9 @@ export default function App({ initialView = "overview" }: { initialView?: View }
             {view === "summary" && (
               archive.ready ? <BuildSummary
                 build={summaryBuild}
-                builds={archive.builds}
+                builds={summaryBuilds}
                 cards={cards}
+                draft={Boolean(activeSummaryDraft)}
                 onEdit={open}
                 onOpen={preview}
                 onBack={() => navigate("library")}

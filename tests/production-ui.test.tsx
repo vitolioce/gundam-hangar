@@ -9,6 +9,7 @@ describe("interfaccia pubblica e sviluppo locale", () => {
     expect(workspaceLocation("/unit-cards/", "", false)).toMatchObject({ view: "units", href: "/unit-cards" });
     expect(workspaceLocation("/attack-lab/", "", false)).toMatchObject({ view: "attackLab", href: "/attack-lab" });
     expect(workspaceLocation("/synergy-analyzer/", "", false)).toMatchObject({ view: "synergy", href: "/synergy-analyzer" });
+    expect(workspaceLocation("/tactics-architect/", "", false)).toMatchObject({ view: "architect", href: "/tactics-architect" });
     expect(workspaceLocation("/", "#deck", false)).toMatchObject({ view: "deck", href: "/deck-builder" });
     const summary = workspaceLocation("/", "#summary/example%2Fid", false);
     expect(summary).toEqual({ view: "summary", buildId: "example/id", href: "/build-summary#summary/example%2Fid" });
@@ -25,6 +26,7 @@ describe("interfaccia pubblica e sviluppo locale", () => {
     expect(html).toContain("Guide &amp; sources");
     expect(html).toContain('href="/attack-lab"');
     expect(html).toContain('href="/synergy-analyzer"');
+    expect(html).toContain('href="/tactics-architect"');
   });
   it("mantiene l’editor in locale e respinge il collegamento diretto in produzione", () => {
     const html=renderToStaticMarkup(<Sidebar view="admin" navigate={()=>{}} count={0} adminEnabled/>);

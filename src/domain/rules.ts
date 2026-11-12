@@ -12,7 +12,7 @@ export interface ValidationIssue {
 }
 const key = (value: string) =>
   value.normalize("NFKC").trim().replace(/\s+/g, " ").toLowerCase();
-const identity = (card: Card) => key(card.code || card.id);
+export const cardIdentity = (card: Card) => key(card.code || card.id);
 export const isMassProduced = (card: Card) =>
   card.kind === "unit" &&
   card.traits.some((trait) => key(trait) === "mass produced");
@@ -145,7 +145,7 @@ export function additionIssue(
     const selected = catalog.find((item) => item.id === entry.cardId);
     return (
       sum +
-      (selected && identity(selected) === identity(card) ? entry.quantity : 0)
+      (selected && cardIdentity(selected) === cardIdentity(card) ? entry.quantity : 0)
     );
   }, 0);
   if (copies && (build.kind === "deck" || !isMassProduced(card)))
@@ -191,8 +191,8 @@ export function validateBuild(
       error(`${card.name}: card type incompatible with this builder.`, "wrong-type");
       continue;
     }
-    const count = (counts.get(identity(card)) ?? 0) + entry.quantity;
-    counts.set(identity(card), count);
+    const count = (counts.get(cardIdentity(card)) ?? 0) + entry.quantity;
+    counts.set(cardIdentity(card), count);
     if (count > 1 && (build.kind === "deck" || !isMassProduced(card)))
       error(
         `${card.name}: ${build.kind === "deck" ? "only one copy of each tactics card is allowed" : "duplicate unit card numbers require Mass Produced"}.`,

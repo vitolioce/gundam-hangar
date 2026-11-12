@@ -2,10 +2,12 @@ import { ArrowLeft, ArrowRight, Blocks, Command, Pencil } from "lucide-react";
 import type { Build, Card } from "../domain/schemas";
 import { gamePhases, linkedSquad } from "../domain/rules";
 import { unitStatFields, unitStatValue } from "../domain/catalog";
+import { squadExportData } from "../domain/squad-export";
 import { CardArtwork } from "./CardArtwork";
 import { CardFaction } from "./CardFaction";
 import { BuildProgress } from "./BuildPreview";
 import TacticsDraw from "./TacticsDraw";
+import SquadExport from "./SquadExport";
 import { Button, EmptyState, SectionHeading } from "./ui";
 import "../styles/build-summary.css";
 
@@ -54,10 +56,11 @@ function BuildNotes({ build }: { build: Build }) {
   return build.notes.trim() ? <details className="summary-notes"><summary>{build.kind === "squad" ? "Squad notes" : "Deck notes"}</summary><p>{build.notes}</p></details> : null;
 }
 
-export default function BuildSummary({ build, builds, cards, onEdit, onOpen, onBack, onDetails }: {
+export default function BuildSummary({ build, builds, cards, draft, onEdit, onOpen, onBack, onDetails }: {
   build?: Build;
   builds: Build[];
   cards: Card[];
+  draft?: boolean;
   onEdit: (build: Build) => void;
   onOpen: (build: Build) => void;
   onBack: () => void;
@@ -73,9 +76,11 @@ export default function BuildSummary({ build, builds, cards, onEdit, onOpen, onB
       <div className="summary-edit-actions">
         {squad && <Button onClick={() => onEdit(squad)}><Pencil size={16} />Edit squad</Button>}
         {deck && <Button onClick={() => onEdit(deck)}><Pencil size={16} />Edit deck</Button>}
+        {squad && <SquadExport key={JSON.stringify([squad.id, deck?.id])} data={squadExportData(squad, deck, cards)} />}
       </div>
     </SectionHeading>
-    <p className="page-intro">Your saved units and tactics, ready to consult. Open a card to read its details and original image.</p>
+    <p className="page-intro">{draft ? "Builder preview. Exports include your current selection and name." :
+      "Your saved units and tactics, ready to consult. Open a card to read its details and original image."}</p>
     <div className="summary-overview">
       <div><span className="eyebrow">SQUAD</span>{squad ? <BuildProgress build={squad} cards={cards} builds={builds} /> : <p>Squad link required</p>}</div>
       <div><span className="eyebrow">TACTICS DECK</span>{deck ? <BuildProgress build={deck} cards={cards} builds={builds} /> : <p>No linked deck</p>}</div>

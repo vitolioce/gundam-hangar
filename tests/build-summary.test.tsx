@@ -27,6 +27,10 @@ describe("saved composition summary", () => {
     expect(html).not.toContain(card("ST01-T02").images![0].src);
     expect(html).not.toContain("Other squad");
     expect(html).toContain("Edit squad");
+    expect(html).toContain("Export Squad");
+    expect(html).toContain("Copy as Text");
+    expect(html).toContain("Export as Image");
+    expect(html).toContain("Print Squad");
     expect(html).toContain("Edit deck");
     expect(html).toContain('aria-label="View tactics deck"');
     expect(html).not.toMatch(/Add to builder|Filter by|Remove card|Search cards/);
@@ -61,6 +65,7 @@ describe("saved composition summary", () => {
     expect(html).not.toContain(card("ST01-U02").images![0].src);
     expect(html).not.toContain("Other squad");
     expect(summaryComposition(orphan, builds).squad).toBeUndefined();
+    expect(html).not.toContain("Export Squad");
   });
 
   it("handles empty builds and stale links without creating or switching builds", () => {

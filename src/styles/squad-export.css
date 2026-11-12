@@ -1,0 +1,67 @@
+.squad-export { position: relative; }
+.squad-export summary { cursor: pointer; list-style: none; }
+.squad-export summary::-webkit-details-marker { display: none; }
+.squad-export-options {
+  position: absolute;
+  z-index: 4;
+  inset-inline-end: 0;
+  top: calc(100% + 6px);
+  width: min(290px, calc(100vw - 32px));
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-raised);
+  box-shadow: 0 8px 20px #0008;
+}
+.squad-export-options p { color: var(--text); font-size: 0.875rem; }
+.squad-export-options p:empty { display: none; }
+.squad-export-options textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1rem;
+}
+.squad-export :is(summary, button, textarea, a):focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 2px;
+}
+.squad-print-sheet { display: none; }
+@media (max-width: 650px) {
+  .summary-edit-actions:has(.squad-export) { width: 100%; }
+  .squad-export { position: static; }
+  .summary-edit-actions:has(.squad-export) { position: relative; }
+  .squad-export-options { inset-inline-start: 0; inset-inline-end: auto; }
+}
+@page squad-export { size: A4 portrait; margin: 14mm; }
+@media print {
+  html:has(> body > .squad-print-sheet) { background: #fff; color-scheme: light; }
+  body:has(> .squad-print-sheet) {
+    display: block;
+    background: #fff;
+    color: #111;
+    margin: 0;
+    padding: 0;
+  }
+  body:has(> .squad-print-sheet) > :not(.squad-print-sheet) { display: none !important; }
+  .squad-print-sheet {
+    display: block;
+    page: squad-export;
+    color: #111;
+    background: #fff;
+    font: 11pt/1.4 "DM Sans", Arial, sans-serif;
+    overflow-wrap: anywhere;
+  }
+  .squad-print-sheet header, .squad-print-sheet li, .squad-print-notes, .squad-print-sheet footer {
+    break-inside: avoid;
+  }
+  .squad-print-sheet h1 { margin: 2mm 0; font-size: 22pt; font-weight: 700; }
+  .squad-print-sheet h2 { margin: 5mm 0 1mm; font-size: 13pt; font-weight: 700; break-after: avoid; }
+  .squad-print-sheet ul { list-style: none; margin: 0; padding: 0; }
+  .squad-print-sheet li { padding: 1.6mm 0; border-bottom: 0.2mm solid #aaa; }
+  .squad-print-notes div { height: 7mm; border-bottom: 0.2mm solid #888; }
+  .squad-print-sheet footer { margin-top: 5mm; font-size: 9pt; }
+}
