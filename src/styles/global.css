@@ -253,6 +253,10 @@ p {
   letter-spacing: 1.7px;
   color: var(--muted);
 }
+.sidebar .nav-group-label {
+  margin: 13px 0 3px;
+  text-transform: uppercase;
+}
 .sidebar nav {
   display: flex;
   flex-direction: column;

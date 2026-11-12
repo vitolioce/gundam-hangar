@@ -10,11 +10,12 @@ import {
   SlidersHorizontal,
   Swords,
   Crosshair,
+  Network,
   WifiOff,
   PanelLeftClose,
   X,
 } from "lucide-react";
-import type { MouseEvent } from "react";
+import { Fragment, type MouseEvent } from "react";
 import { viewPaths, type View } from "../domain/navigation";
 const navigation = [
   { view: "overview", label: "Overview", icon: LayoutDashboard },
@@ -22,9 +23,12 @@ const navigation = [
   { view: "tactics", label: "Tactics Cards", icon: Layers },
   { view: "squad", label: "Squad & Tactics Builder", icon: Blocks },
   { view: "match", label: "Battle Companion", icon: Swords },
-  { view: "attackLab", label: "Attack Lab", icon: Crosshair },
   { view: "library", label: "My archive", icon: Folder },
   ...(import.meta.env.DEV ? [{ view: "admin", label: "Administration", icon: SlidersHorizontal } as const] : []),
+] as const;
+const analysis = [
+  { view: "attackLab", label: "Attack Lab", icon: Crosshair },
+  { view: "synergy", label: "Synergy Analyzer", icon: Network },
 ] as const;
 export default function Sidebar({
   view,
@@ -75,22 +79,24 @@ export default function Sidebar({
       </div>
       <p className="nav-label">COMMAND CENTER</p>
       <nav aria-label="Main navigation">
-        {navigation.filter(item => adminEnabled || item.view !== "admin").map(({ view: target, label, icon: Icon }) => (
-          <a
-            key={target}
-            href={viewPaths[target]}
-            onClick={event => follow(event, target)}
-            className={`nav-item ${currentView === target ? "active" : ""}`}
-            aria-current={currentView === target ? "page" : undefined}
-          >
-            <Icon size={18} strokeWidth={1.6} />
-            <span>{label}</span>
-            {target === "library" && count > 0 ? (
-              <span className="nav-count">{count}</span>
-            ) : currentView === target ? (
-              <ChevronRight size={14} />
-            ) : null}
-          </a>
+        {[...navigation, ...analysis].filter(item => adminEnabled || item.view !== "admin").map(({ view: target, label, icon: Icon }) => (
+          <Fragment key={target}>
+            {target === "attackLab" && <p className="nav-label nav-group-label">Analysis tools</p>}
+            <a
+              href={viewPaths[target]}
+              onClick={event => follow(event, target)}
+              className={`nav-item ${currentView === target ? "active" : ""}`}
+              aria-current={currentView === target ? "page" : undefined}
+            >
+              <Icon size={18} strokeWidth={1.6} />
+              <span>{label}</span>
+              {target === "library" && count > 0 ? (
+                <span className="nav-count">{count}</span>
+              ) : currentView === target ? (
+                <ChevronRight size={14} />
+              ) : null}
+            </a>
+          </Fragment>
         ))}
       </nav>
       <div className="sidebar-bottom">

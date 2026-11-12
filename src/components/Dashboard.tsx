@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowRight, ArrowUpRight, Blocks, Command, Folder, Layers, Plus, Shield, Swords, Upload } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Blocks, Command, Crosshair, Folder, Layers, Network, Plus, Shield, Swords, Upload } from "lucide-react";
 import type { Build, BuildKind, Card } from "../domain/schemas";
 import type { Match } from "../domain/match";
 import { loadMatch } from "../lib/match-storage";
@@ -64,6 +64,13 @@ export default function Dashboard({ cards, builds, navigate, create, open, onImp
       <div className="home-section-heading"><h2>EXPLORE & PREPARE</h2></div>
       <div className="home-tool-grid">{stats.map(({ label, value, icon: Icon, view }) => <button key={label} onClick={() => navigate(view)}><Icon size={19} /><span>{label}</span><strong>{value}</strong><ArrowUpRight size={15} /></button>)}</div>
       <div className="home-secondary-actions"><Button onClick={() => create("deck")}><Command size={16} />New tactics deck</Button><Button onClick={onImport}><Upload size={16} />Import JSON</Button><button className="text-link" onClick={() => navigate("guide")}>Guide & sources<ArrowRight size={15} /></button></div>
+    </section>
+    <section className="home-tools" aria-labelledby="home-analysis-heading">
+      <div className="home-section-heading"><h2 id="home-analysis-heading">ANALYSIS TOOLS</h2></div>
+      <div className="home-secondary-actions">
+        <Button onClick={() => navigate("attackLab")}><Crosshair size={16} />Attack Lab</Button>
+        <Button onClick={() => navigate("synergy")}><Network size={16} />Synergy Analyzer</Button>
+      </div>
     </section>
     <section id="changelog" className="home-changelog" aria-labelledby="changelog-heading">
       <div className="home-section-heading"><h2 id="changelog-heading">CHANGELOG</h2></div>

@@ -51,6 +51,7 @@ export type { View } from "../domain/navigation";
 const Admin = import.meta.env.DEV ? lazy(() => import("./Admin")) : null;
 const BattleCompanion = lazy(() => import("./BattleCompanion"));
 const AttackLab = lazy(() => import("./AttackLab"));
+const SynergyAnalyzer = lazy(() => import("./SynergyAnalyzer"));
 const ADMIN_ENABLED = import.meta.env.DEV;
 export default function App({ initialView = "overview" }: { initialView?: View }) {
   const [view, setView] = useState<View>(initialView);
@@ -500,7 +501,19 @@ export default function App({ initialView = "overview" }: { initialView?: View }
             )}
             {view === "attackLab" && (
               <Suspense fallback={<p>Loading Attack Lab…</p>}>
-                <AttackLab cards={cards} />
+                <AttackLab cards={cards} navigate={navigate} />
+              </Suspense>
+            )}
+            {view === "synergy" && (
+              <Suspense fallback={<p>Loading Synergy Analyzer…</p>}>
+                <SynergyAnalyzer
+                  navigate={navigate}
+                  cards={cards}
+                  builds={archive.builds}
+                  preferredSquadId={active("squad")?.id}
+                  preferredDeckId={active("deck")?.id}
+                  onDetails={card => { setDetailUnit(null); setDetail(card); }}
+                />
               </Suspense>
             )}
             {view === "library" && (

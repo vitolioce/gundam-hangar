@@ -1,238 +1,227 @@
-.attack-lab {
-  max-width: 1160px;
-}
-
 .attack-lab-panel {
-  padding: clamp(16px, 3vw, 28px);
+  padding: clamp(14px, 2.5vw, 24px);
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: 6px;
   background: var(--surface);
 }
 
 .attack-lab h2,
-.attack-lab-distribution caption {
-  font: 600 24px/1.15 var(--font-display);
+.damage-result h3 {
+  font: 600 26px/1.15 var(--font-display);
 }
 
 .attack-lab-fields,
 .attack-lab-stats {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
   gap: 12px;
 }
 
 .attack-lab-field {
   display: grid;
-  gap: 7px;
+  align-content: start;
+  gap: 6px;
   min-width: 0;
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: .875rem;
 }
 
-.attack-lab-field input,
-.attack-lab-field select {
+.attack-lab-field :is(input, select) {
   min-width: 0;
   width: 100%;
-  padding: 9px 10px;
+  padding: 8px 10px;
   border: 1px solid var(--line);
-  border-radius: 3px;
+  border-radius: 4px;
   background: var(--bg);
   color: var(--text);
 }
 
-.attack-lab-stats {
-  margin: 0;
-}
-
-.attack-lab-stats > div {
-  padding: 10px 12px;
-  border: 1px solid var(--line);
-  background: var(--bg);
-}
-
-.attack-lab-stats dt,
-.attack-lab-option small {
+.attack-lab-note,
+.attack-lab-option small,
+.attack-lab summary small {
   color: var(--muted);
-  font-size: 0.8125rem;
-}
-
-.attack-lab-stats dd {
-  margin: 4px 0 0;
-  font: 600 25px/1 var(--font-display);
-  font-variant-numeric: tabular-nums;
+  font-size: .875rem;
+  overflow-wrap: anywhere;
 }
 
 .attack-lab-option {
   display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  font-size: 0.875rem;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  font-size: .875rem;
 }
 
 .attack-lab-option input {
-  margin-top: 4px;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
   accent-color: var(--secondary);
 }
 
-.attack-lab-option small {
-  display: block;
-  margin-top: 4px;
-}
-
-.attack-lab-note {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.875rem;
-}
-
-.attack-lab-pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  align-items: start;
-}
-
-.damage-configuration {
-  display: grid;
-  gap: 12px;
-  min-width: 0;
-}
+.attack-lab-option small { display: block; margin-top: 4px; }
 
 .damage-toolbar {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px 16px;
-  margin-bottom: 12px;
+  align-items: end;
+  gap: 12px 20px;
+  margin-bottom: 10px;
 }
 
-.damage-settings {
-  padding-block: 12px;
-}
-
-.damage-settings summary {
-  cursor: pointer;
-}
-
-.damage-settings summary small {
-  display: inline-block;
-  margin-inline-start: 8px;
-  color: var(--muted);
-  font-size: 0.8125rem;
-}
-
+.damage-toolbar .attack-lab-field { min-width: min(100%, 14rem); }
+.damage-comparison-note { color: var(--muted); font-size: .875rem; margin-bottom: 10px; }
+.damage-settings { padding-block: 2px 5px; }
+.damage-settings summary small,
+.attack-lab-hits summary small { display: inline-block; margin-inline-start: 8px; }
 .damage-settings .attack-lab-fields,
-.damage-settings > p {
-  margin-top: 12px;
+.damage-settings > p { margin: 8px 0 12px; }
+
+.damage-configurations { margin-top: 14px; }
+.attack-lab-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  align-items: start;
+  gap: 14px;
 }
 
-.damage-configurations {
-  margin-top: 16px;
+.damage-comparison-b { min-width: 0; }
+.damage-comparison-b[hidden] { display: none; }
+
+.damage-configuration {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
 }
 
-.damage-selection {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.damage-selection { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.damage-result {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding-block: 14px 2px;
+  border-top: 1px solid var(--line);
 }
 
-.damage-compare {
-  align-items: center;
-}
-
-.damage-compare input {
-  margin-top: 0;
-}
-
-.damage-modifiers {
-  margin: 10px 0;
-}
-
-.damage-partial {
-  padding: 10px 12px;
-  border-inline-start: 3px solid var(--secondary);
+.attack-lab-stats { margin: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.attack-lab-stats > div {
+  padding: 9px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
   background: var(--bg);
 }
 
+.attack-lab-stats dt { color: var(--muted); font-size: .8125rem; }
+.attack-lab-stats dd {
+  margin: 4px 0 0;
+  font: 600 clamp(19px, 3vw, 27px)/1.05 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.damage-plot {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: clamp(100px, 19vw, 168px) auto;
+  gap: 23px 7px;
+  padding: 10px 12px 8px;
+  border-radius: 4px;
+  background: var(--bg);
+  font-variant-numeric: tabular-nums;
+}
+
+.damage-axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: end;
+  color: var(--muted);
+  font-size: .6875rem;
+  line-height: 1;
+}
+
+.damage-columns {
+  display: flex;
+  gap: min(3px, .22vw);
+  min-width: 0;
+  border-block: 1px solid #8c7980;
+  background: linear-gradient(to bottom, transparent calc(50% - .5px), var(--line) calc(50% - .5px), var(--line) calc(50% + .5px), transparent calc(50% + .5px));
+}
+
+.damage-column {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  align-items: end;
+  justify-content: center;
+  min-width: 0;
+}
+
+.damage-column > span {
+  width: 100%;
+  max-width: 42px;
+  border-radius: 2px 2px 0 0;
+  background: #a88a48;
+}
+
+.damage-column > .damage-column-peak { background: var(--secondary); }
+.damage-column small {
+  position: absolute;
+  top: calc(100% + 3px);
+  font-size: .6875rem;
+  color: var(--muted);
+}
+
+.damage-axis-title { grid-column: 2; text-align: center; font-size: .75rem; color: var(--muted); }
+.damage-modifiers { margin: 8px 0; }
+.damage-partial {
+  padding-inline: 10px;
+  border-inline-start: 3px solid var(--secondary);
+  background: var(--bg);
+}
 .damage-partial ul,
 .damage-tactical {
-  margin: 5px 0 0;
-  padding-inline-start: 18px;
+  margin: 0 0 10px;
+  padding-inline-start: 20px;
   list-style: disc;
 }
 
 .attack-lab-hits {
-  margin-top: 14px;
-  font-size: 0.875rem;
+  border-top: 1px solid var(--line);
+  font-size: .875rem;
 }
 
-.attack-lab-hits summary {
-  cursor: pointer;
-  color: var(--secondary);
-}
+.attack-lab-hits summary,
+.damage-partial summary { color: var(--secondary); }
+.damage-roll { margin: 10px 0; }
 
 .attack-lab-distribution {
   width: 100%;
-  padding: 0;
   border-collapse: collapse;
-  font-size: 0.875rem;
+  font-size: .875rem;
   font-variant-numeric: tabular-nums;
 }
 
-.attack-lab-distribution caption {
-  margin-bottom: 8px;
-  text-align: left;
-}
-
-.attack-lab-distribution th,
-.attack-lab-distribution td {
-  padding: 7px 10px;
+.attack-lab-distribution caption { text-align: left; color: var(--muted); }
+.attack-lab-distribution :is(th, td) {
+  padding: 6px 8px;
   border-bottom: 1px solid var(--line);
   text-align: left;
 }
 
-.attack-lab-distribution thead {
-  color: var(--muted);
-}
-
-.attack-lab-distribution td {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 10px;
-}
-
-.attack-lab-distribution td > span:last-child {
-  min-width: 6.8rem;
-  text-align: right;
-}
-
-.attack-lab-bar {
-  height: 12px;
-  border-radius: 2px;
-  background: var(--surface-raised);
-}
-
-.attack-lab-bar > span {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--secondary);
-}
-
-@media (max-width: 760px) {
-  .attack-lab-pair {
-    grid-template-columns: 1fr;
-    gap: 20px;
+@media (max-width: 450px) {
+  .damage-selection { grid-template-columns: minmax(0, 1fr); }
+  .damage-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 8px;
   }
+  .damage-toolbar .attack-lab-field { min-width: 0; }
+  .attack-lab summary small { display: block; margin-inline-start: 0; }
 }
 
-@media (max-width: 420px) {
-  .attack-lab-fields,
-  .damage-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .damage-view {
-    grid-column: 1 / -1;
-  }
+@media (max-width: 340px) {
+  .damage-toolbar { grid-template-columns: minmax(0, 1fr); }
 }

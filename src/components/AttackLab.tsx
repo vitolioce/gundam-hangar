@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
+import type { View } from "../domain/navigation";
 import type { Card } from "../domain/schemas";
 import {
   analyzeWeaponDamage, damageModifierFields, damageOptionCards, listDamageWeapons,
   type AfterRoll, type DamageSetup, type DamageWeapon,
 } from "../domain/intelligence/damage-analysis";
-import { SectionHeading } from "./ui";
+import AnalysisHeading from "./AnalysisHeading";
 import "../styles/attack-lab.css";
 
 async function loadOptions(cards: readonly Card[]) {
@@ -31,7 +32,7 @@ function formatProbability(value: number) {
   return formatted;
 }
 
-export default function AttackLab({ cards }: { cards: readonly Card[] }) {
+export default function AttackLab({ cards, navigate }: { cards: readonly Card[]; navigate: (view: View) => void }) {
   const [loaded, setLoaded] = useState<{ catalog: readonly Card[]; options?: Options }>();
   useEffect(() => {
     let current = true;
@@ -43,14 +44,14 @@ export default function AttackLab({ cards }: { cards: readonly Card[] }) {
   }, [cards]);
 
   const current = loaded?.catalog === cards ? loaded : undefined;
-  return <section className="attack-lab">
-    <SectionHeading eyebrow="Core Rulebook v1.2" title="Attack Lab" />
-    <p className="page-intro">See the exact damage distribution of a single attack. Compare another setup to weigh damage against Timeline cost.</p>
-    {!current && <p role="status">Checking the attack catalog…</p>}
-    {current && !current.options && <p role="alert">Card verification is unavailable. Open HANGAR over HTTPS or on localhost.</p>}
+  return <section className="analysis-tools attack-lab">
+    <AnalysisHeading view="attackLab" navigate={navigate} />
+    <p className="page-intro">Choose an attack to see its likely damage and the chance of reaching your damage goal.</p>
+    {!current && <p className="analysis-status" role="status">Checking the attack catalog…</p>}
+    {current && !current.options && <p className="analysis-status" role="alert">Card verification is unavailable. Open HANGAR over HTTPS or on localhost.</p>}
     {current?.options && (current.options.units.length
       ? <DamageWorkspace options={current.options} />
-      : <p role="status">No verified official unit profiles are available in this catalog.</p>)}
+      : <p className="analysis-status" role="status">No verified official unit profiles are available in this catalog.</p>)}
   </section>;
 }
 
@@ -61,20 +62,30 @@ function DamageWorkspace({ options }: { options: Options }) {
   const [threshold, setThreshold] = useState("5");
   const [view, setView] = useState<Mode>("net");
   const [compare, setCompare] = useState(false);
-  const weapons = options.units.flatMap(unit => unit.weapons);
+  const [compared, setCompared] = useState(false);
   const mode = view === "received" && !hp ? "net" : view;
   const context = { accuracy, shields, hp, threshold, mode };
   return <>
     <div className="damage-toolbar">
-      <p className="attack-lab-note">{weapons.length} unit weapons available · {weapons.filter(weapon => weapon.rules.missing).length} with a partial damage model.</p>
+      <label className="attack-lab-field">Damage shown
+        <select value={mode} onChange={event => setView(event.target.value as Mode)}>
+          <option value="gross">{modeNames.gross}</option>
+          <option value="net">{modeNames.net}</option>
+          <option value="received" disabled={!hp}>{modeNames.received}</option>
+        </select>
+      </label>
       <label className="attack-lab-option damage-compare">
-        <input type="checkbox" checked={compare} onChange={event => setCompare(event.target.checked)} />
-        Compare two setups
+        <input type="checkbox" checked={compare} onChange={event => {
+          setCompare(event.target.checked);
+          if (event.target.checked) setCompared(true);
+        }} />
+        Compare A/B
       </label>
     </div>
+    {compare && <p className="damage-comparison-note" role="status">A and B share target settings and use the same probability scale.</p>}
     <details className="attack-lab-panel damage-settings">
-      <summary>Scenario &amp; damage view
-        <small>Accuracy {accuracy || "—"} · {shields || "—"} Shields · {hp ? `${hp} target HP` : "No HP cap"}</small>
+      <summary>Target settings
+        <small>{shields || "—"} Shields · {hp ? `${hp} target HP` : "No HP cap"} · Accuracy modifier {accuracy || "—"}</small>
       </summary>
       <div className="attack-lab-fields">
         <label className="attack-lab-field">Accuracy modifier
@@ -86,22 +97,17 @@ function DamageWorkspace({ options }: { options: Options }) {
         <label className="attack-lab-field">Target HP (optional)
           <input type="number" min={1} step={1} placeholder="No HP cap" value={hp} onChange={event => setHp(event.target.value)} />
         </label>
-        <label className="attack-lab-field damage-view">Damage to show
-          <select value={mode} onChange={event => setView(event.target.value as Mode)}>
-            <option value="gross">{modeNames.gross}</option>
-            <option value="net">{modeNames.net}</option>
-            <option value="received" disabled={!hp}>{modeNames.received}</option>
-          </select>
-        </label>
-        <label className="attack-lab-field">At least this much damage
+        <label className="attack-lab-field">Damage goal
           <input type="number" min={0} step={1} value={threshold} onChange={event => setThreshold(event.target.value)} />
         </label>
       </div>
-      <p className="attack-lab-note">One eligible target and fair, independent d10s. Gross damage is before Shields. Actual HP lost is capped at target HP. Damage per TL uses the selected distribution.</p>
+      <p className="attack-lab-note">Gross damage is before Shields. Actual HP lost is capped at target HP. Enter target HP to enable that view and see the chance of defeat.</p>
     </details>
     <div className={compare ? "attack-lab-pair damage-configurations" : "damage-configurations"}>
-      <DamageConfiguration key="A" options={options} context={context} side={compare ? "A" : undefined} />
-      {compare && <DamageConfiguration key="B" options={options} context={context} side="B" />}
+      <DamageConfiguration options={options} context={context} side={compare ? "A" : undefined} compare={compare} />
+      {compared && <div className="damage-comparison-b" hidden={!compare}>
+        <DamageConfiguration options={options} context={context} side="B" compare={compare} />
+      </div>}
     </div>
   </>;
 }
@@ -109,7 +115,7 @@ function DamageWorkspace({ options }: { options: Options }) {
 type Context = { accuracy: string; shields: string; hp: string; threshold: string; mode: Mode };
 const freshSetup = (): DamageSetup => ({ strengthUpgrades: 0, afterRoll: "none", values: {} });
 
-function DamageConfiguration({ options, context, side }: { options: Options; context: Context; side?: "A" | "B" }) {
+function DamageConfiguration({ options, context, side, compare }: { options: Options; context: Context; side?: "A" | "B"; compare: boolean }) {
   const [unit, setUnit] = useState(() => options.units.find(item => item.card.code === "ST01-U04") ?? options.units[0]);
   const [weapon, setWeapon] = useState(() => unit.weapons[side === "B" ? 0 : unit.weapons.length - 1]);
   const [setup, setSetup] = useState(freshSetup);
@@ -156,7 +162,7 @@ function DamageConfiguration({ options, context, side }: { options: Options; con
           setUnit(next);
           changeWeapon(next.weapons[0]);
         }}>
-          {options.units.map(item => <option key={item.card.id} value={item.card.id}>{item.card.name}</option>)}
+          {options.units.map(item => <option key={item.card.id} value={item.card.id}>{item.card.name} · {item.card.code}</option>)}
         </select>
       </label>
       <label className="attack-lab-field">Weapon
@@ -168,21 +174,15 @@ function DamageConfiguration({ options, context, side }: { options: Options; con
       </label>
     </div>
     <p className="attack-lab-note">Strength {weapon.strength} · Range {weapon.range.kind === "SP" ? "SP" : weapon.range.value} · {weapon.timelineCost} TL</p>
-    {automatic.length > 0 && <p className="attack-lab-note">Included · {automatic.join(" · ")}</p>}
-    {(weapon.range.kind === "SP" || weapon.rules.multiTarget) && <p className="attack-lab-note">
-      Damage per eligible target. An area attack shares its roll across targets. Geometry and total damage across the area are outside this calculation.
-    </p>}
-    {weapon.rules.missing && <div className="damage-partial" role="note">
-      <strong>Base damage distribution</strong>
-      <ul>{weapon.rules.missing.map(item => <li key={item}>{item}</li>)}</ul>
-    </div>}
-    {fields.length > 0 && <p className="attack-lab-note">Conditional bonuses use the values under Direct damage modifiers.</p>}
-    {!result && <p role="status">Calculating damage…</p>}
+    {!result && <p className="analysis-status" role="status">Calculating damage…</p>}
     {result && (result.status === "calculated"
-      ? <DamageChart result={result} mode={mode} threshold={threshold} partial={Boolean(weapon.rules.missing)} />
-      : <p role="alert">{result.reason}</p>)}
+      ? <DamageChart result={result} mode={mode} threshold={threshold} missing={weapon.rules.missing} compare={compare} nested={Boolean(side)} />
+      : <p className="analysis-status" role="alert">{result.reason}</p>)}
     <details className="attack-lab-hits">
-      <summary>Direct damage modifiers</summary>
+      <summary>Attack modifiers
+        {(setup.strengthUpgrades > 0 || setup.afterRoll !== "none" || setup.limiter || Object.values(setup.values).some(Boolean))
+          && <small>Custom settings applied</small>}
+      </summary>
       <div className="attack-lab-fields damage-modifiers">
         <label className="attack-lab-field">Strength Upgrades
           <input type="number" min={0} step={1} value={setup.strengthUpgrades}
@@ -215,40 +215,78 @@ function DamageConfiguration({ options, context, side }: { options: Options; con
       <p className="attack-lab-note">Select effects whose conditions and costs are met. The after-roll selector uses one effect per calculation. Pre-existing Fracture and other unlisted effects are outside the model.</p>
     </details>
     {tactical.length > 0 && <details className="attack-lab-hits">
-      <summary>Tactical effects</summary>
+      <summary>Tactical effects outside the damage chart</summary>
       <ul className="damage-tactical">{tactical.map(effect => <li key={effect}>{effect}</li>)}</ul>
     </details>}
+    <details className="attack-lab-hits">
+      <summary>Calculation assumptions</summary>
+      <p className="attack-lab-note">Core Rulebook v1.2. Uses fair, independent d10s against one eligible target.</p>
+      {automatic.length > 0 && <ul className="damage-tactical">{automatic.map(rule => <li key={rule}>{rule}</li>)}</ul>}
+      {(weapon.range.kind === "SP" || weapon.rules.multiTarget) && <p className="attack-lab-note">
+        An area attack shares its roll across targets. The chart shows damage per eligible target. Geometry and combined area damage are outside this calculation.
+      </p>}
+    </details>
   </section>;
 }
 
-function DamageChart({ result, mode, threshold, partial }: {
-  result: Calculated; mode: Mode; threshold: string; partial: boolean;
+function DamageChart({ result, mode, threshold, missing, compare, nested }: {
+  result: Calculated; mode: Mode; threshold: string; missing: readonly string[] | undefined; compare: boolean; nested: boolean;
 }) {
+  const heading = useId();
+  const Title = nested ? "h3" : "h2";
   const distribution = result[mode] ?? result.net;
   const goal = Number(threshold);
   const validGoal = threshold !== "" && Number.isSafeInteger(goal) && goal >= 0;
   const above = validGoal ? distribution.rows.reduce((sum, row) => row.damage >= goal ? sum + row.count : sum, 0n) : 0n;
-  return <>
+  const peak = Math.max(...distribution.rows.map(row => row.probability));
+  const scale = compare ? 1 : ([0.05, 0.1, 0.25, 0.5, 1].find(value => value >= peak) ?? 1);
+  const labelEvery = Math.max(1, Math.ceil((distribution.rows.length - 1) / 4));
+  return <section className="damage-result" aria-labelledby={heading}>
+    <div>
+      <Title id={heading}>{missing ? "Base damage distribution" : "Damage distribution"}</Title>
+      <p className="attack-lab-note">{modeNames[mode]} · {missing ? "Partial model" : "Full modeled distribution"}</p>
+    </div>
+    {missing && <details className="damage-partial">
+      <summary>Why this is a base estimate</summary>
+      <ul>{missing.map(item => <li key={item}>{item}</li>)}</ul>
+    </details>}
+    <div className="damage-plot" aria-hidden="true">
+      <div className="damage-axis"><span>{formatProbability(scale)}</span><span>{formatProbability(scale / 2)}</span><span>0%</span></div>
+      <div className="damage-columns">
+        {distribution.rows.map((row, index) => {
+          const last = distribution.rows.length - 1;
+          const showLabel = index === last || (index % labelEvery === 0 && last - index >= labelEvery);
+          return <div key={row.damage} className="damage-column" title={`${row.damage} damage · ${formatProbability(row.probability)}`}>
+            <span className={distribution.modes.includes(row.damage) ? "damage-column-peak" : ""}
+              style={{ height: `${row.probability / scale * 100}%` }} />
+            {showLabel && <small>{row.damage}</small>}
+          </div>;
+        })}
+      </div>
+      <div className="damage-axis-title">Damage per attack</div>
+    </div>
+    <p className="attack-lab-note">Possible damage {distribution.minimum}–{distribution.maximum}. Taller bars are more likely.</p>
     <dl className="attack-lab-stats damage-stats" aria-live="polite">
-      <div><dt>{partial ? "Base expected damage" : "Expected damage"}</dt><dd>{number.format(distribution.expected)}</dd></div>
-      <div><dt>Possible damage</dt><dd>{distribution.minimum}–{distribution.maximum}</dd></div>
-      <div><dt>Most likely</dt><dd>{distribution.modes.join(", ")}</dd></div>
-      <div><dt>{validGoal ? `At least ${goal} damage` : "Damage threshold"}</dt>
+      <div><dt>Average damage</dt><dd>{number.format(distribution.expected)}</dd></div>
+      <div><dt>Most likely damage</dt><dd>{distribution.modes.join(", ")}</dd></div>
+      <div><dt>{validGoal ? `Chance of ${goal}+ damage` : "Damage goal"}</dt>
         <dd>{validGoal ? formatProbability(Number(above) / Number(result.totalOutcomes)) : "—"}</dd></div>
-      <div><dt>Expected damage / TL</dt><dd>{result.timelineCost > 0 ? number.format(distribution.expected / result.timelineCost) : "—"}</dd></div>
-      <div><dt>At least one critical</dt><dd>{formatProbability(result.criticalProbability)}</dd></div>
     </dl>
-    <table className="attack-lab-distribution">
-      <caption>{partial ? "Base distribution · " : ""}{modeNames[mode]}</caption>
-      <thead><tr><th scope="col">Damage</th><th scope="col">Probability</th></tr></thead>
-      <tbody>{distribution.rows.map(row => <tr key={row.damage}>
-        <th scope="row">{row.damage}</th>
-        <td><span className="attack-lab-bar" aria-hidden="true"><span style={{ width: `${row.probability * 100}%` }} /></span>
-          <span>{formatProbability(row.probability)}</span></td>
-      </tr>)}</tbody>
-    </table>
-    <p className="attack-lab-note">{result.strength} starting dice · Accuracy {result.accuracy} · {result.shields} active Shields at damage
-      {result.received && ` · ${partial ? "Base defeat probability" : "Defeat probability"} ${formatProbability(result.defeatProbability)}`}
-    </p>
-  </>;
+    <details className="attack-lab-hits">
+      <summary>Exact probabilities and advanced stats</summary>
+      <dl className="attack-lab-stats damage-stats">
+        <div><dt>Average damage per TL</dt><dd>{result.timelineCost > 0 ? number.format(distribution.expected / result.timelineCost) : "—"}</dd></div>
+        <div><dt>Chance of a critical</dt><dd>{formatProbability(result.criticalProbability)}</dd></div>
+        {result.received && <div><dt>Chance to defeat target</dt><dd>{formatProbability(result.defeatProbability)}</dd></div>}
+      </dl>
+      <p className="attack-lab-note damage-roll">{result.strength} starting dice · Accuracy {result.accuracy} · {result.shields} active Shields at damage</p>
+      <table className="attack-lab-distribution">
+        <caption>{missing ? "Base distribution · " : ""}{modeNames[mode]}</caption>
+        <thead><tr><th scope="col">Damage</th><th scope="col">Probability</th></tr></thead>
+        <tbody>{distribution.rows.map(row => <tr key={row.damage}>
+          <th scope="row">{row.damage}</th><td>{formatProbability(row.probability)}</td>
+        </tr>)}</tbody>
+      </table>
+    </details>
+  </section>;
 }

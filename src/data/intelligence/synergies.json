@@ -1,0 +1,1851 @@
+{
+  "schemaVersion": 1,
+  "rulebookVersion": "1.2",
+  "sources": [
+    {
+      "code": "EX02-U03",
+      "catalogSha256": "4f1d4df905925f8c5247023c63bc594d68ebdc29a4bc8da13caf4e4f29278b04",
+      "imageSha256": "7fc9c6ed4108095d0d7393329cc4642dad2a831b566207772346aa328f0ab8fc"
+    },
+    {
+      "code": "ST01-T11",
+      "catalogSha256": "9cde609cddc82cabd6c09a6bf7131c116b4fb4eb5d34d4cfdd29fc19ce9658d5",
+      "imageSha256": "695bcbf54a500c03567c3b579bcbef128f6561cd0487449dd908bfa19695f838"
+    },
+    {
+      "code": "EX02-U02",
+      "catalogSha256": "a7e0c4bf0169007d685825afc5b5f555df1d8cb9ca880169ae32b3bf5db3585c",
+      "imageSha256": "3b98d89ac67d6fcc0713d52347b367bb0b38cdbaa14b690d74bc75768d6e3cb5"
+    },
+    {
+      "code": "EX02-U01",
+      "catalogSha256": "8c90346f8d1896a9a0223ffee287642d6af48b991afa27beed4f6b69a45cfd05",
+      "imageSha256": "2cc84fcc59a4f837f900ab88cd560e54f6821f87baa644e035588ea7d7ba3e22"
+    },
+    {
+      "code": "EX01-U01",
+      "catalogSha256": "c194f43b97e7515a5deae699a731db32bbab866452bbde77a9bbc8c2b22d2baa",
+      "imageSha256": "733c1eded8f03145a9efe7c82265bc42369669a757a812aa0c1b6303e300a88a"
+    },
+    {
+      "code": "EX01-U02",
+      "catalogSha256": "eaa911d4b8e3ae426cb9a8fdf0c32f663d2379cd0ff2efbfc8480589687d086e",
+      "imageSha256": "ef7828ab6fa08fbc62eaf92cac39b8005c8aec5b4b5d8be8b5239565e4793274"
+    },
+    {
+      "code": "EX01-U03",
+      "catalogSha256": "24f59e0054e5a0f9e250f1e479d166db294fdc81badb2f49ceef90ff1007c282",
+      "imageSha256": "77b411174e8e16e171a890d16acafd7e7426b51bc906ff30044e62e0dc5249ec"
+    },
+    {
+      "code": "PA01-U01",
+      "catalogSha256": "e6c3b09292369fa01366c5d508de0ced5d4931c89874bf68a0291c2e42a0af83",
+      "imageSha256": "942595d65c1d90bd085eb5b2f16df4bacd2861aa43c6f98bb668e13062c7eb5f"
+    },
+    {
+      "code": "PA01-U02",
+      "catalogSha256": "5ae00151ff4fa70173769d7947874ca1e9f7f9a4396dfd7b12c78468722f4d34",
+      "imageSha256": "6e34703f27f5b78c090acc18bc17b8c72fa3fb93f310ec4cc2e87bd39fa830b2"
+    },
+    {
+      "code": "PA01-U03",
+      "catalogSha256": "752b89c36be3e76d20a60f023b2b2de3b7696e2edc75be0711dd7e6cb87de070",
+      "imageSha256": "5fa39e34a99f22ffd3d94b5a3547ffda8b588ce20165951094188be84bf9f8b0"
+    },
+    {
+      "code": "ST01-U01",
+      "catalogSha256": "a6abb89fb42918c02902f2257193c18102008ed9d59923d1d2fe6197f9894ff9",
+      "imageSha256": "6f57b7ace4d6229df166a56cd0b6d4c786e6ec0f9a66d0205badd52c293bab74"
+    },
+    {
+      "code": "ST01-U02",
+      "catalogSha256": "55c902ae704e871e207d237b3da549b0d8bd0d7797486ebc7ac20b2488cff9d6",
+      "imageSha256": "a8b587f36ba66ff0bede811e2782f563067b48f99578121147de392ee9f02079"
+    },
+    {
+      "code": "ST01-U03",
+      "catalogSha256": "f10e1d065667aa7d78b277e6520cdcbaba0dc774df4122f625670fa811d34515",
+      "imageSha256": "48ced4b9c862b777b02f3dbe27e0167bfaed36fa236e0b7a6b1da991a7819bd8"
+    },
+    {
+      "code": "ST01-U04",
+      "catalogSha256": "ad818e8465f06a7b54147c9e3bab6465a622273391fb4316b85ee72ba2ca90df",
+      "imageSha256": "66420bba95dbdd346dacad2a2b59549cf967d1e23bea6877bd2db3d30f0f705b"
+    },
+    {
+      "code": "ST01-U05",
+      "catalogSha256": "510def3b6153445f9e933e2a79acf6f44a3eb90b772a33c43049ec7331b7b955",
+      "imageSha256": "935b520c7063f21a6eaba038e03918c0a62774fe815be26f6f94a5cb09651198"
+    },
+    {
+      "code": "ST01-U06",
+      "catalogSha256": "b4de000f0298265a8ba317461c2bd90328248e8be47698b98d0ec88f04bf91d4",
+      "imageSha256": "b50b7bfc2cf354c1f19be02cb5adbbf8516532a869c11657f59e71b1129fc4f3"
+    },
+    {
+      "code": "ST01-T01",
+      "catalogSha256": "61d5e6dee73b58c9ff48ad2feb2d7fae86e6cd8e04edba9a5434c967b66d88a1",
+      "imageSha256": "0f39ad7dc1949361956542d6f86b6534eb5a328520ee9655199bbde26b877723"
+    },
+    {
+      "code": "ST01-T02",
+      "catalogSha256": "0ccfb26fc118e3f4410a25a6bc4c6c5ceef8d4de273316a9a36180df161614e8",
+      "imageSha256": "55e7624e402888adc8ac94b5e1e54e13b091ec36c434910b37fb12d45add2967"
+    },
+    {
+      "code": "ST01-T03",
+      "catalogSha256": "922c0a6b46b6718c131cff0dd0d1a29d9b4bcf4124c029a9a4782d364f5c9c38",
+      "imageSha256": "1e6f70f2524b6ad6b751ce0e58deddfc9bd1a926c57cac63ed481dcc02a8a509"
+    },
+    {
+      "code": "ST01-T04",
+      "catalogSha256": "0d02052de33f2092e32f3c5025022a9bf98d90d647ac231a44d66ce1023efb43",
+      "imageSha256": "a0af241821a21ea371d0a02eca12d107276564ae556a56bd63e6b6c3a22b1c8e"
+    },
+    {
+      "code": "ST01-T05",
+      "catalogSha256": "25fd325c0aa076b1866ae1801a7ac36c9d83b4eebb52211728fa9dded2da9051",
+      "imageSha256": "8a34c4a1e19a42899ff206548993f5a7026e107c59f92799827ee7c27bcb462c"
+    },
+    {
+      "code": "ST01-T06",
+      "catalogSha256": "833ae1b073c497c19c80849bd820abb7deedc607629882a357845578d4284d1d",
+      "imageSha256": "21633a3eb72411586df4db88f3dfe443378eaca16375e49cab84654a0daae1a2"
+    },
+    {
+      "code": "ST01-T07",
+      "catalogSha256": "3a52f12e38e6358cc0b894d8c1c89bf7a50bd448288a339d3ed31f5f45338e24",
+      "imageSha256": "5f5cbda2fa982c75d3d7b106576328d13abdeccf73e540912e2f0e542982663f"
+    },
+    {
+      "code": "ST01-T08",
+      "catalogSha256": "88472d843573574f0408d8e8bdfdf1220eab423f8820f3644704862e491d68e3",
+      "imageSha256": "a386b55d2edf1c98a8cfc9d78ce0986a5ca3bbd97ff72cfdae73b9f7484390e6"
+    },
+    {
+      "code": "ST01-T09",
+      "catalogSha256": "6d20722b8d7c0e75b68fe87a3d1348e122a1d29dc2bb22c918a03fe80ca0b2fe",
+      "imageSha256": "f6210b6e1fd998961ffa66f7b8847de7fa00a63975a5973e67c770238f469e57"
+    },
+    {
+      "code": "ST01-T10",
+      "catalogSha256": "59c7a3781d77f579d42a48b93d76c55232d392bcf1af55b79daa4f5647d122c6",
+      "imageSha256": "2b0547a9a36b13269f1b973796bfdac093824c6a491c94452787a584765aad5e"
+    },
+    {
+      "code": "ST01-T12",
+      "catalogSha256": "f96d07463bc022267f3c5d918c8fa3ca374e5c9ac45930c7eb8376da13973edb",
+      "imageSha256": "981953644a1a31edbed06fafafc7e827efba81feb340518df97e0d896e656163"
+    },
+    {
+      "code": "ST01-T13",
+      "catalogSha256": "4801d2fe4c2e41553bb2ed9811b863d4728a8eb4121c4995b60f1c5e970cdae5",
+      "imageSha256": "0bd261b388db6b280c54409918620d565a8770e94bdd06b5199f3a935513726f"
+    },
+    {
+      "code": "ST01-T14",
+      "catalogSha256": "449ddeaca96015839a97fe003d355ed6847e4cb077e65907b7c8f900acd9802b",
+      "imageSha256": "fe12f2888be74a1dc9cd073c1143c46c0e4afcd81a4aab29a94846cf0a8c4d72"
+    },
+    {
+      "code": "ST01-T15",
+      "catalogSha256": "bdb73b6e31912e3d0f4060883a0165fd7941b5131dd84ecf1b9a991adebd3c73",
+      "imageSha256": "1dd02500272737f178c688abd6f7d1f5e535dd7896152d3436d47326869515ed"
+    },
+    {
+      "code": "ST01-T16",
+      "catalogSha256": "3bc9c430c08435093109b5f7af1f2894ba3b3e89d423705a9f9e191436247bc6",
+      "imageSha256": "394515888502ce64ac86083eb2bd8e6fd53b318dc6c31e5e893c2ef1091c87e7"
+    },
+    {
+      "code": "ST01-T17",
+      "catalogSha256": "e6e4e88fe66448970a493ceaf78339cb542a40cb66b5b98191306af1f25d6f42",
+      "imageSha256": "16a73c270caed1c2c4d03653e63e44d81010822bc3a9902a461473c14e277fc6"
+    },
+    {
+      "code": "ST01-T18",
+      "catalogSha256": "c1014e35ddc3869f61bbe599d5c083201d01cb7454ae04f8f3a07ccfc905ea12",
+      "imageSha256": "7617d4419f84ae6106b99b31051a4349e59739beb80076be6757c5d8e7291da4"
+    },
+    {
+      "code": "PA01-T01",
+      "catalogSha256": "1dcd035cc47853734ccc7285311a23a5d57c51e6e77bf8e00445ed91e77cf623",
+      "imageSha256": "5d907e7247d2c0499f7c17a188113f0969ff49d11b9a61c506f8dcff1dfb4d6f"
+    },
+    {
+      "code": "PA01-T02",
+      "catalogSha256": "ea57a284f8b4cf5624095f547ccd50845d2fc482178005a1bfdde724dac39364",
+      "imageSha256": "5c24af5d4bb7b928ddc457c17efb31606c32c7aa747569c1517b63181310a92d"
+    },
+    {
+      "code": "PA01-T03",
+      "catalogSha256": "bc6e6c3dbeb8025eeb292f44325ab08bd5b92f26c5b34ef3c32be322af5f57f8",
+      "imageSha256": "55e159e69743ad7dce0473f9d9c9528815465bcba6a2fe283483431856ce053f"
+    },
+    {
+      "code": "PA01-T04",
+      "catalogSha256": "3863040a71eaae451651e33c6bf0c736c29bc84854629f2ea117cb9a309e9a8a",
+      "imageSha256": "82999025a4acd6f679cbf8fb2fb18157881267f22a125d86f715d58f812c80af"
+    },
+    {
+      "code": "PA01-T05",
+      "catalogSha256": "b7d5cc919bf1c54cfcf769f614ea6d753eff5921566859d9861dc5356f91ced7",
+      "imageSha256": "9d8b32b496341e66e276715de9e3e86ef63ddbbd3d8621f7de815b8fc2f52eac"
+    },
+    {
+      "code": "PA01-T06",
+      "catalogSha256": "40697f064d0b59c409d04145ae14519932902318184014a8491b2a6b1d49d74e",
+      "imageSha256": "8e1bbab423934635545adef3a602cbef54b8e9b3141bd5d24955f42c4e5d5458"
+    },
+    {
+      "code": "PA01-T07",
+      "catalogSha256": "c401f4397c19adfa2f5f993851fe2e03ddb7f13839ebdddaac10964c38f9522d",
+      "imageSha256": "9764440e06375e9fe2591e7004582e6954b811ea5fdd48c4a226930e4700dbf4"
+    },
+    {
+      "code": "PA01-T08",
+      "catalogSha256": "025682bd770be250798db7ad6c05940a06c59ec64c08bceba5edf10017b1417d",
+      "imageSha256": "e94f4a4dba06b0792fc3534bccd0bd5c2ffeede8d041be25fe7a2556983a6ad1"
+    },
+    {
+      "code": "PA01-T09",
+      "catalogSha256": "76470aa676cad7d79863f9de6f884258495e9f8e89fd2882c09b40a4c40304a4",
+      "imageSha256": "0e87ffe2c3f041392e92bcd24326a737b8ce2b1da0235e7a2906301fbf1e5327"
+    },
+    {
+      "code": "EX01-T01",
+      "catalogSha256": "00f5859a3162f88da8b5e6e7ad5ff577c64a92740f120e5cfaf95d344d9adcc6",
+      "imageSha256": "ab7308069faaaca8fa005b258ad4fa972af6766e39b14e67e5aa13fa5df74446"
+    },
+    {
+      "code": "EX01-T02",
+      "catalogSha256": "e245dd34a19188b13d27c1d6f724cd9c693cde0d3390758e66cbc13e5b8a279a",
+      "imageSha256": "8143b989ea6d9fb122c5c28d4139510731faa1b43668b37ca02d3448e9135203"
+    },
+    {
+      "code": "EX01-T03",
+      "catalogSha256": "c1b51faf6af89a27d5d6f9a1e1f68eaf7c7d59444496a8ed601da6aa1191d553",
+      "imageSha256": "4fa208c54264b9dec99321204c189704b033c71ebf97d4a520404d1b65233dc2"
+    },
+    {
+      "code": "EX01-T04",
+      "catalogSha256": "2be22054cb6b79d8bcb2bc4bef580676f6caf2602b11427c60ec84cb6b8e92cf",
+      "imageSha256": "eda3e81d377f9ff9e17ea9594a3ea03a83bb70e5229993c43824116ae2cdf707"
+    },
+    {
+      "code": "EX01-T05",
+      "catalogSha256": "52a96fe5fb7a6b276c7298bc64dded8bacaf5ae74b5493a347f569fb65ad3096",
+      "imageSha256": "eb4a5b9f79b1db7307451946ec0f2d38b64776b686ae732fbd6c5efe4704c27a"
+    },
+    {
+      "code": "EX01-T06",
+      "catalogSha256": "50823fe546549a1c7e4315d6ce15b4f8073878e0bbd8ecad637484b4790814b9",
+      "imageSha256": "054ba062f06bbfc55fb301e2d72cc4b01a8161b3d0a0babb8ff52b8bfabe6b14"
+    },
+    {
+      "code": "EX01-T07",
+      "catalogSha256": "a84e542bcdf39ccd157de3d934db64c471754bfa2cc2581a0a857be6ab3b9e0e",
+      "imageSha256": "5d331e1aa8fa47276edc4339f4cf1ef794593eb9c53c1dc86fa06a349b8e5874"
+    },
+    {
+      "code": "EX01-T08",
+      "catalogSha256": "c1e7ff8fd10bb17ce436b31efcb0be86ead5716bc92fc92cc07060386e8d8646",
+      "imageSha256": "0ec372e9cd0f60cee8751a2b625268798275c01ecc0212cf7d0d32133512046b"
+    },
+    {
+      "code": "EX01-T09",
+      "catalogSha256": "8bd79cb379d9367cab6517d3e702373b4826567efdcfa51796acd50fa21b0f9d",
+      "imageSha256": "0ac68c17b1ff09b1fde52248f489058b4dbb7acac9f5c6a40ef7d9c90701180e"
+    },
+    {
+      "code": "EX02-T01",
+      "catalogSha256": "10be97836ad8fa9e22fc2abcfff884311ba3047e18684817480322f9c5c4be7d",
+      "imageSha256": "bbfe4e024c474bdab49b1dab70b5a920dd8ab35c5f3c5f83b0c7aff53cad2bfc"
+    },
+    {
+      "code": "EX02-T02",
+      "catalogSha256": "df72a34de74ba47ed9d8aa5ba91b28b4a86e8b8947753051cc3b5d9cc8c0017a",
+      "imageSha256": "5c67d74af6a1f3c2158c2b44b578857b8b367f585a12a669d9fa8641f01dcfec"
+    },
+    {
+      "code": "EX02-T03",
+      "catalogSha256": "4996825de04a1ac2d0fefe7b924e0122d3d993e72c90291909bda670daa3f571",
+      "imageSha256": "d19eda5dcef7ccc093ee28cf34ad0744fb70ebf673932ca838470af758f97f45"
+    },
+    {
+      "code": "EX02-T04",
+      "catalogSha256": "1ef79e548965b5587a1a69dced17326c4db42a6ec716ce5a64a5f9d34cadcdd5",
+      "imageSha256": "9028ab834f4511c98537fa59050b0dd5363c3e27c3eb4d23cc6fdf315a02b7f4"
+    },
+    {
+      "code": "EX02-T05",
+      "catalogSha256": "5f7613bd0347718772c775d7fe31720106ccdacb3989dde8acb4afeeb94767d4",
+      "imageSha256": "7cc346d6e7a41e81869bd5532e2b1ee549fb99c481f7ef528bccdf19d2c9a3f0"
+    },
+    {
+      "code": "EX02-T06",
+      "catalogSha256": "5b18d5270f9e25455be8abefc9723d1915d2dc306961065653b8149a262bb07e",
+      "imageSha256": "08d2ec3b680d346f93f6c51f4697132e79fbff2a6df1ee6e33157ca134043e88"
+    },
+    {
+      "code": "EX02-T07",
+      "catalogSha256": "188122545a1cd2c39f138a63c9d1de004176a4bc434216735d832d4de08a1293",
+      "imageSha256": "160e9074b97559bc4dcfd9ea3040dca3ceffde1bab5fa4556d0e210577afb3d0"
+    },
+    {
+      "code": "EX02-T08",
+      "catalogSha256": "56a41223ab4cd23b9d5256ad248a55d288998e055245fbae0f31bc3475d374b3",
+      "imageSha256": "afac278e98254ff0df8fc80b8b502693d31ef0b2dc02c262cbc1d68bcc278453"
+    },
+    {
+      "code": "EX02-T09",
+      "catalogSha256": "9a7c56568c1258abd96488cdb161e4e6ca5b8e58cb93587a16532e6afc6093b8",
+      "imageSha256": "032d2cfc95efa89df306437935e4f5e4f826bccc1537c450ec8831bf4731a393"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "zaku-dash",
+      "category": "internal",
+      "status": "conditional",
+      "title": "Bazooka → Dash → Char Kick",
+      "references": [
+        {
+          "code": "ST01-U04",
+          "sections": [
+            "Zaku Bazooka",
+            "Three-Times Faster",
+            "Char Kick"
+          ]
+        }
+      ],
+      "mechanism": "After combat damage, the Bazooka grants a TL 0 Dash. Three-Times Faster adds one hex to that Dash. After the Dash, Char Kick can deal 1 damage to an adjacent enemy.",
+      "conditions": [
+        "The Bazooka attack reached After Combat Damage and Char's Zaku II can complete a legal Dash.",
+        "An enemy is adjacent when the Dash ends, and Char Kick is available for that Dash trigger."
+      ],
+      "limits": "The Dash costs 0 TL. Char Kick resolves once for this Dash trigger.",
+      "pages": [
+        14,
+        15,
+        16,
+        26,
+        31
+      ]
+    },
+    {
+      "id": "zaku-checkmate",
+      "category": "internal",
+      "status": "conditional",
+      "title": "Checkmate opens a shielded target",
+      "references": [
+        {
+          "code": "ST01-U04",
+          "sections": [
+            "Checkmate",
+            "Zaku Bazooka"
+          ]
+        }
+      ],
+      "mechanism": "Use Checkmate before the attack. Its Accuracy +2 applies this activation, and its After Attack Roll effect destroys one target Upgrade before damage. The Bazooka adds Damage +2 on a critical.",
+      "conditions": [
+        "Char's Zaku II is active and can spend 1 Energy before the attack.",
+        "The target has an Upgrade if you want to destroy one. Destroying an active Shield removes that mitigation."
+      ],
+      "limits": "Checkmate is a Command, once per activation. The Bazooka costs 4 TL.",
+      "pages": [
+        26,
+        28,
+        29,
+        30,
+        34,
+        37
+      ]
+    },
+    {
+      "id": "wing-zero",
+      "category": "internal",
+      "status": "verified",
+      "title": "Zero System feeds Twin Buster Rifle’s critical bonus",
+      "references": [
+        {
+          "code": "ST01-U02",
+          "sections": [
+            "Zero System",
+            "Twin Buster Rifle"
+          ]
+        }
+      ],
+      "mechanism": "Zero System makes natural 7s and 8s criticals alongside 9s and 10s. The rifle adds Damage +1 per critical, up to +4.",
+      "conditions": [
+        "Twin Buster Rifle is declared against eligible targets and its roll reaches critical resolution."
+      ],
+      "limits": "4 TL. One shared AoE roll; resolve damage separately for each target.",
+      "pages": [
+        25,
+        26,
+        27,
+        29,
+        32
+      ]
+    },
+    {
+      "id": "wing-power",
+      "category": "internal",
+      "status": "conditional",
+      "title": "Full Power adds dice before the critical roll",
+      "references": [
+        {
+          "code": "ST01-U02",
+          "sections": [
+            "Full Power",
+            "Zero System",
+            "Twin Buster Rifle"
+          ]
+        }
+      ],
+      "mechanism": "Spend 1 Energy on Full Power before attacking. The +3 Strength adds dice that benefit from Zero System. The rifle still caps its critical damage bonus at +4.",
+      "conditions": [
+        "Wing Gundam Zero is active, has 1 Energy, and has not used Full Power this activation.",
+        "Twin Buster Rifle has eligible targets."
+      ],
+      "limits": "Full Power is once per activation. The rifle costs 4 TL.",
+      "pages": [
+        26,
+        29,
+        30,
+        32,
+        34
+      ]
+    },
+    {
+      "id": "barbatos-claws",
+      "category": "internal",
+      "status": "conditional",
+      "title": "Tail Blade opens a Rex Claws follow-up",
+      "references": [
+        {
+          "code": "ST01-U03",
+          "sections": [
+            "Tail Blade",
+            "Annihilate",
+            "Rex Claws"
+          ]
+        }
+      ],
+      "mechanism": "Make a Tail Blade attack, finish resolving it, then use Annihilate for an additional Rex Claws attack at TL 0.",
+      "conditions": [
+        "Barbatos attacked with Tail Blade this activation and has 1 Energy after resolving it.",
+        "There is a legal adjacent enemy for the Rex Claws attack."
+      ],
+      "limits": "Annihilate is once per activation. Tail Blade costs 4 TL.",
+      "pages": [
+        14,
+        20,
+        30,
+        32,
+        34
+      ]
+    },
+    {
+      "id": "barbatos-damage",
+      "category": "internal",
+      "status": "conditional",
+      "title": "Self-damage can cross a Fight to the End threshold",
+      "references": [
+        {
+          "code": "ST01-U03",
+          "sections": [
+            "Alaya-Vijnana Exertion",
+            "Fight to the End",
+            "Tail Blade",
+            "Rex Claws"
+          ]
+        }
+      ],
+      "mechanism": "Alaya-Vijnana Exertion deals 3 damage to Barbatos and grants movement. If the resulting damage reaches 6 or 12, Fight to the End improves the Strength of a later attack.",
+      "conditions": [
+        "Barbatos can use the Command and survives its damage.",
+        "Its resulting damage reaches the relevant printed threshold."
+      ],
+      "limits": "Resolve damage and movement before the later attack. The Command is once per activation.",
+      "pages": [
+        15,
+        29,
+        30,
+        32
+      ]
+    },
+    {
+      "id": "epyon-slow",
+      "category": "internal",
+      "status": "conditional",
+      "title": "No Escape sets up Exploit Weakness",
+      "references": [
+        {
+          "code": "ST01-U05",
+          "sections": [
+            "No Escape",
+            "Exploit Weakness",
+            "Beam Sword"
+          ]
+        }
+      ],
+      "mechanism": "Use No Escape to apply Slow. Attack that enemy while the status remains to gain +2 Strength from Exploit Weakness.",
+      "conditions": [
+        "Epyon is active, has 1 Energy and an eligible enemy within Range 2.",
+        "The enemy still has Slow and is a valid Beam Sword target."
+      ],
+      "limits": "No Escape is once per activation. Slow can be consumed by Advance; Beam Sword costs 3 TL.",
+      "pages": [
+        20,
+        26,
+        30,
+        34,
+        35
+      ]
+    },
+    {
+      "id": "vidar-alaya",
+      "category": "internal",
+      "status": "conditional",
+      "title": "Objective control powers Burst Saber",
+      "references": [
+        {
+          "code": "ST01-U06",
+          "sections": [
+            "Alaya-Vijnana Type E System",
+            "Burst Saber"
+          ]
+        }
+      ],
+      "mechanism": "Resolve the Command while controlling at least two Objectives. After its movement, Burst Saber can use the +1 Strength for that activation.",
+      "conditions": [
+        "Vidar is active, controls at least two Objectives and can use the Command.",
+        "Vidar has a legal adjacent target after the movement."
+      ],
+      "limits": "Once per activation. Burst Saber costs 4 TL.",
+      "pages": [
+        15,
+        20,
+        26,
+        30
+      ]
+    },
+    {
+      "id": "elite-shot",
+      "category": "internal",
+      "status": "conditional",
+      "title": "Beam Rifle can Disarm the defender",
+      "references": [
+        {
+          "code": "PA01-U01",
+          "sections": [
+            "Beam Rifle",
+            "Challenge"
+          ]
+        }
+      ],
+      "mechanism": "A Beam Rifle critical can Disarm an enemy. On a later attack by that enemy, Challenge may let Gundam take the place of a defending ally while Disarm affects the incoming roll.",
+      "conditions": [
+        "The enemy gained Disarm and has not spent it on another attack.",
+        "The incoming attack targets an ally, and Gundam can legally swap with that defender within Range 2."
+      ],
+      "limits": "Separate attacks. Challenge requires a valid swap; it does not confer immunity.",
+      "pages": [
+        20,
+        26,
+        31,
+        35,
+        48
+      ]
+    },
+    {
+      "id": "gundam-rescue",
+      "category": "internal",
+      "status": "conditional",
+      "title": "Rescuing a Garrison funds Frenzied Charge",
+      "references": [
+        {
+          "code": "ST01-U01",
+          "sections": [
+            "Escape from Side 7",
+            "Frenzied Charge",
+            "Beam Saber"
+          ]
+        }
+      ],
+      "mechanism": "After Gundam Rescues a Garrison, Escape from Side 7 grants 1 Energy. A later Frenzied Charge can spend Energy and gives Beam Saber +1 Strength for each rescued Garrison.",
+      "conditions": [
+        "This Gundam performed the Rescue and can resolve its Response.",
+        "A later activation has Energy available and a legal Beam Saber target after the Command."
+      ],
+      "limits": "Rescue costs 2 TL and uses the primary action. Frenzied Charge costs 1 Energy and is once per activation.",
+      "pages": [
+        13,
+        14,
+        20,
+        30,
+        31,
+        34
+      ]
+    },
+    {
+      "id": "torohachi-rescue",
+      "category": "internal",
+      "status": "conditional",
+      "title": "Rescue Maneuver → Supply → Armored Frame",
+      "references": [
+        {
+          "code": "EX01-U02",
+          "sections": [
+            "Rescue Maneuver",
+            "Supply",
+            "Armored Frame"
+          ]
+        }
+      ],
+      "mechanism": "Rescue Maneuver can Rescue an allied Garrison. Supply adds a Shield Upgrade when Torohachi Rescues. Each Shield Upgrade increases Armored Frame’s critical damage bonus by 1, up to +4.",
+      "conditions": [
+        "Torohachi has 1 Energy and a legal allied Garrison within Range 3.",
+        "Torohachi retains the Upgrade when it makes a legal Armored Frame attack and scores a critical."
+      ],
+      "limits": "The Command is once per activation. Apply the weapon’s critical effect once per attack.",
+      "pages": [
+        20,
+        29,
+        30,
+        31,
+        34,
+        37
+      ]
+    },
+    {
+      "id": "unicorn-saber",
+      "category": "internal",
+      "status": "conditional",
+      "title": "Beam Saber builds up Beam Magnum",
+      "references": [
+        {
+          "code": "EX01-U01",
+          "sections": [
+            "Beam Saber",
+            "Beam Magnum"
+          ]
+        }
+      ],
+      "mechanism": "A Beam Saber critical grants a Strength Upgrade after combat damage. If retained, that Upgrade adds a die to a later Beam Magnum and counts toward its critical damage bonus, capped at +4.",
+      "conditions": [
+        "Beam Saber scores a critical and resolves the Upgrade gain.",
+        "Unicorn retains the Upgrade and can make a later Beam Magnum attack."
+      ],
+      "limits": "Separate attacks. Beam Saber costs 2 TL; Beam Magnum costs 4 TL.",
+      "pages": [
+        26,
+        29,
+        38
+      ]
+    },
+    {
+      "id": "delta-speed",
+      "category": "internal",
+      "status": "conditional",
+      "title": "Beam Rifle builds its own Speed Upgrade engine",
+      "references": [
+        {
+          "code": "EX01-U03",
+          "sections": [
+            "Beam Rifle",
+            "Jet Through"
+          ]
+        }
+      ],
+      "mechanism": "The rifle’s critical grants a Speed Upgrade. A retained Upgrade boosts Strength on later Beam Rifle attacks and meets Jet Through’s Hover condition.",
+      "conditions": [
+        "Beam Rifle scores a critical and Delta Plus retains the Upgrade.",
+        "Delta Plus can make the later Beam Rifle attack."
+      ],
+      "limits": "4 TL per rifle attack. The new Upgrade does not add a die to the roll that earned it.",
+      "pages": [
+        26,
+        29,
+        32,
+        38
+      ]
+    },
+    {
+      "id": "aerial-bit",
+      "category": "internal",
+      "status": "conditional",
+      "title": "BIT Stave adds dice to Beam Rifle",
+      "references": [
+        {
+          "code": "EX02-U01",
+          "sections": [
+            "BIT Stave Direct",
+            "Beam Rifle"
+          ]
+        }
+      ],
+      "mechanism": "Deploy or reposition the BIT Stave, then target an enemy adjacent to an allied RWS. Beam Rifle gains +1 Strength per qualifying allied RWS.",
+      "conditions": [
+        "The component is available or deployed and has a legal empty destination within Range 3.",
+        "The target is eligible for the attack and adjacent to an allied RWS."
+      ],
+      "limits": "BIT Stave Direct is once per activation. Beam Rifle costs 4 TL.",
+      "pages": [
+        20,
+        26,
+        30,
+        42,
+        51
+      ]
+    },
+    {
+      "id": "aerial-permet",
+      "category": "internal",
+      "status": "conditional",
+      "title": "Permet Burst can trigger Beam Sabers again",
+      "references": [
+        {
+          "code": "EX02-U01",
+          "sections": [
+            "Permet Burst",
+            "Beam Sabers"
+          ]
+        }
+      ],
+      "mechanism": "After the roll, spend 1 Energy to set a die to a critical. Beam Sabers can then repeat the attack at TL 0 after combat damage, without repeating that weapon ability.",
+      "conditions": [
+        "Aerial has 1 Energy and is the attacker for this sequence.",
+        "There is a legal target for the repeat attack when it resolves."
+      ],
+      "limits": "One Permet Burst per trigger. The original attack costs 2 TL.",
+      "pages": [
+        26,
+        29,
+        31,
+        34
+      ]
+    },
+    {
+      "id": "pharact-corax",
+      "category": "internal",
+      "status": "conditional",
+      "title": "Corax turns a hit sequence into movement control",
+      "references": [
+        {
+          "code": "EX02-U02",
+          "sections": [
+            "Corax Direct",
+            "Lockdown",
+            "Beam Arquebus"
+          ]
+        }
+      ],
+      "mechanism": "Place Corax near an enemy. After Pharact attacks that enemy, Lockdown can apply Slow if it is adjacent to Pharact’s Corax.",
+      "conditions": [
+        "Corax has a legal deployment or reposition hex within Range 4.",
+        "At After Combat Damage the attacked enemy is adjacent to Corax and Pharact has 1 Energy."
+      ],
+      "limits": "Lockdown is a Response, once per trigger. Beam Arquebus costs 4 TL.",
+      "pages": [
+        20,
+        26,
+        30,
+        31,
+        34,
+        42,
+        51
+      ]
+    },
+    {
+      "id": "darilbalde-component",
+      "category": "internal",
+      "status": "conditional",
+      "title": "Iśvara positions Beam Saber’s critical damage",
+      "references": [
+        {
+          "code": "EX02-U03",
+          "sections": [
+            "Iśvara B Type Direct",
+            "Beam Saber"
+          ]
+        }
+      ],
+      "mechanism": "Deploy or reposition Iśvara B Type near enemies. A Beam Saber critical can then deal separate damage 2 to each enemy adjacent to it.",
+      "conditions": [
+        "Iśvara has a legal empty hex within Range 2.",
+        "Beam Saber scores a critical and enemies are adjacent to this unit’s Iśvara."
+      ],
+      "limits": "The Command is once per activation. Beam Saber costs 3 TL; the component damage is separate.",
+      "pages": [
+        20,
+        26,
+        29,
+        30,
+        42,
+        48,
+        51
+      ]
+    },
+    {
+      "id": "guntank-payload",
+      "category": "internal",
+      "status": "conditional",
+      "title": "Coordinated Payload can set up Crowd Control",
+      "references": [
+        {
+          "code": "PA01-U03",
+          "sections": [
+            "Coordinated Payload",
+            "Quadruple Bop Missile",
+            "Crowd Control"
+          ]
+        }
+      ],
+      "mechanism": "Before rolling, add +2 Strength per qualifying other ally. Use the AoE roll against eligible enemies. If the attack damages two or more enemies, Crowd Control can draw a card.",
+      "conditions": [
+        "Guntank is the attacker, has 1 Energy and has other eligible allies within Range 3.",
+        "At least two enemies take damage from the attack."
+      ],
+      "limits": "The missile costs 3 TL. Resolve one roll and each target’s damage separately.",
+      "pages": [
+        20,
+        25,
+        26,
+        27,
+        31,
+        34
+      ]
+    },
+    {
+      "id": "guncannon-line",
+      "category": "internal",
+      "status": "conditional",
+      "title": "A stationary Guncannon boosts Beam Rifle",
+      "references": [
+        {
+          "code": "PA01-U02",
+          "sections": [
+            "Firing Line",
+            "Beam Rifle"
+          ]
+        }
+      ],
+      "mechanism": "If Guncannon has not moved this activation, Firing Line adds +1 Accuracy and +1 Strength to its Beam Rifle attack.",
+      "conditions": [
+        "Guncannon has not moved during this activation and has a legal target."
+      ],
+      "limits": "4 TL. The bonus is conditional on movement, rather than a permanent stat change.",
+      "pages": [
+        26,
+        27,
+        28,
+        32
+      ]
+    },
+    {
+      "id": "team-elite-support",
+      "category": "team",
+      "status": "conditional",
+      "title": "Inspiring Presence recovers an ally’s missed dice",
+      "references": [
+        {
+          "code": "PA01-U01",
+          "sections": [
+            "Inspiring Presence"
+          ]
+        }
+      ],
+      "mechanism": "After another allied unit rolls an attack, Gundam can let that attacker reroll up to three misses.",
+      "conditions": [
+        "A different allied attacker is within Range 2 and line of sight when required.",
+        "The attack has misses and the Response is available for this trigger."
+      ],
+      "limits": "One use of this Response per trigger.",
+      "pages": [
+        20,
+        24,
+        26,
+        31
+      ],
+      "otherAlly": true
+    },
+    {
+      "id": "team-aerial-support",
+      "category": "team",
+      "status": "conditional",
+      "title": "Permet Burst gives an ally a critical die",
+      "references": [
+        {
+          "code": "EX02-U01",
+          "sections": [
+            "Permet Burst"
+          ]
+        }
+      ],
+      "mechanism": "When another allied unit attacks within Range 3, Aerial can set one of that attacker’s dice to a critical after the roll.",
+      "conditions": [
+        "An eligible allied attacker is within Range 3 and line of sight when required.",
+        "Aerial has 1 Energy and can respond to the trigger."
+      ],
+      "limits": "Energy comes from Aerial. One use per trigger.",
+      "pages": [
+        20,
+        24,
+        26,
+        29,
+        31,
+        34
+      ],
+      "otherAlly": true
+    },
+    {
+      "id": "team-unicorn-support",
+      "category": "team",
+      "status": "conditional",
+      "title": "Psycho-Frame Synchrony converts Upgrades into allied dice",
+      "references": [
+        {
+          "code": "EX01-U01",
+          "sections": [
+            "Psycho-Frame Synchrony",
+            "Beam Saber"
+          ]
+        }
+      ],
+      "mechanism": "Unicorn can gain a Strength Upgrade on a Beam Saber critical. Later, Psycho-Frame Synchrony adds one die per Strength Upgrade Unicorn holds to another attacker’s roll.",
+      "conditions": [
+        "A different eligible attacker is within Range 3 and line of sight when required.",
+        "Unicorn has 1 Energy and at least one retained Strength Upgrade."
+      ],
+      "limits": "Before Attack Roll. Only Unicorn spends Energy.",
+      "pages": [
+        20,
+        24,
+        26,
+        29,
+        31,
+        34,
+        38
+      ],
+      "otherAlly": true
+    },
+    {
+      "id": "team-torohachi-delta",
+      "category": "team",
+      "status": "conditional",
+      "title": "Transfer a Speed Upgrade to power Delta Plus",
+      "references": [
+        {
+          "code": "EX01-U02",
+          "sections": [
+            "Material Transfer"
+          ]
+        },
+        {
+          "code": "EX01-U03",
+          "sections": [
+            "Beam Rifle",
+            "Jet Through"
+          ]
+        }
+      ],
+      "mechanism": "Torohachi can redistribute Upgrades between itself and Delta Plus. A Speed Upgrade assigned to Delta Plus adds a die to Beam Rifle and enables Hover.",
+      "conditions": [
+        "Torohachi is active, can use Material Transfer, and Delta Plus is within Range 3 with required line of sight.",
+        "A Speed Upgrade is available to redistribute and is retained for the attack."
+      ],
+      "limits": "One Command per activation. The transfer redistributes existing Upgrades.",
+      "pages": [
+        20,
+        26,
+        30,
+        38
+      ]
+    },
+    {
+      "id": "team-defender",
+      "category": "team",
+      "status": "conditional",
+      "title": "Challenge swaps a vulnerable defender",
+      "references": [
+        {
+          "code": "PA01-U01",
+          "sections": [
+            "Challenge"
+          ]
+        }
+      ],
+      "mechanism": "Before the attack roll, Gundam can swap with a defending ally and take over as defender.",
+      "conditions": [
+        "Gundam is not defending and has a defending ally within Range 2 with required line of sight.",
+        "Both pieces can legally swap."
+      ],
+      "limits": "The original defender remains the target if the swap cannot resolve.",
+      "pages": [
+        20,
+        26,
+        31,
+        48,
+        53
+      ],
+      "otherAlly": true
+    },
+    {
+      "id": "team-shield-transfer",
+      "category": "team",
+      "status": "conditional",
+      "title": "Transfer Shields to strengthen Armored Frame",
+      "references": [
+        {
+          "code": "EX01-U02",
+          "sections": [
+            "Material Transfer",
+            "Armored Frame"
+          ]
+        }
+      ],
+      "mechanism": "Move a Shield Upgrade from an eligible ally to Torohachi. A transferred Shield reactivates and counts toward Armored Frame’s critical bonus.",
+      "conditions": [
+        "An allied unit within Range 3 with required line of sight has a Shield Upgrade to transfer.",
+        "Torohachi can use Material Transfer and still has the Upgrade at the attack."
+      ],
+      "limits": "Once per activation. The critical bonus remains capped at +4.",
+      "pages": [
+        20,
+        29,
+        30,
+        37,
+        38
+      ],
+      "otherAlly": true
+    },
+    {
+      "id": "tactics-zaku",
+      "category": "tactics",
+      "status": "conditional",
+      "title": "Crimson Execution chains Dash and Heat Hawk",
+      "references": [
+        {
+          "code": "ST01-U04",
+          "sections": [
+            "Three-Times Faster",
+            "Char Kick",
+            "Heat Hawk"
+          ]
+        },
+        {
+          "code": "ST01-T10",
+          "sections": []
+        }
+      ],
+      "mechanism": "Crimson Execution grants an additional TL 0 Dash followed by an additional TL 0 Heat Hawk attack. Three-Times Faster extends the Dash and Char Kick can respond to its completion.",
+      "conditions": [
+        "The matching Char’s Zaku II is active and can perform the Dash.",
+        "A legal adjacent enemy is available when Char Kick and the subsequent Heat Hawk resolve."
+      ],
+      "limits": "Signature Command. Use one Tactics play; resolve effects in printed order.",
+      "pages": [
+        8,
+        14,
+        15,
+        20,
+        30,
+        31,
+        41
+      ]
+    },
+    {
+      "id": "tactics-epyon",
+      "category": "tactics",
+      "status": "conditional",
+      "title": "No Escape enables Exploit Weakness for War Edge",
+      "references": [
+        {
+          "code": "ST01-U05",
+          "sections": [
+            "No Escape",
+            "Exploit Weakness"
+          ]
+        },
+        {
+          "code": "ST01-T11",
+          "sections": []
+        }
+      ],
+      "mechanism": "Apply Slow with No Escape before choosing the War Edge area attack. A qualifying status on a target can activate Exploit Weakness; the attack uses a shared roll.",
+      "conditions": [
+        "Epyon is active and has 1 Energy for No Escape.",
+        "War Edge’s area includes an eligible enemy with a status still applied."
+      ],
+      "limits": "War Edge costs 3 TL and uses the primary Attack. Apply AoE targeting and modifier rules.",
+      "pages": [
+        20,
+        25,
+        26,
+        27,
+        30,
+        32,
+        34,
+        41
+      ]
+    },
+    {
+      "id": "tactics-linked-aerial",
+      "category": "tactics",
+      "status": "conditional",
+      "title": "Stack RWS dice with Linked Strike",
+      "references": [
+        {
+          "code": "EX02-U01",
+          "sections": [
+            "BIT Stave Direct",
+            "Beam Rifle"
+          ]
+        },
+        {
+          "code": "EX02-T08",
+          "sections": []
+        }
+      ],
+      "mechanism": "Beam Rifle gains +1 Strength per allied RWS adjacent to the target. Linked Strike gives the attacker +3 Strength and its own additional +1 per qualifying allied RWS.",
+      "conditions": [
+        "Aerial has an eligible Beam Rifle target and at least one allied RWS is adjacent to it.",
+        "Linked Strike can be played Before Attack Roll."
+      ],
+      "limits": "One Tactics play. Both effects apply to this attack’s Strength.",
+      "pages": [
+        14,
+        20,
+        26,
+        31,
+        40,
+        51
+      ]
+    },
+    {
+      "id": "tactics-bit-shield",
+      "category": "tactics",
+      "status": "conditional",
+      "title": "Corax strengthens BIT Shield’s damage reduction",
+      "references": [
+        {
+          "code": "EX02-U02",
+          "sections": [
+            "Corax Direct"
+          ]
+        },
+        {
+          "code": "EX02-T07",
+          "sections": []
+        }
+      ],
+      "mechanism": "Position Corax to satisfy BIT Shield’s Range condition. BIT Shield reduces damage to a defender by 3 plus 1 for each qualifying allied RWS.",
+      "conditions": [
+        "An attack is in After Attack Roll with a defender who can benefit.",
+        "Allied RWS meet the printed Range condition for the extra reduction."
+      ],
+      "limits": "One Tactics play. Apply reduction before active Shields.",
+      "pages": [
+        20,
+        26,
+        29,
+        31,
+        51
+      ]
+    },
+    {
+      "id": "tactics-daril",
+      "category": "tactics",
+      "status": "conditional",
+      "title": "Iśvara Assault powers Darilbalde’s attacks",
+      "references": [
+        {
+          "code": "EX02-U03",
+          "sections": [
+            "Iśvara B Type Direct",
+            "Beam Saber"
+          ]
+        },
+        {
+          "code": "EX02-T03",
+          "sections": []
+        }
+      ],
+      "mechanism": "Establish Iśvara on the board, then use Iśvara Assault to reposition Darilbalde next to it. Darilbalde’s attacks gain Damage +2 for the activation.",
+      "conditions": [
+        "Matching Darilbalde is active and its Iśvara is deployed.",
+        "A legal adjacent destination and a subsequent legal attack are available."
+      ],
+      "limits": "Signature Command. The +2 expires at activation end.",
+      "pages": [
+        14,
+        20,
+        29,
+        30,
+        41,
+        42,
+        52
+      ]
+    },
+    {
+      "id": "tactics-corax",
+      "category": "tactics",
+      "status": "conditional",
+      "title": "Cold Silence uses Corax as a Timeline threat",
+      "references": [
+        {
+          "code": "EX02-U02",
+          "sections": [
+            "Corax Direct"
+          ]
+        },
+        {
+          "code": "EX02-T02",
+          "sections": []
+        }
+      ],
+      "mechanism": "Use Corax Direct to establish position. Cold Silence advances the Timeline of enemies adjacent to Pharact’s Corax by one.",
+      "conditions": [
+        "Matching Pharact is active and its Corax is deployed.",
+        "At least one enemy is adjacent to that Corax when the card resolves."
+      ],
+      "limits": "Signature Command. Position and adjacency determine the affected enemies.",
+      "pages": [
+        11,
+        14,
+        30,
+        41,
+        42,
+        51
+      ]
+    },
+    {
+      "id": "tactics-drone",
+      "category": "tactics",
+      "status": "conditional",
+      "title": "Drone Assault turns deployed RWS into damage sources",
+      "references": [
+        {
+          "code": "EX02-U01",
+          "sections": [
+            "BIT Stave Direct"
+          ]
+        },
+        {
+          "code": "EX02-T05",
+          "sections": []
+        }
+      ],
+      "mechanism": "Deploy a BIT Stave. Drone Assault lets each deployed allied RWS deal 1 damage to an adjacent enemy.",
+      "conditions": [
+        "An allied RWS is deployed and has an adjacent enemy.",
+        "Drone Assault can be played in a Command window."
+      ],
+      "limits": "One Tactics play. This is separate damage from each qualifying RWS.",
+      "pages": [
+        14,
+        29,
+        30,
+        42,
+        48,
+        51
+      ]
+    },
+    {
+      "id": "tactics-dismantle",
+      "category": "tactics",
+      "status": "conditional",
+      "title": "Dismantle attacks Upgrades around Iśvara",
+      "references": [
+        {
+          "code": "EX02-U03",
+          "sections": [
+            "Iśvara B Type Direct"
+          ]
+        },
+        {
+          "code": "EX02-T04",
+          "sections": []
+        }
+      ],
+      "mechanism": "Put Iśvara next to an enemy. Dismantle lets the active unit destroy all Upgrades on an enemy adjacent to an allied RWS.",
+      "conditions": [
+        "The allied RWS is deployed and adjacent to an eligible enemy with Upgrades.",
+        "The active unit can play the Command."
+      ],
+      "limits": "One Tactics play. The effect destroys Upgrades rather than dealing damage.",
+      "pages": [
+        14,
+        30,
+        38,
+        42,
+        51
+      ]
+    },
+    {
+      "id": "tactics-bit-assault",
+      "category": "tactics",
+      "status": "conditional",
+      "title": "Bit Assault repositions RWS for adjacent damage",
+      "references": [
+        {
+          "code": "EX02-U01",
+          "sections": [
+            "BIT Stave Direct"
+          ]
+        },
+        {
+          "code": "EX02-T01",
+          "sections": []
+        }
+      ],
+      "mechanism": "Aerial establishes a BIT Stave with BIT Stave Direct. Bit Assault can reposition RWS to empty hexes before each RWS deals 1 damage to an adjacent enemy.",
+      "conditions": [
+        "Matching Aerial is active and at least one RWS can be repositioned.",
+        "There are legal empty hexes and eligible adjacent enemies after repositioning."
+      ],
+      "limits": "Signature Command. The effect also repositions enemy RWS as written.",
+      "pages": [
+        14,
+        30,
+        41,
+        42,
+        51,
+        52
+      ]
+    },
+    {
+      "id": "tactics-delta-thrust",
+      "category": "tactics",
+      "status": "conditional",
+      "title": "Thrust Boosters feeds Delta Plus’s Beam Rifle",
+      "references": [
+        {
+          "code": "EX01-U03",
+          "sections": [
+            "Beam Rifle",
+            "Jet Through"
+          ]
+        },
+        {
+          "code": "ST01-T07",
+          "sections": []
+        }
+      ],
+      "mechanism": "Give active Delta Plus a Speed Upgrade. It gains Hover from Jet Through and adds one Strength per Speed Upgrade to Beam Rifle.",
+      "conditions": [
+        "Delta Plus is active when Thrust Boosters resolves.",
+        "It retains the Upgrade and has a legal Beam Rifle attack."
+      ],
+      "limits": "One Tactics play. The weapon costs 4 TL.",
+      "pages": [
+        14,
+        20,
+        26,
+        30,
+        32,
+        38
+      ]
+    },
+    {
+      "id": "tactics-delta-swift",
+      "category": "tactics",
+      "status": "conditional",
+      "title": "Swift Appropriation steals a Speed Upgrade for Delta Plus",
+      "references": [
+        {
+          "code": "EX01-U03",
+          "sections": [
+            "Beam Rifle",
+            "Jet Through"
+          ]
+        },
+        {
+          "code": "EX01-T03",
+          "sections": []
+        }
+      ],
+      "mechanism": "Take a Speed Upgrade from a unit within Range 3 to enable Hover and increase Beam Rifle’s Strength.",
+      "conditions": [
+        "Matching Delta Plus is active, with an eligible donor in range and line of sight when required.",
+        "The donor has a Speed Upgrade available to take."
+      ],
+      "limits": "Signature Command. Apply the card’s Energy and Upgrade transfer as written.",
+      "pages": [
+        20,
+        26,
+        30,
+        38,
+        41
+      ]
+    },
+    {
+      "id": "tactics-unicorn-overload",
+      "category": "tactics",
+      "status": "conditional",
+      "title": "Beam Saber upgrades power Psycho-Frame Overload",
+      "references": [
+        {
+          "code": "EX01-U01",
+          "sections": [
+            "Beam Saber"
+          ]
+        },
+        {
+          "code": "EX01-T01",
+          "sections": []
+        }
+      ],
+      "mechanism": "Beam Saber can grant a Strength Upgrade on a critical. Psycho-Frame Overload then deals damage equal to Unicorn’s current Upgrade count.",
+      "conditions": [
+        "Unicorn retains one or more Upgrades.",
+        "Matching Unicorn is active and an enemy is eligible within Range 2."
+      ],
+      "limits": "Signature Command, outside another action. This is separate ability damage.",
+      "pages": [
+        20,
+        29,
+        30,
+        38,
+        41,
+        48
+      ]
+    },
+    {
+      "id": "tactics-toro-armor",
+      "category": "tactics",
+      "status": "conditional",
+      "title": "Armor Upgrade adds Shield and critical damage",
+      "references": [
+        {
+          "code": "EX01-U02",
+          "sections": [
+            "Armored Frame"
+          ]
+        },
+        {
+          "code": "ST01-T13",
+          "sections": []
+        }
+      ],
+      "mechanism": "Armor Upgrade gives active Torohachi a Shield Upgrade. It provides mitigation while active and counts toward Armored Frame’s critical bonus while retained.",
+      "conditions": [
+        "Torohachi is active when Armor Upgrade resolves.",
+        "It retains the Upgrade for an Armored Frame critical."
+      ],
+      "limits": "One Tactics play. The weapon’s critical bonus is capped at +4.",
+      "pages": [
+        14,
+        29,
+        30,
+        37
+      ]
+    },
+    {
+      "id": "tactics-guncannon",
+      "category": "tactics",
+      "status": "conditional",
+      "title": "All In uses Firing Line before moving",
+      "references": [
+        {
+          "code": "PA01-U02",
+          "sections": [
+            "Firing Line",
+            "240mm Low-Recoil Cannon"
+          ]
+        },
+        {
+          "code": "PA01-T02",
+          "sections": []
+        }
+      ],
+      "mechanism": "Play All In before Guncannon moves. The additional cannon attack costs TL 0 and gains Firing Line’s +1 Accuracy and +1 Strength.",
+      "conditions": [
+        "Matching Guncannon is active and has not moved this activation.",
+        "The cannon has eligible targets under the AoE rules."
+      ],
+      "limits": "Signature Command. The attack is additional and costs 0 TL.",
+      "pages": [
+        14,
+        25,
+        26,
+        27,
+        30,
+        32,
+        41
+      ]
+    },
+    {
+      "id": "tactics-limiter-wing",
+      "category": "tactics",
+      "status": "conditional",
+      "title": "Limiter Release adds Zero System dice",
+      "references": [
+        {
+          "code": "ST01-U02",
+          "sections": [
+            "Zero System",
+            "Twin Buster Rifle"
+          ]
+        },
+        {
+          "code": "ST01-T16",
+          "sections": []
+        }
+      ],
+      "mechanism": "Play Limiter Release before the roll to add three dice. Those dice also benefit from Zero System. Twin Buster Rifle’s critical damage bonus remains capped at +4.",
+      "conditions": [
+        "Wing Gundam Zero declares a legal Twin Buster Rifle attack.",
+        "Limiter Release can be played Before Attack Roll."
+      ],
+      "limits": "One Tactics play. Twin Buster Rifle costs 4 TL.",
+      "pages": [
+        14,
+        25,
+        26,
+        29,
+        31,
+        32
+      ]
+    },
+    {
+      "id": "tactics-formative",
+      "category": "tactics",
+      "status": "conditional",
+      "title": "Formative Strength rewards a supported Guntank",
+      "references": [
+        {
+          "code": "PA01-U03",
+          "sections": [
+            "Coordinated Payload"
+          ]
+        },
+        {
+          "code": "PA01-T04",
+          "sections": []
+        }
+      ],
+      "mechanism": "A nearby qualifying ally enables Formative Strength’s +2 Accuracy and +2 Strength. Guntank can use Coordinated Payload in the same window for its own Strength bonus.",
+      "conditions": [
+        "Guntank has another ally within Range 3 with required line of sight.",
+        "Guntank is attacking, has 1 Energy, and can play Formative Strength before the roll."
+      ],
+      "limits": "One Tactics play and 1 Energy from Guntank. Check each effect’s targeting separately.",
+      "pages": [
+        14,
+        20,
+        26,
+        27,
+        31,
+        34
+      ]
+    },
+    {
+      "id": "tactics-energy",
+      "category": "tactics",
+      "status": "conditional",
+      "title": "Sayla’s Encouragement funds Permet Burst",
+      "references": [
+        {
+          "code": "EX02-U01",
+          "sections": [
+            "Permet Burst"
+          ]
+        },
+        {
+          "code": "PA01-T05",
+          "sections": []
+        }
+      ],
+      "mechanism": "After allied Aerial takes damage, Sayla’s Encouragement gives it 2 Energy. Aerial can spend that Energy on a later Permet Burst.",
+      "conditions": [
+        "Aerial is an eligible allied unit and actually takes damage.",
+        "The squad unlocks Earth Federation Tactics, and Aerial has Energy and an eligible attack trigger later."
+      ],
+      "limits": "Eligibility comes from the squad. Permet Burst costs 1 Energy per trigger.",
+      "pages": [
+        26,
+        31,
+        34,
+        40,
+        41
+      ]
+    },
+    {
+      "id": "tactics-fracture",
+      "category": "tactics",
+      "status": "conditional",
+      "title": "Armor Shatter primes a Bazooka damage spike",
+      "references": [
+        {
+          "code": "ST01-U04",
+          "sections": [
+            "Zaku Bazooka"
+          ]
+        },
+        {
+          "code": "ST01-T04",
+          "sections": []
+        }
+      ],
+      "mechanism": "Apply Fracture to an adjacent enemy with Armor Shatter. A subsequent Bazooka attack can trigger the status when it would deal at least three combat damage.",
+      "conditions": [
+        "The active unit can apply Fracture to the adjacent enemy.",
+        "Fracture remains on the target and the Bazooka attack meets the three-combat-damage threshold."
+      ],
+      "limits": "One Tactics play. Fracture is consumed when its extra damage resolves.",
+      "pages": [
+        14,
+        20,
+        26,
+        29,
+        30,
+        35
+      ]
+    },
+    {
+      "id": "tactics-rescue",
+      "category": "tactics",
+      "status": "conditional",
+      "title": "Critical Rescue can trigger Supply",
+      "references": [
+        {
+          "code": "EX01-U02",
+          "sections": [
+            "Supply",
+            "Armored Frame"
+          ]
+        },
+        {
+          "code": "EX01-T02",
+          "sections": []
+        }
+      ],
+      "mechanism": "Torohachi moves through a route near allied Garrisons and then Rescues the qualifying Garrisons. Supply can respond to a rescue trigger to build Shield Upgrades for Armored Frame.",
+      "conditions": [
+        "Matching Torohachi is active and there is a legal route near an allied Garrison.",
+        "The Garrison is Rescued and Supply is available for its trigger."
+      ],
+      "limits": "Signature Command. The same Response cannot be used twice on a single trigger.",
+      "pages": [
+        14,
+        15,
+        30,
+        31,
+        37,
+        41,
+        45
+      ]
+    },
+    {
+      "id": "tactics-hero-gundam",
+      "category": "tactics",
+      "status": "conditional",
+      "title": "Hero’s Might funds a late Frenzied Charge",
+      "references": [
+        {
+          "code": "ST01-U01",
+          "sections": [
+            "Frenzied Charge",
+            "Beam Saber"
+          ]
+        },
+        {
+          "code": "ST01-T06",
+          "sections": []
+        }
+      ],
+      "mechanism": "If the squad has rescued three or more Garrisons, Hero’s Might gives active Gundam 2 Energy. Frenzied Charge can use that Energy and turns the rescue count into Beam Saber Strength.",
+      "conditions": [
+        "Gundam is active and the three-rescue requirement is met.",
+        "Gundam can use Frenzied Charge and has a legal Beam Saber target after moving."
+      ],
+      "limits": "One Tactics play; Frenzied Charge costs 1 Energy and is once per activation.",
+      "pages": [
+        14,
+        20,
+        26,
+        30,
+        34
+      ]
+    },
+    {
+      "id": "tactics-epic",
+      "category": "tactics",
+      "status": "conditional",
+      "title": "Epic Shot converts nearby allies into Strength",
+      "references": [
+        {
+          "code": "ST01-U01",
+          "sections": []
+        },
+        {
+          "code": "ST01-T01",
+          "sections": []
+        }
+      ],
+      "mechanism": "Epic Shot gives Legendary Hero an alternate Beam Rifle attack. Each qualifying other allied unit within Range 3 adds +2 Strength.",
+      "conditions": [
+        "Matching Legendary Hero is active and has an eligible attack target.",
+        "Other allies meet the printed Range condition for the Strength bonus."
+      ],
+      "limits": "Signature Attack replaces the primary Attack and costs 3 TL.",
+      "pages": [
+        8,
+        20,
+        26,
+        32,
+        41
+      ]
+    },
+    {
+      "id": "tactics-barbatos",
+      "category": "tactics",
+      "status": "conditional",
+      "title": "Iron-Blooded Tenacity triggers a wounded Rex Claws",
+      "references": [
+        {
+          "code": "ST01-U03",
+          "sections": [
+            "Fight to the End",
+            "Rex Claws"
+          ]
+        },
+        {
+          "code": "ST01-T03",
+          "sections": []
+        }
+      ],
+      "mechanism": "When Barbatos would be defeated, Iron-Blooded Tenacity sets its HP to 1, then allows movement and a TL 0 Rex Claws attack. Fight to the End applies if Barbatos meets a printed damage threshold.",
+      "conditions": [
+        "Matching Barbatos would be defeated and the Response can be played.",
+        "The movement leaves a legal Rex Claws target; check the damage threshold from the resulting HP."
+      ],
+      "limits": "Signature Response. The granted attack costs 0 TL.",
+      "pages": [
+        14,
+        20,
+        29,
+        31,
+        32,
+        41
+      ]
+    },
+    {
+      "id": "tactics-salvage",
+      "category": "tactics",
+      "status": "conditional",
+      "title": "Salvage Systems funds a later Blitzing Slash",
+      "references": [
+        {
+          "code": "EX01-U03",
+          "sections": [
+            "Blitzing Slash"
+          ]
+        },
+        {
+          "code": "EX01-T06",
+          "sections": []
+        }
+      ],
+      "mechanism": "Use Salvage Systems on active Delta Plus. If the repair leaves it at full HP, it gains 1 Energy that can pay for Blitzing Slash after a qualifying movement.",
+      "conditions": [
+        "Delta Plus ends the repair at full HP.",
+        "It later ends a movement that passed adjacent to an enemy and can spend 1 Energy."
+      ],
+      "limits": "One Tactics play. The Response applies to the movement trigger.",
+      "pages": [
+        14,
+        15,
+        30,
+        31,
+        34,
+        51
+      ]
+    },
+    {
+      "id": "tactics-protective",
+      "category": "tactics",
+      "status": "conditional",
+      "title": "Protective Shot threatens enemies that finish moving nearby",
+      "references": [
+        {
+          "code": "PA01-U01",
+          "sections": [
+            "Beam Rifle"
+          ]
+        },
+        {
+          "code": "PA01-T01",
+          "sections": []
+        }
+      ],
+      "mechanism": "When an enemy finishes moving within Range 3, Protective Shot lets the matching Gundam use its Beam Rifle against that enemy at TL 1. Its weapon critical can apply Disarm.",
+      "conditions": [
+        "The enemy ends movement within Range 3 and the attack is legal.",
+        "Matching Elite Mobile Suit is available to resolve the Response."
+      ],
+      "limits": "Signature Response. The attack costs 1 TL as printed.",
+      "pages": [
+        20,
+        26,
+        29,
+        31,
+        35,
+        41
+      ]
+    },
+    {
+      "id": "pending-guncannon",
+      "category": "team",
+      "status": "pending",
+      "title": "Guncannon’s Challenge is disputed",
+      "references": [
+        {
+          "code": "PA01-U02",
+          "sections": [
+            "Challenge"
+          ]
+        }
+      ],
+      "mechanism": "The official web snapshot lists Challenge, but the pinned Guncannon image has an empty ability slot. Its presence on this revision needs an official clarification.",
+      "conditions": [
+        "Confirm the official card revision or an erratum before relying on this interaction."
+      ],
+      "limits": "Excluded from the verified combinations.",
+      "pages": [
+        48
+      ],
+      "otherAlly": true
+    },
+    {
+      "id": "pending-guntank",
+      "category": "internal",
+      "status": "pending",
+      "title": "Guntank’s extra targeting clause is disputed",
+      "references": [
+        {
+          "code": "PA01-U03",
+          "sections": [
+            "Quadruple Bop Missile",
+            "Crowd Control"
+          ]
+        }
+      ],
+      "mechanism": "The web text gives the missile an extra adjacent-target clause that is absent from the pinned card image. Extra targets could change whether Crowd Control triggers.",
+      "conditions": [
+        "Confirm the applicable weapon text. The printed area diagram remains the available evidence."
+      ],
+      "limits": "Do not add targets based on the disputed clause.",
+      "pages": [
+        25,
+        26,
+        27,
+        31
+      ]
+    }
+  ]
+}

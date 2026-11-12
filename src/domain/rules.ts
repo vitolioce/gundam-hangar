@@ -80,7 +80,7 @@ export function requiredSquadSize(squad?: Build): 3 | 5 {
   if (previousSize === 3 || previousSize === 5) return previousSize;
   return squad && totalCards(squad) > 3 ? 5 : 3;
 }
-function squadUnits(squad: Build, catalog: Card[]) {
+function squadUnits(squad: Pick<Build, "entries">, catalog: Card[]) {
   return squad.entries.flatMap((entry) => {
     const card = catalog.find((card) => card.id === entry.cardId);
     return card?.kind === "unit" ? [card] : [];
@@ -88,7 +88,7 @@ function squadUnits(squad: Build, catalog: Card[]) {
 }
 export function tacticsEligibility(
   card: Card,
-  squad: Build | undefined,
+  squad: Pick<Build, "entries"> | undefined,
   catalog: Card[],
 ): { allowed: boolean; reason: string } {
   if (!squad)

@@ -8,6 +8,7 @@ export const viewLabels = {
   summary: "Squad & deck summary",
   match: "Battle Companion",
   attackLab: "Attack Lab",
+  synergy: "Synergy Analyzer",
   guide: "Guide & sources",
   admin: "Administration",
 } as const;
@@ -23,6 +24,7 @@ export const viewPaths = {
   summary: "/build-summary",
   match: "/battle-companion",
   attackLab: "/attack-lab",
+  synergy: "/synergy-analyzer",
   guide: "/guide",
   admin: "/admin",
 } as const satisfies Record<View, string>;

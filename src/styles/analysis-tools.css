@@ -1,0 +1,28 @@
+.section-heading .analysis-link { min-height: 44px; }
+.analysis-tools { min-width: 0; max-width: 1160px; }
+.analysis-tools :is(input:not([type="checkbox"]), select) {
+  min-height: 44px;
+  border-color: #8c7980;
+  font-size: 1rem;
+}
+.analysis-tools :is(button, summary) { min-height: 44px; }
+.analysis-tools summary {
+  cursor: pointer;
+  align-content: center;
+  padding-block: 8px;
+}
+.analysis-tools :is(a, button, input, select, summary):focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 3px;
+  scroll-margin-block: 80px 16px;
+}
+.analysis-status {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--text);
+  background: var(--surface);
+}
+.analysis-status[role="alert"] { border-inline-start: 3px solid var(--secondary); }
+.analysis-tools .analysis-empty h2 { margin-bottom: 6px; }
+.analysis-tools .analysis-empty .button { margin-top: 10px; }
