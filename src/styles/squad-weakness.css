@@ -1,0 +1,51 @@
+.weakness-panel {
+  min-width: 0;
+  padding: clamp(12px, 2vw, 20px);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.weakness-controls, .weakness-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 12px;
+}
+
+.weakness-controls { margin-bottom: 12px; }
+.weakness-controls label { display: grid; gap: 6px; min-width: 0; color: var(--muted); }
+.weakness-controls select {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.weakness-results, .weakness-group, .weakness-observation, .weakness-summary, .weakness-details {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.weakness-results { margin-top: 16px; gap: 16px; }
+.weakness-summary, .weakness-observation { overflow-wrap: anywhere; }
+.weakness-tool h2 { font: 600 1.55rem/1.15 var(--font-display); }
+.weakness-observation h3 { font: 600 1.35rem/1.15 var(--font-display); }
+.weakness-observation { scroll-margin-top: 6rem; }
+.weakness-observation:target { outline: 1px solid var(--accent, currentColor); }
+.weakness-note { color: var(--muted); font-size: .875rem; }
+.weakness-confidence {
+  justify-self: start;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  padding: 2px 7px;
+  font-size: .8rem;
+}
+.weakness-confidence[data-confidence="Conditional"] { color: #f3d98a; }
+.weakness-confidence[data-confidence="Verified"] { color: #b8e4cb; }
+.weakness-tool summary { cursor: pointer; }
+.weakness-tool a:not(.button) { text-decoration: underline; }
+.weakness-tool ul { list-style: disc; padding-inline-start: 1.35rem; }
+.weakness-details { margin-top: 10px; }

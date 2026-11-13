@@ -34,7 +34,6 @@
 .catalog-workspace .catalog-card .card-flags { margin: 7px 0 0; }
 .card-data-note { font-size: 11px; line-height: 1.5; color: var(--muted); }
 .card-type-label { display: inline-flex; font-size: 11px; text-transform: capitalize; color: var(--muted); padding: 3px 7px; border: 1px solid var(--line); border-radius: 4px; }
-.catalog-workspace .catalog-card p.card-effect-preview { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 7px 0 0; color: #d4cbd0; line-height: 1.6; font-size: 13px; white-space: pre-line; }
 .tactics-card-summary { margin: 8px 0; }
 .catalog-workspace.layout-list .card-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .catalog-workspace.layout-list .catalog-card { display: grid; grid-template-columns: minmax(220px, .9fr) minmax(240px, 1fr); gap: 14px; padding: 14px; align-items: start; }
@@ -93,7 +92,6 @@
   .catalog-workspace.layout-list .catalog-card { padding: 12px; }
   .catalog-workspace .catalog-card-actions .button, .catalog-workspace .card-details-link { min-height: 44px; }
   .catalog-workspace.layout-list .card-factions button { min-height: 44px; }
-  .catalog-workspace.layout-list .card-effect-preview { -webkit-line-clamp: 2; font-size: 12px; }
   .card-detail-workspace .detail-gameplay-section > p { font-size: 15px; }
   .card-detail-workspace .card-art.card-art-detail.has-image { height: min(280px, 38dvh); }
   .card-detail-workspace .is-enlarged .card-art.card-art-detail.has-image { height: auto; }

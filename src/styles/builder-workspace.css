@@ -264,3 +264,70 @@
     height: 92dvh;
   }
 }
+
+.tactics-selection-progress {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  margin-block: 6px;
+  color: var(--muted);
+  font-size: .875rem;
+}
+.tactics-selection-progress strong { color: var(--secondary); font-variant-numeric: tabular-nums; }
+.tactics-selection-entry {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 9px;
+  padding-block: 11px;
+  border-bottom: 1px solid var(--line);
+}
+.tactics-selection-info { grid-column: 2; min-width: 0; overflow-wrap: anywhere; }
+.tactics-selection-entry:not(:has(.tactics-selection-art)) .tactics-selection-info { grid-column: 1 / 3; }
+.tactics-selection-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 7px; }
+.tactics-selection-info small { color: var(--muted); font-size: .75rem; }
+.tactics-selection-effect { grid-column: 1 / -1; min-width: 0; }
+.tactics-selection-effect .tactics-effect { margin-top: 0; }
+.tactics-selection-effect small { display: block; margin-top: 4px; }
+.tactics-selection-art {
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+}
+.tactics-selection-entry .tactics-selection-art .card-art {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 56px;
+  min-height: 0;
+  margin: 0;
+  aspect-ratio: auto;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 4px;
+}
+.tactics-selection-art .card-art :is(img, svg) {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.tactics-selection-art .card-art:not(.has-image) svg { width: 24px; height: 24px; }
+.tactics-selection-art .card-art span { display: none; }
+.tactics-selection-entry .tactics-selection-remove {
+  grid-column: 3;
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  justify-content: center;
+}
+.tactics-removal-feedback {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: .875rem;
+}
+.tactics-removal-feedback span { min-width: 0; overflow-wrap: anywhere; }
+.tactics-removal-feedback .button { min-height: 44px; }

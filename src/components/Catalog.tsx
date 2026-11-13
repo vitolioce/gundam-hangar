@@ -5,6 +5,7 @@ import type { Card } from "../domain/schemas";
 import { Button, Dialog, EmptyState, ExternalLink, SectionHeading } from "./ui";
 import { CardArtwork, CardImageDetails } from "./CardArtwork";
 import { CardFaction } from "./CardFaction";
+import TacticsEffect from "./TacticsEffect";
 import { CardStats } from "./CardStats";
 import { unitTactics } from "../domain/rules";
 import { isGenericTactic, signatureTitle } from "../domain/card-affiliations";
@@ -352,7 +353,7 @@ export function CatalogBrowser({
               {card.kind === "unit" && <CardStats card={card} filters={filters} onFilter={(field,value) => setFilters({ ...filters, [unitStatFilters[field]]: value })} />}
               {card.kind === "tactics" && <div className="tactics-card-summary">
                 {card.metadata?.Type && <span className="card-type-label">{card.metadata.Type}</span>}
-                {card.text && <p className="card-effect-preview">{card.text}</p>}
+                {card.text && <TacticsEffect text={card.text} />}
               </div>}
               <div className="catalog-card-actions">
               <button type="button" className="text-link card-details-link" aria-label={`Details for ${card.name}`} onClick={() => onDetails(card)}>

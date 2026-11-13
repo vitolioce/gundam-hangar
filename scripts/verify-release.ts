@@ -19,6 +19,7 @@ for (const [view, path] of Object.entries(viewPaths)) {
   if (!page.includes('id="main-content"')) throw new Error(`Workspace page missing at ${path}.`);
 }
 if (files.some(file => file.replaceAll("\\", "/") === "admin/index.html")) throw new Error("Administration page found in the public build.");
+if (files.some(file => file.replaceAll("\\", "/").startsWith("raw_data/"))) throw new Error("Raw card scans found in the public build.");
 const forbidden = ["DATA MANAGEMENT / LOCAL", "Export site update", "Save card", "@vite/client"];
 for (const file of files.filter(file=>/\.(?:html|js)$/.test(file))) {
   const content = await readFile(new URL(file.replaceAll("\\","/"),root),"utf8");
@@ -27,7 +28,7 @@ for (const file of files.filter(file=>/\.(?:html|js)$/.test(file))) {
 }
 for (const card of cards) {
   for (const image of card.images ?? []) {
-    if (image.category !== "official-bandai") continue;
+    if (image.category === "user-provided") continue;
     const bytes = await readFile(new URL(image.src.slice(1),root));
     if (bytes.toString("ascii",0,4)!=="RIFF" || bytes.toString("ascii",8,12)!=="WEBP") throw new Error(`Missing or invalid release image: ${image.src}`);
   }

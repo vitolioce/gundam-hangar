@@ -1,0 +1,857 @@
+{
+  "images": [
+    {
+      "code": "DX01-A01",
+      "src": "/images/bandai/dx01-a01.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-6.webp",
+      "sourceSha256": "d84c226b1c4e2b3789731ed0f8a3efbabfc3ef4f547c462f8173383b38519ef3",
+      "crop": [
+        533,
+        764,
+        867,
+        1221
+      ],
+      "clockwise": 90,
+      "width": 457,
+      "height": 334,
+      "sha256": "93d6b6db4a9dbcd349f6d26f4cf8218338ead066af1bdaed0e2206409e5117df",
+      "componentName": "Fusion Charges",
+      "componentText": "After an enemy unit ends a movement on or adjacent to an allied Fusion Charge: Detonate that Fusion Charge–The unit that placed it deals [Damage 1] to each enemy on or adjacent to it and applies [Fracture] to those enemies. Then, remove the Fusion Charge token from the game."
+    },
+    {
+      "code": "DX01-T01",
+      "src": "/images/bandai/dx01-t01.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-4.webp",
+      "sourceSha256": "9b94562ee897e79e939db199cfe55067be41cf3f4d4a505dbd4c1a58fdeeed18",
+      "crop": [
+        0,
+        0,
+        316,
+        448
+      ],
+      "clockwise": 0,
+      "width": 316,
+      "height": 448,
+      "sha256": "a3b298897a8f2febeb196930ba0d4e550183abe3997a0d67f8096d1a52cd67f2"
+    },
+    {
+      "code": "DX01-T02",
+      "src": "/images/bandai/dx01-t02.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-4.webp",
+      "sourceSha256": "9b94562ee897e79e939db199cfe55067be41cf3f4d4a505dbd4c1a58fdeeed18",
+      "crop": [
+        314,
+        0,
+        640,
+        448
+      ],
+      "clockwise": 0,
+      "width": 326,
+      "height": 448,
+      "sha256": "ddc79169a7524625faed92ff558a8109fdb1f7cda689377a88e82edef3093365"
+    },
+    {
+      "code": "DX01-T03",
+      "src": "/images/bandai/dx01-t03.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-4.webp",
+      "sourceSha256": "9b94562ee897e79e939db199cfe55067be41cf3f4d4a505dbd4c1a58fdeeed18",
+      "crop": [
+        638,
+        0,
+        970,
+        447
+      ],
+      "clockwise": 0,
+      "width": 332,
+      "height": 447,
+      "sha256": "a38b29bb0a16a737fa2f4b828012abe408ca939fa03acbe84ca326bc1ab2bc5f"
+    },
+    {
+      "code": "DX01-T04",
+      "src": "/images/bandai/dx01-t04.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-4.webp",
+      "sourceSha256": "9b94562ee897e79e939db199cfe55067be41cf3f4d4a505dbd4c1a58fdeeed18",
+      "crop": [
+        0,
+        452,
+        320,
+        908
+      ],
+      "clockwise": 0,
+      "width": 320,
+      "height": 456,
+      "sha256": "291bb8595e39226693f637d4c2e55dcfa9da35731a9d0d56a41a276d24fa0ac1"
+    },
+    {
+      "code": "DX01-T05",
+      "src": "/images/bandai/dx01-t05.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-4.webp",
+      "sourceSha256": "9b94562ee897e79e939db199cfe55067be41cf3f4d4a505dbd4c1a58fdeeed18",
+      "crop": [
+        319,
+        447,
+        648,
+        900
+      ],
+      "clockwise": 0,
+      "width": 329,
+      "height": 453,
+      "sha256": "1b66ba35508e7fedcee9a0da7c2246c939a35a4b297ef63db51296a252354c48"
+    },
+    {
+      "code": "DX01-T06",
+      "src": "/images/bandai/dx01-t06.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-4.webp",
+      "sourceSha256": "9b94562ee897e79e939db199cfe55067be41cf3f4d4a505dbd4c1a58fdeeed18",
+      "crop": [
+        648,
+        447,
+        976,
+        900
+      ],
+      "clockwise": 0,
+      "width": 328,
+      "height": 453,
+      "sha256": "63a9a94e2c186826c3d8bcdb824ddfa2c30dc169409065c3d3f771aca8646322"
+    },
+    {
+      "code": "DX01-T07",
+      "src": "/images/bandai/dx01-t07.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-4.webp",
+      "sourceSha256": "9b94562ee897e79e939db199cfe55067be41cf3f4d4a505dbd4c1a58fdeeed18",
+      "crop": [
+        0,
+        906,
+        325,
+        1361
+      ],
+      "clockwise": 0,
+      "width": 325,
+      "height": 455,
+      "sha256": "d256a42e95b5edb58d92152748213a11d53014c17561007b4b434e7eb3200fe8"
+    },
+    {
+      "code": "DX01-T08",
+      "src": "/images/bandai/dx01-t08.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-4.webp",
+      "sourceSha256": "9b94562ee897e79e939db199cfe55067be41cf3f4d4a505dbd4c1a58fdeeed18",
+      "crop": [
+        324,
+        901,
+        650,
+        1358
+      ],
+      "clockwise": 0,
+      "width": 326,
+      "height": 457,
+      "sha256": "20d5f4f7dcff280619acfa47715c14edb3ac9cef7d7bbc2b795b91d0e35487fd"
+    },
+    {
+      "code": "DX01-T09",
+      "src": "/images/bandai/dx01-t09.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-4.webp",
+      "sourceSha256": "9b94562ee897e79e939db199cfe55067be41cf3f4d4a505dbd4c1a58fdeeed18",
+      "crop": [
+        648,
+        900,
+        978,
+        1358
+      ],
+      "clockwise": 0,
+      "width": 330,
+      "height": 458,
+      "sha256": "6e41301d4ec6745cdc148c16a72a8c6572bbe6b63b781739eb0d02497afa3c04"
+    },
+    {
+      "code": "DX01-T10",
+      "src": "/images/bandai/dx01-t10.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-3.webp",
+      "sourceSha256": "8c2d599447f9edf1d8edb696b36a7f38084e1bb25d245b8d7e4baa76ef25241a",
+      "crop": [
+        0,
+        0,
+        321,
+        446
+      ],
+      "clockwise": 0,
+      "width": 321,
+      "height": 446,
+      "sha256": "acd2695bb538ea5744ace67d933772a3896e1e72558fd77d82776419d4996861"
+    },
+    {
+      "code": "DX01-T11",
+      "src": "/images/bandai/dx01-t11.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-3.webp",
+      "sourceSha256": "8c2d599447f9edf1d8edb696b36a7f38084e1bb25d245b8d7e4baa76ef25241a",
+      "crop": [
+        319,
+        0,
+        650,
+        448
+      ],
+      "clockwise": 0,
+      "width": 331,
+      "height": 448,
+      "sha256": "110c99b60176e3614ec5cb3bfa76fd93aa2ed6d046b9d355cf7230bfbf4f6cfc"
+    },
+    {
+      "code": "DX01-T12",
+      "src": "/images/bandai/dx01-t12.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-3.webp",
+      "sourceSha256": "8c2d599447f9edf1d8edb696b36a7f38084e1bb25d245b8d7e4baa76ef25241a",
+      "crop": [
+        647,
+        0,
+        975,
+        447
+      ],
+      "clockwise": 0,
+      "width": 328,
+      "height": 447,
+      "sha256": "231c49c50607808cbc105504a535fb864eed919fd05583ca445f0ab6678f5e47"
+    },
+    {
+      "code": "DX01-T13",
+      "src": "/images/bandai/dx01-t13.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-3.webp",
+      "sourceSha256": "8c2d599447f9edf1d8edb696b36a7f38084e1bb25d245b8d7e4baa76ef25241a",
+      "crop": [
+        0,
+        446,
+        319,
+        901
+      ],
+      "clockwise": 0,
+      "width": 319,
+      "height": 455,
+      "sha256": "f4eb87e633e7bdc21177c00d7037b859ae51af2033dd344a1f13a9e3268d6239"
+    },
+    {
+      "code": "DX01-T14",
+      "src": "/images/bandai/dx01-t14.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-3.webp",
+      "sourceSha256": "8c2d599447f9edf1d8edb696b36a7f38084e1bb25d245b8d7e4baa76ef25241a",
+      "crop": [
+        318,
+        447,
+        646,
+        907
+      ],
+      "clockwise": 0,
+      "width": 328,
+      "height": 460,
+      "sha256": "e07dd31f1e258bbfcec3eff78723b41ceab36e7713e146ef1deddb8e332c2ce2"
+    },
+    {
+      "code": "DX01-T15",
+      "src": "/images/bandai/dx01-t15.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-3.webp",
+      "sourceSha256": "8c2d599447f9edf1d8edb696b36a7f38084e1bb25d245b8d7e4baa76ef25241a",
+      "crop": [
+        640,
+        448,
+        966,
+        903
+      ],
+      "clockwise": 0,
+      "width": 326,
+      "height": 455,
+      "sha256": "bf6e55a537e1fdc8cb8631cb1579cf7c5f861bbb5f44043fd4f4627f59c4d82b"
+    },
+    {
+      "code": "DX01-T16",
+      "src": "/images/bandai/dx01-t16.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-3.webp",
+      "sourceSha256": "8c2d599447f9edf1d8edb696b36a7f38084e1bb25d245b8d7e4baa76ef25241a",
+      "crop": [
+        0,
+        901,
+        327,
+        1365
+      ],
+      "clockwise": 0,
+      "width": 327,
+      "height": 464,
+      "sha256": "ec29c1afad2b6177338a26c9327d88fd8bc336c20f0c11ab329ad2d9fe4f1e69"
+    },
+    {
+      "code": "DX01-T17",
+      "src": "/images/bandai/dx01-t17.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-3.webp",
+      "sourceSha256": "8c2d599447f9edf1d8edb696b36a7f38084e1bb25d245b8d7e4baa76ef25241a",
+      "crop": [
+        325,
+        906,
+        650,
+        1363
+      ],
+      "clockwise": 0,
+      "width": 325,
+      "height": 457,
+      "sha256": "def9d02a5b0acfec78293f0aa755505b0d06fa7769bb5bd7076d591d1d9dc36c"
+    },
+    {
+      "code": "DX01-T18",
+      "src": "/images/bandai/dx01-t18.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-3.webp",
+      "sourceSha256": "8c2d599447f9edf1d8edb696b36a7f38084e1bb25d245b8d7e4baa76ef25241a",
+      "crop": [
+        648,
+        906,
+        979,
+        1364
+      ],
+      "clockwise": 0,
+      "width": 331,
+      "height": 458,
+      "sha256": "b71337a72d045a4f30c3e79f4036d0e7e9f3cd9d41a9ffb0b5864ce46634f1ac"
+    },
+    {
+      "code": "DX01-T19",
+      "src": "/images/bandai/dx01-t19.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-1.webp",
+      "sourceSha256": "7f2128d64cf932f8c48166caf63a99ac1ea5b5c71cf9ceab2c8cf3fd29a15ddd",
+      "crop": [
+        0,
+        0,
+        316,
+        444
+      ],
+      "clockwise": 0,
+      "width": 316,
+      "height": 444,
+      "sha256": "bfef88e04b9ff124768b5d654c0b468b6125f7d4650ce9f4486b6625cb03165f"
+    },
+    {
+      "code": "DX01-T20",
+      "src": "/images/bandai/dx01-t20.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-1.webp",
+      "sourceSha256": "7f2128d64cf932f8c48166caf63a99ac1ea5b5c71cf9ceab2c8cf3fd29a15ddd",
+      "crop": [
+        317,
+        0,
+        645,
+        447
+      ],
+      "clockwise": 0,
+      "width": 328,
+      "height": 447,
+      "sha256": "6159719a92b9ecbb2d66b695cff0f7b4a6f20c31f6b27986efd9c11f4a74a691"
+    },
+    {
+      "code": "DX01-T21",
+      "src": "/images/bandai/dx01-t21.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-1.webp",
+      "sourceSha256": "7f2128d64cf932f8c48166caf63a99ac1ea5b5c71cf9ceab2c8cf3fd29a15ddd",
+      "crop": [
+        645,
+        0,
+        968,
+        447
+      ],
+      "clockwise": 0,
+      "width": 323,
+      "height": 447,
+      "sha256": "f2bd9a66825e378dc5ea4c9122c8b8f6b6fa3c9478306cff6a9b7573a90f8923"
+    },
+    {
+      "code": "DX01-T22",
+      "src": "/images/bandai/dx01-t22.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-1.webp",
+      "sourceSha256": "7f2128d64cf932f8c48166caf63a99ac1ea5b5c71cf9ceab2c8cf3fd29a15ddd",
+      "crop": [
+        0,
+        445,
+        322,
+        900
+      ],
+      "clockwise": 0,
+      "width": 322,
+      "height": 455,
+      "sha256": "f18ec43496cfb0ab9f39a6c1444bbc3f92d07da0dbca7979e97b25e894fdc496"
+    },
+    {
+      "code": "DX01-T23",
+      "src": "/images/bandai/dx01-t23.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-1.webp",
+      "sourceSha256": "7f2128d64cf932f8c48166caf63a99ac1ea5b5c71cf9ceab2c8cf3fd29a15ddd",
+      "crop": [
+        323,
+        446,
+        645,
+        892
+      ],
+      "clockwise": 0,
+      "width": 322,
+      "height": 446,
+      "sha256": "926fd7f35b335139d95d6ddb227d703981a2bb6400c69d244934a40aedf80003"
+    },
+    {
+      "code": "DX01-T24",
+      "src": "/images/bandai/dx01-t24.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-1.webp",
+      "sourceSha256": "7f2128d64cf932f8c48166caf63a99ac1ea5b5c71cf9ceab2c8cf3fd29a15ddd",
+      "crop": [
+        645,
+        446,
+        971,
+        900
+      ],
+      "clockwise": 0,
+      "width": 326,
+      "height": 454,
+      "sha256": "84c1676c6c3f3d0ac45178574033d85d3197f3ce5e27f35fc3242200f1c89694"
+    },
+    {
+      "code": "DX01-T25",
+      "src": "/images/bandai/dx01-t25.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-1.webp",
+      "sourceSha256": "7f2128d64cf932f8c48166caf63a99ac1ea5b5c71cf9ceab2c8cf3fd29a15ddd",
+      "crop": [
+        0,
+        905,
+        327,
+        1365
+      ],
+      "clockwise": 0,
+      "width": 327,
+      "height": 460,
+      "sha256": "dfe990a851f0faf38e5ddbfa4b5c3537219ddf6f33c9a3363988e4046f076456"
+    },
+    {
+      "code": "DX01-T26",
+      "src": "/images/bandai/dx01-t26.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-1.webp",
+      "sourceSha256": "7f2128d64cf932f8c48166caf63a99ac1ea5b5c71cf9ceab2c8cf3fd29a15ddd",
+      "crop": [
+        326,
+        892,
+        653,
+        1352
+      ],
+      "clockwise": 0,
+      "width": 327,
+      "height": 460,
+      "sha256": "4d92b90fe417fb671324e9dd1ba29c3560e73f4291be48a50a9cd675df47bd15"
+    },
+    {
+      "code": "DX01-T27",
+      "src": "/images/bandai/dx01-t27.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-1.webp",
+      "sourceSha256": "7f2128d64cf932f8c48166caf63a99ac1ea5b5c71cf9ceab2c8cf3fd29a15ddd",
+      "crop": [
+        650,
+        901,
+        979,
+        1359
+      ],
+      "clockwise": 0,
+      "width": 329,
+      "height": 458,
+      "sha256": "8e749bb1e3c1083b262c32a58468d3778b926d304ecb787726f7b375c37a0320"
+    },
+    {
+      "code": "DX01-T28",
+      "src": "/images/bandai/dx01-t28.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-2.webp",
+      "sourceSha256": "2e3d82f4c4925753912e6e9f6013da6c67b98153c25f2c086a15419890a8fca1",
+      "crop": [
+        0,
+        0,
+        321,
+        445
+      ],
+      "clockwise": 0,
+      "width": 321,
+      "height": 445,
+      "sha256": "5e690873aee9599fc4cd5ee005da7f5dc8ebe4b869ff6b519694e39ed3581107"
+    },
+    {
+      "code": "DX01-T29",
+      "src": "/images/bandai/dx01-t29.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-2.webp",
+      "sourceSha256": "2e3d82f4c4925753912e6e9f6013da6c67b98153c25f2c086a15419890a8fca1",
+      "crop": [
+        322,
+        0,
+        651,
+        442
+      ],
+      "clockwise": 0,
+      "width": 329,
+      "height": 442,
+      "sha256": "988bd11def682cb48b0a67caf75755ed5c929e3551f7abb42332350c1df72f71"
+    },
+    {
+      "code": "DX01-T30",
+      "src": "/images/bandai/dx01-t30.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-2.webp",
+      "sourceSha256": "2e3d82f4c4925753912e6e9f6013da6c67b98153c25f2c086a15419890a8fca1",
+      "crop": [
+        650,
+        0,
+        981,
+        447
+      ],
+      "clockwise": 0,
+      "width": 331,
+      "height": 447,
+      "sha256": "30574163b5f3691db25161ed8f725e93d580c3e29303c6aef0a70791ffb83cd6"
+    },
+    {
+      "code": "DX01-T31",
+      "src": "/images/bandai/dx01-t31.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-2.webp",
+      "sourceSha256": "2e3d82f4c4925753912e6e9f6013da6c67b98153c25f2c086a15419890a8fca1",
+      "crop": [
+        0,
+        447,
+        323,
+        900
+      ],
+      "clockwise": 0,
+      "width": 323,
+      "height": 453,
+      "sha256": "3903a823f74f1c9e7c198f971e1c1eedc8a929f88e6f6a60c486a3adf1fa34a0"
+    },
+    {
+      "code": "DX01-T32",
+      "src": "/images/bandai/dx01-t32.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-2.webp",
+      "sourceSha256": "2e3d82f4c4925753912e6e9f6013da6c67b98153c25f2c086a15419890a8fca1",
+      "crop": [
+        322,
+        443,
+        648,
+        903
+      ],
+      "clockwise": 0,
+      "width": 326,
+      "height": 460,
+      "sha256": "f7f36a2585d40ca12d5a8bae81e14bf75a470fd56a4eac6838bd8baf1da05a36"
+    },
+    {
+      "code": "DX01-T33",
+      "src": "/images/bandai/dx01-t33.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-2.webp",
+      "sourceSha256": "2e3d82f4c4925753912e6e9f6013da6c67b98153c25f2c086a15419890a8fca1",
+      "crop": [
+        648,
+        445,
+        973,
+        903
+      ],
+      "clockwise": 0,
+      "width": 325,
+      "height": 458,
+      "sha256": "dfb6a78a0c14580dc1959797585c67b83f89c660cf1cc8fd4678771fba36babe"
+    },
+    {
+      "code": "DX01-T34",
+      "src": "/images/bandai/dx01-t34.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-2.webp",
+      "sourceSha256": "2e3d82f4c4925753912e6e9f6013da6c67b98153c25f2c086a15419890a8fca1",
+      "crop": [
+        0,
+        900,
+        327,
+        1357
+      ],
+      "clockwise": 0,
+      "width": 327,
+      "height": 457,
+      "sha256": "3092997898a23c3debe0fe843106ad08d2229012c773efe502a5fe2497f1d189"
+    },
+    {
+      "code": "DX01-T35",
+      "src": "/images/bandai/dx01-t35.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-2.webp",
+      "sourceSha256": "2e3d82f4c4925753912e6e9f6013da6c67b98153c25f2c086a15419890a8fca1",
+      "crop": [
+        325,
+        902,
+        651,
+        1357
+      ],
+      "clockwise": 0,
+      "width": 326,
+      "height": 455,
+      "sha256": "125cda7139e07da5d5a38606b6fe4685854d5c00e78a3d5da6507b4c5b0398e5"
+    },
+    {
+      "code": "DX01-T36",
+      "src": "/images/bandai/dx01-t36.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-2.webp",
+      "sourceSha256": "2e3d82f4c4925753912e6e9f6013da6c67b98153c25f2c086a15419890a8fca1",
+      "crop": [
+        649,
+        901,
+        973,
+        1356
+      ],
+      "clockwise": 0,
+      "width": 324,
+      "height": 455,
+      "sha256": "3fbd12c69091e5a7724af8012491efcf129fdc2971dab7c5db4231c1968757ef"
+    },
+    {
+      "code": "DX01-U01",
+      "src": "/images/bandai/dx01-u01.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-6.webp",
+      "sourceSha256": "d84c226b1c4e2b3789731ed0f8a3efbabfc3ef4f547c462f8173383b38519ef3",
+      "crop": [
+        0,
+        0,
+        541,
+        760
+      ],
+      "clockwise": 90,
+      "width": 760,
+      "height": 541,
+      "sha256": "0780b2b14bdd091281d1244090d29a8b85fcd81118fc5feaa9bf2275f69af43b"
+    },
+    {
+      "code": "DX01-U02",
+      "src": "/images/bandai/dx01-u02.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-6.webp",
+      "sourceSha256": "d84c226b1c4e2b3789731ed0f8a3efbabfc3ef4f547c462f8173383b38519ef3",
+      "crop": [
+        543,
+        0,
+        1080,
+        760
+      ],
+      "clockwise": 90,
+      "width": 760,
+      "height": 537,
+      "sha256": "f5d76995b072db10fc155a03354c78c81f7fb4f19c39c338c0d93ea40764f1d4"
+    },
+    {
+      "code": "DX01-U03",
+      "src": "/images/bandai/dx01-u03.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-6.webp",
+      "sourceSha256": "d84c226b1c4e2b3789731ed0f8a3efbabfc3ef4f547c462f8173383b38519ef3",
+      "crop": [
+        0,
+        760,
+        534,
+        1527
+      ],
+      "clockwise": 90,
+      "width": 767,
+      "height": 534,
+      "sha256": "258ee35b2fb5b0cad183b53fb6091cd0c31047e3c481016c2a74c65a8c6fd9bd"
+    },
+    {
+      "code": "DX01-U04",
+      "src": "/images/bandai/dx01-u04.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-7.webp",
+      "sourceSha256": "00f688d655c944cd75743ad8e1a010633974a9664a5d1e23e7651f2a293c10f7",
+      "crop": [
+        537,
+        757,
+        1080,
+        1527
+      ],
+      "clockwise": 90,
+      "width": 770,
+      "height": 543,
+      "sha256": "97fde7e3493688e8a6bc2a6d308f6ef375b61788ba51ecc2e65a48ab7548b8cb"
+    },
+    {
+      "code": "DX01-U05",
+      "src": "/images/bandai/dx01-u05.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-9.webp",
+      "sourceSha256": "8d7039b3b09aab1329d87670c816a42b8ad3128157d7a5d93aa37f4d0a6980df",
+      "crop": [
+        251,
+        757,
+        796,
+        1527
+      ],
+      "clockwise": 90,
+      "width": 770,
+      "height": 545,
+      "sha256": "de3552fb95e083994c8cc132018377124b54195d0c6868514167b769a3f9c86e"
+    },
+    {
+      "code": "DX01-U05A",
+      "src": "/images/bandai/dx01-u05a.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-9.webp",
+      "sourceSha256": "8d7039b3b09aab1329d87670c816a42b8ad3128157d7a5d93aa37f4d0a6980df",
+      "crop": [
+        253,
+        0,
+        800,
+        757
+      ],
+      "clockwise": 90,
+      "width": 757,
+      "height": 547,
+      "sha256": "5dc0ffe7399c8f4fd74ad0b4da7cfc9facaef9f0d0e9d738446e4fb58ab9084d"
+    },
+    {
+      "code": "DX01-U06",
+      "src": "/images/bandai/dx01-u06.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-7.webp",
+      "sourceSha256": "00f688d655c944cd75743ad8e1a010633974a9664a5d1e23e7651f2a293c10f7",
+      "crop": [
+        0,
+        759,
+        538,
+        1527
+      ],
+      "clockwise": 90,
+      "width": 768,
+      "height": 538,
+      "sha256": "13124d33a5c3a4777130235318ca46c547055f7e32b452505cb6f7d915d7eb6a"
+    },
+    {
+      "code": "DX01-U07",
+      "src": "/images/bandai/dx01-u07.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-7.webp",
+      "sourceSha256": "00f688d655c944cd75743ad8e1a010633974a9664a5d1e23e7651f2a293c10f7",
+      "crop": [
+        537,
+        0,
+        1080,
+        757
+      ],
+      "clockwise": 90,
+      "width": 757,
+      "height": 543,
+      "sha256": "80c3859087d6da18c1e7c4659e26b1c3c87c6085e95e312fb6d3ca996560dd07"
+    },
+    {
+      "code": "DX01-U08",
+      "src": "/images/bandai/dx01-u08.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-7.webp",
+      "sourceSha256": "00f688d655c944cd75743ad8e1a010633974a9664a5d1e23e7651f2a293c10f7",
+      "crop": [
+        0,
+        0,
+        538,
+        757
+      ],
+      "clockwise": 90,
+      "width": 757,
+      "height": 538,
+      "sha256": "9f38d4587e1143fb929573c9e718916668cdc61dd7f6390f16f51b11ea691ac6"
+    },
+    {
+      "code": "DX01-U09",
+      "src": "/images/bandai/dx01-u09.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-8.webp",
+      "sourceSha256": "b0048088b02837d4a428e6d9d4d363a3b6fa54f4a33408d0eb31448077ded5fc",
+      "crop": [
+        534,
+        760,
+        1080,
+        1527
+      ],
+      "clockwise": 90,
+      "width": 767,
+      "height": 546,
+      "sha256": "0dea557ebe0124b86db81b681d4c634420846ce1c0aa47ba2c965927ad6c3612"
+    },
+    {
+      "code": "DX01-U09A",
+      "src": "/images/bandai/dx01-u09a.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-8.webp",
+      "sourceSha256": "b0048088b02837d4a428e6d9d4d363a3b6fa54f4a33408d0eb31448077ded5fc",
+      "crop": [
+        0,
+        757,
+        533,
+        1527
+      ],
+      "clockwise": 90,
+      "width": 770,
+      "height": 533,
+      "sha256": "3e318465edef2c763685f7a90eed1a82b83f4854ad8e3aa43feaeb2fc5847974"
+    },
+    {
+      "code": "DX01-U10",
+      "src": "/images/bandai/dx01-u10.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-5.webp",
+      "sourceSha256": "f95b984e226337a74405a9b89539967d5805b61d13171e7a2b032e3d8db71a96",
+      "crop": [
+        0,
+        536,
+        759,
+        1075
+      ],
+      "clockwise": 0,
+      "width": 759,
+      "height": 539,
+      "sha256": "936e407973838854aea65081a4cea10e322aeddbbbacb726cde820e5cf8ffd8e"
+    },
+    {
+      "code": "DX01-U10A",
+      "src": "/images/bandai/dx01-u10a.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-5.webp",
+      "sourceSha256": "f95b984e226337a74405a9b89539967d5805b61d13171e7a2b032e3d8db71a96",
+      "crop": [
+        0,
+        1077,
+        456,
+        1402
+      ],
+      "clockwise": 0,
+      "width": 456,
+      "height": 325,
+      "sha256": "821c6f8e7fc381991263875968e80ca471fa68cb7d93fe2c58f78e4152adece6",
+      "componentOf": "DX01-U10",
+      "componentName": "Space Mines",
+      "componentText": "After an enemy unit ends a movement on or adjacent to an allied Space Mine: Detonate that Space Mine–Zaku Minelayer deals [Damage 2] to each enemy on or adjacent to it and return it to its supply."
+    },
+    {
+      "code": "DX01-U11",
+      "src": "/images/bandai/dx01-u11.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-8.webp",
+      "sourceSha256": "b0048088b02837d4a428e6d9d4d363a3b6fa54f4a33408d0eb31448077ded5fc",
+      "crop": [
+        0,
+        0,
+        532,
+        757
+      ],
+      "clockwise": 90,
+      "width": 757,
+      "height": 532,
+      "sha256": "ee183eb975752a5e25c4ff9161adbc026d3000d1c50d2d1524823f56eb4767bc"
+    },
+    {
+      "code": "DX01-U11A",
+      "src": "/images/bandai/dx01-u11a.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-8.webp",
+      "sourceSha256": "b0048088b02837d4a428e6d9d4d363a3b6fa54f4a33408d0eb31448077ded5fc",
+      "crop": [
+        531,
+        0,
+        1066,
+        760
+      ],
+      "clockwise": 90,
+      "width": 760,
+      "height": 535,
+      "sha256": "7f2228e52c06c83b2a224d2e327bb203e6e4e440d2c74202e50f42f0db98849a"
+    },
+    {
+      "code": "DX01-U12",
+      "src": "/images/bandai/dx01-u12.webp",
+      "sourceFile": "raw_data/dx01-tactic-and-unit-cards-5.webp",
+      "sourceSha256": "f95b984e226337a74405a9b89539967d5805b61d13171e7a2b032e3d8db71a96",
+      "crop": [
+        0,
+        0,
+        761,
+        535
+      ],
+      "clockwise": 0,
+      "width": 761,
+      "height": 535,
+      "sha256": "0da27e0ac2aa5d5aa3e07b4e9fcea0e642ae358b045dbd28231bacc6c40b8814"
+    }
+  ]
+}

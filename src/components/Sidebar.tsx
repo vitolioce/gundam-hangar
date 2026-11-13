@@ -12,6 +12,7 @@ import {
   Crosshair,
   Network,
   ListChecks,
+  Search,
   WifiOff,
   PanelLeftClose,
   X,
@@ -31,6 +32,7 @@ const analysis = [
   { view: "attackLab", label: "Attack Lab", icon: Crosshair },
   { view: "synergy", label: "Synergy Analyzer", icon: Network },
   { view: "architect", label: "Tactics Architect", icon: ListChecks },
+  { view: "weakness", label: "Squad Weakness Detector", icon: Search },
 ] as const;
 export default function Sidebar({
   view,

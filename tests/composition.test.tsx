@@ -371,7 +371,7 @@ describe("builder presentation", () => {
       expect(html).toContain(`12 / ${target}`);
       expect(html).toContain('id="game-phases"');
       expect(html).toContain(`${target} tactics cards`);
-      expect(html).toContain(phases === 2 ? "Remove 3 cards to reach 9." : phases === 3 ? "Target size reached." : `Add ${target - 12} more cards to reach ${target}.`);
+      expect(html).toContain(phases === 2 ? "Remove 3 cards" : phases === 3 ? "Target size reached" : `Add ${target - 12} cards`);
       expect(html).not.toMatch(/scenario/i);
       expect(html).toContain("You can save your draft at any size.");
       expect(html).toContain("Save deck");

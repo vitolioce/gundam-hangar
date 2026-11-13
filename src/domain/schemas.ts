@@ -1,15 +1,11 @@
 import { z } from "zod";
 
 export const GAME = "gundam-assemble" as const;
+const dx01ImagePath = /^\/images\/bandai\/dx01-(?:u\d{2}a?|t\d{2}|a\d{2})\.webp$/;
 export const sourceSchema = z
   .object({
     title: z.string().min(1),
-    url: z
-      .url()
-      .refine(
-        (url) => url.startsWith("https://"),
-        "The source must use HTTPS.",
-      ),
+    url: z.union([z.url().refine(url => url.startsWith("https://")), z.string().regex(dx01ImagePath)]),
     checkedAt: z.iso.date(),
     kind: z.enum(["official", "community-wiki", "personal"]).optional(),
     verifiedAgainstOfficial: z.boolean().optional(),
@@ -17,7 +13,10 @@ export const sourceSchema = z
     historyUrl: z.url().optional(),
     license: z.object({ name: z.string(), url: z.url() }).strict().optional(),
   })
-  .strict();
+  .strict().refine(source => !dx01ImagePath.test(source.url) ||
+    (source.kind === "official" && source.verifiedAgainstOfficial === true), {
+    path: ["url"], message: "Local scan links require an official card source.",
+  });
 
 export const cardImageSchema = z.object({
   id: z.string().min(1),
@@ -25,15 +24,17 @@ export const cardImageSchema = z.object({
   alt: z.string().min(1),
   width: z.number().int().positive(),
   height: z.number().int().positive(),
-  sourceUrl: z.url().refine((url) => url.startsWith("https://")),
-  category: z.enum(["user-provided", "official-bandai"]),
+  sourceUrl: z.union([z.url().refine(url => url.startsWith("https://")), z.string().regex(dx01ImagePath)]),
+  category: z.enum(["user-provided", "official-bandai", "local-card-scan"]),
   caption: z.string().min(1),
   rotation: z.union([z.literal(0), z.literal(-90)]),
 }).strict().superRefine((image, ctx) => {
   const valid = image.category === "user-provided"
-    ? /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(image.src)
-    : /^\/images\/bandai\/(?:st|pa|ex)\d{2}-[ut]\d{2}\.webp$/.test(image.src) &&
-      image.sourceUrl.startsWith("https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/");
+    ? image.sourceUrl.startsWith("https://") && /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(image.src)
+    : image.category === "local-card-scan"
+      ? dx01ImagePath.test(image.src) && image.sourceUrl === image.src && image.rotation === 0
+      : /^\/images\/bandai\/(?:st|pa|ex)\d{2}-[ut]\d{2}\.webp$/.test(image.src) &&
+        image.sourceUrl.startsWith("https://global.bandai-hobby.net/en-us/site/gundam-assemble/images/");
   if (!valid) ctx.addIssue({code:"custom", path:["src"], message:"Expected an embedded personal image or a local Bandai file with an official source."});
 });
 

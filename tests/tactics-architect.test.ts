@@ -25,7 +25,7 @@ describe("tactics deck review", () => {
     const [restoredSquad, restoredDeck] = parseArchive(JSON.stringify(makeArchive([squad, deck]))).builds;
     const result = analyzeTacticsDeck(restoredSquad, restoredDeck, cards, verified);
     expect(result).toMatchObject({ total: 9, required: 9, legal: true, unresolved: 0 });
-    expect(result.cards).toHaveLength(45);
+    expect(result.cards).toHaveLength(81);
     expect(result.selected.find(row => row.card.id === crimson.id)).toMatchObject({
       eligibility: { allowed: true }, signature: "Fast Encounter", category: "Command", timeline: "absent",
     });

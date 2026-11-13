@@ -21,14 +21,24 @@ for (const image of imageManifest.images) {
     createHash("sha256").update(bytes).digest("hex") !== image.sha256)
     throw new Error(`Immagine Bandai non valida o modificata: ${image.code}`);
 }
-for (const result of results) result.catalog = catalogSchema.parse({...result.catalog, cards:withImages.filter(card => card.kind === result.official.cards[0].kind)});
+for (const result of results) {
+  const path = `../src/data/${result.file}.json`;
+  const current = catalogSchema.parse(await read(path));
+  const scans = current.cards.filter(card => card.set === "DX01");
+  result.catalog = catalogSchema.parse({
+    ...result.catalog,
+    cards: [...withImages.filter(card => card.kind === result.official.cards[0].kind), ...scans],
+  });
+}
+const finalCards = results.flatMap(result => result.catalog.cards);
+catalogSchema.parse({ schemaVersion: 1, game: "gundam-assemble", cards: finalCards });
+if (new Set(finalCards.map(card => card.code)).size !== finalCards.length) throw new Error("Codice Bandai duplicato.");
 // All input validation finishes before any catalog is replaced.
 for (const {file, catalog} of results) {
   await writeFile(new URL(`../src/data/${file}.json`, import.meta.url), JSON.stringify(catalog, null, 2) + "\n");
   console.log(`${file}: ${catalog.cards.length} schede esclusivamente Bandai, tutte con immagine locale.`);
 }
-const all = results.flatMap(result => result.catalog.cards);
-const official = all.filter(card => card.source.kind === "official");
+const official = withImages;
 const report = [
   "# Importazione Bandai — 29 ottobre 2026", "",
   "Fonte: sito ufficiale BANDAI Hobby, lingua English (USA). 15 unità e 45 tattiche nelle liste complete ST01, PA01, EX01 ed EX02 (tattiche: 3 pagine, 20 + 20 + 5).", "",

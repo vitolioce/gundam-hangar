@@ -10,7 +10,7 @@ import "../styles/attack-lab.css";
 
 async function loadOptions(cards: readonly Card[]) {
   const [units, options] = await Promise.all([
-    Promise.all(cards.filter(card => card.kind === "unit").map(async card => ({
+    Promise.all(cards.map(async card => ({
       card, weapons: await listDamageWeapons(card),
     }))),
     damageOptionCards(cards),
@@ -51,7 +51,7 @@ export default function AttackLab({ cards, navigate }: { cards: readonly Card[];
     {current && !current.options && <p className="analysis-status" role="alert">Card verification is unavailable. Open HANGAR over HTTPS or on localhost.</p>}
     {current?.options && (current.options.units.length
       ? <DamageWorkspace options={current.options} />
-      : <p className="analysis-status" role="status">No verified official unit profiles are available in this catalog.</p>)}
+      : <p className="analysis-status" role="status">No verified official attack profiles are available in this catalog.</p>)}
   </section>;
 }
 
@@ -142,6 +142,7 @@ function DamageConfiguration({ options, context, side, compare }: { options: Opt
   const critical = weapon.rules.critical;
   const fixedBonus = critical?.kind === "fixed" ? critical.amount : weapon.effect?.criticalDamageBonus;
   const automatic: string[] = [];
+  if (weapon.accuracy) automatic.push(`Printed Accuracy ${weapon.accuracy > 0 ? "+" : ""}${weapon.accuracy}`);
   if (weapon.rules.criticalFrom) automatic.push(`Natural ${weapon.rules.criticalFrom}–10 are criticals`);
   if (critical?.kind === "per-critical") automatic.push(`+${critical.amount} damage per critical, max +${critical.cap}`);
   if (critical?.kind === "extra-dice") automatic.push(`Roll ${critical.dice} extra dice if the attack scores a critical`);
@@ -156,13 +157,19 @@ function DamageConfiguration({ options, context, side, compare }: { options: Opt
   return <section className="attack-lab-panel damage-configuration">
     {side && <h2>Attack {side}</h2>}
     <div className="attack-lab-fields damage-selection">
-      <label className="attack-lab-field">Unit
-        <select aria-label={side ? `Unit ${side}` : "Unit"} value={unit.card.id} onChange={event => {
+      <label className="attack-lab-field">Unit or Tactics
+        <select aria-label={side ? `Unit or Tactics ${side}` : "Unit or Tactics"} value={unit.card.id} onChange={event => {
           const next = options.units.find(item => item.card.id === event.target.value)!;
           setUnit(next);
           changeWeapon(next.weapons[0]);
         }}>
-          {options.units.map(item => <option key={item.card.id} value={item.card.id}>{item.card.name} · {item.card.code}</option>)}
+          {(["unit", "tactics"] as const).map(kind => options.units.some(item => item.card.kind === kind) &&
+            <optgroup key={kind} label={kind === "unit" ? "Unit Cards" : "Tactics Cards"}>
+              {options.units.filter(item => item.card.kind === kind).map(item =>
+                <option key={item.card.id} value={item.card.id}>{item.card.name} · {item.card.code}</option>,
+              )}
+            </optgroup>,
+          )}
         </select>
       </label>
       <label className="attack-lab-field">Weapon
@@ -205,7 +212,7 @@ function DamageConfiguration({ options, context, side, compare }: { options: Opt
           </select>
           {inspiring && <small>Declare another eligible Elite Mobile Suit within Range 2 of the attacker, with line of sight when required.</small>}
         </label>}
-        {options.limiter && <label className="attack-lab-option">
+        {options.limiter && unit.card.kind === "unit" && <label className="attack-lab-option">
           <input type="checkbox" checked={Boolean(setup.limiter)} onChange={event => setSetup({
             ...setup, limiter: event.target.checked ? options.limiter : undefined,
           })} />

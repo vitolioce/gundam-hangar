@@ -155,7 +155,7 @@ export function findSynergies({
       matches.push({ relationship: item, evidence, partners });
       continue;
     }
-    const eligibility = tacticsEligibility(card, { entries }, catalog);
+    const eligibility = tacticsEligibility(card, { entries, scenario: squad?.scenario }, catalog);
     const inDeck = linked?.entries.some(entry => entry.cardId === card.id && entry.quantity > 0);
     if (!eligibility.allowed && !inDeck) continue;
     matches.push({

@@ -53,6 +53,7 @@ const BattleCompanion = lazy(() => import("./BattleCompanion"));
 const AttackLab = lazy(() => import("./AttackLab"));
 const SynergyAnalyzer = lazy(() => import("./SynergyAnalyzer"));
 const TacticsArchitect = lazy(() => import("./TacticsArchitect"));
+const SquadWeaknessDetector = lazy(() => import("./SquadWeaknessDetector"));
 const ADMIN_ENABLED = import.meta.env.DEV;
 export default function App({ initialView = "overview" }: { initialView?: View }) {
   const [view, setView] = useState<View>(initialView);
@@ -554,6 +555,12 @@ export default function App({ initialView = "overview" }: { initialView?: View }
                   onDetails={card => { setDetailUnit(null); setDetail(card); }}
                   onOpenProposal={openTacticsProposal}
                 />
+              </Suspense>
+            )}
+            {view === "weakness" && (
+              <Suspense fallback={<p>Loading Squad Weakness Detector…</p>}>
+                <SquadWeaknessDetector cards={cards} builds={archive.builds}
+                  preferredSquadId={active("squad")?.id} preferredDeckId={active("deck")?.id} />
               </Suspense>
             )}
             {view === "library" && (

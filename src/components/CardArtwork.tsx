@@ -54,11 +54,15 @@ export function CardImageDetails({ card }: { card: Card }) {
       <figcaption>
         <details className="card-image-credits">
           <summary>Image credits & downloads</summary>
-          <span className="badge">{image.category === "official-bandai" ? "OFFICIAL BANDAI IMAGE" : "PERSONAL IMAGE"}</span>
+          <span className="badge">{image.category === "official-bandai" ? "OFFICIAL BANDAI IMAGE"
+            : image.category === "local-card-scan" ? "SCAN OF PRINTED CARD" : "PERSONAL IMAGE"}</span>
           <p>{image.caption}</p>
           <div className="card-image-links">
             <a className="text-link" href={image.src} download={filename}>Download image</a>
             <a className="text-link" href={image.sourceUrl} target="_blank" rel="noreferrer">Image source</a>
+            {card.images?.slice(1).filter(item => item.category === "local-card-scan").map(item =>
+              <a key={item.id} className="text-link" href={item.src} target="_blank" rel="noreferrer">{item.alt}</a>,
+            )}
           </div>
         </details>
       </figcaption>

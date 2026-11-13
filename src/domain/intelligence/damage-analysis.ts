@@ -10,6 +10,7 @@ const counter = z.int().nonnegative();
 const modifierKeys = z.enum([
   "aerialRws", "deltaSpeed", "coordinatedPayload", "firingLine", "alaya",
   "exploitWeakness", "checkmate", "fightToEnd", "fullPower", "frenziedCharge", "permetBurst",
+  "dxHighVp", "dxEntrenched", "dxArmEnergy", "dxCarrierTarget",
 ]);
 const weaponSchema = z.strictObject({
   name: z.string().min(1),
@@ -41,10 +42,11 @@ const analysisSchema = z.strictObject({
 
 export function validateDamageAnalysisData(input: unknown, printed: z.infer<typeof printedDataSchema>) {
   const data = analysisSchema.parse(input);
-  const units = printed.cards.filter(card => card.code.includes("-U"));
+  const required = printed.cards.filter(card => card.code.includes("-U") ||
+    (card.code.startsWith("DX01-T") && card.sections.some(section => section.kind === "attack")));
   const codes = new Set<string>();
   for (const card of data.cards) {
-    const source = units.find(unit => unit.code === card.code);
+    const source = required.find(unit => unit.code === card.code);
     if (!source || source.catalogSha256 !== card.catalogSha256 || source.imageSha256 !== card.imageSha256) {
       throw new Error(`${card.code}: damage analysis source revision mismatch.`);
     }
@@ -55,7 +57,7 @@ export function validateDamageAnalysisData(input: unknown, printed: z.infer<type
     if (names.size !== card.weapons.length || names.size !== attacks.length ||
       attacks.some(attack => !names.has(attack.name))) throw new Error(`${card.code}: invalid damage analysis weapon coverage.`);
   }
-  if (codes.size !== units.length) throw new Error("Incomplete damage analysis unit coverage.");
+  if (codes.size !== required.length) throw new Error("Incomplete damage analysis coverage.");
   return data;
 }
 
@@ -88,6 +90,10 @@ const fields: Record<DamageFieldId, Omit<Field, "id">> = {
   frenziedCharge: { label: "Frenzied Charge · Garrisons rescued if used (Energy 1, +1 Strength each)", max: 99 },
   shieldUpgrades: { label: "Attacker’s Shield Upgrades (+1 damage on a critical per Upgrade, max +4)", max: 99 },
   allUpgrades: { label: "Attacker’s total Upgrades (+1 damage on a critical per Upgrade, max +4)", max: 99 },
+  dxHighVp: { label: "Hyper Bazooka target", choices: ["Worth less than 9 VP", "Worth 9 VP or more (+3 Strength)"], max: 1 },
+  dxEntrenched: { label: "Entrenched", choices: ["Away from Objectives", "On or adjacent to an Objective (+2 Strength)"], max: 1 },
+  dxArmEnergy: { label: "Arm Mega Particle Cannon", choices: ["No Energy spent", "Spend Energy 1 before the roll (+2 Strength)"], max: 1 },
+  dxCarrierTarget: { label: "Twin Mega Particle Gun target", choices: ["Other target", "Carrier (+3 Strength)"], max: 1 },
 };
 
 export type DamageWeapon = Awaited<ReturnType<typeof listDamageWeapons>>[number];
@@ -141,6 +147,8 @@ export async function analyzeWeaponDamage(card: Card, name: string, scenario: Da
 
   let limiterBonus = 0;
   if (setup.limiter) {
+    if (card.kind === "tactics")
+      return { status: "invalid", reason: "A Tactics attack already uses the Tactics play for the activation." } as const;
     const response = await resolveSemanticSection(setup.limiter, "tactic", "Limiter Release");
     if (response.status !== "verified" || response.effect.kind !== "response-strength") {
       return { status: "unsupported", reason: "Limiter Release revision could not be verified." } as const;
@@ -164,8 +172,9 @@ export async function analyzeWeaponDamage(card: Card, name: string, scenario: Da
 
   const strength = weapon.strength + setup.strengthUpgrades + limiterBonus +
     value("aerialRws") + value("deltaSpeed") + 2 * value("coordinatedPayload") + value("firingLine") +
-    value("alaya") + 2 * value("exploitWeakness") + value("fightToEnd") + 3 * value("fullPower") + value("frenziedCharge");
-  const effectiveAccuracy = accuracy + value("firingLine") + (value("checkmate") ? 2 : 0);
+    value("alaya") + 2 * value("exploitWeakness") + value("fightToEnd") + 3 * value("fullPower") + value("frenziedCharge") +
+    3 * value("dxHighVp") + 2 * value("dxEntrenched") + 2 * value("dxArmEnergy") + 3 * value("dxCarrierTarget");
+  const effectiveAccuracy = accuracy + (weapon.accuracy ?? 0) + value("firingLine") + (value("checkmate") ? 2 : 0);
   if (strength > 40 || !Number.isSafeInteger(effectiveAccuracy)) {
     return { status: "invalid", reason: "This calculator supports up to 40 starting dice and safe integer Accuracy." } as const;
   }

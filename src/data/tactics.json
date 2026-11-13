@@ -2050,6 +2050,1513 @@
       "sections": [],
       "kind": "tactics",
       "timing": null
+    },
+    {
+      "id": "bandai-tactics-dx01-t01",
+      "name": "Last Shooting",
+      "code": "DX01-T01",
+      "series": null,
+      "faction": null,
+      "set": "DX01",
+      "traits": [],
+      "text": "Beam Rifle\nWhen Gundam would be defeated by an attacker, before returning it to your Reserve, make this attack.\n[Critical] [Damage +5].",
+      "source": {
+        "title": "DX01 printed card scan — DX01-T01",
+        "url": "/images/bandai/dx01-t01.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-4.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-t01",
+          "src": "/images/bandai/dx01-t01.webp",
+          "alt": "DX01-T01 — Last Shooting",
+          "width": 316,
+          "height": 448,
+          "sourceUrl": "/images/bandai/dx01-t01.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-4.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Last Shooting",
+        "Block Icon": "0",
+        "Signature Tag": "Committed to the End",
+        "Type": "Response"
+      },
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "bandai-tactics-dx01-t02",
+      "name": "Cowardly Reflex",
+      "code": "DX01-T02",
+      "series": null,
+      "faction": null,
+      "set": "DX01",
+      "traits": [],
+      "text": "After an enemy ends its movement within [Range 3] of Guncannon: Guncannon Moves 3.",
+      "source": {
+        "title": "DX01 printed card scan — DX01-T02",
+        "url": "/images/bandai/dx01-t02.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-4.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-t02",
+          "src": "/images/bandai/dx01-t02.webp",
+          "alt": "DX01-T02 — Cowardly Reflex",
+          "width": 326,
+          "height": 448,
+          "sourceUrl": "/images/bandai/dx01-t02.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-4.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Cowardly Reflex",
+        "Block Icon": "0",
+        "Signature Tag": "Bastion of Fire",
+        "Type": "Response"
+      },
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "bandai-tactics-dx01-t03",
+      "name": "Dig In",
+      "code": "DX01-T03",
+      "series": null,
+      "faction": null,
+      "set": "DX01",
+      "traits": [],
+      "text": "Guntank captures an Objective it is on or adjacent to. Then, it makes an additional Quadruple Bop Missile attack at [Timeline 1].",
+      "source": {
+        "title": "DX01 printed card scan — DX01-T03",
+        "url": "/images/bandai/dx01-t03.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-4.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-t03",
+          "src": "/images/bandai/dx01-t03.webp",
+          "alt": "DX01-T03 — Dig In",
+          "width": 332,
+          "height": 447,
+          "sourceUrl": "/images/bandai/dx01-t03.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-4.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Dig In",
+        "Block Icon": "0",
+        "Signature Tag": "Long-Range Support",
+        "Type": "Command"
+      },
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "bandai-tactics-dx01-t04",
+      "name": "Bold Stand",
+      "code": "DX01-T04",
+      "series": null,
+      "faction": null,
+      "set": "DX01",
+      "traits": [],
+      "text": "[Before Attack Roll] GM may use Challenge on units within [Range 4] this attack. GM is dealt [Damage -2] this attack.",
+      "source": {
+        "title": "DX01 printed card scan — DX01-T04",
+        "url": "/images/bandai/dx01-t04.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-4.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-t04",
+          "src": "/images/bandai/dx01-t04.webp",
+          "alt": "DX01-T04 — Bold Stand",
+          "width": 320,
+          "height": 456,
+          "sourceUrl": "/images/bandai/dx01-t04.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-4.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Bold Stand",
+        "Block Icon": "0",
+        "Signature Tag": "Federation Backbone",
+        "Type": "Response"
+      },
+      "sections": [],
+      "kind": "tactics",
+      "timing": "Before Attack Roll"
+    },
+    {
+      "id": "bandai-tactics-dx01-t05",
+      "name": "Ball Reinforcements",
+      "code": "DX01-T05",
+      "series": null,
+      "faction": null,
+      "set": "DX01",
+      "traits": [],
+      "text": "Add a Ball Reinforcement to your Reserve and place its [Timeline] token at the end of the next round. After it is defeated, remove both the unit and its [Timeline] token from the game.",
+      "source": {
+        "title": "DX01 printed card scan — DX01-T05",
+        "url": "/images/bandai/dx01-t05.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-4.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-t05",
+          "src": "/images/bandai/dx01-t05.webp",
+          "alt": "DX01-T05 — Ball Reinforcements",
+          "width": 329,
+          "height": 453,
+          "sourceUrl": "/images/bandai/dx01-t05.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-4.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Ball Reinforcements",
+        "Block Icon": "0",
+        "Signature Tag": "Tactical Pod",
+        "Type": "Command"
+      },
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "bandai-tactics-dx01-t06",
+      "name": "Federation Advance",
+      "code": "DX01-T06",
+      "series": null,
+      "faction": "Earth Federation",
+      "set": "DX01",
+      "traits": [
+        "Earth Federation"
+      ],
+      "text": "Each allied Earth Federation unit Moves 1, ignoring Engagement and terrain penalties. Your active unit's next attack this activation gains [Strength +2].",
+      "source": {
+        "title": "DX01 printed card scan — DX01-T06",
+        "url": "/images/bandai/dx01-t06.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-4.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-t06",
+          "src": "/images/bandai/dx01-t06.webp",
+          "alt": "DX01-T06 — Federation Advance",
+          "width": 328,
+          "height": 453,
+          "sourceUrl": "/images/bandai/dx01-t06.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-4.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Federation Advance",
+        "Block Icon": "0",
+        "Type": "Command"
+      },
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "bandai-tactics-dx01-t07",
+      "name": "Pin Down",
+      "code": "DX01-T07",
+      "series": null,
+      "faction": "Earth Federation",
+      "set": "DX01",
+      "traits": [
+        "Earth Federation"
+      ],
+      "text": "Your active unit applies [Slow] to an enemy unit within [Range 2]. Then, your active unit and each other allied unit within [Range 2] of that unit gains [Energy 1].",
+      "source": {
+        "title": "DX01 printed card scan — DX01-T07",
+        "url": "/images/bandai/dx01-t07.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-4.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-t07",
+          "src": "/images/bandai/dx01-t07.webp",
+          "alt": "DX01-T07 — Pin Down",
+          "width": 325,
+          "height": 455,
+          "sourceUrl": "/images/bandai/dx01-t07.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-4.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Pin Down",
+        "Block Icon": "0",
+        "Type": "Command"
+      },
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "bandai-tactics-dx01-t08",
+      "name": "Three Man Team",
+      "code": "DX01-T08",
+      "series": null,
+      "faction": "Earth Federation",
+      "set": "DX01",
+      "traits": [
+        "Earth Federation"
+      ],
+      "text": "Your allied (RX-78-2) Gundam, (RX-77-2) Guncannon, and (RX-75) Guntank may each make an additional [Timeline 2] attack at [Timeline 1].",
+      "source": {
+        "title": "DX01 printed card scan — DX01-T08",
+        "url": "/images/bandai/dx01-t08.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-4.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-t08",
+          "src": "/images/bandai/dx01-t08.webp",
+          "alt": "DX01-T08 — Three Man Team",
+          "width": 326,
+          "height": 457,
+          "sourceUrl": "/images/bandai/dx01-t08.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-4.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Three Man Team",
+        "Block Icon": "0",
+        "Type": "Command"
+      },
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "bandai-tactics-dx01-t09",
+      "name": "White Base Support",
+      "code": "DX01-T09",
+      "series": null,
+      "faction": "Earth Federation",
+      "set": "DX01",
+      "traits": [
+        "Earth Federation"
+      ],
+      "text": "An Allied Garrison Moves 2. Then, if it is adjacent to an allied that unit, Rescue it. If you've Rescued 3 or more Garrisons, draw 1 card.",
+      "source": {
+        "title": "DX01 printed card scan — DX01-T09",
+        "url": "/images/bandai/dx01-t09.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-4.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-t09",
+          "src": "/images/bandai/dx01-t09.webp",
+          "alt": "DX01-T09 — White Base Support",
+          "width": 330,
+          "height": 458,
+          "sourceUrl": "/images/bandai/dx01-t09.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-4.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "White Base Support",
+        "Block Icon": "0",
+        "Type": "Command"
+      },
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "bandai-tactics-dx01-t10",
+      "name": "Federation Fire",
+      "code": "DX01-T10",
+      "series": null,
+      "faction": "Earth Federation",
+      "set": "DX01",
+      "traits": [
+        "Earth Federation"
+      ],
+      "text": "[Before Attack Roll] The attacking Earth Federation unit gains [Strength +4] this attack.",
+      "source": {
+        "title": "DX01 printed card scan — DX01-T10",
+        "url": "/images/bandai/dx01-t10.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-3.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-t10",
+          "src": "/images/bandai/dx01-t10.webp",
+          "alt": "DX01-T10 — Federation Fire",
+          "width": 321,
+          "height": 446,
+          "sourceUrl": "/images/bandai/dx01-t10.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-3.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Federation Fire",
+        "Block Icon": "0",
+        "Type": "Response"
+      },
+      "sections": [],
+      "kind": "tactics",
+      "timing": "Before Attack Roll"
+    },
+    {
+      "id": "bandai-tactics-dx01-t11",
+      "name": "Federation Shield",
+      "code": "DX01-T11",
+      "series": null,
+      "faction": "Earth Federation",
+      "set": "DX01",
+      "traits": [
+        "Earth Federation"
+      ],
+      "text": "[After Attack Roll] An allied Earth Federation defender is dealt [Damage -2] this attack and gains 1 [Shield] Upgrade.",
+      "source": {
+        "title": "DX01 printed card scan — DX01-T11",
+        "url": "/images/bandai/dx01-t11.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-3.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-t11",
+          "src": "/images/bandai/dx01-t11.webp",
+          "alt": "DX01-T11 — Federation Shield",
+          "width": 331,
+          "height": 448,
+          "sourceUrl": "/images/bandai/dx01-t11.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-3.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Federation Shield",
+        "Block Icon": "0",
+        "Type": "Response"
+      },
+      "sections": [],
+      "kind": "tactics",
+      "timing": "After Attack Roll"
+    },
+    {
+      "id": "bandai-tactics-dx01-t12",
+      "name": "Formation Defense",
+      "code": "DX01-T12",
+      "series": null,
+      "faction": "Earth Federation",
+      "set": "DX01",
+      "traits": [
+        "Earth Federation"
+      ],
+      "text": "[After Attack Roll] Each defender is dealt [Damage -3] this attack.",
+      "source": {
+        "title": "DX01 printed card scan — DX01-T12",
+        "url": "/images/bandai/dx01-t12.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-3.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-t12",
+          "src": "/images/bandai/dx01-t12.webp",
+          "alt": "DX01-T12 — Formation Defense",
+          "width": 328,
+          "height": 447,
+          "sourceUrl": "/images/bandai/dx01-t12.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-3.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Formation Defense",
+        "Block Icon": "0",
+        "Type": "Response"
+      },
+      "sections": [],
+      "kind": "tactics",
+      "timing": "After Attack Roll"
+    },
+    {
+      "id": "bandai-tactics-dx01-t13",
+      "name": "Contest Ground",
+      "code": "DX01-T13",
+      "series": null,
+      "faction": null,
+      "set": "DX01",
+      "traits": [],
+      "text": "Your active unit contests an Objective it is on or adjacent to.",
+      "source": {
+        "title": "DX01 printed card scan — DX01-T13",
+        "url": "/images/bandai/dx01-t13.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-3.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-t13",
+          "src": "/images/bandai/dx01-t13.webp",
+          "alt": "DX01-T13 — Contest Ground",
+          "width": 319,
+          "height": 455,
+          "sourceUrl": "/images/bandai/dx01-t13.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-3.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Contest Ground",
+        "Block Icon": "0",
+        "Type": "Command"
+      },
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "bandai-tactics-dx01-t14",
+      "name": "Patch System",
+      "code": "DX01-T14",
+      "series": null,
+      "faction": null,
+      "set": "DX01",
+      "traits": [],
+      "text": "Your active unit Repairs [Damage 2] and removes all status effects.",
+      "source": {
+        "title": "DX01 printed card scan — DX01-T14",
+        "url": "/images/bandai/dx01-t14.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-3.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-t14",
+          "src": "/images/bandai/dx01-t14.webp",
+          "alt": "DX01-T14 — Patch System",
+          "width": 328,
+          "height": 460,
+          "sourceUrl": "/images/bandai/dx01-t14.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-3.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Patch System",
+        "Block Icon": "0",
+        "Type": "Command"
+      },
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "bandai-tactics-dx01-t15",
+      "name": "Defensive Matrix",
+      "code": "DX01-T15",
+      "series": null,
+      "faction": null,
+      "set": "DX01",
+      "traits": [],
+      "text": "[After Attack Roll] If this attack is [Timeline 3] or less, it deals [Damage -4].",
+      "source": {
+        "title": "DX01 printed card scan — DX01-T15",
+        "url": "/images/bandai/dx01-t15.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-3.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-t15",
+          "src": "/images/bandai/dx01-t15.webp",
+          "alt": "DX01-T15 — Defensive Matrix",
+          "width": 326,
+          "height": 455,
+          "sourceUrl": "/images/bandai/dx01-t15.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-3.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Defensive Matrix",
+        "Block Icon": "0",
+        "Type": "Response"
+      },
+      "sections": [],
+      "kind": "tactics",
+      "timing": "After Attack Roll"
+    },
+    {
+      "id": "bandai-tactics-dx01-t16",
+      "name": "Veteran Swing",
+      "code": "DX01-T16",
+      "series": null,
+      "faction": null,
+      "set": "DX01",
+      "traits": [],
+      "text": "[After Attack Roll] If Zaku I is attacking, set 1 die to a [Critical]. Increase collision [Damage] dealt by it this activation by 1.",
+      "source": {
+        "title": "DX01 printed card scan — DX01-T16",
+        "url": "/images/bandai/dx01-t16.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-3.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-t16",
+          "src": "/images/bandai/dx01-t16.webp",
+          "alt": "DX01-T16 — Veteran Swing",
+          "width": 327,
+          "height": 464,
+          "sourceUrl": "/images/bandai/dx01-t16.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-3.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Veteran Swing",
+        "Block Icon": "0",
+        "Signature Tag": "Early Prototype",
+        "Type": "Response"
+      },
+      "sections": [],
+      "kind": "tactics",
+      "timing": "After Attack Roll"
+    },
+    {
+      "id": "bandai-tactics-dx01-t17",
+      "name": "Three-Pronged Assault",
+      "code": "DX01-T17",
+      "series": null,
+      "faction": null,
+      "set": "DX01",
+      "traits": [],
+      "text": "Bazooka\n[After Combat Damage] Each other allied unit within [Range 3] of this unit Moves 2 towards the target, then may make an attack against the target.\n[Critical] [Damage +2].",
+      "source": {
+        "title": "DX01 printed card scan — DX01-T17",
+        "url": "/images/bandai/dx01-t17.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-3.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-t17",
+          "src": "/images/bandai/dx01-t17.webp",
+          "alt": "DX01-T17 — Three-Pronged Assault",
+          "width": 325,
+          "height": 457,
+          "sourceUrl": "/images/bandai/dx01-t17.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-3.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Three-Pronged Assault",
+        "Block Icon": "0",
+        "Signature Tag": "Charging Bulwark",
+        "Type": "Attack"
+      },
+      "sections": [],
+      "kind": "tactics",
+      "timing": "After Combat Damage"
+    },
+    {
+      "id": "bandai-tactics-dx01-t18",
+      "name": "Dominion of Zeong",
+      "code": "DX01-T18",
+      "series": null,
+      "faction": null,
+      "set": "DX01",
+      "traits": [],
+      "text": "Zeong deals [Damage 1] to each enemy within [Range 3].",
+      "source": {
+        "title": "DX01 printed card scan — DX01-T18",
+        "url": "/images/bandai/dx01-t18.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-3.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-t18",
+          "src": "/images/bandai/dx01-t18.webp",
+          "alt": "DX01-T18 — Dominion of Zeong",
+          "width": 331,
+          "height": 458,
+          "sourceUrl": "/images/bandai/dx01-t18.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-3.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Dominion of Zeong",
+        "Block Icon": "0",
+        "Signature Tag": "Zeon's Final Weapon",
+        "Type": "Command"
+      },
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "bandai-tactics-dx01-t19",
+      "name": "Minefield Cascade",
+      "code": "DX01-T19",
+      "series": null,
+      "faction": null,
+      "set": "DX01",
+      "traits": [],
+      "text": "Up to two allied Space Mines Move 1 ignoring terrain penalties. Then, Detonate any number of allied Space Mines.",
+      "source": {
+        "title": "DX01 printed card scan — DX01-T19",
+        "url": "/images/bandai/dx01-t19.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-1.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-t19",
+          "src": "/images/bandai/dx01-t19.webp",
+          "alt": "DX01-T19 — Minefield Cascade",
+          "width": 316,
+          "height": 444,
+          "sourceUrl": "/images/bandai/dx01-t19.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-1.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Minefield Cascade",
+        "Block Icon": "0",
+        "Signature Tag": "Minefield Architect",
+        "Type": "Command"
+      },
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "bandai-tactics-dx01-t20",
+      "name": "Oggo Reinforcements",
+      "code": "DX01-T20",
+      "series": null,
+      "faction": null,
+      "set": "DX01",
+      "traits": [],
+      "text": "Add an Oggo Reinforcement to your Reserve and place its [Timeline] token at the end of the next round. After it is defeated, remove both the unit and its [Timeline] token from the game.",
+      "source": {
+        "title": "DX01 printed card scan — DX01-T20",
+        "url": "/images/bandai/dx01-t20.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-1.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-t20",
+          "src": "/images/bandai/dx01-t20.webp",
+          "alt": "DX01-T20 — Oggo Reinforcements",
+          "width": 328,
+          "height": 447,
+          "sourceUrl": "/images/bandai/dx01-t20.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-1.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Oggo Reinforcements",
+        "Block Icon": "0",
+        "Signature Tag": "Last Reserves",
+        "Type": "Command"
+      },
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "bandai-tactics-dx01-t21",
+      "name": "Clean Shot",
+      "code": "DX01-T21",
+      "series": null,
+      "faction": "Zeon",
+      "set": "DX01",
+      "traits": [
+        "Zeon"
+      ],
+      "text": "Your active unit deals [Damage 1] to an enemy unit within [Range 3]. If this defeats it, draw 1 card.",
+      "source": {
+        "title": "DX01 printed card scan — DX01-T21",
+        "url": "/images/bandai/dx01-t21.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-1.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-t21",
+          "src": "/images/bandai/dx01-t21.webp",
+          "alt": "DX01-T21 — Clean Shot",
+          "width": 323,
+          "height": 447,
+          "sourceUrl": "/images/bandai/dx01-t21.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-1.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Clean Shot",
+        "Block Icon": "0",
+        "Type": "Command"
+      },
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "bandai-tactics-dx01-t22",
+      "name": "Guerrilla Tactics",
+      "code": "DX01-T22",
+      "series": null,
+      "faction": "Zeon",
+      "set": "DX01",
+      "traits": [
+        "Zeon"
+      ],
+      "text": "An allied Garrison Moves 2. Then, it deals [Damage 2] to an adjacent enemy.",
+      "source": {
+        "title": "DX01 printed card scan — DX01-T22",
+        "url": "/images/bandai/dx01-t22.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-1.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-t22",
+          "src": "/images/bandai/dx01-t22.webp",
+          "alt": "DX01-T22 — Guerrilla Tactics",
+          "width": 322,
+          "height": 455,
+          "sourceUrl": "/images/bandai/dx01-t22.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-1.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Guerrilla Tactics",
+        "Block Icon": "0",
+        "Type": "Command"
+      },
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "bandai-tactics-dx01-t23",
+      "name": "Through the Debris",
+      "code": "DX01-T23",
+      "series": null,
+      "faction": "Zeon",
+      "set": "DX01",
+      "traits": [
+        "Zeon"
+      ],
+      "text": "Your active Zeon unit's next attack this activation gains [Strength +2] and ignores Line of Sight.",
+      "source": {
+        "title": "DX01 printed card scan — DX01-T23",
+        "url": "/images/bandai/dx01-t23.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-1.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-t23",
+          "src": "/images/bandai/dx01-t23.webp",
+          "alt": "DX01-T23 — Through the Debris",
+          "width": 322,
+          "height": 446,
+          "sourceUrl": "/images/bandai/dx01-t23.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-1.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Through the Debris",
+        "Block Icon": null,
+        "Type": "Command"
+      },
+      "dataWarnings": [
+        "The neighboring card obscures the Block Icon in the source scan. The code and effect are legible."
+      ],
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "bandai-tactics-dx01-t24",
+      "name": "Zeonic Devotion",
+      "code": "DX01-T24",
+      "series": null,
+      "faction": "Zeon",
+      "set": "DX01",
+      "traits": [
+        "Zeon"
+      ],
+      "text": "Each allied Zeon unit deals [Damage 1] to an enemy within [Range 2].",
+      "source": {
+        "title": "DX01 printed card scan — DX01-T24",
+        "url": "/images/bandai/dx01-t24.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-1.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-t24",
+          "src": "/images/bandai/dx01-t24.webp",
+          "alt": "DX01-T24 — Zeonic Devotion",
+          "width": 326,
+          "height": 454,
+          "sourceUrl": "/images/bandai/dx01-t24.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-1.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Zeonic Devotion",
+        "Block Icon": "0",
+        "Type": "Command"
+      },
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "bandai-tactics-dx01-t25",
+      "name": "Colony Suppression",
+      "code": "DX01-T25",
+      "series": null,
+      "faction": "Zeon",
+      "set": "DX01",
+      "traits": [
+        "Zeon"
+      ],
+      "text": "After an enemy unit is dealt non-combat [Damage]: [Fracture] and [Slow] it.",
+      "source": {
+        "title": "DX01 printed card scan — DX01-T25",
+        "url": "/images/bandai/dx01-t25.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-1.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-t25",
+          "src": "/images/bandai/dx01-t25.webp",
+          "alt": "DX01-T25 — Colony Suppression",
+          "width": 327,
+          "height": 460,
+          "sourceUrl": "/images/bandai/dx01-t25.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-1.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Colony Suppression",
+        "Block Icon": "0",
+        "Type": "Response"
+      },
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "bandai-tactics-dx01-t26",
+      "name": "Zaku Ambush Tactics",
+      "code": "DX01-T26",
+      "series": null,
+      "faction": "Zeon",
+      "set": "DX01",
+      "traits": [
+        "Zeon"
+      ],
+      "text": "After an enemy ends its movement within [Range 3] of an allied Zeon unit: That allied unit makes an attack against that enemy.",
+      "source": {
+        "title": "DX01 printed card scan — DX01-T26",
+        "url": "/images/bandai/dx01-t26.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-1.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-t26",
+          "src": "/images/bandai/dx01-t26.webp",
+          "alt": "DX01-T26 — Zaku Ambush Tactics",
+          "width": 327,
+          "height": 460,
+          "sourceUrl": "/images/bandai/dx01-t26.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-1.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Zaku Ambush Tactics",
+        "Block Icon": "0",
+        "Type": "Response"
+      },
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "bandai-tactics-dx01-t27",
+      "name": "Zeon Fortification",
+      "code": "DX01-T27",
+      "series": null,
+      "faction": "Zeon",
+      "set": "DX01",
+      "traits": [
+        "Zeon"
+      ],
+      "text": "[After Attack Roll] A defender is dealt [Damage -2] this attack. Then, if it survives this attack, it deals [Damage 2] to the attacker.",
+      "source": {
+        "title": "DX01 printed card scan — DX01-T27",
+        "url": "/images/bandai/dx01-t27.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-1.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-t27",
+          "src": "/images/bandai/dx01-t27.webp",
+          "alt": "DX01-T27 — Zeon Fortification",
+          "width": 329,
+          "height": 458,
+          "sourceUrl": "/images/bandai/dx01-t27.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-1.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Zeon Fortification",
+        "Block Icon": "0",
+        "Type": "Response"
+      },
+      "sections": [],
+      "kind": "tactics",
+      "timing": "After Attack Roll"
+    },
+    {
+      "id": "bandai-tactics-dx01-t28",
+      "name": "Focus",
+      "code": "DX01-T28",
+      "series": null,
+      "faction": null,
+      "set": "DX01",
+      "traits": [],
+      "text": "Your active unit gains [Energy 1].",
+      "source": {
+        "title": "DX01 printed card scan — DX01-T28",
+        "url": "/images/bandai/dx01-t28.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-2.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-t28",
+          "src": "/images/bandai/dx01-t28.webp",
+          "alt": "DX01-T28 — Focus",
+          "width": 321,
+          "height": 445,
+          "sourceUrl": "/images/bandai/dx01-t28.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-2.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Focus",
+        "Block Icon": "0",
+        "Type": "Command"
+      },
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "bandai-tactics-dx01-t29",
+      "name": "Shoulder Bash",
+      "code": "DX01-T29",
+      "series": null,
+      "faction": null,
+      "set": "DX01",
+      "traits": [],
+      "text": "Your active unit Pushes 2 an adjacent enemy.",
+      "source": {
+        "title": "DX01 printed card scan — DX01-T29",
+        "url": "/images/bandai/dx01-t29.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-2.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-t29",
+          "src": "/images/bandai/dx01-t29.webp",
+          "alt": "DX01-T29 — Shoulder Bash",
+          "width": 329,
+          "height": 442,
+          "sourceUrl": "/images/bandai/dx01-t29.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-2.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Shoulder Bash",
+        "Block Icon": "0",
+        "Type": "Command"
+      },
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "bandai-tactics-dx01-t30",
+      "name": "Underdog Strike",
+      "code": "DX01-T30",
+      "series": null,
+      "faction": null,
+      "set": "DX01",
+      "traits": [],
+      "text": "[Before Attack Roll] The attacker gains [Strength +4] this attack if it is worth fewer VP than any defenders.",
+      "source": {
+        "title": "DX01 printed card scan — DX01-T30",
+        "url": "/images/bandai/dx01-t30.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-2.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-t30",
+          "src": "/images/bandai/dx01-t30.webp",
+          "alt": "DX01-T30 — Underdog Strike",
+          "width": 331,
+          "height": 447,
+          "sourceUrl": "/images/bandai/dx01-t30.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-2.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Underdog Strike",
+        "Block Icon": "0",
+        "Type": "Response"
+      },
+      "sections": [],
+      "kind": "tactics",
+      "timing": "Before Attack Roll"
+    },
+    {
+      "id": "bandai-tactics-dx01-t31",
+      "name": "Hyperspeed",
+      "code": "DX01-T31",
+      "series": null,
+      "faction": "Earth Federation",
+      "set": "DX01",
+      "traits": [
+        "Earth Federation"
+      ],
+      "text": "Gundam's Hyper Bazooka costs [Timeline -3] this activation (min. 1).\nScenario : Operation Star One",
+      "source": {
+        "title": "DX01 printed card scan — DX01-T31",
+        "url": "/images/bandai/dx01-t31.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-2.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-t31",
+          "src": "/images/bandai/dx01-t31.webp",
+          "alt": "DX01-T31 — Hyperspeed",
+          "width": 323,
+          "height": 453,
+          "sourceUrl": "/images/bandai/dx01-t31.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-2.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Hyperspeed",
+        "Block Icon": "0",
+        "Signature Tag": "Committed to the End",
+        "Type": "Command",
+        "Scenario": "Operation Star One",
+        "Scenario Icon": "S"
+      },
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "bandai-tactics-dx01-t32",
+      "name": "Amuro’s Guidance",
+      "code": "DX01-T32",
+      "series": null,
+      "faction": "Earth Federation",
+      "set": "DX01",
+      "traits": [
+        "Earth Federation"
+      ],
+      "text": "Two allied Evacuation Launches Move 2. Then, draw 1 card.\nScenario : Operation Star One",
+      "source": {
+        "title": "DX01 printed card scan — DX01-T32",
+        "url": "/images/bandai/dx01-t32.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-2.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-t32",
+          "src": "/images/bandai/dx01-t32.webp",
+          "alt": "DX01-T32 — Amuro’s Guidance",
+          "width": 326,
+          "height": 460,
+          "sourceUrl": "/images/bandai/dx01-t32.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-2.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Amuro’s Guidance",
+        "Block Icon": "0",
+        "Type": "Command",
+        "Scenario": "Operation Star One",
+        "Scenario Icon": "S"
+      },
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "bandai-tactics-dx01-t33",
+      "name": "N Field Assault",
+      "code": "DX01-T33",
+      "series": null,
+      "faction": "Earth Federation",
+      "set": "DX01",
+      "traits": [
+        "Earth Federation"
+      ],
+      "text": "Your active unit gains 1 Upgrade of your choice. If you control the Vantage Point, that unit gains 1 Upgrade of each type instead.\nScenario : Operation Star One",
+      "source": {
+        "title": "DX01 printed card scan — DX01-T33",
+        "url": "/images/bandai/dx01-t33.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-2.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-t33",
+          "src": "/images/bandai/dx01-t33.webp",
+          "alt": "DX01-T33 — N Field Assault",
+          "width": 325,
+          "height": 458,
+          "sourceUrl": "/images/bandai/dx01-t33.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-2.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "N Field Assault",
+        "Block Icon": "0",
+        "Type": "Command",
+        "Scenario": "Operation Star One",
+        "Scenario Icon": "S"
+      },
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "bandai-tactics-dx01-t34",
+      "name": "Casval’s Vengeance",
+      "code": "DX01-T34",
+      "series": null,
+      "faction": "Zeon",
+      "set": "DX01",
+      "traits": [
+        "Zeon"
+      ],
+      "text": "Zeong Moves 2. If Zeong is adjacent to Kycilia's Command Post and it is Phase 2, remove Kycilia's Command Post from the battlefield and gain 10 VP.\nScenario : Operation Star One",
+      "source": {
+        "title": "DX01 printed card scan — DX01-T34",
+        "url": "/images/bandai/dx01-t34.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-2.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-t34",
+          "src": "/images/bandai/dx01-t34.webp",
+          "alt": "DX01-T34 — Casval’s Vengeance",
+          "width": 327,
+          "height": 457,
+          "sourceUrl": "/images/bandai/dx01-t34.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-2.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Casval’s Vengeance",
+        "Block Icon": "0",
+        "Signature Tag": "Zeon's Final Weapon",
+        "Type": "Command",
+        "Scenario": "Operation Star One",
+        "Scenario Icon": "S"
+      },
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "bandai-tactics-dx01-t35",
+      "name": "Kycilia’s Final Stand",
+      "code": "DX01-T35",
+      "series": null,
+      "faction": "Zeon",
+      "set": "DX01",
+      "traits": [
+        "Zeon"
+      ],
+      "text": "Deal [Damage 1] to up to two enemy units within [Range 3] of an Objective you control. If Kycilia's Command Post is still on the battlefield, draw 1 card.\nScenario : Operation Star One",
+      "source": {
+        "title": "DX01 printed card scan — DX01-T35",
+        "url": "/images/bandai/dx01-t35.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-2.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-t35",
+          "src": "/images/bandai/dx01-t35.webp",
+          "alt": "DX01-T35 — Kycilia’s Final Stand",
+          "width": 326,
+          "height": 455,
+          "sourceUrl": "/images/bandai/dx01-t35.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-2.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Kycilia’s Final Stand",
+        "Block Icon": "0",
+        "Type": "Command",
+        "Scenario": "Operation Star One",
+        "Scenario Icon": "S"
+      },
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
+    },
+    {
+      "id": "bandai-tactics-dx01-t36",
+      "name": "N Field Defense",
+      "code": "DX01-T36",
+      "series": null,
+      "faction": "Zeon",
+      "set": "DX01",
+      "traits": [
+        "Zeon"
+      ],
+      "text": "When an allied unit redeploys: It redeploys on or adjacent to the Vantage Point.\nScenario : Operation Star One",
+      "source": {
+        "title": "DX01 printed card scan — DX01-T36",
+        "url": "/images/bandai/dx01-t36.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-2.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-t36",
+          "src": "/images/bandai/dx01-t36.webp",
+          "alt": "DX01-T36 — N Field Defense",
+          "width": 324,
+          "height": 455,
+          "sourceUrl": "/images/bandai/dx01-t36.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-2.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "N Field Defense",
+        "Block Icon": "0",
+        "Type": "Response",
+        "Scenario": "Operation Star One",
+        "Scenario Icon": "S"
+      },
+      "sections": [],
+      "kind": "tactics",
+      "timing": null
     }
   ]
 }

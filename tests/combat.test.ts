@@ -158,7 +158,7 @@ describe("semantic coverage", () => {
 
   it("validates the semantic records and rejects stale image references", () => {
     const printed = printedDataSchema.parse(printedJson);
-    expect(validateSemanticsData(semanticsJson, printed).records).toHaveLength(10);
+    expect(validateSemanticsData(semanticsJson, printed).records).toHaveLength(12);
     const data = structuredClone(semanticsJson);
     data.records[0].imageSha256 = "0".repeat(64);
     expect(() => validateSemanticsData(data, printed)).toThrow(/semantic source revision mismatch/);

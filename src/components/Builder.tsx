@@ -8,6 +8,7 @@ import {
   Minus,
   Plus,
   Trash2,
+  RotateCcw,
   ChevronDown,
   ChevronUp,
   X,
@@ -24,6 +25,7 @@ import {
   additionIssue,
   canCreateDeck,
   linkedSquad,
+  OPERATION_STAR_ONE,
   requiredDeckSize,
   gamePhases,
   requiredSquadSize,
@@ -35,6 +37,8 @@ import { downloadJson } from "../lib/files";
 import { lockBodyScroll } from "../lib/scroll-lock";
 import { useMediaQuery } from "../hooks/useMediaQuery";
 import { CatalogBrowser } from "./Catalog";
+import { CardArtwork } from "./CardArtwork";
+import TacticsEffect from "./TacticsEffect";
 import { CardFaction } from "./CardFaction";
 import { Button, EmptyState, SectionHeading } from "./ui";
 import "../styles/builder-workspace.css";
@@ -73,7 +77,7 @@ export default function Builder({
   cards: Card[];
   builds: Build[];
   onOpen: (build: Build) => void;
-  onChange: (build: Build) => void;
+  onChange: (build: Build) => boolean | void;
   onCreate: (kind: BuildKind, squadId?: string) => void;
   onGuide: () => void;
   onDetails: (card: Card) => void;
@@ -88,6 +92,13 @@ export default function Builder({
   const compactSelection = useMediaQuery("(max-width: 950px)");
   const [selectionExpanded, setSelectionExpanded] = useState(false);
   const [contextExpanded, setContextExpanded] = useState(false);
+  const [tacticsEditError, setTacticsEditError] = useState("");
+  const [removedTactic, setRemovedTactic] = useState<{
+    buildId: string;
+    entry: Build["entries"][number];
+    index: number;
+    name: string;
+  } | null>(null);
   const selectionDialog = useRef<HTMLDialogElement>(null);
   const selectionTrigger = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -202,6 +213,51 @@ export default function Builder({
       });
     onSelectSquad(next);
   }
+  const canUndoRemoval = removedTactic && build?.id === removedTactic.buildId &&
+    !build.entries.some(entry => entry.cardId === removedTactic.entry.cardId);
+
+  function removeTactic(index: number, card?: Card) {
+    if (!build) return;
+    const entry = build.entries[index];
+    if (onChange(setQuantity(build, entry.cardId, 0)) === false) {
+      setTacticsEditError("Could not remove the card. Check browser storage and try again.");
+      return;
+    }
+    setTacticsEditError("");
+    setRemovedTactic({ buildId: build.id, entry, index, name: card?.name ?? entry.cardId });
+  }
+
+  function undoTacticRemoval() {
+    if (!build || !removedTactic || !canUndoRemoval) return;
+    const entries = [...build.entries];
+    entries.splice(removedTactic.index, 0, removedTactic.entry);
+    if (onChange({ ...build, entries, updatedAt: new Date().toISOString() }) === false) {
+      setTacticsEditError("Could not restore the card. Check browser storage and try again.");
+      return;
+    }
+    setTacticsEditError("");
+    setRemovedTactic(null);
+  }
+
+  const deckSummary = (
+    <div className="tactics-selection-progress" role="status" aria-atomic="true">
+      <strong>{selectedCount} / {targetSize}</strong>
+      <span>{excessCards > 0 ? `Remove ${excessCards} ${excessCards === 1 ? "card" : "cards"}`
+        : excessCards < 0 ? `Add ${-excessCards} ${excessCards === -1 ? "card" : "cards"}`
+        : "Target size reached"}</span>
+    </div>
+  );
+
+  const removalFeedback = <>
+    {tacticsEditError && <p role="alert" className="error-text">{tacticsEditError}</p>}
+    {canUndoRemoval && (
+      <div className="tactics-removal-feedback">
+        <span role="status">Removed {removedTactic.name}.</span>
+        <Button onClick={undoTacticRemoval}><RotateCcw size={15} aria-hidden="true" />Undo</Button>
+      </div>
+    )}
+  </>;
+
   const selectionContents = build ? (
     <>
             <div className="panel-title">
@@ -229,40 +285,41 @@ export default function Builder({
               }}
               onBlur={() => setName(name.trim() || build.name)}
             />
-            <div className="build-total">
-              <span>{isSquad ? "Selected units" : "Selected cards"}</span>
-              <strong>
-                {totalCards(build)}
-                {` / ${isSquad ? squadSize : targetSize}`}
-              </strong>
-            </div>
-            {!isSquad && (
-              <div
-                className={`deck-progress${excessCards > 0 ? " deck-progress-over" : ""}`}
-                role="status"
-                aria-live="polite"
-                aria-atomic="true"
-              >
-                <strong>
-                  {excessCards > 0
-                    ? `Remove ${excessCards} ${excessCards === 1 ? "card" : "cards"} to reach ${targetSize}.`
-                    : excessCards < 0
-                      ? `Add ${-excessCards} more ${excessCards === -1 ? "card" : "cards"} to reach ${targetSize}.`
-                      : "Target size reached."}
-                </strong>
-                <p>
-                  {excessCards === 0
-                    ? "You can keep exploring and add more options. Check composition below before play."
-                    : "You can save this draft and keep exploring. Refine your selection before play."}
-                </p>
+            {isSquad ? (
+              <div className="build-total">
+                <span>Selected units</span><strong>{selectedCount} / {squadSize}</strong>
               </div>
-            )}
+            ) : !compactSelection && <>{deckSummary}{removalFeedback}</>}
             <div className="build-entries">
               {build.entries.length ? (
-                build.entries.map((entry) => {
+                build.entries.map((entry, index) => {
                   const card = cards.find(
                     (candidate) => candidate.id === entry.cardId,
                   );
+                  if (!isSquad) {
+                    const eligibility = card && tacticsEligibility(card, squad, cards);
+                    return <div className="tactics-selection-entry" key={entry.cardId}>
+                      {card && <button type="button" className="tactics-selection-art"
+                        aria-label={`View original card: ${card.name}`} onClick={() => onDetails(card)}>
+                        <span aria-hidden="true"><CardArtwork card={card} /></span>
+                      </button>}
+                      <div className="tactics-selection-info">
+                        <strong>{card?.name ?? entry.cardId}</strong>
+                        <div className="tactics-selection-meta">
+                          <small>{card ? card.code : "Unresolved card"}</small>
+                          {card && <CardFaction card={card} />}
+                          {entry.quantity > 1 && <small className="error-text">{entry.quantity} copies · duplicates</small>}
+                        </div>
+                      </div>
+                      <Button className="tactics-selection-remove" aria-label={`Remove ${card?.name ?? entry.cardId}`}
+                        onClick={() => removeTactic(index, card)}><Trash2 size={16} aria-hidden="true" /></Button>
+                      {card && <div className="tactics-selection-effect">
+                        {card.text ? <TacticsEffect text={card.text} />
+                          : <small>Effect available on the original card.</small>}
+                        {eligibility && !eligibility.allowed && <small className="error-text">{eligibility.reason}</small>}
+                      </div>}
+                    </div>;
+                  }
                   return (
                     <div className="build-entry" key={entry.cardId}>
                       <div>
@@ -279,13 +336,6 @@ export default function Builder({
                             : "Unresolved card · reference preserved"}
                         </small>
                         {card && <CardFaction card={card} />}
-                        {card &&
-                          !isSquad &&
-                          !tacticsEligibility(card, squad, cards).allowed && (
-                            <small className="error-text">
-                              {tacticsEligibility(card, squad, cards).reason}
-                            </small>
-                          )}
                       </div>
                       <div className="quantity-control">
                         <button
@@ -601,6 +651,20 @@ export default function Builder({
             </div>
             <p>Deck size follows game phases, independently of squad size.</p>
           </fieldset>
+          {isSquad && build && <fieldset className="game-format">
+            <legend>Scenario</legend>
+            <label className="sr-only" htmlFor="builder-scenario">Scenario</label>
+            <select id="builder-scenario" className="text-input" value={squad.scenario?.name ?? ""}
+              onChange={event => onChange({ ...squad, updatedAt: new Date().toISOString(),
+                scenario: { ...squad.scenario, name: event.target.value, phases: squad.scenario?.phases ?? phases },
+              })}>
+              <option value="">No scenario selected</option>
+              {[...new Set([OPERATION_STAR_ONE, squad.scenario?.name].filter(Boolean))].map(name =>
+                <option key={name} value={name}>{name}</option>,
+              )}
+            </select>
+            <p>Enables scenario-labelled Tactics. Check the scenario sheet for setup and Carrier requirements.</p>
+          </fieldset>}
         </div>
       )}
       </details>
@@ -724,14 +788,14 @@ export default function Builder({
           </button>
           {compactSelection && (
             <dialog ref={selectionDialog} id="builder-selection-dialog" className="builder-selection-dialog"
-              aria-labelledby="builder-selection-title" onCancel={closeSelection}
+              aria-labelledby="builder-selection-title" onCancel={(event) => { event.preventDefault(); closeSelection(); }}
               onClick={(event) => { if (event.target === event.currentTarget) closeSelection(); }}>
               <div className="builder-selection-dialog-heading">
-                <div><small>YOUR WORKSPACE</small><h2 id="builder-selection-title">{isSquad ? "Your squad" : "Your tactics"}</h2></div>
+                <div><h2 id="builder-selection-title">{isSquad ? "Your squad" : "Your tactics"}</h2>{!isSquad && deckSummary}</div>
                 <button type="button" className="navigation-toggle" aria-label="Close selection" onClick={closeSelection}><X size={20} /></button>
               </div>
               <div className="build-panel">{selectionContents}</div>
-              <div className="builder-selection-return"><Button className="w-full" variant="primary" onClick={closeSelection}>Back to available {isSquad ? "units" : "tactics"}</Button></div>
+              <div className="builder-selection-return">{!isSquad && removalFeedback}<Button className="w-full" variant="primary" onClick={closeSelection}>Back to available {isSquad ? "units" : "tactics"}</Button></div>
             </dialog>
           )}
         </>

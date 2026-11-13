@@ -100,8 +100,8 @@ describe("synergy analysis", () => {
 
   it("validates reviewed coverage, references and hashes", () => {
     const source = printedDataSchema.parse(printed);
-    expect(validateSynergyData(annotations, source).sources).toHaveLength(60);
-    expect(synergyCoverage).toMatchObject({ units: 15, tactics: 45, validated: 49, pending: 2, tacticsWithSynergies: 24 });
+    expect(validateSynergyData(annotations, source).sources).toHaveLength(111);
+    expect(synergyCoverage).toMatchObject({ units: 30, tactics: 81, validated: 64, pending: 2, tacticsWithSynergies: 37 });
     const unknownSection = structuredClone(annotations);
     unknownSection.relationships[0].references[0].sections[0] = "Unknown attack";
     expect(() => validateSynergyData(unknownSection, source)).toThrow(/unknown or ambiguous section/);

@@ -116,7 +116,7 @@ function isUnmodifiedOfficial(card: Card) {
 }
 
 export async function listPrintedAttackProfiles(card: Card) {
-  if (card.kind !== "unit" || !isUnmodifiedOfficial(card)) return [];
+  if (!isUnmodifiedOfficial(card)) return [];
   const data = printed.cards.find(record => record.code === card.code);
   if (!data || await printedCatalogRevision(card) !== data.catalogSha256) return [];
   return data.sections.flatMap(section => {

@@ -11,7 +11,7 @@ export async function applySiteUpdate(input: unknown, root: URL) {
     const old = current.find(item => item.id === card.id);
     if (old && old.kind !== card.kind) throw new Error(`Il tipo della carta esistente ${card.id} cannot change.`);
     for (const image of card.images ?? []) {
-      if (image.category !== "official-bandai") continue;
+      if (image.category === "user-provided") continue;
       const bytes = await readFile(new URL(`public${image.src}`,root));
       if (bytes.toString("ascii",0,4) !== "RIFF" || bytes.toString("ascii",8,12) !== "WEBP")
         throw new Error(`Invalid local image: ${image.src}`);

@@ -1156,6 +1156,1066 @@
         "VP": "8",
         "Timeline": "2"
       }
+    },
+    {
+      "id": "bandai-unit-dx01-u01",
+      "name": "Gundam (Committed to the End)",
+      "code": "DX01-U01",
+      "series": null,
+      "faction": "Earth Federation",
+      "set": "DX01",
+      "traits": [
+        "Committed to the End",
+        "Amuro Ray",
+        "Earth Federation"
+      ],
+      "text": null,
+      "source": {
+        "title": "DX01 printed card scan — DX01-U01",
+        "url": "/images/bandai/dx01-u01.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-6.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-u01",
+          "src": "/images/bandai/dx01-u01.webp",
+          "alt": "DX01-U01 — Gundam",
+          "width": 760,
+          "height": 541,
+          "sourceUrl": "/images/bandai/dx01-u01.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-6.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Gundam",
+        "Block Icon": "0",
+        "Signature Tag": "Committed to the End",
+        "Model": "RX-78-2"
+      },
+      "sections": [
+        {
+          "category": "attack",
+          "name": "Beam Rifle",
+          "text": "Beam Rifle\n[Critical] [After Combat Damage] [Fracture] the target."
+        },
+        {
+          "category": "attack",
+          "name": "Hyper Bazooka",
+          "text": "Hyper Bazooka\n[Strength +3] while targeting enemies worth 9 or more VP.\n[Critical] [Damage +1] for each [Critical] rolled (max. +4)."
+        },
+        {
+          "category": "ability",
+          "name": "Newtype Reflexes",
+          "text": "[RESPONSE]\nNewtype Reflexes\n[Energy 1]\n[After Attack Roll] If this unit is attacking, it sets 2 of those dice to [Critical]."
+        },
+        {
+          "category": "ability",
+          "name": "Federation Icon",
+          "text": "[COMMAND]\nFederation Icon\nAnother allied Earth Federation unit within 4 hexes Moves 2."
+        }
+      ],
+      "kind": "unit",
+      "stats": {
+        "HP": 12,
+        "VP": 8,
+        "Timeline": 4
+      }
+    },
+    {
+      "id": "bandai-unit-dx01-u02",
+      "name": "Guncannon (Bastion of Fire)",
+      "code": "DX01-U02",
+      "series": null,
+      "faction": "Earth Federation",
+      "set": "DX01",
+      "traits": [
+        "Bastion of Fire",
+        "Kai Shiden",
+        "Earth Federation"
+      ],
+      "text": null,
+      "source": {
+        "title": "DX01 printed card scan — DX01-U02",
+        "url": "/images/bandai/dx01-u02.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-6.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-u02",
+          "src": "/images/bandai/dx01-u02.webp",
+          "alt": "DX01-U02 — Guncannon",
+          "width": 760,
+          "height": 537,
+          "sourceUrl": "/images/bandai/dx01-u02.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-6.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Guncannon",
+        "Block Icon": "0",
+        "Signature Tag": "Bastion of Fire",
+        "Model": "RX-77-2"
+      },
+      "sections": [
+        {
+          "category": "attack",
+          "name": "240mm Low-Recoil Cannon",
+          "text": "240mm Low-Recoil Cannon\n[Critical] [Disarm] the target."
+        },
+        {
+          "category": "attack",
+          "name": "Beam Rifle",
+          "text": "Beam Rifle\n[After Attack Roll] Push 2 the target.\n[Critical] Gain [Energy 1]."
+        },
+        {
+          "category": "ability",
+          "name": "Cowardly Shot",
+          "text": "[RESPONSE]\nCowardly Shot\n[Energy 1]\n[After Combat Damage] If this unit attacked, [Slow] the target."
+        },
+        {
+          "category": "ability",
+          "name": "Reactive Fire",
+          "text": "[RESPONSE]\nReactive Fire\nAfter an enemy ends its movement adjacent to this unit: Deal [Damage 2] to that enemy."
+        }
+      ],
+      "kind": "unit",
+      "stats": {
+        "HP": 14,
+        "VP": 8,
+        "Timeline": 2
+      }
+    },
+    {
+      "id": "bandai-unit-dx01-u03",
+      "name": "Guntank (Long-Range Support)",
+      "code": "DX01-U03",
+      "series": null,
+      "faction": "Earth Federation",
+      "set": "DX01",
+      "traits": [
+        "Long-Range Support",
+        "Hayato Kobayashi",
+        "Earth Federation"
+      ],
+      "text": null,
+      "source": {
+        "title": "DX01 printed card scan — DX01-U03",
+        "url": "/images/bandai/dx01-u03.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-6.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-u03",
+          "src": "/images/bandai/dx01-u03.webp",
+          "alt": "DX01-U03 — Guntank",
+          "width": 767,
+          "height": 534,
+          "sourceUrl": "/images/bandai/dx01-u03.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-6.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Guntank",
+        "Block Icon": "0",
+        "Signature Tag": "Long-Range Support",
+        "Model": "RX-75"
+      },
+      "sections": [
+        {
+          "category": "attack",
+          "name": "Quadruple Bop Missile",
+          "text": "Quadruple Bop Missile\n[Critical] [Damage +1]."
+        },
+        {
+          "category": "attack",
+          "name": "120mm Low-Recoil Cannons",
+          "text": "120mm Low-Recoil Cannons\n[Critical] [Disarm] the target."
+        },
+        {
+          "category": "ability",
+          "name": "Long Range Assault",
+          "text": "[COMMAND]\nLong Range Assault\n[Energy 1]\nLow-Recoil Cannons gains [Range +3] and ignores Line of Sight this activation."
+        },
+        {
+          "category": "ability",
+          "name": "Entrenched",
+          "text": "[ONGOING]\nEntrenched\nWhile this unit is on or adjacent to an Objective, it gains [Strength +2] and can't be moved by enemies."
+        },
+        {
+          "category": "ability",
+          "name": "Fueled",
+          "text": "[RESPONSE]\nFueled\nAfter this unit deploys: It gains [Energy 1]."
+        }
+      ],
+      "kind": "unit",
+      "stats": {
+        "HP": 11,
+        "VP": 7,
+        "Timeline": 3
+      }
+    },
+    {
+      "id": "bandai-unit-dx01-u04",
+      "name": "GM (Federation Backbone)",
+      "code": "DX01-U04",
+      "series": null,
+      "faction": "Earth Federation",
+      "set": "DX01",
+      "traits": [
+        "Federation Backbone",
+        "Earth Federation",
+        "Mass Produced"
+      ],
+      "text": null,
+      "source": {
+        "title": "DX01 printed card scan — DX01-U04",
+        "url": "/images/bandai/dx01-u04.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-7.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-u04",
+          "src": "/images/bandai/dx01-u04.webp",
+          "alt": "DX01-U04 — GM",
+          "width": 770,
+          "height": 543,
+          "sourceUrl": "/images/bandai/dx01-u04.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-7.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "GM",
+        "Block Icon": "0",
+        "Signature Tag": "Federation Backbone",
+        "Model": "RGM-79"
+      },
+      "sections": [
+        {
+          "category": "attack",
+          "name": "Beam Spray Gun",
+          "text": "Beam Spray Gun\n[Accuracy +1].\n[Critical] Push 1 the target."
+        },
+        {
+          "category": "attack",
+          "name": "Beam Saber",
+          "text": "Beam Saber\n[Critical] Destroy 1 Upgrade on the target."
+        },
+        {
+          "category": "ability",
+          "name": "Guard",
+          "text": "[RESPONSE]\nGuard\n[Energy 1]\n[After Attack Roll] If this unit used Challenge this attack, it gains 1 [Shield] Upgrade."
+        },
+        {
+          "category": "ability",
+          "name": "Basic Model",
+          "text": "[RESPONSE]\nBasic Model\nWhen this unit is defeated: It takes 1 less [Timeline] penalty."
+        },
+        {
+          "category": "ability",
+          "name": "Challenge",
+          "text": "[RESPONSE]\nChallenge\n[Before Attack Roll] If this unit is not defending, swap it with a defending ally within [Range 2]. This unit becomes the defender."
+        }
+      ],
+      "kind": "unit",
+      "stats": {
+        "HP": 10,
+        "VP": 6,
+        "Timeline": 1
+      }
+    },
+    {
+      "id": "bandai-unit-dx01-u05",
+      "name": "Ball (Tactical Pod)",
+      "code": "DX01-U05",
+      "series": null,
+      "faction": "Earth Federation",
+      "set": "DX01",
+      "traits": [
+        "Tactical Pod",
+        "Earth Federation",
+        "Mass Produced"
+      ],
+      "text": null,
+      "source": {
+        "title": "DX01 printed card scan — DX01-U05",
+        "url": "/images/bandai/dx01-u05.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-9.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-u05",
+          "src": "/images/bandai/dx01-u05.webp",
+          "alt": "DX01-U05 — Ball",
+          "width": 770,
+          "height": 545,
+          "sourceUrl": "/images/bandai/dx01-u05.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-9.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Ball",
+        "Block Icon": "0",
+        "Signature Tag": "Tactical Pod",
+        "Model": "RB-79"
+      },
+      "sections": [
+        {
+          "category": "attack",
+          "name": "180mm Cannon",
+          "text": "180mm Cannon\n[Critical] Gain [Energy 1]."
+        },
+        {
+          "category": "ability",
+          "name": "Emergency Repairs",
+          "text": "[COMMAND]\nEmergency Repairs\n[Energy 1]\nAnother allied unit within [Range 3] Repairs [Damage 1] for each Garrison you've Rescued."
+        },
+        {
+          "category": "ability",
+          "name": "Attitude Control Vernier",
+          "text": "[RESPONSE]\nAttitude Control Vernier\nAfter this unit Rescues a Garrison: Move 2."
+        },
+        {
+          "category": "ability",
+          "name": "Hover",
+          "text": "[ONGOING]\nHover\nThis unit ignores terrain movement penalties."
+        }
+      ],
+      "kind": "unit",
+      "stats": {
+        "HP": 10,
+        "VP": 5,
+        "Timeline": 2
+      }
+    },
+    {
+      "id": "bandai-unit-dx01-u05a",
+      "name": "Ball (Tactical Pod · Reinforcement)",
+      "code": "DX01-U05A",
+      "series": null,
+      "faction": "Earth Federation",
+      "set": "DX01",
+      "traits": [
+        "Tactical Pod",
+        "Earth Federation",
+        "Mass Produced",
+        "Reinforcement"
+      ],
+      "text": null,
+      "source": {
+        "title": "DX01 printed card scan — DX01-U05A",
+        "url": "/images/bandai/dx01-u05a.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-9.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-u05a",
+          "src": "/images/bandai/dx01-u05a.webp",
+          "alt": "DX01-U05A — Ball",
+          "width": 757,
+          "height": 547,
+          "sourceUrl": "/images/bandai/dx01-u05a.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-9.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Ball",
+        "Block Icon": "0",
+        "Signature Tag": "Tactical Pod",
+        "Model": "RB-79",
+        "Unit Variant": "Reinforcement"
+      },
+      "sections": [
+        {
+          "category": "attack",
+          "name": "180mm Cannon",
+          "text": "180mm Cannon\n[Critical] Gain [Energy 1]."
+        },
+        {
+          "category": "ability",
+          "name": "Emergency Repairs",
+          "text": "[COMMAND]\nEmergency Repairs\n[Energy 1]\nAnother allied unit within [Range 3] Repairs [Damage 1] for each Garrison you've Rescued."
+        },
+        {
+          "category": "ability",
+          "name": "Attitude Control Vernier",
+          "text": "[RESPONSE]\nAttitude Control Vernier\nAfter this unit Rescues a Garrison: Move 2."
+        },
+        {
+          "category": "ability",
+          "name": "Hover",
+          "text": "[ONGOING]\nHover\nThis unit ignores terrain movement penalties."
+        }
+      ],
+      "kind": "unit",
+      "stats": {
+        "HP": 5,
+        "VP": 5
+      }
+    },
+    {
+      "id": "bandai-unit-dx01-u06",
+      "name": "White Base (Trojan Horse)",
+      "code": "DX01-U06",
+      "series": null,
+      "faction": "Earth Federation",
+      "set": "DX01",
+      "traits": [
+        "Trojan Horse",
+        "Bright Noa",
+        "Earth Federation",
+        "Carrier"
+      ],
+      "text": null,
+      "source": {
+        "title": "DX01 printed card scan — DX01-U06",
+        "url": "/images/bandai/dx01-u06.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-7.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-u06",
+          "src": "/images/bandai/dx01-u06.webp",
+          "alt": "DX01-U06 — White Base",
+          "width": 768,
+          "height": 538,
+          "sourceUrl": "/images/bandai/dx01-u06.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-7.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "White Base",
+        "Block Icon": "0",
+        "Signature Tag": "Trojan Horse",
+        "Model": "SCV-70",
+        "Setup Icon": "C"
+      },
+      "sections": [
+        {
+          "category": "attack",
+          "name": "2-Barrel Main Guns",
+          "text": "2-Barrel Main Guns\n[Critical] [Damage +1] for each [Critical] rolled (max. +4)."
+        },
+        {
+          "category": "ability",
+          "name": "Battlefield Assistance",
+          "text": "[COMMAND]\nBattlefield Assistance\n[Energy 1]\nAnother allied unit within 4 hexes Repairs [Damage 2]."
+        }
+      ],
+      "kind": "unit",
+      "stats": {
+        "HP": 30,
+        "VP": 15,
+        "Timeline": 5
+      }
+    },
+    {
+      "id": "bandai-unit-dx01-u07",
+      "name": "Zaku I (Early Prototype)",
+      "code": "DX01-U07",
+      "series": null,
+      "faction": "Zeon",
+      "set": "DX01",
+      "traits": [
+        "Early Prototype",
+        "Zeon",
+        "Mass Produced"
+      ],
+      "text": null,
+      "source": {
+        "title": "DX01 printed card scan — DX01-U07",
+        "url": "/images/bandai/dx01-u07.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-7.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-u07",
+          "src": "/images/bandai/dx01-u07.webp",
+          "alt": "DX01-U07 — Zaku I",
+          "width": 757,
+          "height": 543,
+          "sourceUrl": "/images/bandai/dx01-u07.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-7.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Zaku I",
+        "Block Icon": "0",
+        "Signature Tag": "Early Prototype",
+        "Model": "MS-05B"
+      },
+      "sections": [
+        {
+          "category": "attack",
+          "name": "Knuckle Shield",
+          "text": "Knuckle Shield\n[Critical] Push 2 the target."
+        },
+        {
+          "category": "attack",
+          "name": "Zaku Bazooka",
+          "text": "Zaku Bazooka\n[Critical] [Damage +1]."
+        },
+        {
+          "category": "ability",
+          "name": "Push Through",
+          "text": "[COMMAND]\nPush Through\n[Energy 1]\nMove 1. Push 2 an adjacent enemy unit."
+        },
+        {
+          "category": "ability",
+          "name": "Basic Model",
+          "text": "[RESPONSE]\nBasic Model\nWhen this unit is defeated: It takes 1 less [Timeline] penalty."
+        }
+      ],
+      "kind": "unit",
+      "stats": {
+        "HP": 9,
+        "VP": 5,
+        "Timeline": 1
+      }
+    },
+    {
+      "id": "bandai-unit-dx01-u08",
+      "name": "Rick Dom (Charging Bulwark)",
+      "code": "DX01-U08",
+      "series": null,
+      "faction": "Zeon",
+      "set": "DX01",
+      "traits": [
+        "Charging Bulwark",
+        "Zeon",
+        "Mass Produced"
+      ],
+      "text": null,
+      "source": {
+        "title": "DX01 printed card scan — DX01-U08",
+        "url": "/images/bandai/dx01-u08.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-7.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-u08",
+          "src": "/images/bandai/dx01-u08.webp",
+          "alt": "DX01-U08 — Rick Dom",
+          "width": 757,
+          "height": 538,
+          "sourceUrl": "/images/bandai/dx01-u08.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-7.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Rick Dom",
+        "Block Icon": "0",
+        "Signature Tag": "Charging Bulwark",
+        "Model": "MS-09R"
+      },
+      "sections": [
+        {
+          "category": "attack",
+          "name": "Heat Saber",
+          "text": "Heat Saber\n[Critical] [Slow] the target."
+        },
+        {
+          "category": "attack",
+          "name": "Giant Bazooka",
+          "text": "Giant Bazooka\n[After Attack Roll] Destroy 1 Upgrade on the target.\n[Critical] [Damage +1]."
+        },
+        {
+          "category": "ability",
+          "name": "Tri-Star Assault",
+          "text": "[RESPONSE]\nTri-Star Assault\n[Energy 1]\n[After Combat Damage] If an enemy within [Range 4] attacked another ally, deal [Damage 3] to that enemy."
+        },
+        {
+          "category": "ability",
+          "name": "Hover",
+          "text": "[ONGOING]\nHover\nThis unit ignores terrain movement penalties."
+        }
+      ],
+      "kind": "unit",
+      "stats": {
+        "HP": 12,
+        "VP": 6,
+        "Timeline": 3
+      }
+    },
+    {
+      "id": "bandai-unit-dx01-u09",
+      "name": "Zeong (Zeon's Final Weapon)",
+      "code": "DX01-U09",
+      "series": null,
+      "faction": "Zeon",
+      "set": "DX01",
+      "traits": [
+        "Zeon's Final Weapon",
+        "Char Aznable",
+        "Zeon"
+      ],
+      "text": null,
+      "source": {
+        "title": "DX01 printed card scan — DX01-U09",
+        "url": "/images/bandai/dx01-u09.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-8.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-u09",
+          "src": "/images/bandai/dx01-u09.webp",
+          "alt": "DX01-U09 — Zeong",
+          "width": 767,
+          "height": 546,
+          "sourceUrl": "/images/bandai/dx01-u09.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-8.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Zeong",
+        "Block Icon": "0",
+        "Signature Tag": "Zeon's Final Weapon",
+        "Model": "MSN-02"
+      },
+      "sections": [
+        {
+          "category": "attack",
+          "name": "Waist Mega Particle Cannon",
+          "text": "Waist Mega Particle Cannon\n[Critical] [Slow] the target."
+        },
+        {
+          "category": "attack",
+          "name": "Arm Mega Particle Cannon",
+          "text": "Arm Mega Particle Cannon\n[Before Attack Roll] Once per attack, this unit may spend up to [Energy 1] to gain [Strength +2] this attack.\n[Critical] [Damage +1]."
+        },
+        {
+          "category": "ability",
+          "name": "Emergency Escape",
+          "text": "[RESPONSE]\nEmergency Escape\n[Energy 1]\nWhen this unit would be defeated: Remove all [Damage] from it and it Transforms into Zeong Head instead."
+        },
+        {
+          "category": "ability",
+          "name": "Judgement of Zeon",
+          "text": "[ONGOING]\nJudgement of Zeon\nIncrease the non-combat [Damage] dealt to enemies by this unit and other allied Zeon units within 4 hexes of it by 1."
+        },
+        {
+          "category": "ability",
+          "name": "Hover",
+          "text": "[ONGOING]\nHover\nThis unit ignores terrain movement penalties."
+        }
+      ],
+      "kind": "unit",
+      "stats": {
+        "HP": 13,
+        "VP": 9,
+        "Timeline": 3
+      }
+    },
+    {
+      "id": "bandai-unit-dx01-u09a",
+      "name": "Zeong Head (Zeon's Final Weapon)",
+      "code": "DX01-U09A",
+      "series": null,
+      "faction": "Zeon",
+      "set": "DX01",
+      "traits": [
+        "Zeon's Final Weapon",
+        "Char Aznable",
+        "Zeon"
+      ],
+      "text": null,
+      "source": {
+        "title": "DX01 printed card scan — DX01-U09A",
+        "url": "/images/bandai/dx01-u09a.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-8.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-u09a",
+          "src": "/images/bandai/dx01-u09a.webp",
+          "alt": "DX01-U09A — Zeong Head",
+          "width": 770,
+          "height": 533,
+          "sourceUrl": "/images/bandai/dx01-u09a.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-8.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Zeong Head",
+        "Block Icon": "0",
+        "Signature Tag": "Zeon's Final Weapon",
+        "Model": "MSN-02",
+        "Unit Variant": "Transformed form"
+      },
+      "sections": [
+        {
+          "category": "attack",
+          "name": "Head Mega Particle Cannon",
+          "text": "Head Mega Particle Cannon\n[Accuracy +1].\n[Critical] [Damage +2]."
+        },
+        {
+          "category": "ability",
+          "name": "Vengeful Echo",
+          "text": "[RESPONSE]\nVengeful Echo\nAfter this unit is defeated: It Transforms into Zeong (return Zeong to your Reserve)."
+        },
+        {
+          "category": "ability",
+          "name": "Judgement of Zeon",
+          "text": "[ONGOING]\nJudgement of Zeon\nIncrease the non-combat [Damage] dealt to enemies by this unit and other allied Zeon units within 4 hexes of it by 1."
+        },
+        {
+          "category": "ability",
+          "name": "Hover",
+          "text": "[ONGOING]\nHover\nThis unit ignores terrain movement penalties."
+        }
+      ],
+      "kind": "unit",
+      "stats": {
+        "HP": 3,
+        "VP": 9
+      }
+    },
+    {
+      "id": "bandai-unit-dx01-u10",
+      "name": "Zaku Minelayer (Minefield Architect)",
+      "code": "DX01-U10",
+      "series": null,
+      "faction": "Zeon",
+      "set": "DX01",
+      "traits": [
+        "Minefield Architect",
+        "Zeon"
+      ],
+      "text": null,
+      "source": {
+        "title": "DX01 printed card scan — DX01-U10",
+        "url": "/images/bandai/dx01-u10.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-5.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-u10",
+          "src": "/images/bandai/dx01-u10.webp",
+          "alt": "DX01-U10 — Zaku Minelayer",
+          "width": 759,
+          "height": 539,
+          "sourceUrl": "/images/bandai/dx01-u10.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-5.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        },
+        {
+          "id": "bandai-image-dx01-u10a",
+          "src": "/images/bandai/dx01-u10a.webp",
+          "alt": "DX01-U10A — Space Mines component",
+          "width": 456,
+          "height": 325,
+          "sourceUrl": "/images/bandai/dx01-u10a.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-5.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Zaku Minelayer",
+        "Block Icon": "0",
+        "Signature Tag": "Minefield Architect",
+        "Model": "MS-06F",
+        "Space Mines": "After an enemy unit ends a movement on or adjacent to an allied Space Mine: Detonate that Space Mine–Zaku Minelayer deals [Damage 2] to each enemy on or adjacent to it and return it to its supply."
+      },
+      "sections": [
+        {
+          "category": "attack",
+          "name": "Heat Hawk",
+          "text": "Heat Hawk\n[Critical] [Disarm] the target."
+        },
+        {
+          "category": "attack",
+          "name": "Machine Gun",
+          "text": "Machine Gun\n[Critical] Push 2 the target."
+        },
+        {
+          "category": "ability",
+          "name": "Mine Cluster",
+          "text": "[COMMAND]\nMine Cluster\n[Energy 1]\nDeploy up to 2 Space Mines on empty hexes within [Range 3]."
+        },
+        {
+          "category": "ability",
+          "name": "Mine Pack Thrusters",
+          "text": "[COMMAND]\nMine Pack Thrusters\nMove 1 towards or away from an allied Space Mine within [Range 3]. Add any number of allied Space Mines this unit is on or adjacent to to its supply."
+        }
+      ],
+      "kind": "unit",
+      "stats": {
+        "HP": 12,
+        "VP": 7,
+        "Timeline": 2
+      }
+    },
+    {
+      "id": "bandai-unit-dx01-u11",
+      "name": "Oggo (Last Reserves)",
+      "code": "DX01-U11",
+      "series": null,
+      "faction": "Zeon",
+      "set": "DX01",
+      "traits": [
+        "Last Reserves",
+        "Zeon",
+        "Mass Produced"
+      ],
+      "text": null,
+      "source": {
+        "title": "DX01 printed card scan — DX01-U11",
+        "url": "/images/bandai/dx01-u11.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-8.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-u11",
+          "src": "/images/bandai/dx01-u11.webp",
+          "alt": "DX01-U11 — Oggo",
+          "width": 757,
+          "height": 532,
+          "sourceUrl": "/images/bandai/dx01-u11.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-8.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Oggo",
+        "Block Icon": "0",
+        "Signature Tag": "Last Reserves",
+        "Model": "MP-02A"
+      },
+      "sections": [
+        {
+          "category": "attack",
+          "name": "120mm Machine Gun",
+          "text": "120mm Machine Gun\n[Critical] [Disarm] the target."
+        },
+        {
+          "category": "ability",
+          "name": "Saturated Fire",
+          "text": "[COMMAND]\nSaturated Fire\n[Energy 1]\n120mm Machine Gun targets an additional enemy within [Range 3] this activation."
+        },
+        {
+          "category": "ability",
+          "name": "Artillery Support",
+          "text": "[RESPONSE]\nArtillery Support\n[After Combat Damage] Deal [Damage 1] to each enemy within [Range 3] that was attacked by another ally."
+        },
+        {
+          "category": "ability",
+          "name": "Hover",
+          "text": "[ONGOING]\nHover\nThis unit ignores terrain movement penalties."
+        }
+      ],
+      "kind": "unit",
+      "stats": {
+        "HP": 8,
+        "VP": 5,
+        "Timeline": 2
+      }
+    },
+    {
+      "id": "bandai-unit-dx01-u11a",
+      "name": "Oggo (Last Reserves · Reinforcement)",
+      "code": "DX01-U11A",
+      "series": null,
+      "faction": "Zeon",
+      "set": "DX01",
+      "traits": [
+        "Last Reserves",
+        "Zeon",
+        "Mass Produced",
+        "Reinforcement"
+      ],
+      "text": null,
+      "source": {
+        "title": "DX01 printed card scan — DX01-U11A",
+        "url": "/images/bandai/dx01-u11a.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-8.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-u11a",
+          "src": "/images/bandai/dx01-u11a.webp",
+          "alt": "DX01-U11A — Oggo",
+          "width": 760,
+          "height": 535,
+          "sourceUrl": "/images/bandai/dx01-u11a.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-8.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Oggo",
+        "Block Icon": "0",
+        "Signature Tag": "Last Reserves",
+        "Model": "MP-02A",
+        "Unit Variant": "Reinforcement"
+      },
+      "sections": [
+        {
+          "category": "attack",
+          "name": "120mm Machine Gun",
+          "text": "120mm Machine Gun\n[Critical] [Disarm] the target."
+        },
+        {
+          "category": "ability",
+          "name": "Saturated Fire",
+          "text": "[COMMAND]\nSaturated Fire\n[Energy 1]\n120mm Machine Gun targets an additional enemy within [Range 3] this activation."
+        },
+        {
+          "category": "ability",
+          "name": "Artillery Support",
+          "text": "[RESPONSE]\nArtillery Support\n[After Combat Damage] Deal [Damage 1] to each enemy within [Range 3] that was attacked by another ally."
+        },
+        {
+          "category": "ability",
+          "name": "Hover",
+          "text": "[ONGOING]\nHover\nThis unit ignores terrain movement penalties."
+        }
+      ],
+      "kind": "unit",
+      "stats": {
+        "HP": 4,
+        "VP": 5
+      }
+    },
+    {
+      "id": "bandai-unit-dx01-u12",
+      "name": "Musai (Light Cruiser)",
+      "code": "DX01-U12",
+      "series": null,
+      "faction": "Zeon",
+      "set": "DX01",
+      "traits": [
+        "Light Cruiser",
+        "Zeon",
+        "Carrier"
+      ],
+      "text": null,
+      "source": {
+        "title": "DX01 printed card scan — DX01-U12",
+        "url": "/images/bandai/dx01-u12.webp",
+        "checkedAt": "2026-11-12",
+        "kind": "official",
+        "verifiedAgainstOfficial": true,
+        "attribution": "Printed BANDAI SPIRITS card. Transcribed from a local scan: raw_data/dx01-tactic-and-unit-cards-5.webp."
+      },
+      "images": [
+        {
+          "id": "bandai-image-dx01-u12",
+          "src": "/images/bandai/dx01-u12.webp",
+          "alt": "DX01-U12 — Musai",
+          "width": 761,
+          "height": 535,
+          "sourceUrl": "/images/bandai/dx01-u12.webp",
+          "category": "local-card-scan",
+          "caption": "Crop from raw_data/dx01-tactic-and-unit-cards-5.webp. © BANDAI SPIRITS / SUNRISE / MBS.",
+          "rotation": 0
+        }
+      ],
+      "isDemo": false,
+      "metadata": {
+        "Official Name": "Musai",
+        "Block Icon": "0",
+        "Signature Tag": "Light Cruiser",
+        "Setup Icon": "C"
+      },
+      "sections": [
+        {
+          "category": "attack",
+          "name": "Twin Mega Particle Gun",
+          "text": "Twin Mega Particle Gun\n[Strength +3] when targeting Carriers.\n[Critical] [Damage +1] for each [Critical] rolled (max. +4)."
+        },
+        {
+          "category": "ability",
+          "name": "Call to Arms",
+          "text": "[COMMAND]\nCall to Arms\n[Energy 1]\nAnother allied unit within 4 hexes deals [Damage 2] to an enemy unit within [Range 2] of it."
+        }
+      ],
+      "kind": "unit",
+      "stats": {
+        "HP": 20,
+        "VP": 12,
+        "Timeline": 5
+      }
     }
   ]
 }

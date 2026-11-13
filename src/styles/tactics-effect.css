@@ -1,0 +1,25 @@
+.tactics-effect {
+  min-width: 0;
+  margin-top: 5px;
+}
+.tactics-effect p {
+  margin: 0;
+  color: var(--text);
+  font-size: .875rem;
+  line-height: 1.5;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.tactics-effect-preview {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.tactics-effect .tactics-effect-toggle {
+  min-height: 32px;
+  text-align: start;
+}
+@media (pointer: coarse) {
+  .tactics-effect .tactics-effect-toggle { min-height: 44px; }
+}

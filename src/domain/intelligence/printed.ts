@@ -20,6 +20,8 @@ const section = z.discriminatedUnion("kind", [
     timelineCost: printedNumber,
     range,
     strength: printedNumber,
+    accuracy: z.int().optional(),
+    tacticsBadge: z.literal("Response").optional(),
     energyCost: printedCost,
     windowBadge,
     criticalBadge: z.boolean(),
@@ -47,7 +49,7 @@ const section = z.discriminatedUnion("kind", [
 export const printedDataSchema = z.strictObject({
   schemaVersion: z.literal(1),
   cards: z.array(z.strictObject({
-    code: z.string().regex(/^[A-Z]{2}\d{2}-[UT]\d{2}$/),
+    code: z.string().regex(/^[A-Z]{2}\d{2}-[UT]\d{2}$|^DX01-U\d{2}A$/),
     catalogSha256: sha256,
     imageSha256: sha256,
     componentSymbols: z.union([
@@ -55,7 +57,7 @@ export const printedDataSchema = z.strictObject({
       z.strictObject({
         icons: z.tuple([z.literal("red"), z.literal("blue")]),
         printedQuantity: printedNumber,
-        identity: z.literal("ambiguous"),
+        identity: z.enum(["ambiguous", "Space Mines"]),
       }),
     ]),
     sections: z.array(section).min(1),
@@ -112,7 +114,7 @@ export async function validatePrintedData(
       let count = 0;
       if (card.kind === "unit") {
         count = card.sections?.filter(item => item.category === kind && item.name === name).length ?? 0;
-      } else if (kind === "attack" && card.metadata?.Type?.trim().toLowerCase() === "attack") {
+      } else if (kind === "attack" && card.metadata?.Type?.trim().toLowerCase() === (annotation.tacticsBadge ?? "Attack").toLowerCase()) {
         const lines = card.text?.split(/\r?\n/).map(line => line.trim()) ?? [];
         if (lines[0] === name) count = lines.filter(line => line === name).length;
       } else if (kind === "tactic" && card.metadata?.Type?.trim().toLowerCase() === annotation.badge.toLowerCase()) {
@@ -143,7 +145,8 @@ export async function validatePrintedData(
     }
     const imageRecords = manifest.filter(item => item.code === code);
     const [original] = imageRecords;
-    const images = card.images?.filter(image => image.category === "official-bandai") ?? [];
+    const images = card.images?.filter(image => image.category === "official-bandai" ||
+      (image.category === "local-card-scan" && image.src === card.source.url)) ?? [];
     const [image] = images;
     if (imageRecords.length !== 1 || images.length !== 1 || !original || !image ||
       original.pageUrl !== card.source.url || original.src !== image.src ||

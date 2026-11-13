@@ -27,6 +27,10 @@ export default function CardEditor({ card, isNew, disabled, onSave, onCancel, on
     change({ ...draft, [key]: key === "name" ? value : nullable(value) });
   }
   function source(key: keyof Card["source"], value: unknown) { change({ ...draft, source: { ...draft.source, [key]: value } }); }
+  function editImage(field: "alt" | "sourceUrl" | "caption", value: string) {
+    change({ ...draft, images: draft.images?.map((image, index) =>
+      index === 0 ? { ...image, [field]: value } : image) });
+  }
   function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
@@ -82,7 +86,7 @@ export default function CardEditor({ card, isNew, disabled, onSave, onCancel, on
     </fieldset>
     <fieldset disabled={disabled || uploading}><legend>Source and verification</legend><div className="admin-fields">
       <Field label="Source title"><input required value={draft.source.title} onChange={e => source("title",e.target.value)} /></Field>
-      <Field label="Source URL (HTTPS)"><input required type="url" value={draft.source.url} onChange={e => source("url",e.target.value)} /></Field>
+      <Field label="Source URL"><input required type={card.source.url.startsWith("/") ? "text" : "url"} value={draft.source.url} onChange={e => source("url",e.target.value)} /></Field>
       <Field label="Date checked"><input required type="date" value={draft.source.checkedAt} onChange={e => source("checkedAt",e.target.value)} /></Field>
       <Field label="Source type"><select value={draft.source.kind ?? "personal"} onChange={e => source("kind",e.target.value)}><option value="personal">Custom entry</option><option value="community-wiki">Community wiki</option><option value="official">Official source</option></select></Field>
       <Field label="Attribution"><input value={draft.source.attribution ?? ""} onChange={e => source("attribution",e.target.value || undefined)} /></Field>
@@ -94,7 +98,11 @@ export default function CardEditor({ card, isNew, disabled, onSave, onCancel, on
     </fieldset>
     <fieldset disabled={disabled || uploading}><legend>Personal image</legend><p className="admin-hint">PNG, JPEG, or WebP up to 1.5 MB. The file stays in your browser and is included in JSON backups.</p>
       <label className="admin-upload"><ImagePlus size={18} /><span>Select image</span><input aria-label="Select image" type="file" accept="image/png,image/jpeg,image/webp" onChange={e => { void upload(e.target.files?.[0]); e.target.value = ""; }} /></label>
-      {!!draft.images?.length && <><CardArtwork card={draft} /><div className="admin-fields"><Field label="Image alternative text"><input value={draft.images[0].alt} onChange={e => change({ ...draft, images: [{ ...draft.images![0], alt: e.target.value }] })} /></Field><Field label="Image source (HTTPS)"><input required type="url" value={draft.images[0].sourceUrl} onChange={e => change({ ...draft, images: [{ ...draft.images![0], sourceUrl: e.target.value }] })} /></Field><Field label="Image caption" wide><input value={draft.images[0].caption} onChange={e => change({ ...draft, images: [{ ...draft.images![0], caption: e.target.value }] })} /></Field></div><Button onClick={() => change({ ...draft, images: [] })}><Trash2 size={15} />Remove image</Button></>}
+      {!!draft.images?.length && <><CardArtwork card={draft} /><div className="admin-fields">
+        <Field label="Image alternative text"><input value={draft.images[0].alt} onChange={e => editImage("alt", e.target.value)} /></Field>
+        <Field label="Image source"><input required type={draft.images[0].category === "local-card-scan" ? "text" : "url"} value={draft.images[0].sourceUrl} onChange={e => editImage("sourceUrl", e.target.value)} /></Field>
+        <Field label="Image caption" wide><input value={draft.images[0].caption} onChange={e => editImage("caption", e.target.value)} /></Field>
+      </div><Button onClick={() => change({ ...draft, images: [] })}><Trash2 size={15} />Remove image</Button></>}
     </fieldset>
     {error && <div className="admin-error" role="alert">{error}</div>}
     <div className="admin-savebar"><span>{uploading ? "Uploading image…" : dirty ? "Unsaved changes" : "No pending changes"}</span><div><Button onClick={onCancel} disabled={disabled || uploading || !dirty}>Discard changes</Button><Button type="submit" variant="primary" disabled={disabled || uploading || !dirty}><Save size={16} />Save card</Button></div></div>

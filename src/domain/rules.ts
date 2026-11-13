@@ -7,7 +7,7 @@ export { signatureTitle } from "./card-affiliations";
 export interface ValidationIssue {
   severity: "warning" | "error";
   message: string;
-  code?: "gameplay-data" | "composition-size" | "empty-build" | "linked-squad-size" |
+  code?: "gameplay-data" | "composition-size" | "empty-build" | "linked-squad-size" | "setup-unit" |
     "linked-squad-invalid" | "missing-squad" | "missing-card" | "wrong-type" | "duplicate" | "eligibility";
 }
 const key = (value: string) =>
@@ -16,6 +16,17 @@ export const cardIdentity = (card: Card) => key(card.code || card.id);
 export const isMassProduced = (card: Card) =>
   card.kind === "unit" &&
   card.traits.some((trait) => key(trait) === "mass produced");
+export const OPERATION_STAR_ONE = "Operation Star One";
+
+function unitSelectionIssue(card: Card): string | undefined {
+  if (card.kind !== "unit") return;
+  if (card.traits.some(trait => key(trait) === "reinforcement"))
+    return "Reinforcements enter through card effects.";
+  if (card.metadata?.["Unit Variant"] === "Transformed form")
+    return "This form enters through a transformation effect.";
+  if (card.traits.some(trait => key(trait) === "carrier"))
+    return "Carrier selection requires the scenario's Carrier setup, which the Builder does not model.";
+}
 export function unitTactics(unit: Card, catalog: Card[]) {
   if (unit.kind !== "unit") return { exclusive: [], shared: [], factionSignatures: [] };
   const title = signatureTitle(unit);
@@ -54,7 +65,7 @@ export function canCreateDeck(
       (entry) =>
         entry.quantity > 0 &&
         catalog.some(
-          (card) => card.id === entry.cardId && card.kind === "unit",
+          (card) => card.id === entry.cardId && card.kind === "unit" && !unitSelectionIssue(card),
         ),
     ),
   );
@@ -83,12 +94,12 @@ export function requiredSquadSize(squad?: Build): 3 | 5 {
 function squadUnits(squad: Pick<Build, "entries">, catalog: Card[]) {
   return squad.entries.flatMap((entry) => {
     const card = catalog.find((card) => card.id === entry.cardId);
-    return card?.kind === "unit" ? [card] : [];
+    return card?.kind === "unit" && !unitSelectionIssue(card) ? [card] : [];
   });
 }
 export function tacticsEligibility(
   card: Card,
-  squad: Pick<Build, "entries"> | undefined,
+  squad: Pick<Build, "entries" | "scenario"> | undefined,
   catalog: Card[],
 ): { allowed: boolean; reason: string } {
   if (!squad)
@@ -96,6 +107,9 @@ export function tacticsEligibility(
       allowed: false,
       reason: "Link a squad to check tactics eligibility.",
     };
+  const scenario = card.metadata?.Scenario?.trim();
+  if (scenario && key(squad.scenario?.name ?? "") !== key(scenario))
+    return { allowed: false, reason: `Requires the ${scenario} scenario.` };
   const units = squadUnits(squad, catalog);
   const signature = signatureTitle(card);
   if (
@@ -141,6 +155,8 @@ export function additionIssue(
 ): string | undefined {
   if (!cardMatchesBuild(card, build.kind))
     return "Card type incompatible with this builder.";
+  const setupIssue = unitSelectionIssue(card);
+  if (setupIssue) return setupIssue;
   const copies = build.entries.reduce((sum, entry) => {
     const selected = catalog.find((item) => item.id === entry.cardId);
     return (
@@ -189,6 +205,11 @@ export function validateBuild(
     }
     if (!cardMatchesBuild(card, build.kind)) {
       error(`${card.name}: card type incompatible with this builder.`, "wrong-type");
+      continue;
+    }
+    const setupIssue = unitSelectionIssue(card);
+    if (setupIssue) {
+      error(`${card.name}: ${setupIssue}`, "setup-unit");
       continue;
     }
     const count = (counts.get(cardIdentity(card)) ?? 0) + entry.quantity;

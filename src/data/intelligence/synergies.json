@@ -301,6 +301,261 @@
       "code": "EX02-T09",
       "catalogSha256": "9a7c56568c1258abd96488cdb161e4e6ca5b8e58cb93587a16532e6afc6093b8",
       "imageSha256": "032d2cfc95efa89df306437935e4f5e4f826bccc1537c450ec8831bf4731a393"
+    },
+    {
+      "code": "DX01-U01",
+      "catalogSha256": "938a4f295525f2a6bda2fdcdca46a810a13aa9d483ae508bc5b68dbb181719fa",
+      "imageSha256": "0780b2b14bdd091281d1244090d29a8b85fcd81118fc5feaa9bf2275f69af43b"
+    },
+    {
+      "code": "DX01-U02",
+      "catalogSha256": "bee4688a9138cf61535154c9c4a312ac5588753b304e772413fc5a0b07466ef5",
+      "imageSha256": "f5d76995b072db10fc155a03354c78c81f7fb4f19c39c338c0d93ea40764f1d4"
+    },
+    {
+      "code": "DX01-U03",
+      "catalogSha256": "9d19ea48f369de723a6bf8c98fa6211768eef6b25510d57f3abbc9bbfac495d4",
+      "imageSha256": "258ee35b2fb5b0cad183b53fb6091cd0c31047e3c481016c2a74c65a8c6fd9bd"
+    },
+    {
+      "code": "DX01-U04",
+      "catalogSha256": "a616a5b9f3fac0ed137dd36a8c3d5aaab1afe0c40462065bd2151e2d5fdd9ff4",
+      "imageSha256": "97fde7e3493688e8a6bc2a6d308f6ef375b61788ba51ecc2e65a48ab7548b8cb"
+    },
+    {
+      "code": "DX01-U05",
+      "catalogSha256": "35904ae324119829416545091a133c350dceaf1f56d90871c167472ff29f8f88",
+      "imageSha256": "de3552fb95e083994c8cc132018377124b54195d0c6868514167b769a3f9c86e"
+    },
+    {
+      "code": "DX01-U05A",
+      "catalogSha256": "99decfc74e27d8a81deb06279ba21bce7719f27292915244524ab7b49c6eb5f8",
+      "imageSha256": "5dc0ffe7399c8f4fd74ad0b4da7cfc9facaef9f0d0e9d738446e4fb58ab9084d"
+    },
+    {
+      "code": "DX01-U06",
+      "catalogSha256": "fdf7618757f1bf56b6bbde8890fdca53163373d9749887e6d0efab3ef76e1b89",
+      "imageSha256": "13124d33a5c3a4777130235318ca46c547055f7e32b452505cb6f7d915d7eb6a"
+    },
+    {
+      "code": "DX01-U07",
+      "catalogSha256": "3c8638ccb07d43414c7db74279b816a2ca5267f644306c569d242502d24132e9",
+      "imageSha256": "80c3859087d6da18c1e7c4659e26b1c3c87c6085e95e312fb6d3ca996560dd07"
+    },
+    {
+      "code": "DX01-U08",
+      "catalogSha256": "983283e545456ffceb44d89a1ac1b5d464223e9c193f0a7b413f2335d2df2051",
+      "imageSha256": "9f38d4587e1143fb929573c9e718916668cdc61dd7f6390f16f51b11ea691ac6"
+    },
+    {
+      "code": "DX01-U09",
+      "catalogSha256": "5c0d6ef9754781e361be3368b7875b21a40acd2955d1c08acf975579c41de10e",
+      "imageSha256": "0dea557ebe0124b86db81b681d4c634420846ce1c0aa47ba2c965927ad6c3612"
+    },
+    {
+      "code": "DX01-U09A",
+      "catalogSha256": "2f185c92e28b4700c9678498ec3056106befaca590ff0f78ddc8a2f0dd1d1091",
+      "imageSha256": "3e318465edef2c763685f7a90eed1a82b83f4854ad8e3aa43feaeb2fc5847974"
+    },
+    {
+      "code": "DX01-U10",
+      "catalogSha256": "832af2dd28b50f778f8102aecb3ea3b183f6bf67718eba77256311861bfa4e2c",
+      "imageSha256": "936e407973838854aea65081a4cea10e322aeddbbbacb726cde820e5cf8ffd8e"
+    },
+    {
+      "code": "DX01-U11",
+      "catalogSha256": "a24fbad3b712787583f568c63ac0ca5fcc3e67224b2f659a1495e594630c150d",
+      "imageSha256": "ee183eb975752a5e25c4ff9161adbc026d3000d1c50d2d1524823f56eb4767bc"
+    },
+    {
+      "code": "DX01-U11A",
+      "catalogSha256": "09978763690f143e0845a65c7905af5ea6e192c2d0ce0dd182b4bd2acf47e61a",
+      "imageSha256": "7f2228e52c06c83b2a224d2e327bb203e6e4e440d2c74202e50f42f0db98849a"
+    },
+    {
+      "code": "DX01-U12",
+      "catalogSha256": "289788d5a8a5fdca380b788ae21bbdaed37cd32b54939ccd5edfb480d2484cb7",
+      "imageSha256": "0da27e0ac2aa5d5aa3e07b4e9fcea0e642ae358b045dbd28231bacc6c40b8814"
+    },
+    {
+      "code": "DX01-T01",
+      "catalogSha256": "dd6db93e798dab3d50339c1b2f85117b8d892f92f881d6b7b318fad4f2b48d0f",
+      "imageSha256": "a3b298897a8f2febeb196930ba0d4e550183abe3997a0d67f8096d1a52cd67f2"
+    },
+    {
+      "code": "DX01-T02",
+      "catalogSha256": "46057699813f1d9bc83471a1ae2c290f1173fca2bc20ee5ce25096e08d82873f",
+      "imageSha256": "ddc79169a7524625faed92ff558a8109fdb1f7cda689377a88e82edef3093365"
+    },
+    {
+      "code": "DX01-T03",
+      "catalogSha256": "19e50cbe94f18e55cbbea505583674b1f4ab899093e9d15e3d8b3ed2fb1e9fff",
+      "imageSha256": "a38b29bb0a16a737fa2f4b828012abe408ca939fa03acbe84ca326bc1ab2bc5f"
+    },
+    {
+      "code": "DX01-T04",
+      "catalogSha256": "75e784a960abd977bc1f432bda8fcd94043a8a0e39ad11f94b03d2e3505ce05e",
+      "imageSha256": "291bb8595e39226693f637d4c2e55dcfa9da35731a9d0d56a41a276d24fa0ac1"
+    },
+    {
+      "code": "DX01-T05",
+      "catalogSha256": "8762ef8b0129bf8110046475f9358cfb5cdeeae3a63d2fbbf1e3ee78f6e99695",
+      "imageSha256": "1b66ba35508e7fedcee9a0da7c2246c939a35a4b297ef63db51296a252354c48"
+    },
+    {
+      "code": "DX01-T06",
+      "catalogSha256": "11d6028d0ac7e78c95ebfcc5e9ccb2b3599fa863e64c8395536cc3749ae739b8",
+      "imageSha256": "63a9a94e2c186826c3d8bcdb824ddfa2c30dc169409065c3d3f771aca8646322"
+    },
+    {
+      "code": "DX01-T07",
+      "catalogSha256": "0494df18034ddeb5af1236798c7f430fefb08536a44532c1408b4e648584f853",
+      "imageSha256": "d256a42e95b5edb58d92152748213a11d53014c17561007b4b434e7eb3200fe8"
+    },
+    {
+      "code": "DX01-T08",
+      "catalogSha256": "14139b5d55eff376f854c955b1ec8fb4c7c3e0ae0627cd59017956e748a339c1",
+      "imageSha256": "20d5f4f7dcff280619acfa47715c14edb3ac9cef7d7bbc2b795b91d0e35487fd"
+    },
+    {
+      "code": "DX01-T09",
+      "catalogSha256": "ea46ea211cb43759bb834c8674f70d842a3611c97747423299e4da7eeaa50c33",
+      "imageSha256": "6e41301d4ec6745cdc148c16a72a8c6572bbe6b63b781739eb0d02497afa3c04"
+    },
+    {
+      "code": "DX01-T10",
+      "catalogSha256": "302c75217fc125526be3af6e20f7deaec76081357075b2a6866e24ab074d8799",
+      "imageSha256": "acd2695bb538ea5744ace67d933772a3896e1e72558fd77d82776419d4996861"
+    },
+    {
+      "code": "DX01-T11",
+      "catalogSha256": "1f5b041cd4bba7a0bb9f0536932a5b5b0653ccd1af9793d77c282530ffceced9",
+      "imageSha256": "110c99b60176e3614ec5cb3bfa76fd93aa2ed6d046b9d355cf7230bfbf4f6cfc"
+    },
+    {
+      "code": "DX01-T12",
+      "catalogSha256": "29c88751776a178b961a4c43e6797064f7475daa48ba69641ec45327afb0658c",
+      "imageSha256": "231c49c50607808cbc105504a535fb864eed919fd05583ca445f0ab6678f5e47"
+    },
+    {
+      "code": "DX01-T13",
+      "catalogSha256": "0c8da3d72b4d48b63340bcd642a37c5bce5736774254e74e3bcb3112d60c7e64",
+      "imageSha256": "f4eb87e633e7bdc21177c00d7037b859ae51af2033dd344a1f13a9e3268d6239"
+    },
+    {
+      "code": "DX01-T14",
+      "catalogSha256": "5225329aecdc4467a9bf7d1b5fc9ce85be3ac6f7cc61dc4a78ef6617baf48c37",
+      "imageSha256": "e07dd31f1e258bbfcec3eff78723b41ceab36e7713e146ef1deddb8e332c2ce2"
+    },
+    {
+      "code": "DX01-T15",
+      "catalogSha256": "8d3e75f229747d83836dd16beeac5f40e736b59313fadb3c0fcc3c810626947b",
+      "imageSha256": "bf6e55a537e1fdc8cb8631cb1579cf7c5f861bbb5f44043fd4f4627f59c4d82b"
+    },
+    {
+      "code": "DX01-T16",
+      "catalogSha256": "a6d3ba632ba8592303054be091fd44c0af77fef70a7ad68f5e691e517570b8cb",
+      "imageSha256": "ec29c1afad2b6177338a26c9327d88fd8bc336c20f0c11ab329ad2d9fe4f1e69"
+    },
+    {
+      "code": "DX01-T17",
+      "catalogSha256": "0278f951cad865de7ad22eb3335e48821e9187c804f2112775fa33a3436a1450",
+      "imageSha256": "def9d02a5b0acfec78293f0aa755505b0d06fa7769bb5bd7076d591d1d9dc36c"
+    },
+    {
+      "code": "DX01-T18",
+      "catalogSha256": "1df8240bc863b22e55cb3e53e9a58ab4f0829dc17d838e4a668b9dce8ae79af9",
+      "imageSha256": "b71337a72d045a4f30c3e79f4036d0e7e9f3cd9d41a9ffb0b5864ce46634f1ac"
+    },
+    {
+      "code": "DX01-T19",
+      "catalogSha256": "353f40e4b70e606c52232a7528990ada6541da103153774eb6501b8dded965a3",
+      "imageSha256": "bfef88e04b9ff124768b5d654c0b468b6125f7d4650ce9f4486b6625cb03165f"
+    },
+    {
+      "code": "DX01-T20",
+      "catalogSha256": "aa47727e3d8ca54e38afae2c3d1b6194945161434b6e78698d35bbafa831aefb",
+      "imageSha256": "6159719a92b9ecbb2d66b695cff0f7b4a6f20c31f6b27986efd9c11f4a74a691"
+    },
+    {
+      "code": "DX01-T21",
+      "catalogSha256": "b8aa180c769dac131e449e5cbba62851f55e6343e76efba8680e886dc6653c8f",
+      "imageSha256": "f2bd9a66825e378dc5ea4c9122c8b8f6b6fa3c9478306cff6a9b7573a90f8923"
+    },
+    {
+      "code": "DX01-T22",
+      "catalogSha256": "aad246fc2806e42673555974206f4a131bd7cdec9531cfbcb394848054559858",
+      "imageSha256": "f18ec43496cfb0ab9f39a6c1444bbc3f92d07da0dbca7979e97b25e894fdc496"
+    },
+    {
+      "code": "DX01-T23",
+      "catalogSha256": "7b1842c7ba92a29a01e2dbab9929f62e0b44177bc9372ad0930d2a13fe1bddb7",
+      "imageSha256": "926fd7f35b335139d95d6ddb227d703981a2bb6400c69d244934a40aedf80003"
+    },
+    {
+      "code": "DX01-T24",
+      "catalogSha256": "a8f4b8555e2b3d49e1720946879f84f7adb58309acb4e9fec10508c7f2e84c97",
+      "imageSha256": "84c1676c6c3f3d0ac45178574033d85d3197f3ce5e27f35fc3242200f1c89694"
+    },
+    {
+      "code": "DX01-T25",
+      "catalogSha256": "5c0cff61d13f1c88302c588cb3d19a36ceb0a1625e35af59744496a833b0c7d4",
+      "imageSha256": "dfe990a851f0faf38e5ddbfa4b5c3537219ddf6f33c9a3363988e4046f076456"
+    },
+    {
+      "code": "DX01-T26",
+      "catalogSha256": "5e73d750b2bc9a5edd5270d015ba97f0b06a73df7f75271da6a2017c8fdb6d16",
+      "imageSha256": "4d92b90fe417fb671324e9dd1ba29c3560e73f4291be48a50a9cd675df47bd15"
+    },
+    {
+      "code": "DX01-T27",
+      "catalogSha256": "73a11886c3f28262e93bc330af3d8284c6f9cff76feb42d2bfde03dca22fbef6",
+      "imageSha256": "8e749bb1e3c1083b262c32a58468d3778b926d304ecb787726f7b375c37a0320"
+    },
+    {
+      "code": "DX01-T28",
+      "catalogSha256": "652b2e9857a508984dc339c39926cc956391b6c7c11dc5213e1c9cbdc6de6962",
+      "imageSha256": "5e690873aee9599fc4cd5ee005da7f5dc8ebe4b869ff6b519694e39ed3581107"
+    },
+    {
+      "code": "DX01-T29",
+      "catalogSha256": "a166a8fc657658865cc5571a5728a98a59faf6146e49aa1e0ac40a23b1bb7820",
+      "imageSha256": "988bd11def682cb48b0a67caf75755ed5c929e3551f7abb42332350c1df72f71"
+    },
+    {
+      "code": "DX01-T30",
+      "catalogSha256": "8cba74e899be6ef0db4739de92fe0c3bf673b359f5e035c7fcbcb2563d91cde0",
+      "imageSha256": "30574163b5f3691db25161ed8f725e93d580c3e29303c6aef0a70791ffb83cd6"
+    },
+    {
+      "code": "DX01-T31",
+      "catalogSha256": "031a7a557939406d1dac10efbff79c551e891d4b05d3bddcf8ae6e89741650fe",
+      "imageSha256": "3903a823f74f1c9e7c198f971e1c1eedc8a929f88e6f6a60c486a3adf1fa34a0"
+    },
+    {
+      "code": "DX01-T32",
+      "catalogSha256": "872c23214b534f3f7efad9c6177defa55ff6dd3d810584e53688dd930090f7fe",
+      "imageSha256": "f7f36a2585d40ca12d5a8bae81e14bf75a470fd56a4eac6838bd8baf1da05a36"
+    },
+    {
+      "code": "DX01-T33",
+      "catalogSha256": "faf0b03050798a1a38979b93539c9f508b4a2f4a40122d8d4bba74a470a0e8dc",
+      "imageSha256": "dfb6a78a0c14580dc1959797585c67b83f89c660cf1cc8fd4678771fba36babe"
+    },
+    {
+      "code": "DX01-T34",
+      "catalogSha256": "71778aa129f9427aec10e269d1267d176ed8f97e8bf2f707b66501074c46bd69",
+      "imageSha256": "3092997898a23c3debe0fe843106ad08d2229012c773efe502a5fe2497f1d189"
+    },
+    {
+      "code": "DX01-T35",
+      "catalogSha256": "f60bd1fd51b34164a94f19df695255ef0192344e2045414f27a7464f6ec17be3",
+      "imageSha256": "125cda7139e07da5d5a38606b6fe4685854d5c00e78a3d5da6507b4c5b0398e5"
+    },
+    {
+      "code": "DX01-T36",
+      "catalogSha256": "70e921f83b9575db0f371dcb9b6a86d74954a70341fc5bd831cb117da088c20b",
+      "imageSha256": "3fbd12c69091e5a7724af8012491efcf129fdc2971dab7c5db4231c1968757ef"
     }
   ],
   "relationships": [
@@ -1845,6 +2100,473 @@
         26,
         27,
         31
+      ]
+    },
+    {
+      "id": "dx01-last-shooting",
+      "category": "tactics",
+      "status": "conditional",
+      "title": "Last Shooting before returning to Reserve",
+      "references": [
+        {
+          "code": "DX01-U01",
+          "sections": []
+        },
+        {
+          "code": "DX01-T01",
+          "sections": [
+            "Beam Rifle"
+          ]
+        }
+      ],
+      "mechanism": "Last Shooting gives Committed to the End Gundam a Beam Rifle attack at the point specified by the Response.",
+      "conditions": [
+        "An attacker would defeat Gundam.",
+        "The matching allied Gundam can legally play the Response before returning to Reserve."
+      ],
+      "limits": "Additional effects such as Newtype Reflexes need their own timing and Energy checks.",
+      "pages": [
+        8,
+        40,
+        41
+      ]
+    },
+    {
+      "id": "dx01-reflex",
+      "category": "tactics",
+      "status": "conditional",
+      "title": "Cowardly Reflex repositions Guncannon",
+      "references": [
+        {
+          "code": "DX01-U02",
+          "sections": []
+        },
+        {
+          "code": "DX01-T02",
+          "sections": [
+            "Cowardly Reflex"
+          ]
+        }
+      ],
+      "mechanism": "The Response lets the matching Guncannon Move 3.",
+      "conditions": [
+        "An enemy ends its movement within Range 3 of Guncannon."
+      ],
+      "limits": "The move still needs a legal destination.",
+      "pages": [
+        8,
+        40,
+        41,
+        51
+      ]
+    },
+    {
+      "id": "dx01-dig-in",
+      "category": "tactics",
+      "status": "conditional",
+      "title": "Dig In captures and follows with Quadruple Bop Missile",
+      "references": [
+        {
+          "code": "DX01-U03",
+          "sections": [
+            "Quadruple Bop Missile"
+          ]
+        },
+        {
+          "code": "DX01-T03",
+          "sections": [
+            "Dig In"
+          ]
+        }
+      ],
+      "mechanism": "Dig In names Guntank’s Quadruple Bop Missile and grants an additional attack at Timeline 1 after the capture.",
+      "conditions": [
+        "Matching Guntank is on or adjacent to an Objective.",
+        "An eligible target is in the printed SP diagram."
+      ],
+      "limits": "The pattern and capture legality depend on the board.",
+      "pages": [
+        8,
+        40,
+        41,
+        51
+      ]
+    },
+    {
+      "id": "dx01-bold-stand",
+      "category": "tactics",
+      "status": "conditional",
+      "title": "Bold Stand extends GM’s Challenge",
+      "references": [
+        {
+          "code": "DX01-U04",
+          "sections": [
+            "Challenge"
+          ]
+        },
+        {
+          "code": "DX01-T04",
+          "sections": [
+            "Bold Stand"
+          ]
+        }
+      ],
+      "mechanism": "Bold Stand permits Challenge within Range 4 and reduces damage dealt to GM on that attack.",
+      "conditions": [
+        "Matching GM can use Challenge in the Before Attack Roll window."
+      ],
+      "limits": "Resolve the printed Challenge swap and target requirements at the table.",
+      "pages": [
+        8,
+        40,
+        41,
+        51
+      ]
+    },
+    {
+      "id": "dx01-ball",
+      "category": "tactics",
+      "status": "conditional",
+      "title": "Ball Reinforcements adds the Reinforcement form",
+      "references": [
+        {
+          "code": "DX01-U05",
+          "sections": []
+        },
+        {
+          "code": "DX01-T05",
+          "sections": [
+            "Ball Reinforcements"
+          ]
+        }
+      ],
+      "mechanism": "Tactical Pod unlocks the Command that adds the Ball Reinforcement to Reserve with its own Timeline placement.",
+      "conditions": [
+        "The Command resolves with the required Reinforcement components available."
+      ],
+      "limits": "The Reinforcement form is distinct from the starting unit and is removed when defeated.",
+      "pages": [
+        8,
+        40,
+        41,
+        51
+      ]
+    },
+    {
+      "id": "dx01-team",
+      "category": "tactics",
+      "status": "conditional",
+      "title": "Three Man Team gives the named trio extra TL 2 attacks",
+      "references": [
+        {
+          "code": "DX01-U01",
+          "sections": [
+            "Beam Rifle"
+          ]
+        },
+        {
+          "code": "DX01-U02",
+          "sections": [
+            "240mm Low-Recoil Cannon"
+          ]
+        },
+        {
+          "code": "DX01-U03",
+          "sections": [
+            "Quadruple Bop Missile"
+          ]
+        },
+        {
+          "code": "DX01-T08",
+          "sections": [
+            "Three Man Team"
+          ]
+        }
+      ],
+      "mechanism": "These three units have the named model numbers and each has a printed Timeline 2 weapon eligible for the card’s offer of an additional Timeline 1 attack.",
+      "conditions": [
+        "The named allied units are available.",
+        "Each chosen weapon has a valid target."
+      ],
+      "limits": "This record describes the full trio. SP targeting remains subject to Guntank’s diagram.",
+      "pages": [
+        7,
+        8,
+        40,
+        41,
+        51
+      ]
+    },
+    {
+      "id": "dx01-guard",
+      "category": "internal",
+      "status": "conditional",
+      "title": "Challenge enables Guard",
+      "references": [
+        {
+          "code": "DX01-U04",
+          "sections": [
+            "Challenge",
+            "Guard"
+          ]
+        }
+      ],
+      "mechanism": "After using Challenge on this attack, GM may pay the printed Energy to gain a Shield Upgrade through Guard.",
+      "conditions": [
+        "GM has used Challenge this attack.",
+        "The Guard Response resolves After Attack Roll with Energy 1 available."
+      ],
+      "limits": "The analysis does not infer current active Shields.",
+      "pages": [
+        7,
+        51
+      ]
+    },
+    {
+      "id": "dx01-veteran",
+      "category": "tactics",
+      "status": "conditional",
+      "title": "Veteran Swing supports Zaku I’s critical Push",
+      "references": [
+        {
+          "code": "DX01-U07",
+          "sections": [
+            "Knuckle Shield"
+          ]
+        },
+        {
+          "code": "DX01-T16",
+          "sections": [
+            "Veteran Swing"
+          ]
+        }
+      ],
+      "mechanism": "The Response sets a die to Critical and increases collision damage dealt by Zaku I this activation. Knuckle Shield has a critical Push 2.",
+      "conditions": [
+        "The matching Zaku I attacks with Knuckle Shield and plays the Response After Attack Roll.",
+        "Collision damage requires suitable positioning."
+      ],
+      "limits": "The forced critical does not guarantee a collision.",
+      "pages": [
+        8,
+        40,
+        41,
+        51
+      ]
+    },
+    {
+      "id": "dx01-three-pronged",
+      "category": "tactics",
+      "status": "conditional",
+      "title": "Three-Pronged Assault lets allies close on the target",
+      "references": [
+        {
+          "code": "DX01-U08",
+          "sections": []
+        },
+        {
+          "code": "DX01-T17",
+          "sections": [
+            "Bazooka"
+          ]
+        }
+      ],
+      "mechanism": "Charging Bulwark unlocks the attack; its effect allows each other ally in Range 3 to Move 2 toward the target and potentially attack it.",
+      "conditions": [
+        "The matching Rick Dom resolves the attack.",
+        "Other allied units have legal movement and an eligible follow-up attack."
+      ],
+      "limits": "Additional attack damage is not part of the first attack’s distribution.",
+      "pages": [
+        8,
+        40,
+        41,
+        51
+      ]
+    },
+    {
+      "id": "dx01-mines",
+      "category": "tactics",
+      "status": "conditional",
+      "title": "Mine Cluster supplies Minefield Cascade",
+      "references": [
+        {
+          "code": "DX01-U10",
+          "sections": [
+            "Mine Cluster"
+          ]
+        },
+        {
+          "code": "DX01-T19",
+          "sections": [
+            "Minefield Cascade"
+          ]
+        }
+      ],
+      "mechanism": "Mine Cluster deploys the allied Space Mines that Minefield Cascade can move and detonate.",
+      "conditions": [
+        "Space Mines are available and were deployed.",
+        "The Command resolves with allied Space Mines on the battlefield."
+      ],
+      "limits": "Detonation and eligible enemies depend on the board.",
+      "pages": [
+        8,
+        40,
+        41,
+        42
+      ]
+    },
+    {
+      "id": "dx01-oggo",
+      "category": "tactics",
+      "status": "conditional",
+      "title": "Oggo Reinforcements adds the Reinforcement form",
+      "references": [
+        {
+          "code": "DX01-U11",
+          "sections": []
+        },
+        {
+          "code": "DX01-T20",
+          "sections": [
+            "Oggo Reinforcements"
+          ]
+        }
+      ],
+      "mechanism": "Last Reserves unlocks the Command that adds the Oggo Reinforcement to Reserve with its own Timeline placement.",
+      "conditions": [
+        "The Command resolves with the required Reinforcement components available."
+      ],
+      "limits": "The Reinforcement form is distinct from the starting unit and is removed when defeated.",
+      "pages": [
+        8,
+        40,
+        41,
+        51
+      ]
+    },
+    {
+      "id": "dx01-zeong-char",
+      "category": "team",
+      "status": "conditional",
+      "title": "Judgement of Zeon can amplify Char Kick",
+      "references": [
+        {
+          "code": "DX01-U09",
+          "sections": [
+            "Judgement of Zeon"
+          ]
+        },
+        {
+          "code": "ST01-U04",
+          "sections": [
+            "Char Kick"
+          ]
+        }
+      ],
+      "mechanism": "Char’s Zaku II is Zeon and Char Kick deals damage after a Dash. Judgement of Zeon increases allied Zeon non-combat damage to enemies.",
+      "conditions": [
+        "Char’s Zaku II is within 4 hexes of Zeong when dealing Char Kick damage.",
+        "Char Kick has a legal adjacent enemy."
+      ],
+      "limits": "This interaction does not modify combat damage.",
+      "pages": [
+        7,
+        40,
+        51
+      ]
+    },
+    {
+      "id": "dx01-zeong-clean",
+      "category": "tactics",
+      "status": "conditional",
+      "title": "Judgement of Zeon can amplify Clean Shot",
+      "references": [
+        {
+          "code": "DX01-U09",
+          "sections": [
+            "Judgement of Zeon"
+          ]
+        },
+        {
+          "code": "DX01-T21",
+          "sections": [
+            "Clean Shot"
+          ]
+        }
+      ],
+      "mechanism": "Clean Shot has the active unit deal damage without making an attack. Judgement of Zeon increases that non-combat damage when its source meets the printed conditions.",
+      "conditions": [
+        "The active unit is Zeong or an eligible allied Zeon unit within 4 hexes of it.",
+        "The enemy target is in Range 3."
+      ],
+      "limits": "The extra draw still requires that Clean Shot defeat its target.",
+      "pages": [
+        8,
+        40,
+        51
+      ]
+    },
+    {
+      "id": "dx01-zeong-devotion",
+      "category": "tactics",
+      "status": "conditional",
+      "title": "Judgement of Zeon can amplify Zeonic Devotion",
+      "references": [
+        {
+          "code": "DX01-U09",
+          "sections": [
+            "Judgement of Zeon"
+          ]
+        },
+        {
+          "code": "DX01-T24",
+          "sections": [
+            "Zeonic Devotion"
+          ]
+        }
+      ],
+      "mechanism": "The Command has each allied Zeon unit deal damage without making an attack. Judgement of Zeon increases damage from the units within its stated scope.",
+      "conditions": [
+        "The contributing units have an eligible enemy in Range 2.",
+        "The damage source is Zeong or an allied Zeon unit within 4 hexes of it."
+      ],
+      "limits": "Check each source separately.",
+      "pages": [
+        8,
+        40,
+        51
+      ]
+    },
+    {
+      "id": "dx01-hyperspeed",
+      "category": "tactics",
+      "status": "conditional",
+      "title": "Hyperspeed reduces Hyper Bazooka’s Timeline cost",
+      "references": [
+        {
+          "code": "DX01-U01",
+          "sections": [
+            "Hyper Bazooka"
+          ]
+        },
+        {
+          "code": "DX01-T31",
+          "sections": [
+            "Hyperspeed"
+          ]
+        }
+      ],
+      "mechanism": "The scenario Command reduces the matching Gundam’s Hyper Bazooka cost by 3 this activation, to a minimum of 1.",
+      "conditions": [
+        "Operation Star One is selected.",
+        "The matching Gundam uses Hyper Bazooka after the Command resolves this activation."
+      ],
+      "limits": "This changes Timeline cost, not the damage dice.",
+      "pages": [
+        8,
+        40,
+        41
       ]
     }
   ]

@@ -113,9 +113,9 @@ export default function Guide({
             The default catalogs contain{" "}
             {cards.filter((card) => card.kind === "unit").length} Unit Cards and{" "}
             {cards.filter((card) => card.kind === "tactics").length} Tactics
-            Cards, all from Bandai’s official web details checked on October 29,
-            2026. Each code has one entry and its official image, saved in the
-            project. Wiki entries and Demo variants have been removed.
+            Cards. ST01, PA01, EX01 and EX02 use Bandai’s official web details.
+            DX01 uses scans of the printed cards. Each code has its own entry
+            and a local image.
           </p>
           {import.meta.env.DEV && adminEnabled && (
             <p>
@@ -260,12 +260,10 @@ export default function Guide({
           Official Gundam Assemble website
         </ExternalLink>
         <p>
-          The official lists cover ST01, PA01, EX01, and EX02. Codes, HP/VP/TL,
-          traits, weapons, abilities, and effects are transcribed from the web
-          details. Some values shown only in images are not transcribed into
-          searchable fields; you can read them in the included official images.
-          Composition rules were checked against the supplied Official Core
-          Rulebook v1.0 (September 14, 2026), pp. 39–41.
+          DX01 scans include Reinforcements, a transformed form and Carriers.
+          The Builder uses starting units for standard squads. Select Operation
+          Star One in the squad settings to review Tactics labelled for that scenario.
+          Check the scenario sheet for Carrier selection and other setup requirements.
         </p>
       </section>
       <p className="legal-note">

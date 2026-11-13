@@ -433,6 +433,333 @@
       "tactical": [
         "Escape from Side 7 grants Energy after a rescue."
       ]
+    },
+    {
+      "code": "DX01-U01",
+      "catalogSha256": "938a4f295525f2a6bda2fdcdca46a810a13aa9d483ae508bc5b68dbb181719fa",
+      "imageSha256": "0780b2b14bdd091281d1244090d29a8b85fcd81118fc5feaa9bf2275f69af43b",
+      "weapons": [
+        {
+          "name": "Beam Rifle",
+          "tactical": [
+            "On a critical, Fracture the target after combat damage."
+          ],
+          "missing": [
+            "Newtype Reflexes can set two dice to Critical. This baseline excludes the optional Response."
+          ]
+        },
+        {
+          "name": "Hyper Bazooka",
+          "critical": {
+            "kind": "per-critical",
+            "amount": 1,
+            "cap": 4
+          },
+          "modifiers": [
+            "dxHighVp"
+          ],
+          "missing": [
+            "Newtype Reflexes can set two dice to Critical. This baseline excludes the optional Response."
+          ]
+        }
+      ]
+    },
+    {
+      "code": "DX01-U02",
+      "catalogSha256": "bee4688a9138cf61535154c9c4a312ac5588753b304e772413fc5a0b07466ef5",
+      "imageSha256": "f5d76995b072db10fc155a03354c78c81f7fb4f19c39c338c0d93ea40764f1d4",
+      "weapons": [
+        {
+          "name": "240mm Low-Recoil Cannon",
+          "tactical": [
+            "On a critical, Disarm the target."
+          ]
+        },
+        {
+          "name": "Beam Rifle",
+          "tactical": [
+            "Push 2 after the attack roll. On a critical, gain Energy 1."
+          ],
+          "missing": [
+            "Push and any collision damage are outside this damage distribution."
+          ]
+        }
+      ]
+    },
+    {
+      "code": "DX01-U03",
+      "catalogSha256": "9d19ea48f369de723a6bf8c98fa6211768eef6b25510d57f3abbc9bbfac495d4",
+      "imageSha256": "258ee35b2fb5b0cad183b53fb6091cd0c31047e3c481016c2a74c65a8c6fd9bd",
+      "weapons": [
+        {
+          "name": "Quadruple Bop Missile",
+          "critical": {
+            "kind": "fixed",
+            "amount": 1
+          },
+          "modifiers": [
+            "dxEntrenched"
+          ],
+          "missing": [
+            "Use the printed SP diagram. This baseline is for one eligible target and does not resolve the pattern."
+          ]
+        },
+        {
+          "name": "120mm Low-Recoil Cannons",
+          "modifiers": [
+            "dxEntrenched"
+          ],
+          "tactical": [
+            "On a critical, Disarm the target. Long Range Assault affects range and Line of Sight only."
+          ]
+        }
+      ]
+    },
+    {
+      "code": "DX01-U04",
+      "catalogSha256": "a616a5b9f3fac0ed137dd36a8c3d5aaab1afe0c40462065bd2151e2d5fdd9ff4",
+      "imageSha256": "97fde7e3493688e8a6bc2a6d308f6ef375b61788ba51ecc2e65a48ab7548b8cb",
+      "weapons": [
+        {
+          "name": "Beam Spray Gun",
+          "missing": [
+            "The critical Push and any collision damage are outside this damage distribution."
+          ]
+        },
+        {
+          "name": "Beam Saber",
+          "missing": [
+            "The baseline holds active Shields as entered. It does not choose or remove an Upgrade on a critical."
+          ]
+        }
+      ]
+    },
+    {
+      "code": "DX01-U05",
+      "catalogSha256": "35904ae324119829416545091a133c350dceaf1f56d90871c167472ff29f8f88",
+      "imageSha256": "de3552fb95e083994c8cc132018377124b54195d0c6868514167b769a3f9c86e",
+      "weapons": [
+        {
+          "name": "180mm Cannon",
+          "tactical": [
+            "On a critical, gain Energy 1."
+          ]
+        }
+      ]
+    },
+    {
+      "code": "DX01-U05A",
+      "catalogSha256": "99decfc74e27d8a81deb06279ba21bce7719f27292915244524ab7b49c6eb5f8",
+      "imageSha256": "5dc0ffe7399c8f4fd74ad0b4da7cfc9facaef9f0d0e9d738446e4fb58ab9084d",
+      "weapons": [
+        {
+          "name": "180mm Cannon",
+          "tactical": [
+            "Reinforcement form. On a critical, gain Energy 1."
+          ]
+        }
+      ]
+    },
+    {
+      "code": "DX01-U06",
+      "catalogSha256": "fdf7618757f1bf56b6bbde8890fdca53163373d9749887e6d0efab3ef76e1b89",
+      "imageSha256": "13124d33a5c3a4777130235318ca46c547055f7e32b452505cb6f7d915d7eb6a",
+      "weapons": [
+        {
+          "name": "2-Barrel Main Guns",
+          "critical": {
+            "kind": "per-critical",
+            "amount": 1,
+            "cap": 4
+          }
+        }
+      ]
+    },
+    {
+      "code": "DX01-U07",
+      "catalogSha256": "3c8638ccb07d43414c7db74279b816a2ca5267f644306c569d242502d24132e9",
+      "imageSha256": "80c3859087d6da18c1e7c4659e26b1c3c87c6085e95e312fb6d3ca996560dd07",
+      "weapons": [
+        {
+          "name": "Knuckle Shield",
+          "missing": [
+            "The critical Push and any collision damage are outside this damage distribution."
+          ]
+        },
+        {
+          "name": "Zaku Bazooka",
+          "critical": {
+            "kind": "fixed",
+            "amount": 1
+          }
+        }
+      ]
+    },
+    {
+      "code": "DX01-U08",
+      "catalogSha256": "983283e545456ffceb44d89a1ac1b5d464223e9c193f0a7b413f2335d2df2051",
+      "imageSha256": "9f38d4587e1143fb929573c9e718916668cdc61dd7f6390f16f51b11ea691ac6",
+      "weapons": [
+        {
+          "name": "Heat Saber",
+          "tactical": [
+            "On a critical, Slow the target."
+          ]
+        },
+        {
+          "name": "Giant Bazooka",
+          "critical": {
+            "kind": "fixed",
+            "amount": 1
+          },
+          "missing": [
+            "The baseline holds active Shields as entered. It does not choose or remove an Upgrade."
+          ]
+        }
+      ]
+    },
+    {
+      "code": "DX01-U09",
+      "catalogSha256": "5c0d6ef9754781e361be3368b7875b21a40acd2955d1c08acf975579c41de10e",
+      "imageSha256": "0dea557ebe0124b86db81b681d4c634420846ce1c0aa47ba2c965927ad6c3612",
+      "weapons": [
+        {
+          "name": "Waist Mega Particle Cannon",
+          "tactical": [
+            "On a critical, Slow the target."
+          ]
+        },
+        {
+          "name": "Arm Mega Particle Cannon",
+          "critical": {
+            "kind": "fixed",
+            "amount": 1
+          },
+          "modifiers": [
+            "dxArmEnergy"
+          ],
+          "missing": [
+            "Use the printed SP diagram. This baseline is for one eligible target and does not resolve the pattern."
+          ]
+        }
+      ]
+    },
+    {
+      "code": "DX01-U09A",
+      "catalogSha256": "2f185c92e28b4700c9678498ec3056106befaca590ff0f78ddc8a2f0dd1d1091",
+      "imageSha256": "3e318465edef2c763685f7a90eed1a82b83f4854ad8e3aa43feaeb2fc5847974",
+      "weapons": [
+        {
+          "name": "Head Mega Particle Cannon",
+          "critical": {
+            "kind": "fixed",
+            "amount": 2
+          },
+          "tactical": [
+            "Requires Zeong to transform into Zeong Head."
+          ]
+        }
+      ]
+    },
+    {
+      "code": "DX01-U10",
+      "catalogSha256": "832af2dd28b50f778f8102aecb3ea3b183f6bf67718eba77256311861bfa4e2c",
+      "imageSha256": "936e407973838854aea65081a4cea10e322aeddbbbacb726cde820e5cf8ffd8e",
+      "weapons": [
+        {
+          "name": "Heat Hawk",
+          "tactical": [
+            "On a critical, Disarm the target."
+          ]
+        },
+        {
+          "name": "Machine Gun",
+          "missing": [
+            "The critical Push and any collision damage are outside this damage distribution."
+          ]
+        }
+      ]
+    },
+    {
+      "code": "DX01-U11",
+      "catalogSha256": "a24fbad3b712787583f568c63ac0ca5fcc3e67224b2f659a1495e594630c150d",
+      "imageSha256": "ee183eb975752a5e25c4ff9161adbc026d3000d1c50d2d1524823f56eb4767bc",
+      "weapons": [
+        {
+          "name": "120mm Machine Gun",
+          "tactical": [
+            "On a critical, Disarm the target. Saturated Fire can add another target. The distribution is per target."
+          ]
+        }
+      ]
+    },
+    {
+      "code": "DX01-U11A",
+      "catalogSha256": "09978763690f143e0845a65c7905af5ea6e192c2d0ce0dd182b4bd2acf47e61a",
+      "imageSha256": "7f2228e52c06c83b2a224d2e327bb203e6e4e440d2c74202e50f42f0db98849a",
+      "weapons": [
+        {
+          "name": "120mm Machine Gun",
+          "tactical": [
+            "Reinforcement form. On a critical, Disarm the target. Saturated Fire can add another target. The distribution is per target."
+          ]
+        }
+      ]
+    },
+    {
+      "code": "DX01-U12",
+      "catalogSha256": "289788d5a8a5fdca380b788ae21bbdaed37cd32b54939ccd5edfb480d2484cb7",
+      "imageSha256": "0da27e0ac2aa5d5aa3e07b4e9fcea0e642ae358b045dbd28231bacc6c40b8814",
+      "weapons": [
+        {
+          "name": "Twin Mega Particle Gun",
+          "critical": {
+            "kind": "per-critical",
+            "amount": 1,
+            "cap": 4
+          },
+          "modifiers": [
+            "dxCarrierTarget"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "DX01-T01",
+      "catalogSha256": "dd6db93e798dab3d50339c1b2f85117b8d892f92f881d6b7b318fad4f2b48d0f",
+      "imageSha256": "a3b298897a8f2febeb196930ba0d4e550183abe3997a0d67f8096d1a52cd67f2",
+      "weapons": [
+        {
+          "name": "Beam Rifle",
+          "critical": {
+            "kind": "fixed",
+            "amount": 5
+          },
+          "tactical": [
+            "Requires matching allied Gundam (Committed to the End) and its printed defeat Response window."
+          ],
+          "missing": [
+            "The optional Newtype Reflexes Response and its forced criticals are not included."
+          ]
+        }
+      ]
+    },
+    {
+      "code": "DX01-T17",
+      "catalogSha256": "0278f951cad865de7ad22eb3335e48821e9187c804f2112775fa33a3436a1450",
+      "imageSha256": "def9d02a5b0acfec78293f0aa755505b0d06fa7769bb5bd7076d591d1d9dc36c",
+      "weapons": [
+        {
+          "name": "Bazooka",
+          "critical": {
+            "kind": "fixed",
+            "amount": 2
+          },
+          "tactical": [
+            "Requires matching allied Rick Dom (Charging Bulwark). Allied follow-up attacks are outside this distribution."
+          ]
+        }
+      ]
     }
   ]
 }

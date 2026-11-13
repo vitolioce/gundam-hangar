@@ -96,6 +96,36 @@
       "status": "pending",
       "reason": "spatial-resolution",
       "diagram": "printed-attack-diagram"
+    },
+    {
+      "code": "DX01-U03",
+      "catalogSha256": "9d19ea48f369de723a6bf8c98fa6211768eef6b25510d57f3abbc9bbfac495d4",
+      "imageSha256": "258ee35b2fb5b0cad183b53fb6091cd0c31047e3c481016c2a74c65a8c6fd9bd",
+      "section": {
+        "kind": "attack",
+        "name": "Quadruple Bop Missile"
+      },
+      "pages": [
+        51
+      ],
+      "status": "pending",
+      "reason": "spatial-resolution",
+      "diagram": "printed-attack-diagram"
+    },
+    {
+      "code": "DX01-U09",
+      "catalogSha256": "5c0d6ef9754781e361be3368b7875b21a40acd2955d1c08acf975579c41de10e",
+      "imageSha256": "0dea557ebe0124b86db81b681d4c634420846ce1c0aa47ba2c965927ad6c3612",
+      "section": {
+        "kind": "attack",
+        "name": "Arm Mega Particle Cannon"
+      },
+      "pages": [
+        51
+      ],
+      "status": "pending",
+      "reason": "spatial-resolution",
+      "diagram": "printed-attack-diagram"
     }
   ]
 }

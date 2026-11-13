@@ -15,7 +15,7 @@ async function analyze(code: string, name: string, context = scenario, modifiers
 
 describe("weapon damage analysis", () => {
   it("offers verified base distributions for all 29 printed weapons and exposes the partial weapon", async () => {
-    const units = cards.filter(item => item.kind === "unit");
+    const units = cards.filter(item => item.kind === "unit" && item.set !== "DX01");
     const profiles = await Promise.all(units.map(async unit => ({ unit, weapons: await listDamageWeapons(unit) })));
     expect(profiles).toHaveLength(15);
     expect(profiles.flatMap(item => item.weapons)).toHaveLength(29);
