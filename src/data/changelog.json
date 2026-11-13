@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-11-13",
+    "title": "Analysis tools, DX01 cards and a smoother Builder",
+    "changes": [
+      "Use Attack Lab to compare damage distributions and attack setups side by side, with modifiers and exact probabilities available on demand.",
+      "Explore unit and Tactics combinations in Synergy Analyzer, with filters for category and evidence status and expandable activation requirements.",
+      "Review deck composition and compare suggested changes in Tactics Architect. Use Squad Weakness Detector to spot gaps and dependencies in saved squads.",
+      "Browse 15 DX01 Unit Cards and 36 DX01 Tactics Cards, with card images and transcribed effects.",
+      "Find all four analysis tools in the sidebar. Attack Lab and Synergy Analyzer have layouts adapted to desktop and mobile.",
+      "Review selected Tactics with tappable card thumbnails and expandable effects. Expand long effects in the catalog too, and use Undo to restore the last card you removed.",
+      "See how many cards to add or remove at a glance. On mobile, the deck count stays visible while you scroll."
+    ]
+  },
+  {
     "date": "2026-11-11",
     "title": "Dedicated pages and deck tools",
     "changes": [
