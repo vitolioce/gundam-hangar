@@ -7,9 +7,12 @@ import '@fontsource/dm-sans/600.css';
 import '../styles/global.css';
 interface Props { title?: string; description?: string; }
 const {
-  title = 'HANGAR — Gundam Assemble Builder',
-  description = 'HANGAR: card catalogs, squad builder, and tactics deck builder for Gundam Assemble miniatures. An unofficial fan project, separate from the Gundam Card Game TCG.',
+  title = 'Gundam Hangar | Squad builder and Analytics tool',
+  description = 'Build squads and tactics decks for Gundam Assemble. Explore unit cards, analyze squad synergies and weaknesses, and calculate attack probabilities.',
 } = Astro.props;
+const shareImagePath = '/images/gundam-hangar.png';
+const shareImage = Astro.site ? new URL(shareImagePath, Astro.site).href : shareImagePath;
+const pageUrl = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
 ---
 <!doctype html>
 <html lang="en">
@@ -31,6 +34,16 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#171416" />
     <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Gundam Hangar" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {pageUrl && <meta property="og:url" content={pageUrl} />}
+    <meta property="og:image" content={shareImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={shareImage} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
   </head>
