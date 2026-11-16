@@ -141,3 +141,6 @@ dist
 # Local release backups and Vercel project linkage
 backups/
 .vercel/
+
+# Modified 
+raw_data/

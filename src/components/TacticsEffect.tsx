@@ -1,7 +1,9 @@
+import { tacticsEffectText } from "./tactics-effect-text";
 import { useEffect, useId, useRef, useState } from "react";
 import "../styles/tactics-effect.css";
 
-export default function TacticsEffect({ text }: { text: string }) {
+export default function TacticsEffect({ text: rawText }: { text: string | null }) {
+  const text = tacticsEffectText(rawText);
   const id = useId();
   const paragraph = useRef<HTMLParagraphElement>(null);
   const [expanded, setExpanded] = useState(false);
@@ -24,6 +26,8 @@ export default function TacticsEffect({ text }: { text: string }) {
       observer.disconnect();
     };
   }, [expanded, text]);
+
+  if (!text) return null;
 
   return <div className="tactics-effect">
     <p id={id} ref={paragraph} className={expanded ? undefined : "tactics-effect-preview"}>{text}</p>

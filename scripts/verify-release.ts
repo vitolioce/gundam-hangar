@@ -1,4 +1,5 @@
 import { readFile, readdir } from "node:fs/promises";
+import { unitComponents } from "../src/data/unit-components";
 import { cards } from "../src/domain/catalog";
 import privacy from "../src/data/privacy.json";
 import { viewPaths } from "../src/domain/navigation";
@@ -26,11 +27,14 @@ for (const file of files.filter(file=>/\.(?:html|js)$/.test(file))) {
   for (const marker of forbidden) if (content.includes(marker)) throw new Error(`Public build contains development content: ${file} (${marker}).`);
   if (file.endsWith(".html") && /href=["'](?:#admin|\/admin\/?)["']/.test(content)) throw new Error("Administration link found in the public page.");
 }
-for (const card of cards) {
-  for (const image of card.images ?? []) {
-    if (image.category === "user-provided") continue;
-    const bytes = await readFile(new URL(image.src.slice(1),root));
-    if (bytes.toString("ascii",0,4)!=="RIFF" || bytes.toString("ascii",8,12)!=="WEBP") throw new Error(`Missing or invalid release image: ${image.src}`);
+const imagePaths = new Set([
+  ...cards.flatMap(card => (card.images ?? []).filter(image => image.category !== "user-provided").map(image => image.src)),
+  ...Object.values(unitComponents).map(component => component.image),
+]);
+for (const path of imagePaths) {
+  const bytes = await readFile(new URL(path.slice(1), root));
+  if (bytes.toString("ascii", 0, 4) !== "RIFF" || bytes.toString("ascii", 8, 12) !== "WEBP") {
+    throw new Error(`Missing or invalid release image: ${path}`);
   }
 }
 console.log(`Public release verified: ${cards.length} cards; editor excluded from the build; local images present.`);

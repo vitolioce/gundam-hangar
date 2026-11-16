@@ -1,4 +1,6 @@
+import { tacticsEffectText } from "./tactics-effect-text";
 import { useId, useState } from "react";
+import { unitComponentFor } from "../data/unit-components";
 import { ArrowRight, Check, ChevronDown, Filter, Grid2X2, List, Plus, Search, X } from "lucide-react";
 import { emptyFilters, filterCards, filterOptions, MISSING_STAT, statFilterOptions, tacticsTypeOptions, unitStatFields, unitStatFilters, type CardFilters } from "../domain/catalog";
 import type { Card } from "../domain/schemas";
@@ -50,6 +52,8 @@ export function CardDetails({
   onBackToUnit?: () => void;
 }) {
   const related = unitTactics(card, catalog);
+  const effectText = card.kind === "tactics" ? tacticsEffectText(card.text) : card.text;
+  const component = card.kind === "unit" ? unitComponentFor(card.code) : undefined;
   const type = card.kind === "tactics" ? card.metadata?.Type : undefined;
   return (
     <Dialog title={card.name} onClose={onClose}>
@@ -81,7 +85,7 @@ export function CardDetails({
         <h3>{card.source.kind === "community-wiki" && !card.locallyEdited
           ? card.kind === "unit" ? "Wiki description" : "Effect reported by the wiki"
           : card.kind === "tactics" ? "Card effect" : "Card text"}</h3>
-        <p className="whitespace-pre-wrap">{card.text ?? "Read the original card image for the complete text."}</p>
+        <p className="whitespace-pre-wrap">{effectText ?? "Read the original card image for the complete text."}</p>
         {card.kind === "tactics" && card.timing && <p className="detail-timing"><strong>Timing:</strong> {card.timing}</p>}
       </section>
       {(["attack", "ability"] as const).map(category => {
@@ -93,6 +97,25 @@ export function CardDetails({
           </details>)}
         </section>;
       })}
+      {component && <section className="detail-gameplay-section card-component" aria-label="Included component">
+        <h3>Included component</h3>
+        <div className="card-component-layout">
+          <a href={component.image} target="_blank" rel="noreferrer"
+            aria-label={`Open full-size ${component.name} card in a new tab`}>
+            <img src={component.image} width={component.width} height={component.height}
+              loading="lazy" decoding="async" alt="" />
+            <span>Open full-size card</span>
+          </a>
+          <div>
+            <h4>{component.name}</h4>
+            <p className="card-component-meta">{component.kind} · {component.code}</p>
+            <p>{component.effect}</p>
+            {component.kind === "Remote Weapon System" && <p>
+              HP 1 · VP 2. Returns to {card.name.split(" (")[0]}’s supply when the RWS or its unit is defeated.
+            </p>}
+          </div>
+        </div>
+      </section>}
       <section className="detail-gameplay-section card-original-section" aria-label="Original card image">
         <h3>Original card</h3>
         {imageOnlyData(card) && <p className="image-values-notice">Some costs and values are available only in this image.</p>}
@@ -353,7 +376,7 @@ export function CatalogBrowser({
               {card.kind === "unit" && <CardStats card={card} filters={filters} onFilter={(field,value) => setFilters({ ...filters, [unitStatFilters[field]]: value })} />}
               {card.kind === "tactics" && <div className="tactics-card-summary">
                 {card.metadata?.Type && <span className="card-type-label">{card.metadata.Type}</span>}
-                {card.text && <TacticsEffect text={card.text} />}
+                <TacticsEffect text={card.text} />
               </div>}
               <div className="catalog-card-actions">
               <button type="button" className="text-link card-details-link" aria-label={`Details for ${card.name}`} onClick={() => onDetails(card)}>

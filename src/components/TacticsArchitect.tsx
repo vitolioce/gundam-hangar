@@ -1,3 +1,4 @@
+import { tacticsEffectText } from "./tactics-effect-text";
 import { useEffect, useMemo, useState } from "react";
 import { totalCards } from "../domain/builds";
 import { verifiedSynergyCatalog } from "../domain/intelligence/synergies";
@@ -154,7 +155,7 @@ function TacticsExplorer({ rows, onDetails }: { rows: TacticsRow[]; onDetails: C
         <p className="architect-note">{row.eligibility.allowed ? "Eligible." : "Ineligible."} {row.eligibility.reason}</p>
         <details><summary>Costs, effects and interactions</summary>
           <p>Timeline {printedCosts([{ ...row, quantity: 1 }], "timeline")} · Energy {printedCosts([{ ...row, quantity: 1 }], "energy")}</p>
-          {row.card.text && <p className="architect-effect">{row.card.text}</p>}
+          {tacticsEffectText(row.card.text) && <p className="architect-effect">{tacticsEffectText(row.card.text)}</p>}
           {row.synergies.map(match => <div key={match.relationship.id}>
             <strong>{match.relationship.title}</strong>
             <p>{match.relationship.mechanism}</p>

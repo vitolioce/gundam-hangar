@@ -1,3 +1,4 @@
+import { tacticsEffectText } from "./tactics-effect-text";
 import { useEffect, useRef, useState } from "react";
 import {
   Blocks,
@@ -298,6 +299,7 @@ export default function Builder({
                   );
                   if (!isSquad) {
                     const eligibility = card && tacticsEligibility(card, squad, cards);
+                    const effectText = card && tacticsEffectText(card.text);
                     return <div className="tactics-selection-entry" key={entry.cardId}>
                       {card && <button type="button" className="tactics-selection-art"
                         aria-label={`View original card: ${card.name}`} onClick={() => onDetails(card)}>
@@ -314,7 +316,7 @@ export default function Builder({
                       <Button className="tactics-selection-remove" aria-label={`Remove ${card?.name ?? entry.cardId}`}
                         onClick={() => removeTactic(index, card)}><Trash2 size={16} aria-hidden="true" /></Button>
                       {card && <div className="tactics-selection-effect">
-                        {card.text ? <TacticsEffect text={card.text} />
+                        {effectText ? <TacticsEffect text={effectText} />
                           : <small>Effect available on the original card.</small>}
                         {eligibility && !eligibility.allowed && <small className="error-text">{eligibility.reason}</small>}
                       </div>}

@@ -1,3 +1,4 @@
+import { tacticsEffectText } from "./tactics-effect-text";
 import { ArrowLeft, ArrowRight, Blocks, Command, Pencil } from "lucide-react";
 import type { Build, Card } from "../domain/schemas";
 import { gamePhases, linkedSquad } from "../domain/rules";
@@ -42,7 +43,7 @@ function SummaryCards({ build, cards, onDetails }: {
             {unitStatFields.map(field => <div key={field}><dt>{field}</dt><dd>{unitStatValue(card, field) ?? "—"}</dd></div>)}
           </dl> : <div className="summary-tactic-effect">
             {card.metadata?.Type && <span className="card-type-label">{card.metadata.Type}</span>}
-            <p>{card.text ?? "Open the original card for its complete effect."}</p>
+            <p>{tacticsEffectText(card.text) ?? "Open the original card for its complete effect."}</p>
             {card.timing && <p><strong>Timing:</strong> {card.timing}</p>}
           </div>}
           <button type="button" className="text-link summary-card-details" aria-label={`Details for ${card.name}`} onClick={() => onDetails(card)}>Card details<ArrowRight size={15} /></button>
