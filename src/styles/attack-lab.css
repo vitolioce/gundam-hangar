@@ -145,7 +145,7 @@
   display: flex;
   gap: min(3px, .22vw);
   min-width: 0;
-  border-block: 1px solid #8c7980;
+  border-block: 1px solid var(--hangar-border-strong, #8c7980);
   background: linear-gradient(to bottom, transparent calc(50% - .5px), var(--line) calc(50% - .5px), var(--line) calc(50% + .5px), transparent calc(50% + .5px));
 }
 
@@ -162,7 +162,7 @@
   width: 100%;
   max-width: 42px;
   border-radius: 2px 2px 0 0;
-  background: #a88a48;
+  background: var(--hangar-chart-bar, #a88a48);
 }
 
 .damage-column > .damage-column-peak { background: var(--secondary); }

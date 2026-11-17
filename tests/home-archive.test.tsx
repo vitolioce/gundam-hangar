@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { parseFragment } from "parse5";
 import Dashboard from "../src/components/Dashboard";
 import Library from "../src/components/Library";
+import { WorkspacePresentation } from "../src/components/WorkspacePresentation";
 import { cards } from "./fixtures/bandai";
 import { createBuild, setQuantity } from "../src/domain/builds";
 import type { Build } from "../src/domain/schemas";
@@ -15,18 +16,36 @@ function squad(name: string): Build {
   };
 }
 const callbacks = { onOpen: () => {}, onEdit: () => {}, onCreate: () => {}, onDelete: () => {}, onDuplicate: () => {}, onImport: () => {} };
+const dashboardActions = { navigate: () => {}, create: () => {}, open: () => {}, onPreview: () => {}, onImport: () => {} };
 
 describe("returning-player home and grouped archive", () => {
   it("puts the most recently edited build first and shows its real phase target", () => {
     const force = { ...squad("My squad"), updatedAt: "2026-11-01T10:00:00.000Z" };
     const deck = { ...setQuantity(createBuild("deck"), card("ST01-T01").id, 1), name: "Latest deck", squadId: force.id, updatedAt: "2026-11-05T10:00:00.000Z" };
-    const html = renderToStaticMarkup(<Dashboard cards={cards} builds={[force, deck]} navigate={() => {}} create={() => {}} open={() => {}} onImport={() => {}} />);
+    const html = renderToStaticMarkup(<Dashboard {...dashboardActions} cards={cards} builds={[force, deck]} />);
     expect(html).toContain("CONTINUE BUILDING");
     expect(html).toContain("Resume deck");
     expect(html.indexOf("Latest deck")).toBeLessThan(html.indexOf("RECENT BUILDS"));
     expect(html).toContain("1/12");
     expect(html).toContain("3 phases");
     expect(html).toContain(card("ST01-U01").images![0].src);
+  });
+  it("shows the archive link and the three most recent squad summaries on the new home", () => {
+    const squads = [1, 2, 3, 4].map(index => ({
+      ...squad(`Saved squad ${index}`), id: `squad ${index}`, updatedAt: `2026-11-0${index}T10:00:00.000Z`,
+    }));
+    const deck = { ...createBuild("deck"), name: "Latest deck", updatedAt: "2026-11-06T10:00:00.000Z" };
+    const render = (builds: Build[]) => renderToStaticMarkup(
+      <WorkspacePresentation.Provider value={{ modern: true, prefix: "/next" }}>
+        <Dashboard {...dashboardActions} cards={cards} builds={builds} />
+      </WorkspacePresentation.Provider>,
+    );
+    const html = render([...squads, deck]);
+    expect(html).toContain('href="/next/my-archive"');
+    expect([...html.matchAll(/href="\/next\/build-summary#summary\/([^"]+)"/g)].map(match => match[1]))
+      .toEqual(["squad%204", "squad%203", "squad%202"]);
+    expect(html).toContain("Resume deck");
+    expect(render([])).toContain('href="/next/my-archive"');
   });
   it("keeps decks under their squad and preserves orphaned decks with a relink action", () => {
     const first = squad("First squad");

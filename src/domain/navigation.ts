@@ -40,12 +40,20 @@ export function viewFromPath(path: string, adminEnabled: boolean): View | undefi
   );
 }
 
-export function workspaceLocation(path: string, hash: string, adminEnabled: boolean) {
+export type WorkspacePrefix = "" | "/next" | "/old-style";
+
+export function workspaceHref(prefix: WorkspacePrefix, view: View) {
+  return view === "overview" && prefix ? prefix : prefix + viewPaths[view];
+}
+
+export function workspaceLocation(path: string, hash: string, adminEnabled: boolean, prefix: WorkspacePrefix = "") {
   // Older bookmarks keep working when opened from the root page.
-  const view = viewFromPath(path, adminEnabled) ?? "overview";
-  const target = path === "/" && hash.startsWith("#") ? resolveView(hash, adminEnabled) : view;
+  const section = (prefix ? path.slice(prefix.length) : path) || "/";
+  const view = viewFromPath(section, adminEnabled) ?? "overview";
+  const bookmark = section === "/" && hash.startsWith("#") ? resolveView(hash, adminEnabled) : "overview";
+  const target = bookmark === "overview" ? view : bookmark;
   const buildId = target === "summary" ? summaryBuildId(hash) : undefined;
-  return { view: target, buildId, href: viewPaths[target] + (buildId ? summaryHash(buildId) : "") };
+  return { view: target, buildId, href: workspaceHref(prefix, target) + (buildId ? summaryHash(buildId) : "") };
 }
 
 export function resolveView(hash: string, adminEnabled: boolean): View {
@@ -57,6 +65,19 @@ export function resolveView(hash: string, adminEnabled: boolean): View {
 
 export function summaryHash(buildId: string): string {
   return `#summary/${encodeURIComponent(buildId)}`;
+}
+
+export function builderSelectionHash(buildId: string, squadId?: string): string {
+  const selection = new URLSearchParams({ build: buildId });
+  if (squadId) selection.set("squad", squadId);
+  return `#${selection}`;
+}
+
+export function builderSelectionFromHash(hash: string) {
+  if (!hash.startsWith("#build=")) return undefined;
+  const selection = new URLSearchParams(hash.slice(1));
+  const buildId = selection.get("build");
+  return buildId ? { buildId, squadId: selection.get("squad") || undefined } : undefined;
 }
 
 export function summaryBuildId(hash: string): string | undefined {

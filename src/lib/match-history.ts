@@ -22,7 +22,7 @@ const historySchema = z.object({
 export type MatchHistory = z.infer<typeof historySchema>;
 export const emptyMatchHistory = (): MatchHistory => ({ schemaVersion: 1, game: GAME, activeId: null, records: [] });
 
-export function loadMatchHistory(storage: StoragePort): MatchHistory {
+export function loadMatchHistory(storage: Pick<StoragePort, "getItem">): MatchHistory {
   const raw = storage.getItem(MATCH_HISTORY_KEY);
   if (raw !== null) {
     if (new TextEncoder().encode(raw).length > MAX_MATCH_HISTORY_BYTES)

@@ -43,6 +43,7 @@ import TacticsEffect from "./TacticsEffect";
 import { CardFaction } from "./CardFaction";
 import { Button, EmptyState, SectionHeading } from "./ui";
 import "../styles/builder-workspace.css";
+import { useWorkspacePresentation } from "./WorkspacePresentation";
 
 export default function Builder({
   kind,
@@ -89,6 +90,7 @@ export default function Builder({
   onPreviewSummary?: (draft: Build, target: Build) => void;
   previewName?: string;
 }) {
+  const { modern } = useWorkspacePresentation();
   const isSquad = kind === "squad";
   const compactSelection = useMediaQuery("(max-width: 950px)");
   const [selectionExpanded, setSelectionExpanded] = useState(false);
@@ -118,6 +120,10 @@ export default function Builder({
     setSelectionExpanded(false);
   }
   const [name, setName] = useState(previewName ?? build?.name ?? "");
+  useEffect(() => {
+    const savedName = previewName ?? build?.name ?? "";
+    setName(draft => draft.trim() === savedName ? draft : savedName);
+  }, [build?.name, previewName]);
   const [localShowUnavailable, setLocalShowUnavailable] = useState(false);
   const showUnavailable = controlledShowUnavailable ?? localShowUnavailable;
   const setShowUnavailable = onShowUnavailableChange ?? setLocalShowUnavailable;
@@ -465,7 +471,7 @@ export default function Builder({
     <div className="builder-workspace">
       <SectionHeading
         eyebrow="WORKSHOP / SQUAD & TACTICS"
-        title="SQUAD & TACTICS BUILDER"
+        title={modern ? "Squad & Tactics Builder" : "SQUAD & TACTICS BUILDER"}
       >
         <div className="builder-toolbar">
           <Button onClick={() => onCreate("squad")}>
@@ -781,11 +787,14 @@ export default function Builder({
       {build && (
         <>
           <button ref={selectionTrigger} type="button" className="builder-selection-launcher"
-            aria-label="Open selection" aria-controls="builder-selection-dialog"
-            aria-describedby="builder-selection-count"
+            aria-label={modern ? undefined : "Open selection"}
+            aria-controls="builder-selection-dialog"
+            aria-describedby={modern ? undefined : "builder-selection-count"}
             aria-expanded={selectionExpanded} onClick={() => setSelectionExpanded(true)}>
-            <span><strong>{isSquad ? "Your squad" : "Your tactics"}</strong><small>Review & edit selection</small></span>
+            <span><strong>{isSquad ? "Your squad" : "Your tactics"}</strong>
+              {modern && status ? <BuildStatusBadge state={status.state} /> : <small>Review & edit selection</small>}</span>
             <span id="builder-selection-count" className="builder-selection-launcher-count" aria-live="polite" aria-atomic="true">{selectedCount} / {isSquad ? squadSize : targetSize}</span>
+            {modern && <span className="sr-only"> Open selection</span>}
             <ChevronUp size={20} aria-hidden="true" />
           </button>
           {compactSelection && (

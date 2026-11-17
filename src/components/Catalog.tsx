@@ -1,8 +1,8 @@
 import { tacticsEffectText } from "./tactics-effect-text";
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { unitComponentFor } from "../data/unit-components";
 import { ArrowRight, Check, ChevronDown, Filter, Grid2X2, List, Plus, Search, X } from "lucide-react";
-import { emptyFilters, filterCards, filterOptions, MISSING_STAT, statFilterOptions, tacticsTypeOptions, unitStatFields, unitStatFilters, type CardFilters } from "../domain/catalog";
+import { emptyFilters, filterCards, filterOptions, MISSING_STAT, statFilterOptions, tacticsTypeOptions, unitStatFields, unitStatFilters, unitStatValue, type CardFilters } from "../domain/catalog";
 import type { Card } from "../domain/schemas";
 import { Button, Dialog, EmptyState, ExternalLink, SectionHeading } from "./ui";
 import { CardArtwork, CardImageDetails } from "./CardArtwork";
@@ -12,6 +12,7 @@ import { CardStats } from "./CardStats";
 import { unitTactics } from "../domain/rules";
 import { isGenericTactic, signatureTitle } from "../domain/card-affiliations";
 import { useMediaQuery } from "../hooks/useMediaQuery";
+import { useWorkspacePresentation } from "./WorkspacePresentation";
 import "../styles/catalog-workspace.css";
 
 function imageOnlyData(card: Card): boolean {
@@ -51,14 +52,27 @@ export function CardDetails({
   onRelatedDetails?: (card: Card) => void;
   onBackToUnit?: () => void;
 }) {
+  const { modern } = useWorkspacePresentation();
+  const content = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!modern) return;
+    const dialog = content.current?.closest("dialog");
+    dialog?.scrollTo(0, 0);
+    dialog?.querySelector<HTMLButtonElement>(".modal-heading button")?.focus({ preventScroll: true });
+  }, [card.id, modern]);
   const related = unitTactics(card, catalog);
+  const relatedUnits = modern && card.kind === "tactics" ? catalog.filter(unit => {
+    if (unit.kind !== "unit") return false;
+    const { exclusive, shared } = unitTactics(unit, catalog);
+    return [...exclusive, ...shared].some(tactic => tactic.id === card.id);
+  }) : [];
   const effectText = card.kind === "tactics" ? tacticsEffectText(card.text) : card.text;
   const component = card.kind === "unit" ? unitComponentFor(card.code) : undefined;
   const type = card.kind === "tactics" ? card.metadata?.Type : undefined;
   return (
     <Dialog title={card.name} onClose={onClose}>
-      <div className="card-detail-workspace">
-      {onBackToUnit && <Button onClick={onBackToUnit}>Back to unit</Button>}
+      <div className="card-detail-workspace" ref={content} key={card.id}>
+      {onBackToUnit && <Button onClick={onBackToUnit}>{modern ? "Back to previous card" : "Back to unit"}</Button>}
       <div className="detail-type">
         <span className="badge">{card.kind === "unit" ? "UNIT CARD" : "TACTICS CARD"}</span>
         <span className="mono">{card.code ?? "Code not transcribed"}</span>
@@ -92,7 +106,7 @@ export function CardDetails({
         const sections = card.sections?.filter(section => section.category === category) ?? [];
         return sections.length > 0 && <section className="detail-gameplay-section" key={category}>
           <h3>{category === "attack" ? "Weapons and attacks" : "Abilities"}</h3>
-          {sections.map((section, index) => <details className="card-section" key={`${section.name}-${index}`} open>
+          {sections.map((section, index) => <details className="card-section" key={`${section.name}-${index}`} open={!modern}>
             <summary>{section.name}</summary><p>{section.text ?? "Read the original image for these values."}</p>
           </details>)}
         </section>;
@@ -139,6 +153,13 @@ export function CardDetails({
           <p>Requires Signature Tag: {signatureTitle(tactic)}</p>
           {onRelatedDetails && <Button onClick={() => onRelatedDetails(tactic)}>View {tactic.name}</Button>}
         </article>)}</div></section>}
+      </section>}
+      {relatedUnits.length > 0 && <section className="detail-gameplay-section next-related-units">
+        <h3>{signatureTitle(card) ? "Units with this Signature" : "Units with matching faction or traits"}</h3>
+        {!signatureTitle(card) && <p>Check the card effect for targeting restrictions.</p>}
+        {relatedUnits.map(unit => <Button key={unit.id} onClick={() => onRelatedDetails?.(unit)} disabled={!onRelatedDetails}>
+          {unit.name} · {unit.code}<ArrowRight size={15} aria-hidden="true" />
+        </Button>)}
       </section>}
       <details className="card-reference-details">
         <summary>Source, data notes & card information<ChevronDown size={17} aria-hidden="true" /></summary>
@@ -204,11 +225,12 @@ export function CatalogBrowser({
   filters?: CardFilters;
   onFiltersChange?: (filters: CardFilters) => void;
 }) {
+  const { modern } = useWorkspacePresentation();
   const [localFilters, setLocalFilters] = useState(emptyFilters);
   const compactFilters = useMediaQuery("(max-width: 700px)");
   const [filtersExpanded, setFiltersExpanded] = useState(false);
   const [chosenLayout, setChosenLayout] = useState<"cards" | "list" | null>(null);
-  const layout = chosenLayout ?? (compactFilters ? "list" : "cards");
+  const layout = chosenLayout ?? (modern || compactFilters ? "list" : "cards");
   const filters = controlledFilters ?? localFilters;
   const setFilters = onFiltersChange ?? setLocalFilters;
   const id = useId();
@@ -225,6 +247,17 @@ export function CatalogBrowser({
     faction: kind === "unit" ? "Faction, signature or trait" : "Faction or signature",
     set: "Set",
   };
+  const removableFilters = [
+    { key: "series", label: filters.series },
+    { key: "faction", label: filters.faction },
+    { key: "set", label: filters.set && setLabel(filters.set) },
+    { key: "tacticsType", label: filters.tacticsType },
+    ...unitStatFields.map(field => {
+      const key = unitStatFilters[field];
+      const value = filters[key];
+      return { key, label: value && `${field} ${value === MISSING_STAT ? "N/A" : value}` };
+    }),
+  ] as const;
   return (
     <div className={`catalog-browser catalog-workspace${compact ? " compact" : ""} layout-${layout}`}>
       {relevant.some((card) => card.source.kind === "community-wiki") && (
@@ -248,7 +281,7 @@ export function CatalogBrowser({
             onChange={(event) =>
               setFilters({ ...filters, query: event.target.value })
             }
-            placeholder="Search name, code, or text…"
+            placeholder={modern ? "Search cards…" : "Search name, code, or text…"}
           />
         </label>
           <button type="button" className="catalog-filter-toggle" aria-expanded={filtersExpanded}
@@ -332,8 +365,14 @@ export function CatalogBrowser({
           </button>)}
         </div>}
       </div>
+      {modern && removableFilters.some(filter => filter.label) && <div className="next-active-filters" role="group" aria-label="Active filters">
+        {removableFilters.map(({ key, label }) => label && <button type="button" key={key}
+          aria-label={`Remove filter: ${label}`} onClick={() => setFilters({ ...filters, [key]: "" })}>
+          {label}<X size={14} aria-hidden="true" />
+        </button>)}
+      </div>}
       <div className="catalog-count">
-        <span>
+        <span aria-live={modern ? "polite" : undefined}>
           {filtered.length} {kind === "unit" ? "Unit Cards" : "Tactics Cards"}
         </span>
         {active && (
@@ -345,7 +384,7 @@ export function CatalogBrowser({
           </button>
         )}
         <div className="catalog-layout-switch" role="group" aria-label="Card layout">
-          <button type="button" aria-label="Card grid view" aria-pressed={layout === "cards"} onClick={() => setChosenLayout("cards")}>
+          <button type="button" aria-label={modern ? "Cards grid view" : "Card grid view"} aria-pressed={layout === "cards"} onClick={() => setChosenLayout("cards")}>
             <Grid2X2 size={16} /><span>Cards</span>
           </button>
           <button type="button" aria-label="Compact list view" aria-pressed={layout === "list"} onClick={() => setChosenLayout("list")}>
@@ -427,20 +466,54 @@ export default function Catalog({
   kind,
   ...props
 }: Omit<Parameters<typeof CatalogBrowser>[0], "compact">) {
+  const { modern } = useWorkspacePresentation();
+  const [filters, setFilters] = useState({ unit: emptyFilters, tactics: emptyFilters });
+  const title = kind === "unit" ? "Unit Cards" : "Tactics Cards";
   return (
     <>
       <SectionHeading
         eyebrow="CARD ARCHIVE / GUNDAM ASSEMBLE"
-        title={kind === "unit" ? "UNIT CARDS" : "TACTICS CARDS"}
+        title={modern ? title : title.toUpperCase()}
       >
-        <span className="badge">LOCAL CATALOG</span>
+        {!modern && <span className="badge">LOCAL CATALOG</span>}
       </SectionHeading>
-      <p className="page-intro">
+      {!modern && <p className="page-intro">
         {kind === "unit"
           ? "Explore the units. Find the starting point for your squad."
           : "Explore the tactics. Prepare your options for the next battle."}
-      </p>
-      <CatalogBrowser key={kind} kind={kind} {...props} />
+      </p>}
+      {modern && kind === "unit" && <UnitComparison cards={props.cards} />}
+      <CatalogBrowser key={kind} kind={kind} {...props}
+        filters={modern ? props.filters ?? filters[kind] : props.filters}
+        onFiltersChange={modern ? props.onFiltersChange ?? (next => setFilters(previous => ({ ...previous, [kind]: next })))
+          : props.onFiltersChange} />
     </>
   );
+}
+
+function UnitComparison({ cards }: { cards: Card[] }) {
+  const units = cards.filter(card => card.kind === "unit");
+  const fieldId = useId();
+  const [first, setFirst] = useState("");
+  const [second, setSecond] = useState("");
+  const selected = [units.find(unit => unit.id === first), units.find(unit => unit.id === second)];
+  return <details className="next-unit-compare">
+    <summary>Compare units</summary>
+    <div className="next-compare-grid">
+      {([first, second] as const).map((id, index) => {
+        const unit = selected[index];
+        return <div key={index}>
+          <label htmlFor={`${fieldId}-${index}`}>Unit {index + 1}</label>
+          <select id={`${fieldId}-${index}`} value={id} onChange={event => (index === 0 ? setFirst : setSecond)(event.target.value)}>
+            <option value="">Choose a unit</option>
+            {units.filter(option => option.id !== selected[1 - index]?.id).map(option =>
+              <option key={option.id} value={option.id}>{option.name} · {option.code}</option>)}
+          </select>
+          {unit && <dl>{unitStatFields.map(field => <div key={field}>
+            <dt>{field}</dt><dd>{unitStatValue(unit, field) ?? "Not transcribed"}</dd>
+          </div>)}</dl>}
+        </div>;
+      })}
+    </div>
+  </details>;
 }

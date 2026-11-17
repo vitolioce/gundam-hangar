@@ -1,0 +1,14 @@
+---
+import App from "../components/App";
+import SiteLayout from "./SiteLayout.astro";
+import { viewLabels, type View, type WorkspacePrefix } from "../domain/navigation";
+import "../styles/next-workspace.css";
+
+interface Props { view?: View; prefix?: WorkspacePrefix }
+const { view = "overview", prefix = "" } = Astro.props;
+const modern = prefix === "/next";
+---
+<SiteLayout modern={modern} title={view === "overview" ? undefined : `${viewLabels[view]} — HANGAR`}>
+  <App client:load initialView={view} modern={modern} prefix={prefix} />
+  <noscript>HANGAR requires JavaScript for its builders and browser storage. Enable JavaScript and reload the page.</noscript>
+</SiteLayout>

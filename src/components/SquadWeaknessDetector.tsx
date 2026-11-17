@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { viewPaths } from "../domain/navigation";
+import { useWorkspacePresentation } from "./WorkspacePresentation";
 import type { Build, Card } from "../domain/schemas";
 import { verifiedSynergyCatalog } from "../domain/intelligence/synergies";
 import {
@@ -15,6 +15,7 @@ const groups: Record<WeaknessGroup, string> = {
 export default function SquadWeaknessDetector({ cards, builds, preferredSquadId, preferredDeckId }: {
   cards: Card[]; builds: Build[]; preferredSquadId?: string; preferredDeckId?: string;
 }) {
+  const { href } = useWorkspacePresentation();
   const [squadId, setSquadId] = useState(preferredSquadId);
   const [deckId, setDeckId] = useState(preferredDeckId ?? "");
   const squads = builds.filter(build => build.kind === "squad");
@@ -42,7 +43,7 @@ export default function SquadWeaknessDetector({ cards, builds, preferredSquadId,
       <Review key={JSON.stringify([squad, deck])} squad={squad} deck={deck} cards={cards} builds={builds} />
     </> : <div className="weakness-panel">
       <p>Save a squad before running an analysis.</p>
-      <a href={viewPaths.squad} className="button button-secondary">Open Squad &amp; Tactics Builder</a>
+      <a href={href("squad")} className="button button-secondary">Open Squad &amp; Tactics Builder</a>
     </div>}
   </section>;
 }

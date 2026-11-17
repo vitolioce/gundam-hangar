@@ -1,0 +1,148 @@
+html[data-interface="next"] {
+  color-scheme: dark;
+  --bg: #0c131c;
+  --surface: #131f2b;
+  --surface-raised: #1b2938;
+  --line: #62798f;
+  --muted: #bac8d7;
+  --text: #f1f6fb;
+  --primary: #17665c;
+  --primary-hover: #1b7266;
+  --secondary: #8ef3d7;
+  --on-primary: #fff;
+  --hangar-field: #0f1822;
+  --hangar-surface: var(--surface);
+  --hangar-raised: var(--surface-raised);
+  --hangar-border: var(--line);
+  --hangar-border-strong: #8198ac;
+  --hangar-text: var(--text);
+  --hangar-muted: var(--muted);
+  --hangar-icon: var(--muted);
+  --hangar-focus: #8ef3d7;
+  --hangar-accent-text: var(--secondary);
+  --hangar-accent-surface: #183632;
+  --hangar-accent-line: #57aa97;
+  --hangar-success: #b2e8c6;
+  --hangar-success-surface: #20392e;
+  --hangar-success-line: #629e7b;
+  --hangar-warning: #f4d699;
+  --hangar-warning-surface: #3a3020;
+  --hangar-warning-line: #a78c55;
+  --hangar-danger: #ffbfb5;
+  --hangar-danger-surface: #40272c;
+  --hangar-danger-hover: #503038;
+  --hangar-danger-line: #ba7779;
+  --hangar-ally: #a4d5ff;
+  --hangar-ally-surface: #1d3449;
+  --hangar-ally-line: #659ac6;
+  --hangar-opponent: #ffb5d0;
+  --hangar-opponent-surface: #3b293b;
+  --hangar-opponent-line: #bb7d9a;
+  --hangar-chart-bar: #57ad9f;
+  --hangar-chart-peak: #8ef3d7;
+  --hangar-scrim: #080f19b8;
+  --hangar-shadow: #0006;
+  background: var(--bg);
+  color: var(--text);
+}
+
+html[data-interface="next"][data-color-scheme="light"] {
+  color-scheme: light;
+  --bg: #edf3f7;
+  --surface: #fff;
+  --surface-raised: #e1ebf2;
+  --line: #6e8394;
+  --muted: #43596a;
+  --text: #182a38;
+  --primary: #006457;
+  --primary-hover: #074d43;
+  --secondary: #006357;
+  --hangar-field: #f7fafc;
+  --hangar-border-strong: #526e81;
+  --hangar-focus: #006357;
+  --hangar-accent-surface: #d6eee8;
+  --hangar-accent-line: #458275;
+  --hangar-success: #155a39;
+  --hangar-success-surface: #e0f2e6;
+  --hangar-success-line: #5b8970;
+  --hangar-warning: #714607;
+  --hangar-warning-surface: #faf0d7;
+  --hangar-warning-line: #94743b;
+  --hangar-danger: #8d2d35;
+  --hangar-danger-surface: #f9e4e5;
+  --hangar-danger-hover: #f3d3d7;
+  --hangar-danger-line: #a4666e;
+  --hangar-ally: #154f82;
+  --hangar-ally-surface: #e3effa;
+  --hangar-ally-line: #5d87aa;
+  --hangar-opponent: #7d3561;
+  --hangar-opponent-surface: #f7e8f2;
+  --hangar-opponent-line: #a57191;
+  --hangar-chart-bar: #3a7d72;
+  --hangar-chart-peak: #005d54;
+  --hangar-scrim: #21374c85;
+  --hangar-shadow: #1b344b29;
+}
+
+/* Keep a theme change instantaneous across the navigation, controls and content. */
+html[data-interface="next"] .next-workspace :is(a, button, input, select, textarea) {
+  transition-property: transform, opacity;
+}
+
+.theme-switcher {
+  min-inline-size: 0;
+  margin: 0 0 .5rem;
+  padding: .625rem .75rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+}
+.theme-switcher legend { padding-inline: .375rem; font-weight: 600; }
+.theme-switcher p { margin-top: .625rem; color: var(--muted); font-size: .8125rem; }
+.theme-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .375rem; }
+.theme-options label { position: relative; min-width: 0; cursor: pointer; }
+.theme-options input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+  opacity: 0;
+}
+.theme-options label > span {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: .25rem;
+  min-block-size: 56px;
+  padding: .375rem .125rem;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: .875rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.theme-options input + span > svg { color: var(--hangar-icon); }
+.theme-options input:checked + span > svg { color: currentColor; }
+.theme-options input:checked + span {
+  border-color: var(--hangar-accent-line);
+  background: var(--hangar-accent-surface);
+  color: var(--secondary);
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px var(--hangar-accent-line);
+}
+.theme-options input:focus-visible + span {
+  outline: 2px solid var(--hangar-focus);
+  outline-offset: 2px;
+}
+@media (forced-colors: active) {
+  .theme-options input:checked + span { border: 2px solid Highlight; }
+}
+
+html[data-interface="next"] :is(input, select, textarea) { accent-color: var(--secondary); }
+html[data-interface="next"] :is(a, button, summary, input, select, textarea):focus-visible {
+  outline-color: var(--hangar-focus);
+}
+html[data-interface="next"] ::placeholder { color: var(--hangar-muted); opacity: 1; }
+html[data-interface="next"] ::selection { background: var(--hangar-accent-surface); color: var(--hangar-text); }

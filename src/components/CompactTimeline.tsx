@@ -1,5 +1,6 @@
 import { ChevronRight, Clock3 } from "lucide-react";
 import { actingSide, currentTick, positionAt, sideName, type Match, type MatchUnit, type Side } from "../domain/match";
+import { useWorkspacePresentation } from "./WorkspacePresentation";
 import "../styles/compact-timeline.css";
 
 export function compactTimelinePositions(match: Match) {
@@ -15,6 +16,7 @@ export default function CompactTimeline({ match, onShowFull, onDetails }: {
   onShowFull: () => void;
   onDetails?: (cardId: string) => void;
 }) {
+  const { modern } = useWorkspacePresentation();
   const positions = compactTimelinePositions(match);
   const opponentsTracked = match.units.some(unit => unit.side === "opponent");
   const active = match.units.find(unit => unit.id === match.active?.unitId);
@@ -29,7 +31,9 @@ export default function CompactTimeline({ match, onShowFull, onDetails }: {
     const contents = <><span className="compact-token-order">{index + 1}</span>
       <span className="compact-token-name">{unit.name}<small>{activating ? "Activating" : index === 0 ? "Top of stack" : "In stack"}</small></span></>;
     return <li key={unit.id} className={`compact-token compact-token-${unit.side}${activating ? " is-active" : ""}`}>
-      {onDetails ? <button type="button" aria-label={`View card: ${unit.name}`} onClick={() => onDetails(unit.cardId)}>{contents}<ChevronRight size={15} aria-hidden="true" /></button>
+      {onDetails ? <button type="button" aria-label={modern ? undefined : `View card: ${unit.name}`} onClick={() => onDetails(unit.cardId)}>
+        {contents}{modern && <span className="sr-only"> View card</span>}<ChevronRight size={15} aria-hidden="true" />
+      </button>
         : <div>{contents}</div>}
     </li>;
   }

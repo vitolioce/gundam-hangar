@@ -2,11 +2,13 @@ import { Database, FileJson, ShieldCheck, WifiOff } from "lucide-react";
 import rules from "../data/rules.json";
 import { cards } from "../domain/catalog";
 import { ExternalLink, SectionHeading } from "./ui";
+import { useWorkspacePresentation } from "./WorkspacePresentation";
 export default function Guide({
   adminEnabled = import.meta.env.DEV,
 }: {
   adminEnabled?: boolean;
 }) {
+  const { href } = useWorkspacePresentation();
   return (
     <>
       <SectionHeading
@@ -52,7 +54,7 @@ export default function Guide({
           <h2>Battle Companion</h2>
           <p>
             Open{" "}
-            <a className="text-link" href="/battle-companion">
+            <a className="text-link" href={href("match")}>
               Battle Companion
             </a>{" "}
             or choose “Start battle” in the builder. Select your squad, an
@@ -120,7 +122,7 @@ export default function Guide({
           {import.meta.env.DEV && adminEnabled && (
             <p>
               To add or correct cards, open{" "}
-              <a className="text-link" href="/admin">
+              <a className="text-link" href={href("admin")}>
                 Administration
               </a>
               . Each card requires a source and date checked. Changes are saved

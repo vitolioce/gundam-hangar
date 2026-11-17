@@ -6,6 +6,7 @@ import {
   type AfterRoll, type DamageSetup, type DamageWeapon,
 } from "../domain/intelligence/damage-analysis";
 import AnalysisHeading from "./AnalysisHeading";
+import { useWorkspacePresentation } from "./WorkspacePresentation";
 import "../styles/attack-lab.css";
 
 async function loadOptions(cards: readonly Card[]) {
@@ -239,6 +240,7 @@ function DamageConfiguration({ options, context, side, compare }: { options: Opt
 function DamageChart({ result, mode, threshold, missing, compare, nested }: {
   result: Calculated; mode: Mode; threshold: string; missing: readonly string[] | undefined; compare: boolean; nested: boolean;
 }) {
+  const { modern } = useWorkspacePresentation();
   const heading = useId();
   const Title = nested ? "h3" : "h2";
   const distribution = result[mode] ?? result.net;
@@ -248,11 +250,18 @@ function DamageChart({ result, mode, threshold, missing, compare, nested }: {
   const peak = Math.max(...distribution.rows.map(row => row.probability));
   const scale = compare ? 1 : ([0.05, 0.1, 0.25, 0.5, 1].find(value => value >= peak) ?? 1);
   const labelEvery = Math.max(1, Math.ceil((distribution.rows.length - 1) / 4));
+  const summary = <dl className="attack-lab-stats damage-stats" aria-live="polite">
+    <div><dt>Average damage</dt><dd>{number.format(distribution.expected)}</dd></div>
+    <div><dt>Most likely damage</dt><dd>{distribution.modes.join(", ")}</dd></div>
+    <div><dt>{validGoal ? `Chance of ${goal}+ damage` : "Damage goal"}</dt>
+      <dd>{validGoal ? formatProbability(Number(above) / Number(result.totalOutcomes)) : "—"}</dd></div>
+  </dl>;
   return <section className="damage-result" aria-labelledby={heading}>
     <div>
       <Title id={heading}>{missing ? "Base damage distribution" : "Damage distribution"}</Title>
       <p className="attack-lab-note">{modeNames[mode]} · {missing ? "Partial model" : "Full modeled distribution"}</p>
     </div>
+    {modern && summary}
     {missing && <details className="damage-partial">
       <summary>Why this is a base estimate</summary>
       <ul>{missing.map(item => <li key={item}>{item}</li>)}</ul>
@@ -272,13 +281,18 @@ function DamageChart({ result, mode, threshold, missing, compare, nested }: {
       </div>
       <div className="damage-axis-title">Damage per attack</div>
     </div>
-    <p className="attack-lab-note">Possible damage {distribution.minimum}–{distribution.maximum}. Taller bars are more likely.</p>
-    <dl className="attack-lab-stats damage-stats" aria-live="polite">
-      <div><dt>Average damage</dt><dd>{number.format(distribution.expected)}</dd></div>
-      <div><dt>Most likely damage</dt><dd>{distribution.modes.join(", ")}</dd></div>
-      <div><dt>{validGoal ? `Chance of ${goal}+ damage` : "Damage goal"}</dt>
-        <dd>{validGoal ? formatProbability(Number(above) / Number(result.totalOutcomes)) : "—"}</dd></div>
-    </dl>
+    <p className="attack-lab-note">Possible damage {distribution.minimum}–{distribution.maximum}.{!modern && " Taller bars are more likely."}</p>
+    {!modern && summary}
+    {modern && <details className="next-distribution">
+      <summary>Damage by probability</summary>
+      <ul aria-label={modeNames[mode]}>{distribution.rows.map(row => <li key={row.damage}>
+        <span>{row.damage} damage</span>
+        <span className="next-probability-track" aria-hidden="true">
+          <span style={{ width: `${row.probability / scale * 100}%` }} />
+        </span>
+        <strong>{formatProbability(row.probability)}</strong>
+      </li>)}</ul>
+    </details>}
     <details className="attack-lab-hits">
       <summary>Exact probabilities and advanced stats</summary>
       <dl className="attack-lab-stats damage-stats">
@@ -287,13 +301,13 @@ function DamageChart({ result, mode, threshold, missing, compare, nested }: {
         {result.received && <div><dt>Chance to defeat target</dt><dd>{formatProbability(result.defeatProbability)}</dd></div>}
       </dl>
       <p className="attack-lab-note damage-roll">{result.strength} starting dice · Accuracy {result.accuracy} · {result.shields} active Shields at damage</p>
-      <table className="attack-lab-distribution">
+      {!modern && <table className="attack-lab-distribution">
         <caption>{missing ? "Base distribution · " : ""}{modeNames[mode]}</caption>
         <thead><tr><th scope="col">Damage</th><th scope="col">Probability</th></tr></thead>
         <tbody>{distribution.rows.map(row => <tr key={row.damage}>
           <th scope="row">{row.damage}</th><td>{formatProbability(row.probability)}</td>
         </tr>)}</tbody>
-      </table>
+      </table>}
     </details>
   </section>;
 }

@@ -2,7 +2,7 @@
 .analysis-tools { min-width: 0; max-width: 1160px; }
 .analysis-tools :is(input:not([type="checkbox"]), select) {
   min-height: 44px;
-  border-color: #8c7980;
+  border-color: var(--hangar-border-strong, #8c7980);
   font-size: 1rem;
 }
 .analysis-tools :is(button, summary) { min-height: 44px; }

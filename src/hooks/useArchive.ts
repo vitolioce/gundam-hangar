@@ -2,15 +2,25 @@ import { useEffect, useState } from "react";
 import type { Build } from "../domain/schemas";
 import { loadBuilds, saveBuilds, STORAGE_KEY } from "../lib/storage";
 import { downloadText } from "../lib/files";
+import {
+  readStorageSnapshot, snapshotReader, StaleStorageSnapshot, watchLocalStorage, writeStorageSnapshot, type StorageSnapshot,
+} from "../lib/storage-snapshot";
+
+const keys = [STORAGE_KEY];
 
 export function useArchive() {
   const [builds, setBuilds] = useState<Build[]>([]);
   const [ready, setReady] = useState(false);
   const [blocked, setBlocked] = useState(false);
   const [error, setError] = useState("");
-  useEffect(() => {
+  const [snapshot, setSnapshot] = useState<StorageSnapshot | null>(null);
+  function refresh() {
     try {
-      setBuilds(loadBuilds(window.localStorage));
+      const observed = readStorageSnapshot(window.localStorage, keys);
+      setSnapshot(observed);
+      setBuilds(loadBuilds(snapshotReader(observed)));
+      setBlocked(false);
+      setError("");
     } catch {
       setBlocked(true);
       setError(
@@ -18,16 +28,24 @@ export function useArchive() {
       );
     }
     setReady(true);
+  }
+  useEffect(() => {
+    refresh();
+    return watchLocalStorage(keys, refresh);
   }, []);
   function update(next: Build[]) {
-    if (!ready || blocked)
+    if (!ready || blocked || !snapshot)
       throw new Error(
         "Archive unavailable. Recover or reset the saved data before continuing.",
       );
     // Non si aggiorna lo stato se il browser rifiuta il salvataggio: nessun falso successo.
     try {
-      saveBuilds(window.localStorage, next);
-    } catch {
+      setSnapshot(writeStorageSnapshot(window.localStorage, snapshot, port => saveBuilds(port, next)).snapshot);
+    } catch (error) {
+      if (error instanceof StaleStorageSnapshot) {
+        refresh();
+        throw error;
+      }
       setError(
         "Unable to save: storage is full or localStorage is unavailable. Export your archive and check your browser settings.",
       );
@@ -49,12 +67,19 @@ export function useArchive() {
     }
   }
   function reset() {
+    if (!blocked) return;
     try {
-      saveBuilds(window.localStorage, []);
+      if (!snapshot) throw new Error("Unable to read saved data.");
+      setSnapshot(writeStorageSnapshot(window.localStorage, snapshot, port => saveBuilds(port, [])).snapshot);
       setBuilds([]);
       setBlocked(false);
       setError("");
-    } catch {
+    } catch (error) {
+      if (error instanceof StaleStorageSnapshot) {
+        refresh();
+        setError(error.message);
+        return;
+      }
       setError(
         "Unable to initialize localStorage. Enable local storage in your browser settings.",
       );

@@ -1,7 +1,6 @@
 ---
-import App from "../components/App";
-import SiteLayout from "../layouts/SiteLayout.astro";
-import { viewLabels, viewPaths, type View } from "../domain/navigation";
+import WorkspacePage from "../layouts/WorkspacePage.astro";
+import { viewPaths, type View } from "../domain/navigation";
 
 export function getStaticPaths() {
   return (Object.keys(viewPaths) as View[])
@@ -11,7 +10,4 @@ export function getStaticPaths() {
 
 const { view } = Astro.props;
 ---
-<SiteLayout title={`${viewLabels[view]} — HANGAR`}>
-  <App client:load initialView={view} />
-  <noscript>HANGAR requires JavaScript for its builders and browser storage. Enable JavaScript and reload the page.</noscript>
-</SiteLayout>
+<WorkspacePage view={view} />

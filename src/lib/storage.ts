@@ -6,7 +6,7 @@ export interface StoragePort {
   getItem(key: string): string | null;
   setItem(key: string, value: string): void;
 }
-export function loadBuilds(storage: StoragePort): Build[] {
+export function loadBuilds(storage: Pick<StoragePort, "getItem">): Build[] {
   const raw = storage.getItem(STORAGE_KEY);
   return raw === null ? [] : parseArchive(raw).builds;
 }

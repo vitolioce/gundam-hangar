@@ -1,4 +1,5 @@
 import privacy from "../data/privacy.json";
+import { themeStorageKey } from "../lib/theme";
 
 export default function Privacy() {
   return <article className="privacy-notice" aria-labelledby="privacy-title">
@@ -24,6 +25,7 @@ export default function Privacy() {
           <tr><th scope="row"><code>hangar.archive.v1</code></th><td>Squads and tactics decks: locally generated build IDs, names, notes, selected card IDs, quantities, and creation/update dates. Used to reopen, edit, import, and export your builds.</td><td>No application expiry. Remains until deleted, reset, or cleared or evicted by your browser.</td></tr>
           <tr><th scope="row"><code>hangar.match-history.v1</code><br /><code>hangar.match.v1</code> (legacy)</th><td>Battle Companion: a snapshot of the selected squads and tactics, unit names and stats, HP, Energy, Upgrades, statuses, Timeline positions, phase/round, player scores, battle notes, recent action log, closure status/time, and up to 20 previous states for Undo. Closing a match clears Undo but keeps the result locally. The history keeps up to 50 matches (10 MB total), each with its own Undo history. Reset, new games and imports preserve earlier entries. Used to resume saved matches. Legacy saves remain readable; their original record is retained for recovery. Match files are imported/exported separately from build archives.</td><td>No application expiry. Remains until individually deleted, reset during storage recovery, or cleared or evicted by your browser. Closing a match does not delete its stored result.</td></tr>
           <tr><th scope="row"><code>hangar.catalog.v1</code></th><td>If present from local editing or an earlier version: card edits, custom cards, hidden-card IDs, faction colors, and personal images embedded in those records. The public build does not read or write this entry.</td><td>Remains on that browser and address until you remove it or the browser clears it.</td></tr>
+          <tr><th scope="row"><code>{themeStorageKey}</code></th><td>Appearance preference for the Public Beta: Light, Dark, or System. Used to restore the selected theme when you return.</td><td>Remains until you change or clear it, or your browser removes it.</td></tr>
         </tbody></table>
       </div>
       <p>Filters, open dialogs, and the currently selected screen are otherwise held in memory while the app is open. Navigation uses URL fragments. Storage is separate for different browsers, devices, domains, and local development addresses. Private browsing or browser cleanup may remove saved data sooner.</p>
@@ -71,7 +73,7 @@ export default function Privacy() {
         <li>Open <a href="/#library">My archive</a> and choose <strong>Export all</strong> to keep a copy. Individual builds can be opened, edited, exported, or deleted there.</li>
         <li>To remove all local HANGAR data, use your browser’s privacy/site-data settings, find this website address, and clear its stored site data. Make sure local storage or website data is included; clearing only cached images or history may not remove it.</li>
         <li>In <a href="/#match">Battle Companion</a>, choose <strong>Export match</strong> for a separate match backup. Use <strong>Match history</strong> to export or delete individual games after confirmation. Match data is independent of the build archive and is not included in “Export all”.</li>
-        <li>If you use developer tools, open the storage/application panel for this website and remove <code>hangar.archive.v1</code>, <code>hangar.match-history.v1</code>, <code>hangar.match.v1</code> and, if present, <code>hangar.catalog.v1</code>. Reload the page afterwards.</li>
+        <li>If you use developer tools, open the storage/application panel for this website and remove <code>hangar.archive.v1</code>, <code>hangar.match-history.v1</code>, <code>hangar.match.v1</code> and, if present, <code>hangar.catalog.v1</code> and <code>{themeStorageKey}</code>. Reload the page afterwards.</li>
         <li>Delete downloaded backup files separately if you no longer want those copies.</li>
       </ol>
       <p>Clearing site data removes local builds and preferences for that address. It does not delete hosting records, email correspondence, or data on other devices. {privacy.controller} cannot remotely read, recover, or erase records that exist only in your browser.</p>

@@ -57,7 +57,7 @@
 .builder-workspace .builder-settings-format i {
   margin: 0 6px;
   font-style: normal;
-  color: #766670;
+  color: var(--hangar-muted, #766670);
 }
 .builder-workspace .builder-settings[open] {
   padding-bottom: 16px;
@@ -122,11 +122,11 @@
   overscroll-behavior: contain;
   border: 1px solid var(--line);
   border-radius: 14px 14px 0 0;
-  background: #2a2024;
+  background: var(--hangar-raised, #2a2024);
   color: var(--text);
 }
 .builder-selection-dialog::backdrop {
-  background: #0b080bc9;
+  background: var(--hangar-scrim, #0b080bc9);
   backdrop-filter: blur(3px);
 }
 .builder-selection-dialog-heading {
@@ -139,7 +139,7 @@
   z-index: 3;
   padding: 16px;
   border-bottom: 1px solid var(--line);
-  background: #2a2024;
+  background: var(--hangar-raised, #2a2024);
 }
 .builder-selection-dialog-heading small {
   color: var(--muted);
@@ -164,7 +164,7 @@
   z-index: 2;
   padding: 12px 16px max(12px, env(safe-area-inset-bottom));
   border-top: 1px solid var(--line);
-  background: #2a2024;
+  background: var(--hangar-raised, #2a2024);
 }
 @media (min-width: 951px) and (max-width: 1180px) {
   .builder-workspace .builder-layout {
@@ -206,10 +206,10 @@
     gap: 14px;
     min-height: 66px;
     padding: 11px 16px;
-    border: 1px solid #8c7434;
+    border: 1px solid var(--hangar-warning-line, #8c7434);
     border-radius: 10px;
-    background: #30282a;
-    box-shadow: 0 8px 28px #0008;
+    background: var(--hangar-raised, #30282a);
+    box-shadow: 0 8px 28px var(--hangar-shadow, #0008);
     text-align: left;
   }
   .builder-selection-launcher > span:first-child {

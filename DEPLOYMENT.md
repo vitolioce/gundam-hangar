@@ -11,6 +11,10 @@ Il sito è pubblico. In produzione e nell’anteprima della build non ci sono lo
 
 Non caricare node_modules/, .git/, .astro/, artifacts/, backups/ o file .env. Vercel rigenera dist/ dai sorgenti. I collegamenti Vercel locali e i backup sono ignorati da Git.
 
+## Public Beta
+
+`/` serve la versione stabile, `/next` la Public Beta e `/old-style` un accesso diretto alla stabile. Per condividere i salvataggi, pubblica entrambi i percorsi sullo stesso dominio e protocollo. La build verifica la separazione delle interfacce e i collegamenti tra le versioni.
+
 ## Aggiornamenti dal pannello locale
 
 ```sh

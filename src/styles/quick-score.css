@@ -4,22 +4,22 @@
 .quick-score-totals span { color:var(--muted); font-size:12px; }
 .quick-score-totals strong { font:600 34px/1 var(--font-display); }
 .quick-score-totals strong small { font:12px var(--font-sans); color:var(--muted); }
-.quick-score-totals .me strong { color:#8bc7ff; }
-.quick-score-totals .opponent strong { color:#ff9ab8; }
+.quick-score-totals .me strong { color:var(--hangar-ally, #8bc7ff); }
+.quick-score-totals .opponent strong { color:var(--hangar-opponent, #ff9ab8); }
 .quick-score-player { border:0; margin:0 0 16px; padding:0; }
 .quick-score-player legend,.quick-score-field { font-size:13px; font-weight:500; }
 .quick-score-player legend { margin-bottom:8px; }
 .quick-score-player > div,.quick-score-presets { display:flex; gap:8px; }
 .quick-score-player .button { flex:1; justify-content:center; }
-.quick-score-player .button[aria-pressed="true"] { border-color:var(--secondary); color:var(--secondary); background:#3a3020; }
+.quick-score-player .button[aria-pressed="true"] { border-color:var(--secondary); color:var(--secondary); background:var(--hangar-warning-surface, #3a3020); }
 .quick-score-field { display:grid; gap:8px; margin-bottom:12px; }
 .quick-score-presets { margin:0 0 18px; }
 .quick-score-presets .button { flex:1; justify-content:center; }
 .quick-score-dialog .button,.quick-score-dialog .text-input { min-height:44px; }
 .quick-score-projection,.quick-score-readonly { font-size:14px; line-height:1.7; color:var(--muted); margin:14px 0; }
 .quick-score-projection strong { color:var(--text); }
-.quick-score-error { color:#ffb6a5; font-size:13px; line-height:1.6; margin:12px 0; }
-.quick-score-actions { display:flex; flex-wrap:wrap; gap:8px; position:sticky; bottom:-25px; padding:14px 0; border-top:1px solid var(--line); background:#2a2024; z-index:3; }
+.quick-score-error { color:var(--hangar-danger, #ffb6a5); font-size:13px; line-height:1.6; margin:12px 0; }
+.quick-score-actions { display:flex; flex-wrap:wrap; gap:8px; position:sticky; bottom:-25px; padding:14px 0; border-top:1px solid var(--line); background:var(--hangar-raised, #2a2024); z-index:3; }
 .quick-score-actions .button:first-child { flex:1; justify-content:center; }
 @media(max-width:700px) {
   .quick-score-dialog { width:100vw; max-width:none; max-height:92dvh; margin:auto 0 0; border-radius:14px 14px 0 0; padding:16px; }

@@ -1,5 +1,17 @@
 [
   {
+    "date": "2026-11-17",
+    "title": "Gundam Hangar Public Beta",
+    "changes": [
+      "Open the mobile-first Beta from the classic home page. Use Back to Classic in the More menu to return to the same section. Both versions share your saved squads, decks, and battles in this browser.",
+      "Open My archive from the main navigation on mobile and desktop, or jump straight to one of your three most recently updated squads from Home.",
+      "Compare unit stats, follow links between units and related tactics, and keep your selection in reach while building a squad or deck.",
+      "Read damage probabilities in a compact chart on mobile and find all four analysis tools in the More menu.",
+      "Choose Light, Dark, or System under More → Appearance. The Beta remembers your choice in this browser.",
+      "See saved squad and match updates in other open tabs. If a tab tries to save from an older copy, Hangar asks you to review the latest data and try again."
+    ]
+  },
+  {
     "date": "2026-11-13",
     "title": "Analysis tools, DX01 cards and a smoother Builder",
     "changes": [

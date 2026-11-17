@@ -1,0 +1,42 @@
+---
+import { themeStorageKey, themeRequestEvent, themeChangeEvent, themeChromeColors } from "../lib/theme";
+---
+<script is:inline define:vars={{ themeStorageKey, themeRequestEvent, themeChangeEvent, themeChromeColors }}>
+  const root = document.documentElement;
+  const chrome = document.querySelector('meta[name="theme-color"]');
+  let system;
+  let storage;
+  try { system = window.matchMedia?.("(prefers-color-scheme: light)"); }
+  catch { /* The dark palette is the fallback when the signal is unavailable. */ }
+  try { storage = window.localStorage; }
+  catch { /* Theme changes still work for the current page. */ }
+
+  function apply(value) {
+    const preference = value === "light" || value === "dark" ? value : "system";
+    const scheme = preference === "system" ? (system?.matches ? "light" : "dark") : preference;
+    root.dataset.themePreference = preference;
+    root.dataset.colorScheme = scheme;
+    chrome?.setAttribute("content", themeChromeColors[scheme]);
+    window.dispatchEvent(new Event(themeChangeEvent));
+  }
+
+  try { apply(storage?.getItem(themeStorageKey)); }
+  catch { apply("system"); }
+
+  function followSystem() {
+    if (root.dataset.themePreference === "system") apply("system");
+  }
+  system?.addEventListener?.("change", followSystem);
+  window.addEventListener(themeRequestEvent, event => {
+    const preference = event.detail;
+    if (preference !== "system" && preference !== "light" && preference !== "dark") return;
+    try { storage?.setItem(themeStorageKey, preference); }
+    catch { /* Apply for the current page even if storage is unavailable. */ }
+    apply(preference);
+  });
+  window.addEventListener("storage", event => {
+    if (event.storageArea === storage && (event.key === themeStorageKey || event.key === null)) {
+      apply(event.newValue);
+    }
+  });
+</script>

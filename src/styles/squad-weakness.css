@@ -43,8 +43,8 @@
   padding: 2px 7px;
   font-size: .8rem;
 }
-.weakness-confidence[data-confidence="Conditional"] { color: #f3d98a; }
-.weakness-confidence[data-confidence="Verified"] { color: #b8e4cb; }
+.weakness-confidence[data-confidence="Conditional"] { color: var(--hangar-warning, #f3d98a); }
+.weakness-confidence[data-confidence="Verified"] { color: var(--hangar-success, #b8e4cb); }
 .weakness-tool summary { cursor: pointer; }
 .weakness-tool a:not(.button) { text-decoration: underline; }
 .weakness-tool ul { list-style: disc; padding-inline-start: 1.35rem; }

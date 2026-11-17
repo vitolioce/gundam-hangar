@@ -1,4 +1,4 @@
-.active-unit-controls { margin:16px 0; padding:18px; border:1px solid #665547; border-radius:7px; background:var(--surface); min-width:0; }
+.active-unit-controls { margin:16px 0; padding:18px; border:1px solid var(--hangar-warning-line, #665547); border-radius:7px; background:var(--surface); min-width:0; }
 .active-unit-controls-heading { display:flex; gap:12px; align-items:center; justify-content:space-between; margin-bottom:14px; }
 .active-unit-controls-heading > div { min-width:0; }
 .active-unit-controls-heading h3 { margin-top:5px; font:600 24px/1.2 var(--font-display); overflow-wrap:anywhere; }
@@ -11,7 +11,7 @@
 .active-unit-controls-note { color:var(--muted); font-size:12px; line-height:1.7; margin:10px 0; }
 .active-unit-statuses { display:flex; gap:8px; flex-wrap:wrap; margin:12px 0; }
 .active-unit-statuses button { min-height:44px; padding:9px 14px; border:1px solid var(--line); border-radius:5px; font-size:13px; background:var(--bg); }
-.active-unit-statuses button[aria-pressed="true"] { border-color:var(--secondary); color:var(--secondary); background:#483b21; }
+.active-unit-statuses button[aria-pressed="true"] { border-color:var(--secondary); color:var(--secondary); background:var(--hangar-warning-surface, #483b21); }
 .active-unit-upgrades { border-top:1px solid var(--line); margin-top:14px; }
 .active-unit-upgrades summary { display:flex; gap:8px; align-items:center; min-height:44px; list-style:none; font-size:13px; }
 .active-unit-upgrades summary::-webkit-details-marker { display:none; }

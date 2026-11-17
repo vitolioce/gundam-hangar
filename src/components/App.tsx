@@ -4,11 +4,13 @@ import {
   ChevronRight,
   CircleHelp,
   Download,
+  Ellipsis,
   HardDrive,
   RotateCcw,
   Upload,
   X,
   Menu,
+  Repeat2,
   PanelLeftClose,
   PanelLeftOpen,
 } from "lucide-react";
@@ -36,15 +38,20 @@ import Library from "./Library";
 import BuildSummary, { summaryComposition } from "./BuildSummary";
 import Guide from "./Guide";
 import {
+  builderSelectionFromHash,
+  builderSelectionHash,
   summaryHash,
   viewFromPath,
-  viewPaths,
+  workspaceHref,
   workspaceLocation,
   viewLabels as labels,
   type View,
+  type WorkspacePrefix,
 } from "../domain/navigation";
 import { FactionColorsProvider } from "./FactionColorsContext";
 import { Button, Dialog } from "./ui";
+import { analysisViews, followWorkspaceLink, NextMore, NextNavigation, NextSectionNavigation } from "./NextNavigation";
+import { WorkspacePresentation } from "./WorkspacePresentation";
 
 export type { View } from "../domain/navigation";
 // Vite removes this import entirely from production builds, including previews.
@@ -55,7 +62,11 @@ const SynergyAnalyzer = lazy(() => import("./SynergyAnalyzer"));
 const TacticsArchitect = lazy(() => import("./TacticsArchitect"));
 const SquadWeaknessDetector = lazy(() => import("./SquadWeaknessDetector"));
 const ADMIN_ENABLED = import.meta.env.DEV;
-export default function App({ initialView = "overview" }: { initialView?: View }) {
+export default function App({ initialView = "overview", modern = false, prefix = "" }: {
+  initialView?: View;
+  modern?: boolean;
+  prefix?: WorkspacePrefix;
+}) {
   const [view, setView] = useState<View>(initialView);
   const [summaryId, setSummaryId] = useState<string | undefined>();
   const [summaryDraft, setSummaryDraft] = useState<Build>();
@@ -64,8 +75,9 @@ export default function App({ initialView = "overview" }: { initialView?: View }
   const [navigationOpen, setNavigationOpen] = useState(false);
   const navigationDialog = useRef<HTMLDialogElement>(null);
   const navigationToggle = useRef<HTMLButtonElement>(null);
+  const [moreOpen, setMoreOpen] = useState(false);
   useEffect(() => {
-    if (!compactNavigation || !navigationOpen) return;
+    if (modern || !compactNavigation || !navigationOpen) return;
     const dialog = navigationDialog.current;
     const unlockScroll = lockBodyScroll();
     dialog?.showModal();
@@ -74,7 +86,7 @@ export default function App({ initialView = "overview" }: { initialView?: View }
       dialog?.close();
       unlockScroll();
     };
-  }, [compactNavigation, navigationOpen]);
+  }, [compactNavigation, navigationOpen, modern]);
   useEffect(() => { setNavigationOpen(false); }, [compactNavigation]);
   function closeNavigation() {
     setNavigationOpen(false);
@@ -84,7 +96,11 @@ export default function App({ initialView = "overview" }: { initialView?: View }
     {},
   );
   const [detail, setDetail] = useState<Card | null>(null);
-  const [detailUnit, setDetailUnit] = useState<Card | null>(null);
+  const [detailHistory, setDetailHistory] = useState<Card[]>([]);
+  function openDetails(card: Card) {
+    setDetailHistory([]);
+    setDetail(card);
+  }
   const [preparingDeck, setPreparingDeck] = useState(false);
   const [builderFilters, setBuilderFilters] = useState<Record<BuildKind, CardFilters>>({
     squad: { ...emptyFilters },
@@ -104,14 +120,21 @@ export default function App({ initialView = "overview" }: { initialView?: View }
   useEffect(() => {
     const handle = () => {
       const { pathname, search, hash } = window.location;
-      const target = workspaceLocation(pathname, hash, ADMIN_ENABLED);
+      const target = workspaceLocation(pathname, hash, ADMIN_ENABLED, prefix);
+      const home = workspaceHref(prefix, "overview");
       if (catalogDirty.current && target.view !== "admin") {
-        window.history.replaceState(null, "", viewPaths.admin);
-        setPendingNavigation(target.href);
+        window.history.replaceState(null, "", workspaceHref(prefix, "admin"));
+        setPendingNavigation(target.href.replace(/(#.*)?$/, match => search + match));
         return;
       }
+      const importedSelection = builderSelectionFromHash(hash);
+      if (importedSelection && (target.view === "squad" || target.view === "deck")) {
+        setSelected(target.view === "squad" ? { squad: importedSelection.buildId }
+          : { deck: importedSelection.buildId, squad: importedSelection.squadId });
+        setPreparingDeck(false);
+      }
       // Preserve native anchors and campaign query parameters on page loads.
-      if (pathname === "/" && hash && target.href !== "/") {
+      if ((pathname === home || pathname === home + "/") && hash && target.href !== home) {
         const url = new URL(target.href, window.location.origin);
         url.search = search;
         window.history.replaceState(null, "", url);
@@ -119,7 +142,7 @@ export default function App({ initialView = "overview" }: { initialView?: View }
       if (target.view !== "match") setBattleSquadId(undefined);
       setView(target.view);
       setSummaryId(target.buildId);
-      if (!hash || target.href !== viewPaths[target.view] || (pathname === "/" && target.view !== "overview")) {
+      if (!hash || importedSelection || target.href !== workspaceHref(prefix, target.view) || target.view === "summary") {
         window.scrollTo({ top: 0 });
       }
     };
@@ -131,17 +154,17 @@ export default function App({ initialView = "overview" }: { initialView?: View }
       window.removeEventListener("popstate", handle);
       window.removeEventListener("hashchange", handle);
     };
-  }, []);
+  }, [prefix]);
   useEffect(() => {
     document.title = `${labels[view]} — HANGAR`;
     document.getElementById("main-content")?.focus({ preventScroll: true });
   }, [view, summaryId]);
   function navigate(target: View) {
-    navigateTo(viewPaths[target === "admin" && !ADMIN_ENABLED ? "overview" : target]);
+    navigateTo(workspaceHref(prefix, target === "admin" && !ADMIN_ENABLED ? "overview" : target));
   }
   function navigateTo(href: string) {
     const url = new URL(href, window.location.origin);
-    if (catalogDirty.current && viewFromPath(url.pathname, ADMIN_ENABLED) !== "admin") {
+    if (catalogDirty.current && viewFromPath(url.pathname.slice(prefix.length), ADMIN_ENABLED) !== "admin") {
       setPendingNavigation(href);
       return;
     }
@@ -190,7 +213,7 @@ export default function App({ initialView = "overview" }: { initialView?: View }
   }
   function preview(build: Build) {
     if (view !== "summary") setSummaryDraft(undefined);
-    navigateTo(viewPaths.summary + summaryHash(build.id));
+    navigateTo(workspaceHref(prefix, "summary") + summaryHash(build.id));
   }
   function openTacticsProposal(proposal: Build) {
     return safe(() => {
@@ -286,7 +309,7 @@ export default function App({ initialView = "overview" }: { initialView?: View }
           : [updated, ...archive.builds],
       );
       setDetail(null);
-      setDetailUnit(null);
+      setDetailHistory([]);
       open(updated);
     });
   }
@@ -325,9 +348,22 @@ export default function App({ initialView = "overview" }: { initialView?: View }
     (summary.squad?.entries ?? []).some(entry => entry.cardId === card.id) ||
     (summary.deck?.entries ?? []).some(entry => entry.cardId === card.id),
   ) : [];
+  const switchView = view === "admin" ? "overview" : view;
+  const switchBuild = switchView === "squad" || (switchView === "deck" && !preparingDeck) ? active(switchView) : undefined;
+  const switchHash = switchBuild ? builderSelectionHash(switchBuild.id, switchBuild.squadId)
+    : switchView === "summary" && summaryId ? summaryHash(summaryId) : "";
+  const switchHref = workspaceHref(modern ? "" : "/next", switchView) + switchHash;
+  const switchLink = <a className="interface-switch" href={switchHref} onClick={event => {
+    if (catalogDirty.current) followWorkspaceLink(event, () => {
+      setMoreOpen(false);
+      closeNavigation();
+      setPendingNavigation(new URL(switchHref, window.location.origin).href);
+    });
+  }}><Repeat2 size={16} aria-hidden="true" />{modern ? "Back to Classic" : "Try the new Gundam Hangar Beta!"}</a>;
   return (
     <FactionColorsProvider colors={catalog.edits.factionColors}>
-      <div className={`app-shell${sidebarCollapsed ? " sidebar-collapsed" : ""}`}>
+      <WorkspacePresentation.Provider value={{ modern, prefix }}>
+      <div className={`app-shell${modern ? " next-workspace" : ""}${sidebarCollapsed ? " sidebar-collapsed" : ""}`}>
         <a
           className="skip-link"
           href="#main-content"
@@ -339,23 +375,38 @@ export default function App({ initialView = "overview" }: { initialView?: View }
         >
           Skip to content
         </a>
-        {!compactNavigation ? <Sidebar
+        {modern ? <NextNavigation view={view} navigate={navigate} /> : !compactNavigation ? <Sidebar
           view={view}
           navigate={navigate}
           count={archive.builds.length}
           adminEnabled={ADMIN_ENABLED}
           hidden={sidebarCollapsed}
+          switchLink={switchLink}
           onClose={() => { setSidebarCollapsed(true); navigationToggle.current?.focus(); }}
         /> : (
           <dialog ref={navigationDialog} id="navigation-drawer" className="navigation-drawer"
             aria-label="Navigation" onCancel={closeNavigation}
             onClick={(event) => { if (event.target === event.currentTarget) closeNavigation(); }}>
             <Sidebar view={view} navigate={navigate} count={archive.builds.length}
-              adminEnabled={ADMIN_ENABLED} mobile onClose={closeNavigation} onNavigate={closeNavigation} />
+              adminEnabled={ADMIN_ENABLED} mobile switchLink={switchLink} onClose={closeNavigation} onNavigate={closeNavigation} />
           </dialog>
         )}
         <div className="main-shell">
-          <header className="topbar">
+          {modern ? <header className="next-header">
+            <a href={workspaceHref(prefix, "overview")} onClick={event => followWorkspaceLink(event, () => navigate("overview"))}
+              className="next-wordmark"><span className="next-brand-mark" aria-hidden="true">H</span> HANGAR <span className="next-beta">Beta</span></a>
+            <div className="next-header-actions">
+              {archive.error || catalog.error ? <span className="next-local-status">Check saved data</span>
+                : archive.ready && catalog.ready && <span className="next-local-status">Saved locally</span>}
+              <button type="button" className="next-more-trigger" aria-haspopup="dialog" aria-expanded={moreOpen}
+                onClick={event => {
+                  event.currentTarget.focus({ preventScroll: true });
+                  setMoreOpen(true);
+                }}>
+                <Ellipsis size={20} aria-hidden="true" /><span>More</span>
+              </button>
+            </div>
+          </header> : <header className="topbar">
             <button ref={navigationToggle} type="button" className="navigation-toggle"
               aria-label={compactNavigation ? "Open navigation" : sidebarCollapsed ? "Show navigation" : "Hide navigation"}
               aria-expanded={compactNavigation ? navigationOpen : !sidebarCollapsed}
@@ -387,8 +438,11 @@ export default function App({ initialView = "overview" }: { initialView?: View }
                 <CircleHelp size={18} />
               </button>
             </div>
-          </header>
+          </header>}
           <main id="main-content" className="main-content" tabIndex={-1}>
+            {!modern && view === "overview" && <div className="classic-beta-invite">{switchLink}</div>}
+            {modern && (view === "units" || view === "tactics") &&
+              <NextSectionNavigation view={view} navigate={navigate} sections={["units", "tactics"]} label="Catalog" />}
             {ADMIN_ENABLED && catalog.error && view !== "admin" && (
               <div className="storage-alert" role="alert">
                 <p>{catalog.error}</p>
@@ -434,6 +488,7 @@ export default function App({ initialView = "overview" }: { initialView?: View }
                 navigate={navigate}
                 create={create}
                 open={open}
+                onPreview={preview}
                 onImport={() => input.current?.click()}
               />
             )}
@@ -441,10 +496,7 @@ export default function App({ initialView = "overview" }: { initialView?: View }
               <Catalog
                 kind={view === "units" ? "unit" : "tactics"}
                 cards={cards}
-                onDetails={(card) => {
-                  setDetailUnit(null);
-                  setDetail(card);
-                }}
+                onDetails={openDetails}
                 onGuide={() => navigate("guide")}
               />
             )}
@@ -483,14 +535,11 @@ export default function App({ initialView = "overview" }: { initialView?: View }
                 previewName={summaryDraft && summaryDraft.id === active(view)?.id ? summaryDraft.name : undefined}
                 onPreviewSummary={(draft, target) => {
                   setSummaryDraft(draft);
-                  navigateTo(viewPaths.summary + summaryHash(target.id));
+                  navigateTo(workspaceHref(prefix, "summary") + summaryHash(target.id));
                 }}
                 onCreate={create}
                 onGuide={() => navigate("guide")}
-                onDetails={(card) => {
-                  setDetailUnit(null);
-                  setDetail(card);
-                }}
+                onDetails={openDetails}
                 onStageChange={(kind) => {
                   const squad = active("squad");
                   if (kind === "deck" && !active("deck") && canCreateDeck(squad, cards)) {
@@ -524,10 +573,7 @@ export default function App({ initialView = "overview" }: { initialView?: View }
                   builds={archive.builds}
                   cards={cards}
                   preferredSquadId={battleSquadId}
-                  onDetails={(card) => {
-                    setDetailUnit(null);
-                    setDetail(card);
-                  }}
+                  onDetails={openDetails}
                 />
               </Suspense>
             )}
@@ -544,7 +590,7 @@ export default function App({ initialView = "overview" }: { initialView?: View }
                   builds={archive.builds}
                   preferredSquadId={active("squad")?.id}
                   preferredDeckId={active("deck")?.id}
-                  onDetails={card => { setDetailUnit(null); setDetail(card); }}
+                  onDetails={openDetails}
                 />
               </Suspense>
             )}
@@ -552,7 +598,7 @@ export default function App({ initialView = "overview" }: { initialView?: View }
               <Suspense fallback={<p>Loading Tactics Architect…</p>}>
                 <TacticsArchitect cards={cards} builds={archive.builds}
                   preferredSquadId={active("squad")?.id} preferredDeckId={active("deck")?.id}
-                  onDetails={card => { setDetailUnit(null); setDetail(card); }}
+                  onDetails={openDetails}
                   onOpenProposal={openTacticsProposal}
                 />
               </Suspense>
@@ -607,7 +653,7 @@ export default function App({ initialView = "overview" }: { initialView?: View }
                 onEdit={open}
                 onOpen={preview}
                 onBack={() => navigate("library")}
-                onDetails={(card) => { setDetailUnit(null); setDetail(card); }}
+                onDetails={openDetails}
               /> : <p>Loading saved build…</p>
             )}
             {view === "guide" && <Guide adminEnabled={ADMIN_ENABLED} />}
@@ -623,6 +669,8 @@ export default function App({ initialView = "overview" }: { initialView?: View }
                 />
               </Suspense>
             )}
+            {modern && analysisViews.some(section => section === view) &&
+              <NextSectionNavigation view={view} navigate={navigate} sections={analysisViews} label="Analysis tools" />}
           </main>
           <footer className="footer">
             <span>
@@ -631,6 +679,7 @@ export default function App({ initialView = "overview" }: { initialView?: View }
             <a className="footer-privacy" href="/privacy/">
               Privacy &amp; Local Storage
             </a>
+            {switchLink}
             <span>
               <HardDrive size={12} /> BUILT TO STAY LOCAL
               <ArrowUpRight size={12} />
@@ -648,26 +697,32 @@ export default function App({ initialView = "overview" }: { initialView?: View }
             event.target.value = "";
           }}
         />
+        {modern && moreOpen && <Dialog title="More" className="next-more-dialog" onClose={() => setMoreOpen(false)}>
+          <NextMore view={view} adminEnabled={ADMIN_ENABLED} switchLink={switchLink} navigate={target => {
+            setMoreOpen(false);
+            navigate(target);
+          }} />
+        </Dialog>}
         {detail && (
           <CardDetails
-            key={detail.id}
+            key={modern ? "card-details" : detail.id}
             card={detail}
             onClose={() => {
               setDetail(null);
-              setDetailUnit(null);
+              setDetailHistory([]);
             }}
             onAdd={view === "squad" || view === "deck" ? addFromDetail : undefined}
             addIssue={detailAdditionIssue(detail)}
             catalog={view === "summary" ? summaryCards : cards}
             onRelatedDetails={(card) => {
-              setDetailUnit(detail);
+              setDetailHistory(history => modern ? [...history, detail] : [detail]);
               setDetail(card);
             }}
             onBackToUnit={
-              detailUnit
+              detailHistory.length
                 ? () => {
-                    setDetail(detailUnit);
-                    setDetailUnit(null);
+                    setDetail(detailHistory[detailHistory.length - 1]);
+                    setDetailHistory(detailHistory.slice(0, -1));
                   }
                 : undefined
             }
@@ -723,7 +778,8 @@ export default function App({ initialView = "overview" }: { initialView?: View }
                 variant="danger"
                 onClick={() => {
                   catalogDirty.current = false;
-                  navigateTo(pendingNavigation);
+                  if (pendingNavigation.startsWith("http")) window.location.assign(pendingNavigation);
+                  else navigateTo(pendingNavigation);
                   setPendingNavigation(null);
                 }}
               >
@@ -733,6 +789,7 @@ export default function App({ initialView = "overview" }: { initialView?: View }
           </Dialog>
         )}
       </div>
+      </WorkspacePresentation.Provider>
     </FactionColorsProvider>
   );
 }

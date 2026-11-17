@@ -18,7 +18,8 @@ import {
   X,
 } from "lucide-react";
 import { Fragment, type MouseEvent } from "react";
-import { viewPaths, type View } from "../domain/navigation";
+import type { View } from "../domain/navigation";
+import { useWorkspacePresentation } from "./WorkspacePresentation";
 const navigation = [
   { view: "overview", label: "Overview", icon: LayoutDashboard },
   { view: "units", label: "Unit Cards", icon: Shield },
@@ -43,6 +44,7 @@ export default function Sidebar({
   onClose,
   onNavigate,
   mobile = false,
+  switchLink,
 }: {
   view: View;
   navigate: (view: View) => void;
@@ -52,7 +54,9 @@ export default function Sidebar({
   onClose?: () => void;
   onNavigate?: () => void;
   mobile?: boolean;
+  switchLink?: React.ReactNode;
 }) {
+  const { href } = useWorkspacePresentation();
   const currentView = view === "summary" ? "library" : view === "deck" ? "squad" : view;
   function follow(event: MouseEvent<HTMLAnchorElement>, target: View) {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -63,7 +67,7 @@ export default function Sidebar({
   return (
     <aside id="workspace-navigation" className="sidebar" hidden={hidden}>
       <div className="sidebar-heading">
-        <a className="brand" href={viewPaths.overview} aria-label="HANGAR, overview" onClick={event => follow(event, "overview")}>
+        <a className="brand" href={href("overview")} aria-label="HANGAR, overview" onClick={event => follow(event, "overview")}>
           <div className="brand-mark">
             H<span />
           </div>
@@ -87,7 +91,7 @@ export default function Sidebar({
           <Fragment key={target}>
             {target === "attackLab" && <p className="nav-label nav-group-label">Analysis tools</p>}
             <a
-              href={viewPaths[target]}
+              href={href(target)}
               onClick={event => follow(event, target)}
               className={`nav-item ${currentView === target ? "active" : ""}`}
               aria-current={currentView === target ? "page" : undefined}
@@ -104,7 +108,7 @@ export default function Sidebar({
         ))}
       </nav>
       <div className="sidebar-bottom">
-        <a href={viewPaths.guide}
+        <a href={href("guide")}
           className={`nav-item ${view === "guide" ? "active" : ""}`}
           aria-current={view === "guide" ? "page" : undefined}
           onClick={event => follow(event, "guide")}
@@ -113,6 +117,7 @@ export default function Sidebar({
           <span>Guide & sources</span>
           <ChevronRight size={14} />
         </a>
+        {switchLink}
         <div className="local-card">
           <div className="local-icon">
             <Database size={18} />

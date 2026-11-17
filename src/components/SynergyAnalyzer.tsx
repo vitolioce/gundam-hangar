@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { viewPaths, type View } from "../domain/navigation";
+import type { View } from "../domain/navigation";
+import { useWorkspacePresentation } from "./WorkspacePresentation";
 import type { Build, Card } from "../domain/schemas";
 import { listDamageWeapons } from "../domain/intelligence/damage-analysis";
 import {
@@ -63,6 +64,7 @@ function SynergyWorkspace({ cards, verified, weapons, builds, preferredSquadId, 
   preferredSquadId?: string; preferredDeckId?: string; onDetails: (card: Card) => void;
   navigate: (view: View) => void;
 }) {
+  const { href } = useWorkspacePresentation();
   const [mode, setMode] = useState<"unit" | "squad">("unit");
   const [unitId, setUnitId] = useState<string>();
   const [squadId, setSquadId] = useState<string>();
@@ -121,7 +123,7 @@ function SynergyWorkspace({ cards, verified, weapons, builds, preferredSquadId, 
     {mode === "squad" && !squad ? <div className="analysis-status analysis-empty">
       <h2>No saved squads</h2>
       <p>Save a squad to explore combinations between its units and Tactics cards.</p>
-      <a className="button button-secondary" href={viewPaths.squad} onClick={event => {
+      <a className="button button-secondary" href={href("squad")} onClick={event => {
         if (event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
         event.preventDefault();
         navigate("squad");

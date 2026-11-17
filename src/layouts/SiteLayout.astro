@@ -5,17 +5,21 @@ import '@fontsource/dm-sans/400.css';
 import '@fontsource/dm-sans/500.css';
 import '@fontsource/dm-sans/600.css';
 import '../styles/global.css';
-interface Props { title?: string; description?: string; }
+import '../styles/next-theme.css';
+import ThemeBootstrap from "./ThemeBootstrap.astro";
+import { themeChromeColors } from "../lib/theme";
+interface Props { title?: string; description?: string; modern?: boolean; }
 const {
   title = 'Gundam Hangar | Squad builder and Analytics tool',
   description = 'Build squads and tactics decks for Gundam Assemble. Explore unit cards, analyze squad synergies and weaknesses, and calculate attack probabilities.',
+  modern = false,
 } = Astro.props;
 const shareImagePath = '/images/gundam-hangar.png';
 const shareImage = Astro.site ? new URL(shareImagePath, Astro.site).href : shareImagePath;
 const pageUrl = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-interface={modern ? "next" : undefined}>
   <head>
     <script>
       import { inject } from "@vercel/analytics";
@@ -31,8 +35,9 @@ const pageUrl = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
       }, import.meta.env.PUBLIC_VERCEL_OBSERVABILITY_CLIENT_CONFIG);
     </script>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#171416" />
+    <meta name="viewport" content={modern ? "width=device-width, initial-scale=1, viewport-fit=cover" : "width=device-width, initial-scale=1"} />
+    <meta name="theme-color" content={modern ? themeChromeColors.dark : "#171416"} />
+    {modern && <ThemeBootstrap />}
     <meta name="description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Gundam Hangar" />

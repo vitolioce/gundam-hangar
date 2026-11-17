@@ -51,6 +51,8 @@ import { useMediaQuery } from "../hooks/useMediaQuery";
 import { Button, Dialog, SectionHeading } from "./ui";
 import "../styles/battle-focus.css";
 
+import { useWorkspacePresentation } from "./WorkspacePresentation";
+
 function MatchSetup({
   builds,
   cards,
@@ -64,6 +66,7 @@ function MatchSetup({
   onStart: (match: Match) => void;
   onCancel?: () => void;
 }) {
+  const { href } = useWorkspacePresentation();
   const squads = builds.filter((build) => build.kind === "squad");
   const initial =
     squads.find((build) => build.id === preferredSquadId) ??
@@ -118,7 +121,7 @@ function MatchSetup({
       {!squads.length ? (
         <p>
           Create a squad in{" "}
-          <a className="text-link" href="/squad-builder">
+          <a className="text-link" href={href("squad")}>
             Squad &amp; Tactics Builder
           </a>{" "}
           first.
@@ -531,6 +534,8 @@ export function BattleStatus({
   onUndo: () => void;
   onScoring: () => void;
 }) {
+  const { modern } = useWorkspacePresentation();
+  const scoreAction = match.finished ? "View final match score" : "Record victory points";
   const active = match.units.find((unit) => unit.id === match.active?.unitId);
   const nextSide = actingSide(match);
   const result = matchResult(match);
@@ -544,10 +549,11 @@ export function BattleStatus({
   return (
     <section className="battle-status" aria-label="Live match summary">
       <button type="button" className="battle-status-score" onClick={onScoring}
-        aria-label={match.finished ? "View final match score" : "Record victory points"}>
+        aria-label={modern ? undefined : scoreAction}>
         <span className="me"><small>You</small><strong>{match.scores.me}</strong></span>
         <span className="battle-score-divider">:</span>
         <span className="opponent"><small>Opponent</small><strong>{match.scores.opponent}</strong></span>
+        {modern && <span className="sr-only"> {scoreAction}</span>}
       </button>
       <div className="battle-status-turn" aria-live="polite" aria-atomic="true">
         <span>Phase {match.phase}/{match.phases} <i /> Round {match.round}/10</span>

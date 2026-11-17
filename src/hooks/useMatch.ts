@@ -15,15 +15,25 @@ import {
   saveMatchHistory, storeMatch, selectMatch, removeMatch, type MatchHistory,
 } from "../lib/match-history";
 import { downloadText } from "../lib/files";
+import {
+  readStorageSnapshot, snapshotReader, StaleStorageSnapshot, watchLocalStorage, writeStorageSnapshot, type StorageSnapshot,
+} from "../lib/storage-snapshot";
+
+const keys = [MATCH_HISTORY_KEY, LEGACY_MATCH_KEY];
 export function useMatch() {
   const [historyStore, setHistoryStore] = useState<MatchHistory>(emptyMatchHistory);
   const store = historyStore.records.find(record => record.match.id === historyStore.activeId) ?? null;
   const [ready, setReady] = useState(false);
   const [blocked, setBlocked] = useState(false);
   const [error, setError] = useState("");
-  useEffect(() => {
+  const [snapshot, setSnapshot] = useState<StorageSnapshot | null>(null);
+  function refresh() {
     try {
-      setHistoryStore(loadMatchHistory(window.localStorage));
+      const observed = readStorageSnapshot(window.localStorage, keys);
+      setSnapshot(observed);
+      setHistoryStore(loadMatchHistory(snapshotReader(observed)));
+      setBlocked(false);
+      setError("");
     } catch {
       setBlocked(true);
       setError(
@@ -31,15 +41,24 @@ export function useMatch() {
       );
     }
     setReady(true);
+  }
+  useEffect(() => {
+    refresh();
+    return watchLocalStorage(keys, refresh);
   }, []);
   function commit(next: MatchHistory) {
-    if (!ready || blocked)
+    if (!ready || blocked || !snapshot)
       throw new Error("Recover or reset match history before continuing.");
     try {
-      const saved = saveMatchHistory(window.localStorage, next);
-      setHistoryStore(saved);
+      const saved = writeStorageSnapshot(window.localStorage, snapshot, port => saveMatchHistory(port, next));
+      setSnapshot(saved.snapshot);
+      setHistoryStore(saved.result);
       setError("");
     } catch (error) {
+      if (error instanceof StaleStorageSnapshot) {
+        refresh();
+        throw error;
+      }
       const message = error instanceof Error ? error.message : "Unable to save match history.";
       setError(`${message} Your saved matches have been preserved.`);
       throw new Error(`${message} The action was not applied.`);
@@ -99,14 +118,21 @@ export function useMatch() {
     }
   }
   function clearStorage() {
+    if (!blocked) return;
     // Explicit recovery can replace unreadable history. A persisted empty envelope
     // remains authoritative, so the retained legacy key cannot resurrect a game.
     try {
-      const saved = saveMatchHistory(window.localStorage, emptyMatchHistory());
-      setHistoryStore(saved);
+      if (!snapshot) throw new Error("Unable to read saved data.");
+      const saved = writeStorageSnapshot(window.localStorage, snapshot, port => saveMatchHistory(port, emptyMatchHistory()));
+      setSnapshot(saved.snapshot);
+      setHistoryStore(saved.result);
       setBlocked(false);
       setError("");
-    } catch {
+    } catch (error) {
+      if (error instanceof StaleStorageSnapshot) {
+        refresh();
+        throw error;
+      }
       setError("Unable to reset match history. Your original data has been preserved.");
       throw new Error("Unable to reset match history. Your original data has been preserved.");
     }
