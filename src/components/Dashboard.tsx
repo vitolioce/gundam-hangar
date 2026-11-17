@@ -41,8 +41,12 @@ export default function Dashboard({ cards, builds, navigate, create, open, onPre
   ];
   return <div className="home-workspace">
     {modern ? <div className="next-home-heading">
-      <div><h1>Overview</h1><p>Build squads and prepare for battle.</p></div>
-      {latest && <Button onClick={() => create("squad")}><Plus size={16} />New squad</Button>}
+      <img className="next-home-brand-art" src="/images/gundam-hangar.png" alt=""
+        width={1733} height={907} decoding="async" />
+      <div className="next-home-heading-content">
+        <h1>Overview</h1><p>Build squads and prepare for battle.</p>
+        {latest && <Button onClick={() => create("squad")}><Plus size={16} />New squad</Button>}
+      </div>
     </div> : <div className="home-workspace-heading">
       <div><p className="eyebrow">YOUR COMMAND CENTER</p><h1>{latest ? "BACK IN THE HANGAR." : "YOUR NEXT SQUAD STARTS HERE."}</h1>
         <p>{latest ? "Pick up your latest build or prepare something new." : "Choose your units, explore their tactics, and make the strategy yours."}</p></div>

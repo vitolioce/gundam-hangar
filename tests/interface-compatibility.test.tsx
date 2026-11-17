@@ -55,6 +55,9 @@ describe("compatibilità tra le interfacce", () => {
     const beta = renderToStaticMarkup(<App modern prefix="/next" />);
     expect(classic).toMatch(/class="classic-beta-invite"><a class="interface-switch" href="\/next"[^]*?Try the new Gundam Hangar Beta!/);
     expect(beta).toContain('class="next-beta">Beta</span>');
+    expect(beta).toContain('alt="Gundam Hangar"');
+    expect(beta).toContain('class="next-home-brand-art"');
+    expect(classic).not.toContain('class="next-brand-logo"');
     expect(beta).toMatch(/class="interface-switch" href="\/"[^]*?Back to Classic/);
   });
 

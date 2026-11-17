@@ -52,6 +52,7 @@ import { FactionColorsProvider } from "./FactionColorsContext";
 import { Button, Dialog } from "./ui";
 import { analysisViews, followWorkspaceLink, NextMore, NextNavigation, NextSectionNavigation } from "./NextNavigation";
 import { WorkspacePresentation } from "./WorkspacePresentation";
+import GundamHangarBrand from "./GundamHangarBrand";
 
 export type { View } from "../domain/navigation";
 // Vite removes this import entirely from production builds, including previews.
@@ -394,7 +395,7 @@ export default function App({ initialView = "overview", modern = false, prefix =
         <div className="main-shell">
           {modern ? <header className="next-header">
             <a href={workspaceHref(prefix, "overview")} onClick={event => followWorkspaceLink(event, () => navigate("overview"))}
-              className="next-wordmark"><span className="next-brand-mark" aria-hidden="true">H</span> HANGAR <span className="next-beta">Beta</span></a>
+              className="next-wordmark"><GundamHangarBrand /><span className="next-beta">Beta</span></a>
             <div className="next-header-actions">
               {archive.error || catalog.error ? <span className="next-local-status">Check saved data</span>
                 : archive.ready && catalog.ready && <span className="next-local-status">Saved locally</span>}

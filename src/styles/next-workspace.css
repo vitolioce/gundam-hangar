@@ -68,16 +68,24 @@
   min-height: 44px;
   font: 700 1.375rem/1 var(--font-display);
   letter-spacing: .09em;
+  flex-shrink: 0;
 }
-.next-brand-mark {
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  border: 1px solid var(--hangar-accent-line);
-  border-radius: 7px;
-  color: var(--secondary);
-  background: var(--hangar-accent-surface);
+.next-brand-logo {
+  position: relative;
+  display: block;
+  width: clamp(128px, 18vw, 200px);
+  aspect-ratio: 1070 / 393;
+  overflow: hidden;
+  background: #071723;
+  border-radius: 3px;
+}
+.next-brand-logo img {
+  position: absolute;
+  width: 161.963%;
+  max-width: none;
+  height: auto;
+  left: -2.804%;
+  top: -26.209%;
 }
 .next-beta {
   border: 1px solid var(--hangar-accent-line);
@@ -189,7 +197,24 @@
   align-items: center;
   gap: 12px;
   padding-bottom: 16px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 2px solid var(--hangar-brand-stripe);
+}
+.next-home-brand-art {
+  display: block;
+  width: min(100%, 420px);
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--next-radius);
+}
+.next-home-heading-content { flex: 1; min-width: min(100%, 240px); }
+.next-home-heading-content > .button { margin-top: 14px; }
+.next-home-heading-content h1::before {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 3px;
+  margin-bottom: 10px;
+  background: var(--hangar-brand-signal);
 }
 .next-home-heading p { color: var(--muted); margin-top: .5rem; }
 .next-home-archive {
@@ -339,6 +364,7 @@
 }
 @media (min-width: 951px) {
   .next-workspace { --next-bottom: 0px; --next-rail: 138px; }
+  .next-header { padding-block: 6px; }
   .next-workspace .main-shell { margin-left: var(--next-rail); }
   .next-nav {
     inset: 0 auto 0 0;
