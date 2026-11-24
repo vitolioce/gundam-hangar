@@ -210,6 +210,7 @@ export function CatalogBrowser({
   kind,
   onDetails,
   onAdd,
+  onRemove,
   onGuide,
   compact = false,
   getAddIssue,
@@ -223,6 +224,7 @@ export function CatalogBrowser({
   kind: Card["kind"];
   onDetails: (card: Card) => void;
   onAdd?: (card: Card) => void;
+  onRemove?: (card: Card) => void;
   onGuide: () => void;
   compact?: boolean;
   getAddIssue?: (card: Card) => string | undefined;
@@ -403,6 +405,8 @@ export function CatalogBrowser({
             const quantity = getSelectedQuantity?.(card) ?? 0;
             const issue = getAddIssue?.(card);
             const note = getCardNote?.(card);
+            const isToggle = card.kind === "tactics" && Boolean(onRemove);
+            const canRemove = isToggle && quantity > 0;
             return (
             <article className={`catalog-card${quantity > 0 ? " is-selected" : ""}`} key={card.id}>
               <button
@@ -429,9 +433,14 @@ export function CatalogBrowser({
                 {t("battlecompanion.details")}<ArrowRight size={15}/>
               </button>
               {onAdd && (
-                <Button className={quantity > 0 && issue ? "catalog-selected-action" : ""} disabled={Boolean(issue)} title={localize(issue)} onClick={() => onAdd(card)}>
-                  {quantity > 0 && issue ? <Check size={15} /> : <Plus size={15} />}
-                  {localize(quantity > 0 && issue ? "Selected" : quantity > 0 ? "Add another" : "Add")}
+                <Button className={canRemove || quantity > 0 && issue ? "catalog-selected-action" : ""}
+                  aria-pressed={isToggle ? quantity > 0 : undefined}
+                  aria-label={isToggle ? card.name : undefined}
+                  disabled={!canRemove && Boolean(issue)}
+                  title={canRemove ? t("builder.remove.p0", { p0: card.name }) : localize(issue)}
+                  onClick={() => canRemove ? onRemove?.(card) : onAdd(card)}>
+                  {canRemove || quantity > 0 && issue ? <Check size={15} aria-hidden="true" /> : <Plus size={15} aria-hidden="true" />}
+                  {localize(canRemove || quantity > 0 && issue ? "Selected" : quantity > 0 ? "Add another" : "Add")}
                 </Button>
               )}
               </div>

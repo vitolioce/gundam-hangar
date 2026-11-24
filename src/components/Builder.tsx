@@ -749,6 +749,10 @@ export default function Builder({
                 kind={isSquad ? "unit" : "tactics"}
                 onDetails={onDetails}
                 onAdd={add}
+                onRemove={!isSquad ? (card) => {
+                  const index = build.entries.findIndex(entry => entry.cardId === card.id);
+                  if (index >= 0) removeTactic(index, card);
+                } : undefined}
                 onGuide={onGuide}
                 getAddIssue={getAddIssue}
                 getSelectedQuantity={(card: Card) => build.entries.find((entry) => entry.cardId === card.id)?.quantity ?? 0}

@@ -35,7 +35,8 @@
 .catalog-card .catalog-card-heading h3 { flex: 1 1 120px; min-width: 0; min-height: 0; margin: 0; }
 .catalog-selected { display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto; margin-left: auto; padding: 4px 7px; border: 1px solid var(--catalog-selection); border-radius: 4px; color: var(--catalog-selection); background: var(--hangar-field, #171416); font-size: 11px; font-weight: 600; line-height: 1.4; }
 .catalog-selected > svg { flex-shrink: 0; }
-.catalog-workspace .catalog-selected-action:disabled { color: var(--catalog-selection); border-color: var(--catalog-selection); background: color-mix(in srgb, var(--catalog-selection) 14%, var(--hangar-field, #171416)); opacity: 1; }
+.catalog-workspace .catalog-selected-action { color: var(--catalog-selection); border-color: var(--catalog-selection); background: color-mix(in srgb, var(--catalog-selection) 14%, var(--hangar-field, #171416)); opacity: 1; }
+.catalog-workspace .catalog-selected-action[aria-pressed="true"]:hover { background: color-mix(in srgb, var(--catalog-selection) 25%, var(--hangar-field, #171416)); }
 .catalog-card-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 8px 0; }
 .catalog-workspace .catalog-card-actions .button { width: auto; min-width: 90px; min-height: 40px; margin: 0; padding: 8px 12px; }
 .catalog-workspace .card-details-link { margin: 0; min-height: 40px; }

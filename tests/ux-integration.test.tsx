@@ -65,4 +65,21 @@ describe("integrated workspace presentation", () => {
     expect(html).toContain("Image credits &amp; downloads");
     expect(html).toContain(tactic.images![0].src);
   });
+  it("keeps selected tactics removable even when adding is blocked, and exposes both toggle states", () => {
+    for (const [quantity, issue] of [[1, "Only one copy allowed"], [1, "Deck is full"], [0, undefined], [0, "Deck is full"]] as const) {
+      const html = renderToStaticMarkup(<CatalogBrowser cards={[tactic]} kind="tactics" onGuide={() => {}} onDetails={() => {}}
+        onAdd={() => {}} onRemove={() => {}} getSelectedQuantity={() => quantity} getAddIssue={() => issue} />);
+      inspectControls(html);
+      const buttons: any[] = [];
+      function visit(node: any) {
+        if (node.tagName === "button" && node.attrs?.some((attr: any) => attr.name === "aria-pressed" && attr.value === String(quantity > 0)) &&
+          node.attrs?.some((attr: any) => attr.name === "aria-label" && attr.value === tactic.name)) buttons.push(node);
+        for (const child of node.childNodes ?? []) visit(child);
+      }
+      visit(parseFragment(html));
+      expect(buttons).toHaveLength(1);
+      expect(buttons[0].attrs.some((attr: any) => attr.name === "disabled")).toBe(quantity === 0 && Boolean(issue));
+      if (quantity > 0) expect(buttons[0].attrs).toContainEqual({ name: "title", value: `Remove ${tactic.name}` });
+    }
+  });
 });
