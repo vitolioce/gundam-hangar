@@ -1,3 +1,4 @@
+import { t, label } from "../i18n";
 import { gamePhases, requiredDeckSize, requiredSquadSize, signatureTitle } from "./rules";
 import type { Build, Card, CardImage } from "./schemas";
 
@@ -22,7 +23,7 @@ function exportRows(build: Build, cards: Map<string, Card>): SquadExportRow[] {
   return build.entries.map(({ cardId, quantity }) => {
     const card = cards.get(cardId);
     if (!card || (build.kind === "squad" ? card.kind !== "unit" : card.kind !== "tactics")) {
-      return { name: "Card unavailable", quantity, details: inline(cardId) };
+      return { name: label("Card unavailable"), quantity, details: inline(cardId) };
     }
     const level = card.kind === "unit" ? card.stats.Level ?? card.metadata?.Level : null;
     const signature = card.kind === "tactics" ? signatureTitle(card) : null;
@@ -31,7 +32,7 @@ function exportRows(build: Build, cards: Map<string, Card>): SquadExportRow[] {
       quantity,
       details: [
         card.code,
-        level != null && inline(String(level)) ? `Level ${inline(String(level))}` : null,
+        level != null && inline(String(level)) ? `${label("Level")} ${inline(String(level))}` : null,
         card.kind === "tactics" ? card.metadata?.Type : null,
         signature ? `Signature: ${signature}` : null,
       ].filter(Boolean).map(item => inline(String(item))).join(" · "),
@@ -49,9 +50,9 @@ export function squadExportData(squad: Build, deck: Build | undefined, catalog: 
     name: inline(squad.name),
     deckName: deck && inline(deck.name),
     composition: [
-      `${count(units)} / ${requiredSquadSize(squad)} units`,
-      deck ? `${count(tactics)} / ${requiredDeckSize(squad)} Tactics cards` : "No linked Tactics deck",
-      `${gamePhases(squad)} phases`,
+      t("squad-export.p0.p1.units", { p0: count(units), p1: requiredSquadSize(squad) }),
+      deck ? t("squad-export.p0.p1.tactics.cards", { p0: count(tactics), p1: requiredDeckSize(squad) }) : label("No linked Tactics deck"),
+      t("squad-export.p0.phases", { p0: gamePhases(squad) }),
     ].join(" · "),
     units,
     tactics,
@@ -61,13 +62,13 @@ export function squadExportData(squad: Build, deck: Build | undefined, catalog: 
 export function squadExportText(data: SquadExportData) {
   const list = (rows: SquadExportRow[], empty: string) => rows.length
     ? rows.map(row => `- ${row.quantity}x ${row.name}${row.details ? ` — ${row.details}` : ""}`)
-    : [empty];
+    : [label(empty)];
   return [
-    "GUNDAM HANGAR — SQUAD EXPORT", "", `Squad: ${data.name}`, data.composition,
-    "", "UNITS", ...list(data.units, "No units selected."),
-    "", data.deckName ? `TACTICS CARDS — ${data.deckName}` : "TACTICS CARDS",
+    "GUNDAM HANGAR — SQUAD EXPORT", "", t("exports.squadName", { name: data.name }), data.composition,
+    "", label("UNITS"), ...list(data.units, "No units selected."),
+    "", data.deckName ? t("squad-export.tactics.cards.p0", { p0: data.deckName }) : label("TACTICS CARDS"),
     ...list(data.tactics, data.deckName ? "No Tactics selected." : "No linked Tactics deck."),
-    "", "Generated with Gundam Hangar",
+    "", label("Generated with Gundam Hangar"),
   ].join("\n");
 }
 

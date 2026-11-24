@@ -1,3 +1,6 @@
+import { localizeNotice } from "../i18n/legacy";
+import { t, label as localize } from "../i18n";
+import { useLocale } from "../i18n/react";
 import { useEffect, useRef, useState } from "react";
 import {
   Check,
@@ -66,6 +69,7 @@ function MatchSetup({
   onStart: (match: Match) => void;
   onCancel?: () => void;
 }) {
+  useLocale();
   const { href } = useWorkspacePresentation();
   const squads = builds.filter((build) => build.kind === "squad");
   const initial =
@@ -110,22 +114,17 @@ function MatchSetup({
   return (
     <section className="match-setup">
       <div>
-        <span className="eyebrow">PREPARE THE TABLE</span>
-        <h2>Start a battle</h2>
+        <span className="eyebrow">{t("battlecompanion.prepare.the.table")}</span>
+        <h2>{t("battlecompanion.start.a.battle")}</h2>
         <p>
-          Choose your saved squad. The companion copies its HP, VP, and starting
-          TL into the match, so later catalog or squad edits do not change a
-          battle in progress.
-        </p>
+          {t("battlecompanion.choose.your.saved.squad.the.companion.copies.its.hp")}</p>
       </div>
       {!squads.length ? (
         <p>
-          Create a squad in{" "}
+          {t("battlecompanion.create.a.squad.in")}{" "}
           <a className="text-link" href={href("squad")}>
-            Squad &amp; Tactics Builder
-          </a>{" "}
-          first.
-        </p>
+            {t("builder.squad.tactics.builder")}</a>{" "}
+          {t("battlecompanion.first")}</p>
       ) : (
         <form
           onSubmit={(event) => {
@@ -154,14 +153,10 @@ function MatchSetup({
           }}
         >
           <p>
-            Prepare {tacticsCountForPhases(phases)} different tactics cards
-            for this match length (+3 per phase beyond two). Deck composition
-            warnings are shown below.
-          </p>
+            {t("battlecompanion.prepare")}{localize(tacticsCountForPhases(phases))} {t("battlecompanion.different.tactics.cards.for.this.match.length.3.per")}</p>
           <div className="match-setup-fields">
             <label>
-              Match name
-              <input
+              {t("battlecompanion.match.name")}<input
                 className="text-input"
                 value={name}
                 maxLength={160}
@@ -170,8 +165,7 @@ function MatchSetup({
               />
             </label>
             <label>
-              Your squad
-              <select
+              {t("battlecompanion.your.squad")}<select
                 className="text-input"
                 value={squadId}
                 onChange={(event) => {
@@ -190,13 +184,12 @@ function MatchSetup({
               </select>
             </label>
             <label>
-              Your tactics deck (optional)
-              <select
+              {t("battlecompanion.your.tactics.deck.optional")}<select
                 className="text-input"
                 value={deckId}
                 onChange={(event) => setDeckId(event.target.value)}
               >
-                <option value="">No deck selected</option>
+                <option value="">{t("battlecompanion.no.deck.selected")}</option>
                 {decks.map((build) => (
                   <option value={build.id} key={build.id}>
                     {build.name}
@@ -205,13 +198,12 @@ function MatchSetup({
               </select>
             </label>
             <label>
-              Opponent squad (optional)
-              <select
+              {t("battlecompanion.opponent.squad.optional")}<select
                 className="text-input"
                 value={opponentId}
                 onChange={(event) => setOpponentId(event.target.value)}
               >
-                <option value="">Track opponent VP manually</option>
+                <option value="">{t("battlecompanion.track.opponent.vp.manually")}</option>
                 {squads.map((build) => (
                   <option value={build.id} key={build.id}>
                     {build.name}
@@ -220,8 +212,7 @@ function MatchSetup({
               </select>
             </label>
             <label>
-              Number of phases
-              <input
+              {t("battlecompanion.number.of.phases")}<input
                 className="text-input"
                 type="number"
                 min={2}
@@ -232,45 +223,39 @@ function MatchSetup({
               />
             </label>
             <label>
-              Opening tie roll winner
-              <select
+              {t("battlecompanion.opening.tie.roll.winner")}<select
                 className="text-input"
                 value={first}
                 onChange={(event) => setFirst(event.target.value)}
               >
-                <option value="">Resolve at the table if tied</option>
-                <option value="me">You</option>
-                <option value="opponent">Opponent</option>
+                <option value="">{t("battlecompanion.resolve.at.the.table.if.tied")}</option>
+                <option value="me">{t("battlecompanion.you")}</option>
+                <option value="opponent">{t("battlecompanion.opponent")}</option>
               </select>
             </label>
           </div>
           <p>
-            Scenario:{" "}
+            {t("battlecompanion.scenario")}{" "}
             <strong>
-              {squad?.scenario?.name || "Enter scenario goals at the table"}
+              {localize(squad?.scenario?.name || "Enter scenario goals at the table")}
             </strong>
-            . Standard game: two phases of ten rounds. Each player draws three
-            tactics cards at the start.
-          </p>
+            {t("battlecompanion.standard.game.two.phases.of.ten.rounds.each.player")}</p>
           {!opponent && (
             <p className="match-caution">
-              Without opponent tokens, this tracks your Timeline only. Record
-              their VP and activations manually; the companion cannot determine
-              a complete activation order.
-            </p>
+              {t("battlecompanion.without.opponent.tokens.this.tracks.your.timeline.only.record")}</p>
           )}
           <MatchSetupReview squad={squad} deck={deck} opponent={opponent} phases={phases} cards={cards} builds={builds}
             practiceConfirmed={practiceConfirmed} onPracticeChange={setPracticeConfirmed} />
           {!!issues.length && (
             <details className="match-rule-reference">
-              <summary>Composition reminders ({issues.length})</summary>
+              <summary>{t("battlecompanion.composition.reminders")}{issues.length})</summary>
               <ul>
                 {issues.map((issue, index) => (
                   <li
                     key={index}
                     className={issue.severity === "error" ? "error-text" : ""}
                   >
-                    {issue.message}
+                    {localizeNotice(issue.message)}
                   </li>
                 ))}
               </ul>
@@ -278,7 +263,7 @@ function MatchSetup({
           )}
           {error && (
             <p role="alert" className="error-text">
-              {error}
+              {localizeNotice(error)}
             </p>
           )}
           <div className="match-toolbar">
@@ -288,10 +273,9 @@ function MatchSetup({
               disabled={!squad || !canCreateDeck(squad, cards) || !review.validPhases || review.mismatchedDeck || (review.needsPracticeConfirmation && !practiceConfirmed)}
             >
               <Swords size={16} />
-              Start match
-            </Button>
+              {t("battlecompanion.start.match")}</Button>
             {onCancel && (
-              <Button onClick={onCancel}>Return to current match</Button>
+              <Button onClick={onCancel}>{t("battlecompanion.return.to.current.match")}</Button>
             )}
           </div>
         </form>
@@ -306,6 +290,7 @@ function ActivationPanel({
   match: Match;
   onAction: (action: MatchAction) => void;
 }) {
+  useLocale();
   const unit = match.units.find((unit) => unit.id === match.active?.unitId);
   const [cost, setCost] = useState(""),
     [extra, setExtra] = useState("0");
@@ -319,43 +304,40 @@ function ActivationPanel({
   }, [match.active?.unitId]);
   if (!unit || !match.active) return null;
   return (
-    <section className="match-activation" aria-label="Current activation">
+    <section className="match-activation" aria-label={t("battlecompanion.current.activation")}>
       <span className="eyebrow">
-        {sideName(unit.side).toUpperCase()} / ACTIVATING
-      </span>
+        {localize(sideName(unit.side).toUpperCase())} {t("battlecompanion.activating")}</span>
       <h2>{unit.name}</h2>
       <div className="activation-vitals">
-        <span><strong>{unit.hp}/{unit.maxHp}</strong> HP</span>
-        <span><strong>{unit.energy}</strong> Energy</span>
-        <span><strong>{match.active.spent}</strong> TL paid</span>
+        <span><strong>{localize(unit.hp)}/{localize(unit.maxHp)}</strong> {t("battlecompanion.hp")}</span>
+        <span><strong>{localize(unit.energy)}</strong> {t("battlecompanion.energy")}</span>
+        <span><strong>{localize(match.active.spent)}</strong> {t("battlecompanion.tl.paid")}</span>
       </div>
       <div className="activation-summary">
-        <span>{match.active.spent} TL paid this activation</span>
+        <span>{localize(match.active.spent)} {t("battlecompanion.tl.paid.this.activation")}</span>
         <span>
-          {match.active.primary
+          {localize(match.active.primary
             ? "Primary action recorded"
-            : "One primary action required"}
+            : "One primary action required")}
         </span>
       </div>
       <div className="match-primary-actions">
         <label>
-          Primary action
-          <select
+          {t("battlecompanion.primary.action")}<select
             className="text-input"
             value={primaryKind}
             onChange={(event) =>
               setPrimaryKind(event.target.value as typeof primaryKind)
             }
           >
-            <option value="attack">Attack</option>
-            <option value="dash">Dash</option>
-            <option value="energize">Energize</option>
-            <option value="rescue">Rescue Garrison</option>
+            <option value="attack">{t("attacklab.attack")}</option>
+            <option value="dash">{t("battlecompanion.dash")}</option>
+            <option value="energize">{t("battlecompanion.energize")}</option>
+            <option value="rescue">{t("battlecompanion.rescue.garrison")}</option>
           </select>
         </label>
         <label>
-          Actual primary TL cost
-          <input
+          {t("battlecompanion.actual.primary.tl.cost")}<input
             className="text-input"
             inputMode="numeric"
             type="number"
@@ -371,31 +353,26 @@ function ActivationPanel({
             onAction({ type: "primary", kind: primaryKind, cost: Number(cost) })
           }
         >
-          Record primary action
-        </Button>
+          {t("battlecompanion.record.primary.action")}</Button>
         <Button
           disabled={match.active.primary}
           onClick={() => onAction({ type: "primary", kind: "dash" })}
         >
-          Dash · +2 TL
-        </Button>
+          {t("battlecompanion.dash.2.tl")}</Button>
         <Button
           disabled={match.active.primary}
           onClick={() => onAction({ type: "primary", kind: "energize" })}
         >
-          Energize · +2 TL, +1 Energy
-        </Button>
+          {t("battlecompanion.energize.2.tl.1.energy")}</Button>
         <Button
           disabled={match.active.primary}
           onClick={() => onAction({ type: "primary", kind: "rescue" })}
         >
-          Rescue Garrison · +2 TL, +2 VP
-        </Button>
+          {t("battlecompanion.rescue.garrison.2.tl.2.vp")}</Button>
       </div>
       <div className="match-extra-actions">
         <label>
-          Additional TL cost
-          <input
+          {t("battlecompanion.additional.tl.cost")}<input
             className="text-input"
             type="number"
             min={0}
@@ -407,25 +384,19 @@ function ActivationPanel({
         <Button
           onClick={() => onAction({ type: "cost", amount: Number(extra) })}
         >
-          Pay extra TL
-        </Button>
+          {t("battlecompanion.pay.extra.tl")}</Button>
         <Button
           variant="primary"
           disabled={!match.active.primary}
           onClick={() => onAction({ type: "finishActivation" })}
         >
-          End activation
-          <Check size={15} />
+          {t("battlecompanion.end.activation")}<Check size={15} />
         </Button>
       </div>
       <details className="battle-inline-help">
-        <summary>Action costs & timing</summary>
-        <p>Pay TL when declaring each action. Enter the actual cost after modifiers;
-          weapon costs are read from the card image, never inferred.</p>
-        <p>Quick buttons use the core 2-TL cost. Use actual-cost fields for modified
-          primary actions and resolve additional effects manually. A 0-TL action is
-          additional, not the required primary action. Check Objective control when
-          ending the activation.</p>
+        <summary>{t("battlecompanion.action.costs.timing")}</summary>
+        <p>{t("battlecompanion.pay.tl.when.declaring.each.action.enter.the.actual")}</p>
+        <p>{t("battlecompanion.quick.buttons.use.the.core.2.tl.cost.use")}</p>
       </details>
     </section>
   );
@@ -439,33 +410,28 @@ function PhaseDialog({
   onClose: () => void;
   onConfirm: (action: MatchAction) => void;
 }) {
+  useLocale();
   const [me, setMe] = useState(0),
     [opponent, setOpponent] = useState(0),
     [last, setLast] = useState(match.lastActor ?? "");
   return (
     <Dialog
       title={
-        match.phase === match.phases
+        localize(match.phase === match.phases
           ? "Finish this match?"
-          : "Resolve phase-end Objectives"
+          : "Resolve phase-end Objectives")
       }
       onClose={onClose}
     >
       <p className="dialog-copy">
-        Resolve the scenario’s Objectives and goals before continuing. Enter
-        only VP not already recorded. Timeline tokens, HP, Energy, and Upgrades
-        are preserved.
-      </p>
+        {t("battlecompanion.resolve.the.scenario.s.objectives.and.goals.before.continuing")}</p>
       {!match.units.some((unit) => unit.side === "opponent") && (
         <p className="match-caution">
-          Opponent tokens are untracked: confirm that their remaining
-          activations in this phase have also been resolved.
-        </p>
+          {t("battlecompanion.opponent.tokens.are.untracked.confirm.that.their.remaining.activations")}</p>
       )}
       <div className="match-setup-fields">
         <label>
-          Your additional phase-end VP
-          <input
+          {t("battlecompanion.your.additional.phase.end.vp")}<input
             className="text-input"
             type="number"
             min={0}
@@ -475,8 +441,7 @@ function PhaseDialog({
           />
         </label>
         <label>
-          Opponent additional phase-end VP
-          <input
+          {t("battlecompanion.opponent.additional.phase.end.vp")}<input
             className="text-input"
             type="number"
             min={0}
@@ -486,23 +451,22 @@ function PhaseDialog({
           />
         </label>
         <label>
-          Last player to act
-          <select
+          {t("battlecompanion.last.player.to.act")}<select
             className="text-input"
             value={last}
             onChange={(event) => setLast(event.target.value)}
           >
-            <option value="">Not recorded</option>
-            <option value="me">You</option>
-            <option value="opponent">Opponent</option>
+            <option value="">{t("battlecompanion.not.recorded")}</option>
+            <option value="me">{t("battlecompanion.you")}</option>
+            <option value="opponent">{t("battlecompanion.opponent")}</option>
           </select>
         </label>
       </div>
       <p>
-        Tied final scores are won by the last player to act.{" "}
-        {match.phase === 1 && match.phases > 1
+        {t("battlecompanion.tied.final.scores.are.won.by.the.last.player")}{" "}
+        {localize(match.phase === 1 && match.phases > 1
           ? "Draw three new tactics cards when beginning phase 2."
-          : ""}
+          : "")}
       </p>
       <div className="match-toolbar">
         <Button
@@ -516,9 +480,9 @@ function PhaseDialog({
             })
           }
         >
-          {match.phase === match.phases ? "Finish match" : "Begin next phase"}
+          {localize(match.phase === match.phases ? "Finish match" : "Begin next phase")}
         </Button>
-        <Button onClick={onClose}>Cancel</Button>
+        <Button onClick={onClose}>{t("admin.cancel")}</Button>
       </div>
     </Dialog>
   );
@@ -534,6 +498,7 @@ export function BattleStatus({
   onUndo: () => void;
   onScoring: () => void;
 }) {
+  useLocale();
   const { modern } = useWorkspacePresentation();
   const scoreAction = match.finished ? "View final match score" : "Record victory points";
   const active = match.units.find((unit) => unit.id === match.active?.unitId);
@@ -541,27 +506,27 @@ export function BattleStatus({
   const result = matchResult(match);
   const resultText = result === "unresolved" ? "Tie · last player not recorded"
     : result === "me" ? "You win" : "Opponent wins";
-  const turn = match.closedAt ? `${resultText} · closed, read-only`
-    : match.finished ? `${resultText} · match finished`
-    : active ? `${sideName(active.side)} activating · ${active.name}`
-    : dueUnits(match).length ? nextSide ? `${sideName(nextSide)} to activate` : "Opening tie · choose first player"
+  const turn = match.closedAt ? t("battlecompanion.p0.closed.read.only", { p0: resultText })
+    : match.finished ? t("battlecompanion.p0.match.finished", { p0: resultText })
+    : active ? t("battlecompanion.p0.activating.p1", { p0: localize(sideName(active.side)), p1: active.name })
+    : dueUnits(match).length ? nextSide ? t("battlecompanion.p0.to.activate", { p0: sideName(nextSide) }) : "Opening tie · choose first player"
     : "No tokens here · advance Timeline";
   return (
-    <section className="battle-status" aria-label="Live match summary">
+    <section className="battle-status" aria-label={t("battlecompanion.live.match.summary")}>
       <button type="button" className="battle-status-score" onClick={onScoring}
-        aria-label={modern ? undefined : scoreAction}>
-        <span className="me"><small>You</small><strong>{match.scores.me}</strong></span>
+        aria-label={localize(modern ? undefined : scoreAction)}>
+        <span className="me"><small>{t("battlecompanion.you")}</small><strong>{localize(match.scores.me)}</strong></span>
         <span className="battle-score-divider">:</span>
-        <span className="opponent"><small>Opponent</small><strong>{match.scores.opponent}</strong></span>
-        {modern && <span className="sr-only"> {scoreAction}</span>}
+        <span className="opponent"><small>{t("battlecompanion.opponent")}</small><strong>{localize(match.scores.opponent)}</strong></span>
+        {modern && <span className="sr-only"> {localize(scoreAction)}</span>}
       </button>
       <div className="battle-status-turn" aria-live="polite" aria-atomic="true">
-        <span>Phase {match.phase}/{match.phases} <i /> Round {match.round}/10</span>
-        <strong>{turn}</strong>
+        <span>{t("battlecompanion.phase")} {match.phase}/{match.phases} <i /> {t("battlecompanion.round")} {match.round}/10</span>
+        <strong>{localize(turn)}</strong>
       </div>
       <Button variant="secondary" disabled={!canUndo || Boolean(match.closedAt)}
-        aria-label="Undo last action" onClick={onUndo}>
-        <RotateCcw size={17} /><span>Undo</span>
+        aria-label={t("battlecompanion.undo.last.action")} onClick={onUndo}>
+        <RotateCcw size={17} /><span>{t("battlecompanion.undo")}</span>
       </Button>
     </section>
   );
@@ -572,18 +537,15 @@ export function DeleteMatchDialog({ match, onClose, onDelete }: {
   onClose: () => void;
   onDelete: () => void;
 }) {
-  return <Dialog title="Delete this match?" onClose={onClose}>
+  useLocale();
+  return <Dialog title={t("battlecompanion.delete.this.match")} onClose={onClose}>
     <p className="dialog-copy">
-      Delete “{match.name}” from this browser, including its score,
-      Timeline, notes and Undo history. This cannot be undone.
-      Your saved squads and tactics decks will remain in My archive.
-    </p>
+      {t("battlecompanion.delete")}{match.name}{t("battlecompanion.from.this.browser.including.its.score.timeline.notes.and")}</p>
     <div className="match-toolbar">
       <Button onClick={() => downloadJson(matchFile(match), "hangar-match-before-delete.json")}>
-        <Download size={15} />Export before deleting
-      </Button>
-      <Button variant="danger" onClick={onDelete}><Trash2 size={15} />Delete match permanently</Button>
-      <Button onClick={onClose}>Cancel</Button>
+        <Download size={15} />{t("battlecompanion.export.before.deleting")}</Button>
+      <Button variant="danger" onClick={onDelete}><Trash2 size={15} />{t("battlecompanion.delete.match.permanently")}</Button>
+      <Button onClick={onClose}>{t("admin.cancel")}</Button>
     </div>
   </Dialog>;
 }
@@ -599,6 +561,7 @@ export default function BattleCompanion({
   preferredSquadId?: string;
   onDetails: (card: Card) => void;
 }) {
+  useLocale();
   const saved = useMatch();
   const compactTimeline = useMediaQuery("(max-width: 700px)");
   const [fullTimeline, setFullTimeline] = useState(false);
@@ -678,16 +641,16 @@ export default function BattleCompanion({
   }
   return (
     <div className="battle-workspace">
-      <SectionHeading eyebrow="TABLETOP / LIVE PLAY" title="BATTLE COMPANION">
+      <SectionHeading eyebrow={t("battlecompanion.tabletop.live.play")} title={t("battlecompanion.battle.companion")}>
         <div className="match-heading-actions">
-        <Button disabled={!saved.ready || saved.blocked} onClick={() => setHistoryOpen(true)}>Match history ({saved.history.length})</Button>
+        <Button disabled={!saved.ready || saved.blocked} onClick={() => setHistoryOpen(true)}>{t("battlecompanion.match.history")}{saved.history.length})</Button>
         <details className="match-options" onKeyDown={(event) => {
           if (event.key === "Escape") {
             event.currentTarget.open = false;
             event.currentTarget.querySelector<HTMLElement>("summary")?.focus();
           }
         }}>
-          <summary><SlidersHorizontal size={16} /> Match options <ChevronDown size={15} /></summary>
+          <summary><SlidersHorizontal size={16} /> {t("battlecompanion.match.options")} <ChevronDown size={15} /></summary>
           <div className="match-options-content" onClick={(event) => {
             if (!(event.target instanceof Element) || !event.target.closest("button")) return;
             const menu = event.currentTarget.closest("details");
@@ -706,15 +669,13 @@ export default function BattleCompanion({
             }}
           >
             <Plus size={16} />
-            New match
-          </Button>
+            {t("battlecompanion.new.match")}</Button>
           <Button
             disabled={!saved.ready || saved.blocked}
             onClick={() => input.current?.click()}
           >
             <Upload size={15} />
-            Import match
-          </Button>
+            {t("battlecompanion.import.match")}</Button>
           {match && (
             <Button
               onClick={() =>
@@ -722,12 +683,11 @@ export default function BattleCompanion({
               }
             >
               <Download size={15} />
-              Export match
-            </Button>
+              {t("battlecompanion.export.match")}</Button>
           )}
         </div>
             {match && (
-          <div className="match-lifecycle" aria-label="Match controls">
+          <div className="match-lifecycle" aria-label={t("battlecompanion.match.controls")}>
             <Button
               variant="primary"
               onClick={() => {
@@ -738,12 +698,10 @@ export default function BattleCompanion({
               }}
             >
               <Save size={15} />
-              Save match
-            </Button>
+              {t("battlecompanion.save.match")}</Button>
             <Button onClick={() => setRestartDialog(true)}>
               <RotateCcw size={15} />
-              Reset match
-            </Button>
+              {t("battlecompanion.reset.match")}</Button>
             <Button
               variant="danger"
               disabled={Boolean(match.closedAt)}
@@ -753,15 +711,11 @@ export default function BattleCompanion({
               }}
             >
               <Flag size={15} />
-              Close match
-            </Button>
+              {t("battlecompanion.close.match")}</Button>
             <Button variant="danger" onClick={() => setDeleteDialog(true)}>
-              <Trash2 size={15} />Delete match
-            </Button>
+              <Trash2 size={15} />{t("battlecompanion.delete.match")}</Button>
             <small>
-              Changes are also saved automatically. Export match creates a
-              separate file backup.
-            </small>
+              {t("battlecompanion.changes.are.also.saved.automatically.export.match.creates.a")}</small>
           </div>
             )}
           </div>
@@ -769,35 +723,32 @@ export default function BattleCompanion({
         </div>
       </SectionHeading>
       {(!match || showSetup) && <p className="page-intro">
-        Choose your squads and keep the next activation, Timeline and score within reach.
-      </p>}
+        {t("battlecompanion.choose.your.squads.and.keep.the.next.activation.timeline")}</p>}
       {message && (
         <div className="storage-alert" role="alert">
-          {message}
+          {localizeNotice(message)}
         </div>
       )}
       {notice && (
         <p className="save-feedback" role="status">
-          {notice}
+          {localize(notice)}
         </p>
       )}
       {saved.error && (
         <div className="storage-alert" role="alert">
-          <p>{saved.error}</p>
+          <p>{localizeNotice(saved.error)}</p>
           {saved.blocked && (
             <div className="match-toolbar">
               <Button onClick={saved.recover}>
-                Export original match data
-              </Button>
+                {t("battlecompanion.export.original.match.data")}</Button>
               <Button onClick={() => setReset(true)}>
-                Reset match storage
-              </Button>
+                {t("battlecompanion.reset.match.storage")}</Button>
             </div>
           )}
         </div>
       )}
-      {!saved.ready ? (
-        <p>Loading saved match…</p>
+      {localize(!saved.ready ? (
+        <p>{t("battlecompanion.loading.saved.match")}</p>
       ) : saved.blocked ? null : showSetup || !match ? (
         <MatchSetup
           key={showSetup ? "new" : "initial"}
@@ -812,56 +763,49 @@ export default function BattleCompanion({
           <section className="battle-heading">
             <div>
               <span className="eyebrow">
-                {match.closedAt
+                {localize(match.closedAt
                   ? "MATCH CLOSED"
                   : match.finished
                     ? "MATCH FINISHED"
-                    : "MATCH IN PROGRESS"}
+                    : "MATCH IN PROGRESS")}
               </span>
               <h2>{match.name}</h2>
               <p>
-                {match.scenario || "Scenario goals scored manually"} ·{" "}
-                {match.squadName}
-                {match.opponentSquadName
+                {localize(match.scenario || "Scenario goals scored manually")} ·{" "}
+                {localize(match.squadName)}
+                {localize(match.opponentSquadName
                   ? ` vs ${match.opponentSquadName}`
-                  : ""}
+                  : "")}
               </p>
             </div>
           </section>
           {match.closedAt && (
             <p className="match-caution">
-              This match is permanently closed. The result is saved and
-              read-only; Undo is unavailable. Export it for your records, or
-              Reset match to start a new game with the same setup.
-            </p>
+              {t("battlecompanion.this.match.is.permanently.closed.the.result.is.saved")}</p>
           )}
           {!match.units.some((unit) => unit.side === "opponent") && (
             <div className="match-caution">
               <p>
-                Opponent tokens are not tracked. You are viewing your Timeline
-                only; record enemy turns and VP manually. Complete turn order
-                cannot be checked.
-              </p>
+                {t("battlecompanion.opponent.tokens.are.not.tracked.you.are.viewing.your")}</p>
               <Button
                 disabled={match.finished || Boolean(match.active)}
                 onClick={() => act({ type: "opponentActed" })}
               >
-                Record opponent activation
-              </Button>
+                {t("battlecompanion.record.opponent.activation")}</Button>
             </div>
           )}
           <BattleStatus match={match} canUndo={saved.canUndo} onUndo={() => safe(saved.undo)} onScoring={revealScoring} />
           {!match.finished && !match.active && (
-            <section className="battle-next-action" aria-label="Next activation">
+            <section className="battle-next-action" aria-label={t("battlecompanion.next.activation")}>
               <div>
-                <span className="eyebrow">NEXT ACTION</span>
-                <h2>{nextUnit ? nextUnit.name : dueUnits(match).length ? actingSide(match) ? "Review the next token" : "Resolve the opening tie" : "Advance the Timeline"}</h2>
-                <p>{nextUnit ? `${sideName(nextUnit.side)} · ${nextUnit.deployed ? "On the battlefield" : "In Reserve"} · ${nextUnit.hp} HP`
+                <span className="eyebrow">{t("battlecompanion.next.action")}</span>
+                <h2>{localize(nextUnit ? nextUnit.name : dueUnits(match).length ? actingSide(match) ? "Review the next token" : "Resolve the opening tie" : "Advance the Timeline")}</h2>
+                <p>{localize(nextUnit ? t("battlecompanion.p0.p1.p2.hp", { p0: sideName(nextUnit.side), p1: nextUnit.deployed ? "On the battlefield" : "In Reserve", p2: nextUnit.hp })
                   : dueUnits(match).length ? startIssue(match, dueUnits(match)[0])
-                  : "Use Next occupied round, or end the phase when all activations are resolved."}</p>
+                  : "Use Next occupied round, or end the phase when all activations are resolved.")}</p>
               </div>
               {nextUnit && <Button variant="primary" onClick={() => act({type:"start", unitId:nextUnit.id})}>
-                {nextUnit.deployed ? "Activate" : "Deploy & activate"}<ChevronRight size={16} />
+                {localize(nextUnit.deployed ? "Activate" : "Deploy & activate")}<ChevronRight size={16} />
               </Button>}
             </section>
           )}
@@ -870,13 +814,13 @@ export default function BattleCompanion({
           <section
             ref={timelinePanel}
             className="match-timeline-section"
-            aria-label="Timeline track"
+            aria-label={t("battlecompanion.timeline.track")}
           >
             <div className="match-section-heading">
               <div>
-                <span className="eyebrow">PHASE {match.phase} / TIMELINE</span>
+                <span className="eyebrow">{t("battlecompanion.phase.2")} {match.phase} {t("battlecompanion.timeline")}</span>
                 <h2>
-                  {match.closedAt
+                  {localize(match.closedAt
                     ? "Match closed"
                     : match.finished
                       ? "Match finished"
@@ -884,9 +828,9 @@ export default function BattleCompanion({
                         ? "Activation in progress"
                         : dueUnits(match).length
                           ? actingSide(match)
-                            ? `${sideName(actingSide(match)!)} to activate`
+                            ? t("battlecompanion.p0.to.activate", { p0: sideName(actingSide(match)!) })
                             : "Opening tie — resolve the die roll"
-                          : "No tokens in this round"}
+                          : "No tokens in this round")}
                 </h2>
               </div>
               <div className="match-toolbar">
@@ -903,22 +847,20 @@ export default function BattleCompanion({
                   }
                   onClick={() => act({ type: "advanceRound" })}
                 >
-                  Next occupied round
-                  <ChevronRight size={15} />
+                  {t("battlecompanion.next.occupied.round")}<ChevronRight size={15} />
                 </Button>
                 <Button
                   disabled={!canEndPhase(match)}
                   onClick={() => setPhaseDialog(true)}
                 >
                   <Flag size={15} />
-                  {match.phase === match.phases ? "Finish match" : "End phase"}
+                  {localize(match.phase === match.phases ? "Finish match" : "End phase")}
                 </Button>
               </div>
             </div>
             {!match.activationCount && (
               <label className="match-first-player">
-                Opening tie roll winner
-                <select
+                {t("battlecompanion.opening.tie.roll.winner")}<select
                   className="text-input"
                   disabled={match.finished}
                   value={match.firstPlayer ?? ""}
@@ -931,9 +873,9 @@ export default function BattleCompanion({
                     })
                   }
                 >
-                  <option value="">Not yet resolved / no tie</option>
-                  <option value="me">You</option>
-                  <option value="opponent">Opponent</option>
+                  <option value="">{t("battlecompanion.not.yet.resolved.no.tie")}</option>
+                  <option value="me">{t("battlecompanion.you")}</option>
+                  <option value="opponent">{t("battlecompanion.opponent")}</option>
                 </select>
               </label>
             )}
@@ -942,7 +884,7 @@ export default function BattleCompanion({
             {(!compactTimeline || fullTimeline) && <div
               className="timeline-scroll"
               role="region"
-              aria-label="Ten Timeline rounds"
+              aria-label={t("battlecompanion.ten.timeline.rounds")}
               tabIndex={0}
             >
               <div className="match-timeline">
@@ -951,10 +893,10 @@ export default function BattleCompanion({
                     className={`timeline-space ${round === match.round ? "is-current" : ""}`}
                     key={round}
                   >
-                    <strong>TL {round}</strong>
+                    <strong>{t("attacklab.tl")} {localize(round)}</strong>
                     {(["me", "opponent"] as const).map((side) => (
                       <div className={`timeline-lane ${side}`} key={side}>
-                        <span>{side === "me" ? "YOU" : "OPP"}</span>
+                        <span>{localize(side === "me" ? "YOU" : "OPP")}</span>
                         {match.units
                           .filter(
                             (unit) =>
@@ -968,7 +910,7 @@ export default function BattleCompanion({
                               title={unit.name}
                               key={unit.id}
                             >
-                              {index + 1}. {unit.code ?? unit.name}
+                              {localize(index + 1)}. {localize(unit.code ?? unit.name)}
                               <small>{unit.name}</small>
                             </span>
                           ))}
@@ -978,27 +920,23 @@ export default function BattleCompanion({
                 ))}
               </div>
             </div>}
-            {compactTimeline && fullTimeline && <Button onClick={() => setFullTimeline(false)}>Show compact Timeline</Button>}
-            <details className="battle-inline-help"><summary>How Timeline order works</summary>
+            {compactTimeline && fullTimeline && <Button onClick={() => setFullTimeline(false)}>{t("battlecompanion.show.compact.timeline")}</Button>}
+            <details className="battle-inline-help"><summary>{t("battlecompanion.how.timeline.order.works")}</summary>
             <p className="match-timeline-hint">
-              Top token acts first. When both players have tokens here,
-              alternate; the most recent player acts last. TL costs wrap past 10
-              into the next phase; tokens are not reset at phase end.
-            </p>
+              {t("battlecompanion.top.token.acts.first.when.both.players.have.tokens")}</p>
             </details>
             {!!match.units.filter(
               (unit) => positionAt(unit.nextTick).phase > match.phase,
             ).length && (
               <div className="timeline-future">
-                <strong>Queued for later</strong>
+                <strong>{t("battlecompanion.queued.for.later")}</strong>
                 {match.units
                   .filter(
                     (unit) => positionAt(unit.nextTick).phase > match.phase,
                   )
                   .map((unit) => (
                     <span key={unit.id}>
-                      {sideName(unit.side)} · {unit.name} → P
-                      {positionAt(unit.nextTick).phase} / TL{" "}
+                      {localize(sideName(unit.side))} · {unit.name} {t("battlecompanion.p")}{positionAt(unit.nextTick).phase} {t("battlecompanion.tl")}{" "}
                       {positionAt(unit.nextTick).round}
                     </span>
                   ))}
@@ -1007,19 +945,18 @@ export default function BattleCompanion({
           </section>
           <details ref={scoringPanel} className="battle-score-tools" open={scoringOpen}
             onToggle={(event) => setScoringOpen(event.currentTarget.open)}>
-            <summary><Trophy size={18} /><span>{match.finished ? "Match result & score" : "Record victory points"}</span>
-              <strong>{match.scores.me} — {match.scores.opponent}</strong><ChevronDown size={18} /></summary>
+            <summary><Trophy size={18} /><span>{localize(match.finished ? "Match result & score" : "Record victory points")}</span>
+              <strong>{localize(match.scores.me)} — {localize(match.scores.opponent)}</strong><ChevronDown size={18} /></summary>
           <div
             className="match-scoreboard"
-            aria-label="Victory point scoreboard"
+            aria-label={t("battlecompanion.victory.point.scoreboard")}
           >
             {(["me", "opponent"] as const).map((side) => (
               <section className={`match-score ${side}`} key={side}>
                 <span className="eyebrow">
-                  {side === "me" ? "YOUR" : "OPPONENT"} VICTORY POINTS
-                </span>
-                <strong aria-label={`${sideName(side)} victory points`}>
-                  {match.scores[side]}
+                  {localize(side === "me" ? "YOUR" : "OPPONENT")} {t("battlecompanion.victory.points")}</span>
+                <strong aria-label={t("battlecompanion.p0.victory.points", { p0: sideName(side) })}>
+                  {localize(match.scores[side])}
                 </strong>
                 <Button
                   disabled={match.finished}
@@ -1032,25 +969,24 @@ export default function BattleCompanion({
                     })
                   }
                 >
-                  Garrison defeated · +2 VP
-                </Button>
+                  {t("battlecompanion.garrison.defeated.2.vp")}</Button>
               </section>
             ))}
             <section className="match-score-entry">
               <h3>
                 <Trophy size={17} />
-                {match.finished
+                {localize(match.finished
                   ? matchResult(match) === "unresolved"
                     ? "Tie: last player to act not recorded"
                     : `${sideName(matchResult(match) as Side)} win${matchResult(match) === "me" ? "" : "s"}`
-                  : "Record Objective / other VP"}
+                  : "Record Objective / other VP")}
               </h3>
               {match.finished ? (
                 <p>
-                  Highest VP wins; ties go to the last player to act.{" "}
-                  {match.closedAt
+                  {t("battlecompanion.highest.vp.wins.ties.go.to.the.last.player")}{" "}
+                  {localize(match.closedAt
                     ? "This result is closed and read-only."
-                    : "Use Undo to correct the final phase, or Close match to lock the result."}
+                    : "Use Undo to correct the final phase, or Close match to lock the result.")}
                 </p>
               ) : (
                 <form
@@ -1066,21 +1002,19 @@ export default function BattleCompanion({
                   }}
                 >
                   <label>
-                    Scoring player
-                    <select
+                    {t("battlecompanion.scoring.player")}<select
                       className="text-input"
                       value={scoreSide}
                       onChange={(event) =>
                         setScoreSide(event.target.value as Side)
                       }
                     >
-                      <option value="me">You</option>
-                      <option value="opponent">Opponent</option>
+                      <option value="me">{t("battlecompanion.you")}</option>
+                      <option value="opponent">{t("battlecompanion.opponent")}</option>
                     </select>
                   </label>
                   <label>
-                    VP change
-                    <input
+                    {t("battlecompanion.vp.change")}<input
                       className="text-input"
                       type="number"
                       min={-9999}
@@ -1091,18 +1025,16 @@ export default function BattleCompanion({
                     />
                   </label>
                   <label>
-                    Reason
-                    <input
+                    {t("battlecompanion.reason")}<input
                       className="text-input"
                       maxLength={200}
                       value={reason}
-                      placeholder="Objective, goal, correction…"
+                      placeholder={t("battlecompanion.objective.goal.correction")}
                       onChange={(event) => setReason(event.target.value)}
                     />
                   </label>
                   <Button type="submit" variant="primary">
-                    Record VP
-                  </Button>
+                    {t("battlecompanion.record.vp")}</Button>
                 </form>
               )}
             </section>
@@ -1110,7 +1042,7 @@ export default function BattleCompanion({
             <Button variant="ghost" onClick={() => {
               setScoringOpen(false);
               timelinePanel.current?.scrollIntoView({ block: "start" });
-            }}>Back to Timeline</Button>
+            }}>{t("battlecompanion.back.to.timeline")}</Button>
           </details>
           <div className="match-rosters">
             {(["me", "opponent"] as const).map((side) => {
@@ -1118,11 +1050,11 @@ export default function BattleCompanion({
               return units.length ? (
                 <section
                   key={side}
-                  aria-label={`${sideName(side)} unit roster`}
+                  aria-label={t("battlecompanion.p0.unit.roster", { p0: sideName(side) })}
                 >
                   <div className="match-section-heading">
-                    <h2>{side === "me" ? "Your squad" : "Opponent squad"}</h2>
-                    <span className="badge">{units.length} TOKENS</span>
+                    <h2>{localize(side === "me" ? "Your squad" : "Opponent squad")}</h2>
+                    <span className="badge">{units.length} {t("battlecompanion.tokens")}</span>
                   </div>
                   <div className="match-unit-grid">
                     {units.map((unit) => (
@@ -1143,11 +1075,11 @@ export default function BattleCompanion({
           </div>
           <div className="match-bottom-grid">
             <section className="match-deck">
-              <h2>Tactics used</h2>
+              <h2>{t("battlecompanion.tactics.used")}</h2>
               {match.deckName ? (
                 <>
                   <p>
-                    {match.deckName} ·{" "}
+                    {localize(match.deckName)} ·{" "}
                     {match.tactics
                       .filter((card) => card.used)
                       .reduce((sum, card) => sum + card.quantity, 0)}{" "}
@@ -1156,8 +1088,7 @@ export default function BattleCompanion({
                       (sum, card) => sum + card.quantity,
                       0,
                     )}{" "}
-                    marked used
-                  </p>
+                    {t("battlecompanion.marked.used")}</p>
                   <div className="match-tactics-list">
                     {match.tactics.map((card) => (
                       <div key={card.cardId}>
@@ -1173,10 +1104,10 @@ export default function BattleCompanion({
                           <span>
                             {card.name}
                             <small>
-                              {card.code ?? card.cardId}
-                              {card.quantity > 1
-                                ? ` · quantity ${card.quantity}`
-                                : ""}
+                              {localize(card.code ?? card.cardId)}
+                              {localize(card.quantity > 1
+                                ? t("battlecompanion.quantity.p0", { p0: card.quantity })
+                                : "")}
                             </small>
                           </span>
                         </label>
@@ -1190,28 +1121,20 @@ export default function BattleCompanion({
                               )
                             }
                           >
-                            Details
-                          </button>
+                            {t("battlecompanion.details")}</button>
                         )}
                       </div>
                     ))}
                   </div>
                   <p>
-                    Draw three cards at setup and three at the end of phase 1.
-                    This checklist records use, not a shuffled deck or hand.
-                    Resolve timing and card effects at the table.
-                  </p>
+                    {t("battlecompanion.draw.three.cards.at.setup.and.three.at.the")}</p>
                 </>
               ) : (
                 <p>
-                  No tactics deck attached to this match. You can still track
-                  the game; select a linked deck during match setup to record
-                  its use.
-                </p>
+                  {t("battlecompanion.no.tactics.deck.attached.to.this.match.you.can")}</p>
               )}
               <label>
-                Battle notes
-                <textarea
+                {t("battlecompanion.battle.notes")}<textarea
                   className="text-input"
                   disabled={Boolean(match.closedAt)}
                   maxLength={10000}
@@ -1224,60 +1147,45 @@ export default function BattleCompanion({
               </label>
             </section>
             <section className="match-log">
-              <h2>Match log</h2>
+              <h2>{t("battlecompanion.match.log")}</h2>
               <p>
-                Latest 80 entries.{" "}
-                {match.closedAt
+                {t("battlecompanion.latest.80.entries")}{" "}
+                {localize(match.closedAt
                   ? "The closed result is read-only."
-                  : "Undo restores the complete previous state, including VP and Timeline (up to 20 actions)."}
+                  : "Undo restores the complete previous state, including VP and Timeline (up to 20 actions).")}
               </p>
               <ol>
                 {[...match.log].reverse().map((entry) => (
                   <li key={entry.id}>
                     <time dateTime={entry.at}>
-                      {new Date(entry.at).toLocaleTimeString("en-GB", {
+                      {localize(new Date(entry.at).toLocaleTimeString("en-GB", {
                         hour: "2-digit",
                         minute: "2-digit",
-                      })}
+                      }))}
                     </time>
-                    <span>{entry.message}</span>
+                    <span>{localizeNotice(entry.message)}</span>
                   </li>
                 ))}
               </ol>
             </section>
           </div>
           <details className="match-rule-reference">
-            <summary>Rules reference & manual decisions</summary>
+            <summary>{t("battlecompanion.rules.reference.manual.decisions")}</summary>
             <p>
-              Core Rulebook v1.0, September 14, 2026: pp. 9–14 (Timeline,
-              stacks, Reserve, primary actions); pp. 28–29 (defeat); pp. 33–37
-              (statuses, Energy, Upgrades, Shields); pp. 43–45 (VP, Garrisons,
-              Objectives, tied scores).
-            </p>
+              {t("battlecompanion.core.rulebook.v1.0.september.14.2026.pp.9")}</p>
             <p>
-              Defeat: award the defeated unit’s VP to the other player, move its
-              token +2 TL, reset HP and statuses, return it to Reserve, and keep
-              Energy/Upgrades. It redeploys on its next activation. Shield
-              Upgrades reactivate at the start of an activation. HP controls
-              record final damage; combat dice, range, terrain, effect timing,
-              setup abilities, Carrier exceptions, and scenario-specific scoring
-              are resolved by players. Use manual TL and score corrections when
-              a card or scenario changes a core rule.
-            </p>
+              {t("battlecompanion.defeat.award.the.defeated.unit.s.vp.to.the")}</p>
             <p>
-              Live match data is a saved snapshot, independent of builder edits.
-              Missing source HP/VP/TL blocks setup instead of becoming zero.
-              Export your match separately from your build archive.
-            </p>
+              {t("battlecompanion.live.match.data.is.a.saved.snapshot.independent.of")}</p>
           </details>
         </>
-      )}
+      ))}
       <input
         className="sr-only"
         ref={input}
         type="file"
         accept=".json,application/json"
-        aria-label="Import match JSON"
+        aria-label={t("battlecompanion.import.match.json")}
         onChange={(event) => {
           void importFile(event.target.files?.[0]);
           event.target.value = "";
@@ -1285,13 +1193,12 @@ export default function BattleCompanion({
       />
       {pending && (
         <Dialog
-          title="Open this match?"
+          title={t("battlecompanion.open.this.match")}
           onClose={() => setPending(null)}
         >
           <p className="dialog-copy">
-            Start “{pending.name}” with {pending.units.length} unit tokens? The
-            current match remains available in Match history with its own Undo history.{" "}
-            {pending.closedAt && "This imported result is closed and read-only."}
+            {t("battlecompanion.start")}{pending.name}{t("battlecompanion.with")} {pending.units.length} {t("battlecompanion.unit.tokens.the.current.match.remains.available.in.match")}{" "}
+            {localize(pending.closedAt && "This imported result is closed and read-only.")}
           </p>
           <div className="match-toolbar">
             {match && (
@@ -1300,8 +1207,7 @@ export default function BattleCompanion({
                   downloadJson(matchFile(match), "hangar-match.json")
                 }
               >
-                Export current match
-              </Button>
+                {t("battlecompanion.export.current.match")}</Button>
             )}
             <Button
               variant="primary"
@@ -1312,9 +1218,8 @@ export default function BattleCompanion({
                 }
               }}
             >
-              Start this match
-            </Button>
-            <Button onClick={() => setPending(null)}>Cancel</Button>
+              {t("battlecompanion.start.this.match")}</Button>
+            <Button onClick={() => setPending(null)}>{t("admin.cancel")}</Button>
           </div>
         </Dialog>
       )}
@@ -1329,15 +1234,12 @@ export default function BattleCompanion({
       )}
       {defeat && match && (
         <Dialog
-          title={`Confirm defeat of ${defeat.name}?`}
+          title={t("battlecompanion.confirm.defeat.of.p0", { p0: defeat.name })}
           onClose={() => setDefeat(null)}
         >
           <p className="dialog-copy">
-            {sideName(defeat.side === "me" ? "opponent" : "me")} gains{" "}
-            {defeat.vp} VP. The unit receives +2 TL, returns to Reserve with
-            full HP and no statuses, and keeps Energy and Upgrades. If a card
-            changes these rules, apply corrections afterwards.
-          </p>
+            {localize(sideName(defeat.side === "me" ? "opponent" : "me"))} {t("battlecompanion.gains")}{" "}
+            {localize(defeat.vp)} {t("battlecompanion.vp.the.unit.receives.2.tl.returns.to.reserve")}</p>
           <div className="match-toolbar">
             <Button
               variant="danger"
@@ -1348,9 +1250,8 @@ export default function BattleCompanion({
                   setDefeat(null);
               }}
             >
-              Confirm defeat
-            </Button>
-            <Button onClick={() => setDefeat(null)}>Cancel</Button>
+              {t("battlecompanion.confirm.defeat")}</Button>
+            <Button onClick={() => setDefeat(null)}>{t("admin.cancel")}</Button>
           </div>
         </Dialog>
       )}
@@ -1358,7 +1259,7 @@ export default function BattleCompanion({
         onClose={() => setQuickScoreOpen(false)}
         onRecord={(side, amount, reason) => {
           if (!safe(() => saved.act({ type: "score", side, amount, reason }))) return false;
-          setNotice(`${amount > 0 ? "+" : ""}${amount} VP · ${sideName(side)} · ${reason}. Use Undo to correct this entry.`);
+          setNotice(t("battlecompanion.p0.p1.vp.p2.p3.use.undo.to.correct", { p0: amount > 0 ? "+" : "", p1: amount, p2: sideName(side), p3: reason }));
           return true;
         }} />}
       {historyOpen && <MatchHistory matches={saved.history} activeId={match?.id}
@@ -1368,49 +1269,38 @@ export default function BattleCompanion({
           setShowSetup(false); setPending(null); setNotice("Saved match opened."); return true;
         }} />}
       {reset && (
-        <Dialog title="Reset saved match data?" onClose={() => setReset(false)}>
+        <Dialog title={t("battlecompanion.reset.saved.match.data")} onClose={() => setReset(false)}>
           <p className="dialog-copy">
-            Export the unreadable original first. This removes ALL saved matches
-            and their Undo histories from the active storage. Squads and decks are preserved.
-          </p>
+            {t("battlecompanion.export.the.unreadable.original.first.this.removes.all.saved")}</p>
           <div className="match-toolbar">
-            <Button onClick={saved.recover}>Export original match data</Button>
+            <Button onClick={saved.recover}>{t("battlecompanion.export.original.match.data")}</Button>
             <Button
               variant="danger"
               onClick={() => {
                 if (safe(saved.clearStorage)) setReset(false);
               }}
             >
-              Reset match storage
-            </Button>
-            <Button onClick={() => setReset(false)}>Cancel</Button>
+              {t("battlecompanion.reset.match.storage")}</Button>
+            <Button onClick={() => setReset(false)}>{t("admin.cancel")}</Button>
           </div>
         </Dialog>
       )}
       {restartDialog && match && (
         <Dialog
-          title="Reset this match?"
+          title={t("battlecompanion.reset.this.match")}
           onClose={() => setRestartDialog(false)}
         >
           <p className="dialog-copy">
-            Start a fresh game using the same saved squads, tactics deck,
-            scenario and number of phases. Reset VP to zero, phase/round to 1,
-            all tokens to starting TL, HP to maximum and units to Reserve.
-            Energy, Upgrades, statuses, used tactics, notes and the action log
-            are cleared; the opening tie roll must be resolved again.
-          </p>
+            {t("battlecompanion.start.a.fresh.game.using.the.same.saved.squads")}</p>
           <p>
-            The squad/deck snapshots are kept even if the catalog has changed.
-            The previous match remains available in Match history.
-          </p>
+            {t("battlecompanion.the.squad.deck.snapshots.are.kept.even.if.the")}</p>
           <div className="match-toolbar">
             <Button
               onClick={() =>
                 downloadJson(matchFile(match), "hangar-match-before-reset.json")
               }
             >
-              Export before reset
-            </Button>
+              {t("battlecompanion.export.before.reset")}</Button>
             <Button
               variant="danger"
               onClick={() => {
@@ -1423,9 +1313,8 @@ export default function BattleCompanion({
                 }
               }}
             >
-              Reset match
-            </Button>
-            <Button onClick={() => setRestartDialog(false)}>Cancel</Button>
+              {t("battlecompanion.reset.match")}</Button>
+            <Button onClick={() => setRestartDialog(false)}>{t("admin.cancel")}</Button>
           </div>
         </Dialog>
       )}
@@ -1443,18 +1332,14 @@ export default function BattleCompanion({
       )}
       {closeDialog && match && (
         <Dialog
-          title="Close this match permanently?"
+          title={t("battlecompanion.close.this.match.permanently")}
           onClose={() => setCloseDialog(false)}
         >
           <p className="dialog-copy">
-            Lock the current score: you {match.scores.me} VP, opponent{" "}
-            {match.scores.opponent} VP. Record any unscored Objectives before
-            closing. An unfinished activation is ended without adding points or
-            TL costs.
-          </p>
+            {t("battlecompanion.lock.the.current.score.you")}{localize(match.scores.me)} {t("battlecompanion.vp.opponent")}{" "}
+            {localize(match.scores.opponent)} {t("battlecompanion.vp.record.any.unscored.objectives.before.closing.an.unfinished")}</p>
           <label className="field-label">
-            Last player to act
-            <select
+            {t("battlecompanion.last.player.to.act")}<select
               className="text-input"
               value={closingActor ?? ""}
               onChange={(event) =>
@@ -1463,24 +1348,20 @@ export default function BattleCompanion({
                 )
               }
             >
-              <option value="">Not recorded</option>
-              <option value="me">You</option>
-              <option value="opponent">Opponent</option>
+              <option value="">{t("battlecompanion.not.recorded")}</option>
+              <option value="me">{t("battlecompanion.you")}</option>
+              <option value="opponent">{t("battlecompanion.opponent")}</option>
             </select>
           </label>
           <p>
-            The closed result remains saved and exportable, but gameplay, notes
-            and Undo are disabled. Reset match starts a new game with the same
-            setup.
-          </p>
+            {t("battlecompanion.the.closed.result.remains.saved.and.exportable.but.gameplay")}</p>
           <div className="match-toolbar">
             <Button
               onClick={() =>
                 downloadJson(matchFile(match), "hangar-match-before-close.json")
               }
             >
-              Export before closing
-            </Button>
+              {t("battlecompanion.export.before.closing")}</Button>
             <Button
               variant="danger"
               onClick={() => {
@@ -1492,9 +1373,8 @@ export default function BattleCompanion({
                 }
               }}
             >
-              Close match permanently
-            </Button>
-            <Button onClick={() => setCloseDialog(false)}>Cancel</Button>
+              {t("battlecompanion.close.match.permanently")}</Button>
+            <Button onClick={() => setCloseDialog(false)}>{t("admin.cancel")}</Button>
           </div>
         </Dialog>
       )}

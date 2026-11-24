@@ -1,5 +1,8 @@
+import { t } from "../i18n";
+import { useLocale } from "../i18n/react";
 // Illustrazione astratta originale dell'hangar: non rappresenta una carta o unità ufficiale.
 export default function HangarGraphic() {
+  useLocale();
   return (
     <div className="hangar-graphic" aria-hidden="true">
       <svg viewBox="0 0 600 440" fill="none">
@@ -132,22 +135,18 @@ export default function HangarGraphic() {
           letterSpacing="1.5"
         >
           <text x="363" y="157">
-            ASSEMBLY BAY
-          </text>
+            {t("hangargraphic.assembly.bay")}</text>
           <text x="99" y="212">
-            SYSTEM READY
-          </text>
+            {t("hangargraphic.system.ready")}</text>
           <text x="58" y="85">
-            HGR / 001
-          </text>
+            {t("hangargraphic.hgr.001")}</text>
           <text x="447" y="381">
-            LOCAL SYSTEM
-          </text>
+            {t("hangargraphic.local.system")}</text>
         </g>
       </svg>
       <div className="graphic-coordinate">
         <span className="live-dot" />
-        HANGAR ONLINE <span>01 / ∞</span>
+        {t("hangargraphic.hangar.online")}<span>01 / ∞</span>
       </div>
     </div>
   );

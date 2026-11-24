@@ -77,7 +77,7 @@ export function tacticsTypeOptions(catalog: Card[]): string[] {
   }
   return [...types.values()].sort();
 }
-export function filterCards(catalog: Card[], filters: CardFilters, context: Card[] = catalog): Card[] {
+export function filterCards(catalog: Card[], filters: CardFilters, context: Card[] = catalog, additionalSearchText?: (card: Card) => string): Card[] {
   const query = normalize(filters.query.trim());
   const hiddenSets = new Set(filters.hiddenSets);
   return catalog
@@ -89,6 +89,7 @@ export function filterCards(catalog: Card[], filters: CardFilters, context: Card
               card.name,
               card.code,
               card.text,
+              additionalSearchText?.(card),
               card.faction,
               ...card.traits,
               ...Object.values(card.metadata ?? {}),

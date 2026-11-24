@@ -1,3 +1,5 @@
+import { t, label as localize } from "../i18n";
+import { useLocale } from "../i18n/react";
 import { useState } from "react";
 import { Dices, RotateCcw } from "lucide-react";
 import type { Build, Card } from "../domain/schemas";
@@ -12,6 +14,7 @@ export default function TacticsDraw({ deck, cards, phases, onDetails }: {
   phases: number;
   onDetails: (card: Card) => void;
 }) {
+  useLocale();
   const [hands, setHands] = useState<Card[][]>([]);
   const drawn = hands.flat();
   const remaining = deck.entries.flatMap(({ cardId, quantity }) => {
@@ -39,22 +42,22 @@ export default function TacticsDraw({ deck, cards, phases, onDetails }: {
     setHands([...hands, hand]);
   }
 
-  return <section className="tactics-draw" aria-label="Tactics draw simulator">
-    <h3>Simulate a draw</h3>
-    <p>Draw 3 cards per phase. Cards already drawn stay out of the deck.</p>
+  return <section className="tactics-draw" aria-label={t("tacticsdraw.tactics.draw.simulator")}>
+    <h3>{t("tacticsdraw.simulate.a.draw")}</h3>
+    <p>{t("tacticsdraw.draw.3.cards.per.phase.cards.already.drawn.stay")}</p>
     <div className="tactics-draw-actions">
       {!complete && <Button variant="primary" disabled={count < cardsPerPhase} onClick={draw}>
-        <Dices size={16} />Draw 3 · Phase {hands.length + 1}
+        <Dices size={16} />{t("tacticsdraw.draw.3.phase")} {localize(hands.length + 1)}
       </Button>}
-      {hands.length > 0 && <Button onClick={() => setHands([])}><RotateCcw size={16} />Restart</Button>}
+      {hands.length > 0 && <Button onClick={() => setHands([])}><RotateCcw size={16} />{t("tacticsdraw.restart")}</Button>}
     </div>
     <p role="status">
-      {complete ? `Simulation complete · ${count} cards left` : `${count} cards left to draw`}
-      {!complete && count < cardsPerPhase && " · At least 3 available cards are needed for the next phase."}
+      {localize(complete ? t("tacticsdraw.simulation.complete.p0.cards.left", { p0: count }) : t("tacticsdraw.p0.cards.left.to.draw", { p0: count }))}
+      {localize(!complete && count < cardsPerPhase && " · At least 3 available cards are needed for the next phase.")}
     </p>
-    {remaining.length < deck.entries.length && <p>Unavailable cards are skipped.</p>}
+    {remaining.length < deck.entries.length && <p>{t("tacticsdraw.unavailable.cards.are.skipped")}</p>}
     {hands.map((hand, phase) => <div className="tactics-draw-hand" key={phase}>
-      <h4>Phase {phase + 1} · 3 cards drawn</h4>
+      <h4>{t("battlecompanion.phase")} {localize(phase + 1)} {t("tacticsdraw.3.cards.drawn")}</h4>
       <ul>{hand.map((card, slot) => <li key={slot}>
         <button type="button" onClick={() => onDetails(card)}>
           <CardArtwork card={card} />

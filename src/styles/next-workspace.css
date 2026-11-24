@@ -10,6 +10,7 @@
 }
 .interface-switch:hover { text-decoration: underline; }
 .sidebar .interface-switch { padding-inline: 12px; }
+.footer .interface-switch { color: var(--muted); font-size: .75rem; font-weight: 400; }
 .classic-beta-invite { display: flex; margin-bottom: .75rem; }
 .classic-beta-invite .interface-switch {
   padding: .375rem .75rem;

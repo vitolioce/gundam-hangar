@@ -1,3 +1,4 @@
+import { t, createMessageCatalog } from "../../i18n";
 import { totalCards } from "../builds";
 import { requiredSquadSize, validateBuild } from "../rules";
 import type { Build, Card, UnitCard } from "../schemas";
@@ -55,7 +56,7 @@ export function validateWeaknessCapabilities(printed: z.infer<typeof printedData
     const card = printed.cards.find(item => item.code === code && item.code.includes("-U"));
     if (!card || Object.values(capabilities).flat().some(name =>
       card.sections.filter(section => section.name === name).length !== 1,
-    )) throw new Error(`${code}: invalid weakness capability reference.`);
+    )) throw new Error(t("squad-weakness.p0.invalid.weakness.capability.reference", { p0: code }));
   }
   for (const codes of Object.values(tacticsCapabilities)) {
     if (new Set(codes).size !== codes.length || codes.some(code =>
@@ -96,7 +97,7 @@ const reach = (profile: Profile) => Math.max(0, ...profile.weapons.flatMap(weapo
 ));
 const sectionsFor = (member: Member, role: Role) => unitCapabilities[member.card.code ?? ""]?.[role] ?? [];
 
-function reachAlternative(squad: Build, builds: Build[], catalog: Card[], members: Member[], profiles: Profile[]) {
+function reachAlternative(squad: Build, builds: Build[], catalog: Card[], members: Member[], profiles: Profile[], text: typeof t) {
   const linked = builds.filter(item => item.kind === "deck" && item.squadId === squad.id);
   for (const candidate of profiles.filter(profile => reach(profile) > 2 && !members.some(member => member.card.id === profile.card.id))) {
     for (const current of members.filter(member => reach(member) <= 2)) {
@@ -104,7 +105,7 @@ function reachAlternative(squad: Build, builds: Build[], catalog: Card[], member
         entry.quantity > 1 ? [{ ...entry, quantity: entry.quantity - 1 }] : []);
       const preview = { ...squad, entries: [...entries, { cardId: candidate.card.id, quantity: 1 }] };
       if ([preview, ...linked].some(build => validateBuild(build, catalog, [preview, ...linked]).some(issue => issue.severity === "error"))) continue;
-      return `Try one ${candidate.card.name} (Range ${reach(candidate)}) in place of one ${current.card.name}. The proposed squad and linked decks pass Builder composition checks.`;
+      return text("squad-weakness.try.one.p0.range.p1.in.place.of.one", { p0: candidate.card.name, p1: reach(candidate), p2: current.card.name });
     }
   }
 }
@@ -114,6 +115,7 @@ export async function analyzeSquadWeakness({
 }: {
   squad: Build; deck?: Build; builds: Build[]; catalog: Card[]; verified: Card[]; profiles: Profile[];
 }) {
+  const { text: t, messages } = createMessageCatalog();
   const linked = deck?.kind === "deck" && deck.squadId === squad.id ? deck : undefined;
   const members = squad.entries.flatMap(entry => {
     const profile = profiles.find(item => item.card.id === entry.cardId);
@@ -139,7 +141,7 @@ export async function analyzeSquadWeakness({
   ) : [];
   const tacticAction = (role: Role) => {
     const proposal = proposals.find(item => tacticsCapabilities[role].includes(item.add.card.code ?? ""));
-    return proposal ? `Preview ${proposal.add.card.name}${proposal.remove ? ` for ${proposal.remove.name}` : " as an addition"} in Tactics Architect. ${proposal.gained[0].relationship.title}.` : undefined;
+    return proposal ? t("squad-weakness.preview.p0.p1.in.tactics.architect.p2", { p0: proposal.add.card.name, p1: proposal.remove ? t("weakness.replacement", { name: proposal.remove.name }) : " as an addition", p2: proposal.gained[0].relationship.title }) : undefined;
   };
 
   const numeric = members.filter(member => reach(member) > 0);
@@ -150,28 +152,28 @@ export async function analyzeSquadWeakness({
     result.push({
       id: "range-coverage", group: "offense", confidence: "Insufficient data",
       title: "Weapon coverage is incomplete",
-      evidence: [`${countCopies(numeric)} of ${total} selected copies have a verified numeric Range.`],
+      evidence: [t("squad-weakness.p0.of.p1.selected.copies.have.a.verified.numeric", { p0: countCopies(numeric), p1: total })],
       impact: "Unresolved cards or weapons can change the apparent reach of the squad.",
       actions: [], limitations: "Custom, edited and unavailable cards are excluded from official weapon analysis. SP uses its printed diagram.",
     });
   }
   if (numeric.length && extended.length === 0 && !missingReach) {
-    const alternative = reachAlternative(squad, builds, catalog, members, profiles);
+    const alternative = reachAlternative(squad, builds, catalog, members, profiles, t);
     result.push({
       id: "short-reach", group: "offense", confidence: area || total !== required ? "Conditional" : "Verified", attention: true,
       title: "Numeric weapons reach at most two hexes",
-      evidence: numeric.map(member => `${named(member)} · max numeric Range ${reach(member)}`),
+      evidence: numeric.map(member => t("squad-weakness.p0.max.numeric.range.p1", { p0: named(member), p1: reach(member) })),
       impact: "An opponent can make the squad spend movement before attacking on open ground. Close objectives may favor this roster.",
       actions: [alternative ?? "Use terrain or nearby objectives to approach within the printed Range."],
       limitations: "Two hexes marks a short approach in this report, not a balance cutoff. SP patterns, line of sight and the scenario can change practical reach.",
     });
   } else if (countCopies(extended) === 1 && known > 1 && !missingReach) {
     const [source] = extended;
-    const alternative = reachAlternative(squad, builds, catalog, members, profiles);
+    const alternative = reachAlternative(squad, builds, catalog, members, profiles, t);
     result.push({
       id: "reach-concentration", group: "offense", confidence: total !== required ? "Conditional" : "Verified", attention: true,
       title: "One unit provides numeric reach beyond two hexes",
-      evidence: [`${named(source)} · max numeric Range ${reach(source)}`, `${known - 1} other copies have no numeric weapon beyond Range 2.`],
+      evidence: [t("squad-weakness.p0.max.numeric.range.p1", { p0: named(source), p1: reach(source) }), t("squad-weakness.p0.other.copies.have.no.numeric.weapon.beyond.range", { p0: known - 1 })],
       impact: "If this unit is in Reserve or cannot see the target, longer numeric attacks may be unavailable.",
       actions: [alternative ?? "Keep another unit positioned to contest an objective while the ranged unit repositions or redeploys."],
       limitations: "This compares printed numeric ranges. SP patterns and Tactics can offer other attack options.",
@@ -185,7 +187,7 @@ export async function analyzeSquadWeakness({
       const report = await analyzeWeaponDamage(member.card, weapon.name, { accuracy: 0, activeShields: 0 },
         { strengthUpgrades: 0, values: {}, afterRoll: "none" });
       return report.status === "calculated"
-        ? `${member.card.name} · ${weapon.name}: ${report.gross.expected.toFixed(2)} expected damage · ${weapon.timelineCost} TL`
+        ? t("squad-weakness.p0.p1.p2.expected.damage.p3.tl", { p0: member.card.name, p1: weapon.name, p2: report.gross.expected.toFixed(2), p3: weapon.timelineCost })
         : undefined;
     }));
     const evidence = benchmarks.filter(item => item !== undefined);
@@ -213,7 +215,7 @@ export async function analyzeSquadWeakness({
   if (countCopies(withHp) !== total || total === 0) result.push({
     id: "hp-coverage", group: "defense", confidence: "Insufficient data",
     title: "Durability comparison is incomplete",
-    evidence: [`${countCopies(withHp)} of ${total} selected copies have verified HP.`],
+    evidence: [t("squad-weakness.p0.of.p1.selected.copies.have.verified.hp", { p0: countCopies(withHp), p1: total })],
     impact: "The available HP cannot describe the full squad.", actions: [],
     limitations: "Active Shields and other defenses require a game state. No survival score is inferred.",
   });
@@ -225,7 +227,7 @@ export async function analyzeSquadWeakness({
       id: "hp-spread", group: "defense", confidence: "Verified",
       title: uniqueHigh ? "One unit has the highest printed HP" : "Verified units have different printed HP",
       evidence: withHp.filter(member => member.hp === low || member.hp === high)
-        .map(member => `${named(member)} · ${member.hp} HP`),
+        .map(member => t("squad-weakness.p0.p1.hp", { p0: named(member), p1: member.hp! })),
       impact: uniqueHigh ? "If the higher-HP unit is unavailable, the other units may need more cover or a defensive response against the same attack."
         : "Lower-HP units may need cover or a defensive response when exposed to the same incoming attack.",
       actions: ["Compare incoming damage against the actual HP and active Shields of the intended defender."],
@@ -244,18 +246,18 @@ export async function analyzeSquadWeakness({
     result.push({
       id: `role-${role}`, group, confidence: sources.length || fromDeck.length ? "Conditional" : "Insufficient data",
       ...(deckOnly || single ? { attention: true as const } : {}),
-      title: deckOnly ? `${label} documented only in the selected deck`
-        : single ? `${label} on one documented unit`
-        : sources.length || fromDeck.length ? `${label} available through documented effects` : `No ${label.toLowerCase()} annotated for this selection`,
+      title: deckOnly ? t("squad-weakness.p0.documented.only.in.the.selected.deck", { p0: label })
+        : single ? t("squad-weakness.p0.on.one.documented.unit", { p0: label })
+        : sources.length || fromDeck.length ? t("squad-weakness.p0.available.through.documented.effects", { p0: label }) : t("squad-weakness.no.p0.annotated.for.this.selection", { p0: label }),
       evidence: [
-        ...sources.map(member => `Unit · ${named(member)}: ${sectionsFor(member, role).join(", ")}`),
-        ...fromDeck.map(row => `Selected deck · ${row.card.name} ×${row.quantity}${row.card.code === "ST01-T13" ? " · grants 1 Shield Upgrade" : ""}`),
+        ...sources.map(member => t("weakness.unitEvidence", { name: named(member), sections: sectionsFor(member, role).join(", ") })),
+        ...fromDeck.map(row => t("squad-weakness.selected.deck.p0.p1.p2", { p0: row.card.name, p1: row.quantity, p2: row.card.code === "ST01-T13" ? " · grants 1 Shield Upgrade" : "" })),
         ...(sources.length || fromDeck.length ? [] : ["No matching verified capability reference in this selection."]),
       ],
       impact: role === "defense" ? "Retargeting, mitigation or repair may protect a unit when their own conditions are met."
         : role === "mobility" ? "Repositioning may help the squad reach an objective or an eligible target."
         : "Status, displacement or Timeline effects may interrupt a planned activation or attack.",
-      actions: action ? [action] : fromDeck.length ? [`Keep ${fromDeck[0].card.name} in mind when planning the relevant play window.`]
+      actions: action ? [action] : fromDeck.length ? [t("squad-weakness.keep.p0.in.mind.when.planning.the.relevant.play", { p0: fromDeck[0].card.name })]
         : sources.length ? ["Review the printed trigger before relying on this option."] : [],
       limitations: role === "mobility"
         ? "Effects may apply only to a component or movement type. Standard movement remains available. Tactics require a draw and a legal play window."
@@ -272,8 +274,8 @@ export async function analyzeSquadWeakness({
     result.push({
       id: "synergy-dependency", group: "dependencies", confidence: "Conditional", attention: true,
       title: "Several documented combinations share one unit",
-      evidence: [`${named(lead.member)} is named in ${lead.uses.length} combinations.`,
-        ...lead.uses.slice(0, 3).map(match => `${match.relationship.title} · ${match.relationship.conditions[0]}`)],
+      evidence: [t("squad-weakness.p0.is.named.in.p1.combinations", { p0: named(lead.member), p1: lead.uses.length }),
+        ...lead.uses.slice(0, 3).map(match => t("weakness.combination", { title: match.relationship.title, conditions: match.relationship.conditions[0] }))],
       impact: "Reserve, positioning or a missed trigger can postpone several options at once.",
       actions: ["Plan an activation or objective route that remains useful while this unit is unavailable."],
       limitations: "Counts come from documented synergies, including eligible Tactics present in the selected deck. The list does not estimate combo strength or likelihood.",
@@ -286,8 +288,8 @@ export async function analyzeSquadWeakness({
       id: "tactics-dependency", group: "dependencies", confidence: "Conditional",
       title: "Some combinations depend on a specific draw",
       evidence: tactics.flatMap(row => [
-        `${row.card.name} ×${row.quantity} · ${row.synergies.length} documented interaction(s)`,
-        ...row.synergies.map(match => `${match.relationship.title} · ${match.relationship.conditions.join(" ")}`),
+        t("squad-weakness.p0.p1.p2.documented.interaction.s", { p0: row.card.name, p1: row.quantity, p2: row.synergies.length }),
+        ...row.synergies.map(match => t("weakness.combination", { title: match.relationship.title, conditions: { messages: match.relationship.conditions, separator: " " } })),
       ]),
       impact: "Deck membership does not guarantee that the card is in hand when the trigger occurs.",
       actions: ["Keep a unit-based option available for activations when this card is unavailable."],
@@ -295,5 +297,5 @@ export async function analyzeSquadWeakness({
     });
   }
   return { observations: result.sort((a, b) => Number(Boolean(b.attention)) - Number(Boolean(a.attention))),
-    known, total, required, squadLegal, skipped, deckCoverage };
+    known, total, required, squadLegal, skipped, deckCoverage, messages };
 }

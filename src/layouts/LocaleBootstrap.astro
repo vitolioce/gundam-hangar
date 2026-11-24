@@ -1,0 +1,15 @@
+---
+import { localeStorageKey } from '../i18n';
+---
+<script is:inline define:vars={{ localeStorageKey }}>
+  (() => {
+    let language = 'en';
+    try { if (localStorage.getItem(localeStorageKey) === 'it') language = 'it'; } catch {}
+    document.documentElement.lang = language;
+    if (language === 'it') {
+      document.documentElement.dataset.localePending = '';
+      // Never leave a static page hidden if hydration is unavailable.
+      setTimeout(() => document.documentElement.removeAttribute('data-locale-pending'), 3000);
+    }
+  })();
+</script>

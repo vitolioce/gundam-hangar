@@ -1,14 +1,15 @@
 ---
+import { translate } from "../i18n";
 import App from "../components/App";
 import SiteLayout from "./SiteLayout.astro";
 import { viewLabels, type View, type WorkspacePrefix } from "../domain/navigation";
 import "../styles/next-workspace.css";
 
-interface Props { view?: View; prefix?: WorkspacePrefix }
-const { view = "overview", prefix = "" } = Astro.props;
-const modern = prefix === "/next";
+// Presentation can be promoted independently of URL prefixes; existing routes keep their defaults.
+interface Props { view?: View; prefix?: WorkspacePrefix; modern?: boolean }
+const { view = "overview", prefix = "", modern = prefix !== "/old" && prefix !== "/old-style" } = Astro.props;
 ---
-<SiteLayout modern={modern} title={view === "overview" ? undefined : `${viewLabels[view]} — HANGAR`}>
+<SiteLayout modern={modern} legacy={prefix === "/old"} title={view === "overview" ? undefined : `${viewLabels[view]} — HANGAR`}>
   <App client:load initialView={view} modern={modern} prefix={prefix} />
-  <noscript>HANGAR requires JavaScript for its builders and browser storage. Enable JavaScript and reload the page.</noscript>
+  <noscript>{translate("en", "locale.noscript")}</noscript>
 </SiteLayout>

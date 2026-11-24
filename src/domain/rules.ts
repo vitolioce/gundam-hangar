@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 import type { Build, Card } from "./schemas";
 import { cardMatchesBuild, totalCards } from "./builds";
 import { cardFilterAffiliations, signatureTitle } from "./card-affiliations";
@@ -109,7 +110,7 @@ export function tacticsEligibility(
     };
   const scenario = card.metadata?.Scenario?.trim();
   if (scenario && key(squad.scenario?.name ?? "") !== key(scenario))
-    return { allowed: false, reason: `Requires the ${scenario} scenario.` };
+    return { allowed: false, reason: t("rules.requires.the.p0.scenario", { p0: scenario }) };
   const units = squadUnits(squad, catalog);
   const signature = signatureTitle(card);
   if (
@@ -121,7 +122,7 @@ export function tacticsEligibility(
   )
     return {
       allowed: false,
-      reason: `Requires a unit with the signature title “${signature}”.`,
+      reason: t("rules.requires.a.unit.with.the.signature.title.p0", { p0: signature }),
     };
   const traits = card.traits.filter(
     (trait) => !signature || key(trait) !== key(signature),
@@ -136,14 +137,14 @@ export function tacticsEligibility(
   )
     return {
       allowed: false,
-      reason: `Requires a squad unit with a matching trait: ${traits.join(" / ")}.`,
+      reason: t("rules.requires.a.squad.unit.with.a.matching.trait.p0", { p0: traits.join(" / ") }),
     };
   return {
     allowed: true,
     reason: signature
-      ? `Signature: ${signature}. Only the matching allied unit can use this card.`
+      ? t("rules.signature.p0.only.the.matching.allied.unit.can.use", { p0: signature })
       : traits.length
-        ? `Unlocked by squad trait: ${traits.join(" / ")}. Check effect text for targeting.`
+        ? t("rules.unlocked.by.squad.trait.p0.check.effect.text.for", { p0: traits.join(" / ") })
         : "Unrestricted tactics card. Check effect text for targeting.",
   };
 }
@@ -170,7 +171,7 @@ export function additionIssue(
       : "Only Mass Produced units can have multiple copies of the same card number.";
   if (build.kind === "squad") {
     if (totalCards(build) >= requiredSquadSize(build))
-      return `The squad has reached its ${requiredSquadSize(build)}-unit limit.`;
+      return t("rules.the.squad.has.reached.its.p0.unit.limit", { p0: requiredSquadSize(build) });
   } else {
     const squad = linkedSquad(build, builds);
     const eligibility = tacticsEligibility(card, squad, catalog);
@@ -198,13 +199,13 @@ export function validateBuild(
     const card = catalog.find((candidate) => candidate.id === entry.cardId);
     if (!card) {
       error(
-        `Card missing from the local catalog: ${entry.cardId}. Reference preserved; composition cannot be checked.`,
+        t("rules.card.missing.from.the.local.catalog.p0.reference.preserved", { p0: entry.cardId }),
         "missing-card",
       );
       continue;
     }
     if (!cardMatchesBuild(card, build.kind)) {
-      error(`${card.name}: card type incompatible with this builder.`, "wrong-type");
+      error(t("rules.p0.card.type.incompatible.with.this.builder", { p0: card.name }), "wrong-type");
       continue;
     }
     const setupIssue = unitSelectionIssue(card);
@@ -221,15 +222,15 @@ export function validateBuild(
       );
     if (build.kind === "squad" && count > 1 && isMassProduced(card))
       warning(
-        `${card.name}: distinguish each miniature, card, and Timeline token (p. 39).`,
+        t("rules.p0.distinguish.each.miniature.card.and.timeline.token.p", { p0: card.name }),
       );
     if (!card.code)
       warning(
-        `${card.name}: card number unavailable; duplicate checking uses its local ID.`,
+        t("rules.p0.card.number.unavailable.duplicate.checking.uses.its.local", { p0: card.name }),
       );
     if (card.source.kind !== "official" || card.locallyEdited || card.isDemo)
       warning(
-        `${card.name}: custom, edited, or unverified data; confirm traits and signature title against the official card.`,
+        t("rules.p0.custom.edited.or.unverified.data.confirm.traits.and", { p0: card.name }),
       );
     incomplete ||= Boolean(card.dataWarnings?.length);
     if (build.kind === "deck") {
@@ -244,7 +245,7 @@ export function validateBuild(
   if (build.kind === "squad") {
     if (totalCards(build) !== requiredSquadSize(build))
       error(
-        `Squad requires ${requiredSquadSize(build)} units; selected ${totalCards(build)}.`,
+        t("rules.squad.requires.p0.units.selected.p1", { p0: requiredSquadSize(build), p1: totalCards(build) }),
         "composition-size",
       );
     if (!build.entries.length) error("The squad is empty.", "empty-build");
@@ -263,7 +264,7 @@ export function validateBuild(
       if (squadIssues.some((issue) => issue.severity === "error"))
         error(
           totalCards(squad) !== requiredSquadSize(squad)
-            ? `The linked squad requires ${requiredSquadSize(squad)} units; selected ${totalCards(squad)}. Complete it in Units.`
+            ? t("rules.the.linked.squad.requires.p0.units.selected.p1.complete", { p0: requiredSquadSize(squad), p1: totalCards(squad) })
             : "The linked squad has composition errors. Open Units to resolve them.",
           squadIssues.some(issue => issue.severity === "error" && issue.code !== "composition-size" && issue.code !== "empty-build")
             ? "linked-squad-invalid" : "linked-squad-size",
@@ -281,7 +282,7 @@ export function validateBuild(
     }
     if (totalCards(build) !== targetSize)
       error(
-        `Deck requires exactly ${targetSize} tactics cards for ${gamePhases(squad)} game phases; selected ${totalCards(build)}.`,
+        t("rules.deck.requires.exactly.p0.tactics.cards.for.p1.game", { p0: targetSize, p1: gamePhases(squad), p2: totalCards(build) }),
         "composition-size",
       );
   }

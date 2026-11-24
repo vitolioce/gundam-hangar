@@ -1,3 +1,8 @@
+import { localizeNotice } from "../i18n/legacy";
+import { t, label as localize } from "../i18n";
+import { useLocale } from "../i18n/react";
+import { cardText } from "../i18n/card-text";
+import { CardTranslationBadge } from "./CardTranslation";
 import { tacticsEffectText } from "./tactics-effect-text";
 import { useEffect, useMemo, useState } from "react";
 import { totalCards } from "../domain/builds";
@@ -15,6 +20,7 @@ export default function TacticsArchitect({ cards, builds, preferredSquadId, pref
   cards: Card[]; builds: Build[]; preferredSquadId?: string; preferredDeckId?: string;
   onDetails: CardDetails; onOpenProposal: (deck: Build) => boolean;
 }) {
+  useLocale();
   const [squadId, setSquadId] = useState<string>();
   const [deckId, setDeckId] = useState<string>();
   const [loaded, setLoaded] = useState<{ catalog: Card[]; verified?: Card[] }>();
@@ -33,23 +39,23 @@ export default function TacticsArchitect({ cards, builds, preferredSquadId, pref
   const deck = decks.find(build => build.id === (deckId ?? preferredDeckId)) ?? decks[0];
 
   return <section className="architect">
-    <SectionHeading eyebrow="Core Rulebook v1.2" title="Tactics Architect" />
-    <p className="page-intro">Review your deck’s composition and interactions, compare suggested changes and explore Tactics.</p>
+    <SectionHeading eyebrow={t("tacticsarchitect.core.rulebook.v1.2")} title={t("sidebar.tactics.architect")} />
+    <p className="page-intro">{t("tacticsarchitect.review.your.deck.s.composition.and.interactions.compare.suggested")}</p>
     <div className="architect-panel architect-filters">
-      <label>Squad<select aria-label="Squad" value={squad?.id ?? ""} onChange={event => {
+      <label>{t("builder.squad")}<select aria-label={t("builder.squad")} value={squad?.id ?? ""} onChange={event => {
         setSquadId(event.target.value); setDeckId(undefined);
       }}>
-        {!squads.length && <option value="">No saved squads</option>}
+        {!squads.length && <option value="">{t("synergyanalyzer.no.saved.squads")}</option>}
         {squads.map(build => <option key={build.id} value={build.id}>{build.name}</option>)}
       </select></label>
-      <label>Tactics deck<select aria-label="Tactics deck" value={deck?.id ?? ""} onChange={event => setDeckId(event.target.value)}>
-        {!decks.length && <option value="">No linked decks</option>}
+      <label>{t("builder.tactics.deck")}<select aria-label={t("builder.tactics.deck")} value={deck?.id ?? ""} onChange={event => setDeckId(event.target.value)}>
+        {!decks.length && <option value="">{t("tacticsarchitect.no.linked.decks")}</option>}
         {decks.map(build => <option key={build.id} value={build.id}>{build.name}</option>)}
       </select></label>
     </div>
     {!deck || !squad
-      ? <p className="architect-note">Create a squad and linked deck in the Builder to analyze it here.</p>
-      : !sources ? <p role="status">Checking card revisions…</p>
+      ? <p className="architect-note">{t("tacticsarchitect.create.a.squad.and.linked.deck.in.the.builder")}</p>
+      : !sources ? <p role="status">{t("synergyanalyzer.checking.card.revisions")}</p>
       : <DeckWorkspace key={JSON.stringify([squad.id, squad.entries, squad.phases, deck.id, deck.entries])}
           squad={squad} deck={deck} cards={cards} verified={sources.verified ?? []}
           onDetails={onDetails} onOpenProposal={onOpenProposal} verificationAvailable={Boolean(sources.verified)} />}
@@ -61,13 +67,14 @@ function DeckWorkspace({ squad, deck, cards, verified, onDetails, onOpenProposal
   onOpenProposal: (deck: Build) => boolean; verificationAvailable: boolean;
 }) {
   const [area, setArea] = useState<(typeof areas)[number]>("Deck Overview");
-  const analysis = useMemo(() => analyzeTacticsDeck(squad, deck, cards, verified), [squad, deck, cards, verified]);
+  const locale = useLocale();
+  const analysis = useMemo(() => analyzeTacticsDeck(squad, deck, cards, verified), [squad, deck, cards, verified, locale]);
   return <>
-    <nav className="architect-tabs" aria-label="Tactics Architect areas">
+    <nav className="architect-tabs" aria-label={t("tacticsarchitect.tactics.architect.areas")}>
       {areas.map(item => <Button key={item} aria-pressed={item === area}
-        variant={item === area ? "primary" : "secondary"} onClick={() => setArea(item)}>{item}</Button>)}
+        variant={item === area ? "primary" : "secondary"} onClick={() => setArea(item)}>{localize(item)}</Button>)}
     </nav>
-    {!verificationAvailable && <p role="status" className="architect-note">Card revision verification requires HTTPS or localhost. Card composition is available.</p>}
+    {!verificationAvailable && <p role="status" className="architect-note">{t("tacticsarchitect.card.revision.verification.requires.https.or.localhost.card.composition")}</p>}
     {area === "Deck Overview" && <DeckOverview analysis={analysis} />}
     {area === "Deck Improvements" && <Improvements analysis={analysis} squad={squad} deck={deck} cards={cards}
       onOpenProposal={onOpenProposal} onDetails={onDetails} />}
@@ -86,47 +93,49 @@ function printedCosts(rows: TacticsRow[], resource: "timeline" | "energy") {
     else unknown += row.quantity;
   }
   return [...[...counts].sort(([a], [b]) => a - b).map(([cost, copies]) => `${cost} × ${copies}`),
-    ...(absent ? [`${absent} with no printed cost`] : []), ...(unknown ? [`${unknown} unverified`] : [])].join(" · ") || "—";
+    ...(absent ? [t("tacticsarchitect.p0.with.no.printed.cost", { p0: absent })] : []), ...(unknown ? [t("tacticsarchitect.p0.unverified", { p0: unknown })] : [])].join(" · ") || "—";
 }
 
 function DeckOverview({ analysis }: { analysis: DeckAnalysis }) {
+  useLocale();
   const categories = ["Attack", "Command", "Response", "Unknown"] as const;
   const noMatch = analysis.selected.filter(row => !row.synergies.length);
   const covered = analysis.selected.filter(row => row.synergies.length);
   const interactionCount = covered.reduce((total, row) => total + row.synergies.length, 0);
   const issues = analysis.issues.filter(issue => issue.code !== "gameplay-data");
-  return <section className="architect-panel architect-overview" aria-label="Deck Overview">
+  return <section className="architect-panel architect-overview" aria-label={t("tacticsarchitect.deck.overview")}>
     <section>
-      <h2>Card Composition</h2>
+      <h2>{t("tacticsarchitect.card.composition")}</h2>
       <dl className="architect-stats">
         {categories.map(category => {
           const count = analysis.selected.filter(row => row.category === category)
             .reduce((sum, row) => sum + row.quantity, category === "Unknown" ? analysis.unresolved : 0);
           return category !== "Unknown" || count > 0
-            ? <div key={category}><dt>{category}</dt><dd>{count}</dd></div>
+            ? <div key={category}><dt>{localize(category)}</dt><dd>{localize(count)}</dd></div>
             : null;
         })}
       </dl>
-      {issues.length > 0 && <ul className="architect-note">{issues.map((issue, index) => <li key={index}>{issue.message}</li>)}</ul>}
+      {issues.length > 0 && <ul className="architect-note">{issues.map((issue, index) => <li key={index}>{localizeNotice(issue.message)}</li>)}</ul>}
     </section>
     <section>
-      <h3>Documented interactions in this deck ({interactionCount})</h3>
+      <h3>{t("tacticsarchitect.documented.interactions.in.this.deck")}{localize(interactionCount)})</h3>
       {covered.length ? <ul className="architect-interactions">{covered.map(row => <li key={row.card.id}>
         <strong>{row.card.name}</strong>
         {row.synergies.map(({ relationship }) => <p className="architect-note" key={relationship.id}>
-          {relationship.mechanism}
+          {localize(relationship.mechanism)}
         </p>)}
-      </li>)}</ul> : <p className="architect-note">No documented interactions for the current deck and squad.</p>}
+      </li>)}</ul> : <p className="architect-note">{t("tacticsarchitect.no.documented.interactions.for.the.current.deck.and.squad")}</p>}
     </section>
     {noMatch.length > 0 && <section>
-      <h3>Cards without a documented interaction ({noMatch.length})</h3>
-      <p className="architect-note">These cards may still be useful for the scenario or play style.</p>
+      <h3>{t("tacticsarchitect.cards.without.a.documented.interaction")}{noMatch.length})</h3>
+      <p className="architect-note">{t("tacticsarchitect.these.cards.may.still.be.useful.for.the.scenario")}</p>
       <ul className="architect-card-names">{noMatch.map(row => <li key={row.card.id}>{row.card.name}</li>)}</ul>
     </section>}
   </section>;
 }
 
 function TacticsExplorer({ rows, onDetails }: { rows: TacticsRow[]; onDetails: CardDetails }) {
+  useLocale();
   const [category, setCategory] = useState("");
   const [eligibility, setEligibility] = useState("eligible");
   const [synergy, setSynergy] = useState("");
@@ -134,34 +143,35 @@ function TacticsExplorer({ rows, onDetails }: { rows: TacticsRow[]; onDetails: C
     (!eligibility || row.eligibility.allowed === (eligibility === "eligible")) &&
     (!synergy || Boolean(row.synergies.length) === (synergy === "documented")));
   return <section className="architect-panel">
-    <h2>Tactics Explorer</h2>
+    <h2>{t("tacticsarchitect.tactics.explorer")}</h2>
     <div className="architect-filters">
-      <label>Type<select aria-label="Type" value={category} onChange={event => setCategory(event.target.value)}>
-        <option value="">All types</option>{["Attack", "Command", "Response", "Unknown"].map(item => <option key={item}>{item}</option>)}
+      <label>{t("tacticsarchitect.type")}<select aria-label={t("tacticsarchitect.type")} value={category} onChange={event => setCategory(event.target.value)}>
+        <option value="">{t("catalog.all.types")}</option>{["Attack", "Command", "Response", "Unknown"].map(item => <option key={item} value={item}>{localize(item)}</option>)}
       </select></label>
-      <label>Eligibility<select aria-label="Eligibility" value={eligibility} onChange={event => setEligibility(event.target.value)}>
-        <option value="eligible">Eligible</option><option value="ineligible">Ineligible</option><option value="">All cards</option>
+      <label>{t("tacticsarchitect.eligibility")}<select aria-label={t("tacticsarchitect.eligibility")} value={eligibility} onChange={event => setEligibility(event.target.value)}>
+        <option value="eligible">{t("tacticsarchitect.eligible")}</option><option value="ineligible">{t("tacticsarchitect.ineligible")}</option><option value="">{t("tacticsarchitect.all.cards")}</option>
       </select></label>
-      <label>Interactions<select aria-label="Interactions" value={synergy} onChange={event => setSynergy(event.target.value)}>
-        <option value="">All cards</option><option value="documented">Documented</option><option value="none">No annotation</option>
+      <label>{t("tacticsarchitect.interactions")}<select aria-label={t("tacticsarchitect.interactions")} value={synergy} onChange={event => setSynergy(event.target.value)}>
+        <option value="">{t("tacticsarchitect.all.cards")}</option><option value="documented">{t("tacticsarchitect.documented")}</option><option value="none">{t("tacticsarchitect.no.annotation")}</option>
       </select></label>
     </div>
-    <p className="architect-note" role="status">{visible.length} cards</p>
+    <p className="architect-note" role="status">{visible.length} {t("matchsetupreview.cards")}</p>
     <div className="architect-explorer">{visible.map(row => <article key={row.card.id}>
       <div className="architect-art"><CardArtwork card={row.card} /></div>
       <div>
         <h3>{row.card.name}</h3>
-        <p className="architect-note">{row.category} · {row.quantity ? `In deck ×${row.quantity}` : "Outside deck"}{row.signature && ` · Signature: ${row.signature}`}</p>
-        <p className="architect-note">{row.eligibility.allowed ? "Eligible." : "Ineligible."} {row.eligibility.reason}</p>
-        <details><summary>Costs, effects and interactions</summary>
-          <p>Timeline {printedCosts([{ ...row, quantity: 1 }], "timeline")} · Energy {printedCosts([{ ...row, quantity: 1 }], "energy")}</p>
-          {tacticsEffectText(row.card.text) && <p className="architect-effect">{tacticsEffectText(row.card.text)}</p>}
+        <p className="architect-note">{localize(row.category)} · {localize(row.quantity ? t("tacticsarchitect.in.deck.p0", { p0: row.quantity }) : "Outside deck")}{localize(row.signature && ` · Signature: ${row.signature}`)}</p>
+        <p className="architect-note">{localize(row.eligibility.allowed ? "Eligible." : "Ineligible.")} {localize(row.eligibility.reason)}</p>
+        <details><summary>{t("tacticsarchitect.costs.effects.and.interactions")}</summary>
+          <p>{t("tacticsarchitect.timeline")} {localize(printedCosts([{ ...row, quantity: 1 }], "timeline"))} {t("tacticsarchitect.energy")} {localize(printedCosts([{ ...row, quantity: 1 }], "energy"))}</p>
+          <CardTranslationBadge card={row.card} />
+          {tacticsEffectText(cardText(row.card).text) && <p className="architect-effect">{tacticsEffectText(cardText(row.card).text)}</p>}
           {row.synergies.map(match => <div key={match.relationship.id}>
-            <strong>{match.relationship.title}</strong>
-            <p>{match.relationship.mechanism}</p>
-            <ul>{match.relationship.conditions.map(condition => <li key={condition}>{condition}</li>)}</ul>
+            <strong>{localize(match.relationship.title)}</strong>
+            <p>{localize(match.relationship.mechanism)}</p>
+            <ul>{match.relationship.conditions.map(condition => <li key={condition}>{localize(condition)}</li>)}</ul>
           </div>)}
-          <Button variant="ghost" onClick={() => onDetails(row.card)}>Open card details</Button>
+          <Button variant="ghost" onClick={() => onDetails(row.card)}>{t("tacticsarchitect.open.card.details")}</Button>
         </details>
       </div>
     </article>)}</div>
@@ -172,27 +182,27 @@ function Improvements({ analysis, squad, deck, cards, onOpenProposal, onDetails 
   analysis: DeckAnalysis; squad: Build; deck: Build; cards: Card[];
   onOpenProposal: (deck: Build) => boolean; onDetails: CardDetails;
 }) {
+  useLocale();
   const proposals = useMemo(() => proposeDeckChanges(squad, deck, cards, analysis), [squad, deck, cards, analysis]);
   const [selected, setSelected] = useState<string>();
   const [failure, setFailure] = useState(false);
   const preview = proposals.find(proposal => proposal.key === selected);
   return <section className="architect-panel">
-    <h2>Deck Improvements</h2>
-    <p className="architect-note">Alternatives are ordered by documented interactions added and lost. Their value depends on the scenario and when you can play the card.</p>
-    {proposals.length === 0 && <p>No supported addition or legal one-card swap found. Check composition issues in the overview.</p>}
+    <h2>{t("tacticsarchitect.deck.improvements")}</h2>
+    <p className="architect-note">{t("tacticsarchitect.alternatives.are.ordered.by.documented.interactions.added.and.lost")}</p>
+    {proposals.length === 0 && <p>{t("tacticsarchitect.no.supported.addition.or.legal.one.card.swap.found")}</p>}
     {proposals.map(proposal => <div className="architect-proposal" key={proposal.key}>
-      <h3>{proposal.remove ? `Swap ${proposal.remove.name} for ${proposal.add.card.name}` : `Add ${proposal.add.card.name}`}</h3>
-      <p>{proposal.gained.map(match => match.relationship.title).join(" · ")}</p>
-      <p className="architect-note">{proposal.legal ? "Passes composition checks" : "Preview only · deck remains incomplete"} · {proposal.lost.length} documented interactions lost</p>
+      <h3>{localize(proposal.remove ? t("tacticsarchitect.swap.p0.for.p1", { p0: proposal.remove.name, p1: proposal.add.card.name }) : t("tacticsarchitect.add.p0", { p0: proposal.add.card.name }))}</h3>
+      <p>{proposal.gained.map(match => localize(match.relationship.title)).join(" · ")}</p>
+      <p className="architect-note">{localize(proposal.legal ? "Passes composition checks" : "Preview only · deck remains incomplete")} · {proposal.lost.length} {t("tacticsarchitect.documented.interactions.lost")}</p>
       <Button aria-expanded={preview?.key === proposal.key} onClick={() => {
         setFailure(false); setSelected(preview?.key === proposal.key ? undefined : proposal.key);
-      }}>{preview?.key === proposal.key ? "Close preview" : "Preview changes"}</Button>
+      }}>{localize(preview?.key === proposal.key ? "Close preview" : "Preview changes")}</Button>
       {preview?.key === proposal.key && <div className="architect-preview">
         <ProposalPreview proposal={preview} original={deck} cards={cards} onDetails={onDetails} />
         {preview.legal && <Button variant="primary" onClick={() => setFailure(!onOpenProposal(preview.preview))}>
-          Save a copy and open Builder
-        </Button>}
-        {failure && <p role="alert">The copy could not be saved. Check the workspace message for details.</p>}
+          {t("tacticsarchitect.save.a.copy.and.open.builder")}</Button>}
+        {failure && <p role="alert">{t("tacticsarchitect.the.copy.could.not.be.saved.check.the.workspace")}</p>}
       </div>}
     </div>)}
   </section>;
@@ -201,31 +211,32 @@ function Improvements({ analysis, squad, deck, cards, onOpenProposal, onDetails 
 function ProposalPreview({ proposal, original, cards, onDetails }: {
   proposal: DeckProposal; original: Build; cards: Card[]; onDetails: CardDetails;
 }) {
+  useLocale();
   return <>
     <div className="architect-compositions">
       {[original, proposal.preview].map((build, index) => <section key={index}>
-        <h4>{index ? "Proposal" : "Original"} · {totalCards(build)} cards</h4>
+        <h4>{localize(index ? "Proposal" : "Original")} · {localize(totalCards(build))} {t("matchsetupreview.cards")}</h4>
         <ul>{build.entries.map(entry => <li key={entry.cardId}>
-          {index === 0 && entry.cardId === proposal.remove?.id ? "− " : index === 1 && entry.cardId === proposal.add.card.id ? "+ " : ""}
+          {localize(index === 0 && entry.cardId === proposal.remove?.id ? "− " : index === 1 && entry.cardId === proposal.add.card.id ? "+ " : "")}
           {cards.find(card => card.id === entry.cardId)?.name ?? entry.cardId} ×{entry.quantity}
         </li>)}</ul>
       </section>)}
     </div>
-    <Button variant="ghost" onClick={() => onDetails(proposal.add.card)}>Open {proposal.add.card.name}</Button>
-    <h4>Interactions gained</h4>
-    <p className="architect-note">Playing the Tactics still requires the card in hand, a valid play window and an available Tactics play.</p>
+    <Button variant="ghost" onClick={() => onDetails(proposal.add.card)}>{t("guide.open")} {proposal.add.card.name}</Button>
+    <h4>{t("tacticsarchitect.interactions.gained")}</h4>
+    <p className="architect-note">{t("tacticsarchitect.playing.the.tactics.still.requires.the.card.in.hand")}</p>
     {proposal.gained.map(match => <div key={match.relationship.id}>
-      <strong>{match.relationship.title}</strong>
+      <strong>{localize(match.relationship.title)}</strong>
       <p>{match.evidence.filter(ref => ref.card.kind === "unit").map(ref =>
         [ref.card.name, ...ref.sections].join(" · "),
       ).join(" / ")}</p>
-      <p>{match.relationship.mechanism}</p>
-      <ul>{match.relationship.conditions.map(condition => <li key={condition}>{condition}</li>)}</ul>
-      <p className="architect-note">{match.relationship.limits}</p>
+      <p>{localize(match.relationship.mechanism)}</p>
+      <ul>{match.relationship.conditions.map(condition => <li key={condition}>{localize(condition)}</li>)}</ul>
+      <p className="architect-note">{localize(match.relationship.limits)}</p>
     </div>)}
-    {proposal.lost.length > 0 && <><h4>Interactions lost</h4>
-      <ul>{proposal.lost.map(match => <li key={match.relationship.id}>{match.relationship.title}</li>)}</ul>
+    {proposal.lost.length > 0 && <><h4>{t("tacticsarchitect.interactions.lost")}</h4>
+      <ul>{proposal.lost.map(match => <li key={match.relationship.id}>{localize(match.relationship.title)}</li>)}</ul>
     </>}
-    <p className="architect-note">Preview only. The original deck stays as saved.</p>
+    <p className="architect-note">{t("tacticsarchitect.preview.only.the.original.deck.stays.as.saved")}</p>
   </>;
 }

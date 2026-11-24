@@ -4,6 +4,12 @@
   "installCommand": "npm ci",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/next", "destination": "/", "permanent": true },
+    { "source": "/next/:path*", "destination": "/:path*", "permanent": true },
+    { "source": "/old-style", "destination": "/old", "permanent": true },
+    { "source": "/old-style/:path*", "destination": "/old/:path*", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",

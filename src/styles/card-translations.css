@@ -1,0 +1,6 @@
+.card-translation-badge { display: inline-block; max-width: 100%; color: inherit; opacity: .8; border: 1px solid currentColor; border-radius: 4px; padding: 3px 6px; font-size: .66rem; line-height: 1.4; white-space: normal; margin-block: 4px; }
+.card-original-text { margin-block: 14px; padding: 10px 12px; border: 1px solid var(--border, #8886); border-radius: 6px; overflow-wrap: anywhere; }
+.card-original-text > summary { cursor: pointer; font-weight: 600; }
+.card-original-text p { white-space: pre-wrap; line-height: 1.6; }
+.card-original-text h4 { margin-top: 16px; }
+.card-translation-explanation { font-size: .8rem; opacity: .8; }

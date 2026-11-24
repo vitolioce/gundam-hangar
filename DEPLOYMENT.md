@@ -11,9 +11,13 @@ Il sito è pubblico. In produzione e nell’anteprima della build non ci sono lo
 
 Non caricare node_modules/, .git/, .astro/, artifacts/, backups/ o file .env. Vercel rigenera dist/ dai sorgenti. I collegamenti Vercel locali e i backup sono ignorati da Git.
 
-## Public Beta
+## Cyberpunk e interfaccia classica
 
-`/` serve la versione stabile, `/next` la Public Beta e `/old-style` un accesso diretto alla stabile. Per condividere i salvataggi, pubblica entrambi i percorsi sullo stesso dominio e protocollo. La build verifica la separazione delle interfacce e i collegamenti tra le versioni.
+`/` e le route principali servono il Cyberpunk; `/old` e `/old/...` conservano la precedente interfaccia. Il cambio di interfaccia è disponibile soltanto nei footer. Entrambe usano le stesse chiavi localStorage e gli stessi cataloghi: pubblicale sullo stesso dominio e protocollo per condividere squadre, mazzi, partite e lingua.
+
+`/next` e `/next/...` reindirizzano alle route principali; `/old-style` e i suoi percorsi reindirizzano a `/old`. Vercel applica redirect permanenti HTTP; le pagine statiche di compatibilità usano `location.replace` conservando query e frammenti (inclusi gli ID dei build). Senza JavaScript, il fallback conserva il percorso di destinazione. `/old` non viene reindirizzato. Le pagine classiche hanno `noindex, follow` e canonical verso le corrispondenti route principali; non esiste attualmente un sitemap nel progetto.
+
+La migrazione non richiede nuove chiavi o conversioni dei dati. Per un eventuale rollback della sola presentazione, `WorkspacePage` accetta `modern={false}` indipendentemente dal prefisso: rivedere contestualmente link dei footer, redirect, canonical e controlli di release. Non ripristinare o svuotare localStorage. Queste modifiche preparano la release, senza eseguire alcun deploy automatico.
 
 ## Aggiornamenti dal pannello locale
 

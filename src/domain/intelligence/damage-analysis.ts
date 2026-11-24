@@ -1,3 +1,4 @@
+import { t } from "../../i18n";
 import { z } from "zod";
 import analysisJson from "../../data/intelligence/damage-analysis.json";
 import printedJson from "../../data/intelligence/printed.json";
@@ -48,14 +49,14 @@ export function validateDamageAnalysisData(input: unknown, printed: z.infer<type
   for (const card of data.cards) {
     const source = required.find(unit => unit.code === card.code);
     if (!source || source.catalogSha256 !== card.catalogSha256 || source.imageSha256 !== card.imageSha256) {
-      throw new Error(`${card.code}: damage analysis source revision mismatch.`);
+      throw new Error(t("damage-analysis.p0.damage.analysis.source.revision.mismatch", { p0: card.code }));
     }
-    if (codes.has(card.code)) throw new Error(`${card.code}: duplicate damage analysis card.`);
+    if (codes.has(card.code)) throw new Error(t("damage-analysis.p0.duplicate.damage.analysis.card", { p0: card.code }));
     codes.add(card.code);
     const attacks = source.sections.filter(section => section.kind === "attack");
     const names = new Set(card.weapons.map(weapon => weapon.name));
     if (names.size !== card.weapons.length || names.size !== attacks.length ||
-      attacks.some(attack => !names.has(attack.name))) throw new Error(`${card.code}: invalid damage analysis weapon coverage.`);
+      attacks.some(attack => !names.has(attack.name))) throw new Error(t("damage-analysis.p0.invalid.damage.analysis.weapon.coverage", { p0: card.code }));
   }
   if (codes.size !== required.length) throw new Error("Incomplete damage analysis coverage.");
   return data;

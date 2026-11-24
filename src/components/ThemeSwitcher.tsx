@@ -1,3 +1,5 @@
+import { t, label as localize } from "../i18n";
+import { useLocale } from "../i18n/react";
 import { Monitor, Moon, Sun } from "lucide-react";
 import { useId, useSyncExternalStore } from "react";
 import { themeChangeEvent, themePreference, themePreferences, themeRequestEvent } from "../lib/theme";
@@ -14,21 +16,22 @@ function subscribe(listener: () => void) {
 }
 
 export default function ThemeSwitcher() {
+  useLocale();
   const id = useId();
   const preference = useSyncExternalStore(subscribe,
     () => themePreference(document.documentElement.dataset.themePreference), () => "system");
   return <fieldset className="theme-switcher" aria-describedby={id}>
-    <legend>Appearance</legend>
+    <legend>{t("themeswitcher.appearance")}</legend>
     <div className="theme-options">
       {themePreferences.map(value => {
         const { label, Icon } = options[value];
         return <label key={value}>
           <input type="radio" name={`appearance-${id}`} value={value} checked={preference === value}
             onChange={() => window.dispatchEvent(new CustomEvent(themeRequestEvent, { detail: value }))} />
-          <span><Icon size={18} aria-hidden="true" />{label}</span>
+          <span><Icon size={18} aria-hidden="true" />{localize(label)}</span>
         </label>;
       })}
     </div>
-    <p id={id}>System follows your device settings.</p>
+    <p id={id}>{t("themeswitcher.system.follows.your.device.settings")}</p>
   </fieldset>;
 }

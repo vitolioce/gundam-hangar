@@ -1,3 +1,6 @@
+import { localizeNotice } from "../i18n/legacy";
+import { t, label as localize, renderMessage, type Message } from "../i18n";
+import { useLocale } from "../i18n/react";
 import { useState } from "react";
 import { useWorkspacePresentation } from "./WorkspacePresentation";
 import type { Build, Card } from "../domain/schemas";
@@ -15,6 +18,7 @@ const groups: Record<WeaknessGroup, string> = {
 export default function SquadWeaknessDetector({ cards, builds, preferredSquadId, preferredDeckId }: {
   cards: Card[]; builds: Build[]; preferredSquadId?: string; preferredDeckId?: string;
 }) {
+  useLocale();
   const { href } = useWorkspacePresentation();
   const [squadId, setSquadId] = useState(preferredSquadId);
   const [deckId, setDeckId] = useState(preferredDeckId ?? "");
@@ -24,26 +28,24 @@ export default function SquadWeaknessDetector({ cards, builds, preferredSquadId,
   const deck = decks.find(item => item.id === deckId);
 
   return <section className="weakness-tool">
-    <SectionHeading eyebrow="Analysis tools" title="Squad Weakness Detector" />
-    <p className="page-intro">See where your squad might rely on a specific unit, range or Tactics card, and what you can do about it.</p>
+    <SectionHeading eyebrow={t("analysisheading.analysis.tools")} title={t("sidebar.squad.weakness.detector")} />
+    <p className="page-intro">{t("squadweaknessdetector.see.where.your.squad.might.rely.on.a.specific")}</p>
     {squad ? <>
       <div className="weakness-panel weakness-controls">
-        <label>Saved squad
-          <select value={squad.id} onChange={event => { setSquadId(event.target.value); setDeckId(""); }}>
+        <label>{t("squadweaknessdetector.saved.squad")}<select value={squad.id} onChange={event => { setSquadId(event.target.value); setDeckId(""); }}>
             {squads.map(item => <option value={item.id} key={item.id}>{item.name}</option>)}
           </select>
         </label>
-        <label>Linked Tactics deck
-          <select value={deck?.id ?? ""} onChange={event => setDeckId(event.target.value)}>
-            <option value="">Unit effects only</option>
+        <label>{t("squadweaknessdetector.linked.tactics.deck")}<select value={deck?.id ?? ""} onChange={event => setDeckId(event.target.value)}>
+            <option value="">{t("squadweaknessdetector.unit.effects.only")}</option>
             {decks.map(item => <option value={item.id} key={item.id}>{item.name}</option>)}
           </select>
         </label>
       </div>
       <Review key={JSON.stringify([squad, deck])} squad={squad} deck={deck} cards={cards} builds={builds} />
     </> : <div className="weakness-panel">
-      <p>Save a squad before running an analysis.</p>
-      <a href={href("squad")} className="button button-secondary">Open Squad &amp; Tactics Builder</a>
+      <p>{t("squadweaknessdetector.save.a.squad.before.running.an.analysis")}</p>
+      <a href={href("squad")} className="button button-secondary">{t("squadweaknessdetector.open.squad.tactics.builder")}</a>
     </div>}
   </section>;
 }
@@ -51,6 +53,7 @@ export default function SquadWeaknessDetector({ cards, builds, preferredSquadId,
 type Report = Awaited<ReturnType<typeof analyzeSquadWeakness>>;
 
 function Review({ squad, deck, cards, builds }: { squad: Build; deck?: Build; cards: Card[]; builds: Build[] }) {
+  const locale = useLocale();
   const [run, setRun] = useState<{ catalog: Card[]; report?: Report; error?: string }>();
   const current = run?.catalog === cards ? run : undefined;
   const report = current?.report;
@@ -72,30 +75,29 @@ function Review({ squad, deck, cards, builds }: { squad: Build; deck?: Build; ca
 
   const priorities = report?.observations.filter(item => item.attention) ?? [];
   return <>
-    <Button type="button" disabled={loading} onClick={analyze}>{loading ? "Analyzing…" : "Analyze squad"}</Button>
-    {loading && <p className="weakness-note" role="status">Checking card revisions and evaluating the selection…</p>}
-    {current?.error && <p role="alert">{current.error}</p>}
+    <Button type="button" disabled={loading} onClick={analyze}>{localize(loading ? "Analyzing…" : "Analyze squad")}</Button>
+    {loading && <p className="weakness-note" role="status">{t("squadweaknessdetector.checking.card.revisions.and.evaluating.the.selection")}</p>}
+    {current?.error && <p role="alert">{localizeNotice(current.error)}</p>}
     {report && <div className="weakness-results">
       <div className="weakness-panel weakness-summary">
-        <p role="status">{report.known}/{report.total} selected unit copies verified · {report.required} required
-          {report.deckCoverage && <> · {report.deckCoverage.known}/{report.deckCoverage.total} selected Tactics verified</>}</p>
-        {report.total !== report.required && <p>Squad size differs from its configured size. Results describe the current selection.</p>}
-        {!report.squadLegal && report.total === report.required && <p>The squad has composition issues. Review it in the Builder before play.</p>}
-        {report.deckCoverage && !report.deckCoverage.legal && <p>The selected deck has composition issues. Treat its options as provisional.</p>}
-        {report.skipped.length > 0 && <p className="weakness-note">Cards without verified data: {report.skipped.join(", ")}.</p>}
-        <p className="weakness-note">Verified describes the evidence. Conditions such as terrain, current Shields and cards in hand affect what you can use in play.</p>
-        <h2>Needs attention</h2>
+        <p role="status">{report.known}/{report.total} {t("squadweaknessdetector.selected.unit.copies.verified")} {report.required} {t("squadweaknessdetector.required")}{report.deckCoverage && <> · {report.deckCoverage.known}/{report.deckCoverage.total} {t("squadweaknessdetector.selected.tactics.verified")}</>}</p>
+        {report.total !== report.required && <p>{t("squadweaknessdetector.squad.size.differs.from.its.configured.size.results.describe")}</p>}
+        {!report.squadLegal && report.total === report.required && <p>{t("squadweaknessdetector.the.squad.has.composition.issues.review.it.in.the")}</p>}
+        {report.deckCoverage && !report.deckCoverage.legal && <p>{t("squadweaknessdetector.the.selected.deck.has.composition.issues.treat.its.options")}</p>}
+        {report.skipped.length > 0 && <p className="weakness-note">{t("squadweaknessdetector.cards.without.verified.data")} {localize(report.skipped.join(", "))}.</p>}
+        <p className="weakness-note">{t("squadweaknessdetector.verified.describes.the.evidence.conditions.such.as.terrain.current")}</p>
+        <h2>{t("squadweaknessdetector.needs.attention")}</h2>
         {priorities.length ? <ul>{priorities.map(item => <li key={item.id}>
-          <a href={`#weakness-${item.id}`}>{item.title}</a>
-        </li>)}</ul> : <p>No priority observations supported by the current data. Unmodeled effects and game state can still affect the matchup.</p>}
+          <a href={`#weakness-${item.id}`}>{renderMessage(locale, report.messages[item.title] ?? item.title)}</a>
+        </li>)}</ul> : <p>{t("squadweaknessdetector.no.priority.observations.supported.by.the.current.data.unmodeled")}</p>}
       </div>
       <div className="weakness-groups">
         {(Object.keys(groups) as WeaknessGroup[]).map(group => {
           const observations = report.observations.filter(item => item.group === group);
           return <section key={group} className="weakness-group">
-            <h2>{groups[group]}</h2>
-            {observations.length ? observations.map(item => <Observation item={item} key={item.id} />)
-              : <p className="weakness-note">No observation supported for this selection.</p>}
+            <h2>{localize(groups[group])}</h2>
+            {observations.length ? observations.map(item => <Observation item={item} messages={report.messages} key={item.id} />)
+              : <p className="weakness-note">{t("squadweaknessdetector.no.observation.supported.for.this.selection")}</p>}
           </section>;
         })}
       </div>
@@ -103,22 +105,24 @@ function Review({ squad, deck, cards, builds }: { squad: Build; deck?: Build; ca
   </>;
 }
 
-function Observation({ item }: { item: WeaknessObservation }) {
+function Observation({ item, messages }: { item: WeaknessObservation; messages: Record<string, Message> }) {
+  const locale = useLocale();
+  const explain = (value: string) => renderMessage(locale, messages[value] ?? value);
   return <article className="weakness-panel weakness-observation" id={`weakness-${item.id}`}>
-    <h3>{item.title}</h3>
-    <p className="weakness-confidence" data-confidence={item.confidence}>{item.confidence}</p>
-    <p><strong>Why it matters</strong> {item.impact}</p>
+    <h3>{explain(item.title)}</h3>
+    <p className="weakness-confidence" data-confidence={item.confidence}>{localize(item.confidence)}</p>
+    <p><strong>{t("squadweaknessdetector.why.it.matters")}</strong> {explain(item.impact)}</p>
     <details>
-      <summary>Evidence, options and limitations</summary>
+      <summary>{t("squadweaknessdetector.evidence.options.and.limitations")}</summary>
       <div className="weakness-details">
-        <h4>Evidence</h4>
-        <ul>{item.evidence.map((line, index) => <li key={index}>{line}</li>)}</ul>
+        <h4>{t("squadweaknessdetector.evidence")}</h4>
+        <ul>{item.evidence.map((line, index) => <li key={index}>{explain(line)}</li>)}</ul>
         {item.actions.length > 0 && <>
-          <h4>What you can do</h4>
-          <ul>{item.actions.map(action => <li key={action}>{action}</li>)}</ul>
+          <h4>{t("squadweaknessdetector.what.you.can.do")}</h4>
+          <ul>{item.actions.map(action => <li key={action}>{explain(action)}</li>)}</ul>
         </>}
-        <h4>Limitations</h4>
-        <p>{item.limitations}</p>
+        <h4>{t("squadweaknessdetector.limitations")}</h4>
+        <p>{explain(item.limitations)}</p>
       </div>
     </details>
   </article>;

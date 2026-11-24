@@ -1,3 +1,4 @@
+import { label as localize } from "../i18n";
 import type { SquadExportData, SquadExportRow } from "../domain/squad-export";
 
 const width = 840;
@@ -90,7 +91,7 @@ export async function renderSquadPng(data: SquadExportData) {
     paint.push(() => { ctx!.fillStyle = color; ctx!.fillRect(x, top, w, h); });
   }
   const artwork = new Map<SquadExportRow, HTMLImageElement | undefined>();
-  text("GUNDAM HANGAR / SQUAD EXPORT", regular, accent, 32);
+  text(localize("GUNDAM HANGAR / SQUAD EXPORT"), regular, accent, 32);
   text(data.name, title, ink, 62);
   text(data.composition, regular, muted, 29);
   y += 22;
@@ -98,8 +99,8 @@ export async function renderSquadPng(data: SquadExportData) {
     ["Units", data.units, true],
     [data.deckName ? `Tactics · ${data.deckName}` : "Tactics", data.tactics, false],
   ] as const) {
-    text(label, heading, accent, 42);
-    if (!rows.length) text(withImage ? "No units selected." : data.deckName ? "No Tactics selected." : "No linked Tactics deck.", regular, muted, 32);
+    text(localize(label), heading, accent, 42);
+    if (!rows.length) text(localize(withImage ? "No units selected." : data.deckName ? "No Tactics selected." : "No linked Tactics deck."), regular, muted, 32);
     for (const row of rows) {
       const top = y;
       box(padding, top, contentWidth, 1, "#51404a");
@@ -115,7 +116,7 @@ export async function renderSquadPng(data: SquadExportData) {
           else {
             ctx.fillStyle = muted;
             ctx.font = '600 14px "DM Sans", sans-serif';
-            ctx.fillText("NO IMAGE", padding + 28, top + 48);
+            ctx.fillText(localize("NO IMAGE"), padding + 28, top + 48);
           }
         });
         y = Math.max(y, top + 104);
@@ -124,7 +125,7 @@ export async function renderSquadPng(data: SquadExportData) {
     }
     y += 18;
   }
-  text("Generated with Gundam Hangar", regular, muted, 28);
+  text(localize("Generated with Gundam Hangar"), regular, muted, 28);
   const height = y + padding;
   if (height > maxHeight) throw new Error("This squad is too long for a readable PNG. Use Copy as Text or Print Squad.");
   await Promise.all(data.units.map(async row => artwork.set(row, await loadArtwork(row))));

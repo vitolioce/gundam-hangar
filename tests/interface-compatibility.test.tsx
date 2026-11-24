@@ -16,7 +16,7 @@ import { readStorageSnapshot, StaleStorageSnapshot, writeStorageSnapshot } from 
 import { cards } from "./fixtures/bandai";
 
 describe("compatibilità tra le interfacce", () => {
-  it.each(["", "/next", "/old-style"] as const)("conserva i riferimenti storici sotto %s", prefix => {
+  it.each(["", "/old", "/next", "/old-style"] as const)("conserva i riferimenti storici sotto %s", prefix => {
     const hash = summaryHash("old/id with spaces");
     const target = { view: "summary", buildId: "old/id with spaces", href: `${prefix}/build-summary${hash}` };
     expect(workspaceLocation(`${prefix}/`, hash, false, prefix)).toEqual(target);
@@ -27,38 +27,42 @@ describe("compatibilità tra le interfacce", () => {
 
   it("rende cinque destinazioni e indica Catalog anche nella sezione Tactics Cards", () => {
     const markup = renderToStaticMarkup(
-      <WorkspacePresentation.Provider value={{ modern: true, prefix: "/next" }}>
+      <WorkspacePresentation.Provider value={{ modern: true, prefix: "" }}>
         <NextNavigation view="tactics" navigate={() => {}} />
       </WorkspacePresentation.Provider>,
     );
     const nav = parseFragment(markup).childNodes[0];
     expect("childNodes" in nav && nav.childNodes).toHaveLength(5);
-    expect(markup).toContain('href="/next/tactics-cards" aria-current="page"');
+    expect(markup).toContain('href="/tactics-cards" aria-current="page"');
     expect([...markup.matchAll(/<span>([^<]+)<\/span>/g)].map(match => match[1]))
-      .toEqual(["Home", "Catalog", "Builder", "Archive", "Battle"]);
+      .toEqual(["Home", "Catalog", "Builder", "Archive", "Intelligence Engine"]);
   });
 
   it("mantiene Archive attivo nel riepilogo e colloca More nell’header", () => {
-    const markup = renderToStaticMarkup(<App initialView="summary" modern prefix="/next" />);
-    expect(markup).toContain('href="/next/my-archive" aria-current="true"');
+    const markup = renderToStaticMarkup(<App initialView="summary" />);
+    expect(markup).toContain('href="/my-archive" aria-current="true"');
     expect(markup).toMatch(/<header class="next-header">.*aria-haspopup="dialog" aria-expanded="false".*<span>More<\/span>.*<\/header>/);
   });
 
-  it("espone il passaggio bidirezionale mantenendo le sezioni", () => {
-    expect(renderToStaticMarkup(<App initialView="units" />)).toContain('href="/next/unit-cards"');
-    expect(renderToStaticMarkup(<App initialView="tactics" modern prefix="/next" />))
-      .toContain('href="/tactics-cards"');
+  it("espone il passaggio bidirezionale soltanto nel footer", () => {
+    const current = renderToStaticMarkup(<App initialView="units" />);
+    const classic = renderToStaticMarkup(<App initialView="tactics" prefix="/old" />);
+    expect(current).toMatch(/<footer[^]*href="\/old"[^]*Classic Interface[^]*<\/footer>/);
+    expect(classic).toMatch(/<footer[^]*href="\/"[^]*Switch to New Interface[^]*<\/footer>/);
+    expect((current.match(/class="interface-switch"/g) ?? []).length).toBe(1);
+    expect((classic.match(/class="interface-switch"/g) ?? []).length).toBe(1);
   });
 
-  it("presenta la Beta sulla home stabile e contrassegna la nuova interfaccia", () => {
-    const classic = renderToStaticMarkup(<App />);
-    const beta = renderToStaticMarkup(<App modern prefix="/next" />);
-    expect(classic).toMatch(/class="classic-beta-invite"><a class="interface-switch" href="\/next"[^]*?Try the new Gundam Hangar Beta!/);
-    expect(beta).toContain('class="next-beta">Beta</span>');
-    expect(beta).toContain('alt="Gundam Hangar"');
-    expect(beta).toContain('class="next-home-brand-art"');
+  it("rende Cyberpunk predefinito e conserva il classico sotto /old senza inviti Beta", () => {
+    const classic = renderToStaticMarkup(<App prefix="/old" />);
+    const current = renderToStaticMarkup(<App />);
+    expect(current).not.toContain('class="next-beta"');
+    expect(classic).not.toContain('class="classic-beta-invite"');
+    expect(current).toContain('alt="Gundam Hangar"');
+    expect(current).toContain('class="next-home-brand-art"');
     expect(classic).not.toContain('class="next-brand-logo"');
-    expect(beta).toMatch(/class="interface-switch" href="\/"[^]*?Back to Classic/);
+    expect(classic).toContain('href="/old/unit-cards"');
+    expect(classic).toContain('href="/old/battle-companion"');
   });
 
   it("rifiuta scritture da una scheda con un archivio superato", () => {

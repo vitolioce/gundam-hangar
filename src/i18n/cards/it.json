@@ -1,0 +1,1214 @@
+{
+  "cards": {
+    "EX02-U03": {
+      "section:attack:Shackle Claw": "EX02-U03.section.attack.shackle-claw",
+      "section:attack:Beam Saber": "EX02-U03.section.attack.beam-saber",
+      "section:ability:Sundering Strike": "EX02-U03.section.ability.sundering-strike",
+      "section:ability:Iśvara B Type Direct": "EX02-U03.section.ability.i-vara-b-type-direct"
+    },
+    "EX02-U02": {
+      "section:attack:Beak Foot": "EX02-U02.section.attack.beak-foot",
+      "section:attack:Beam Arquebus": "EX02-U02.section.attack.beam-arquebus",
+      "section:ability:Lockdown": "EX02-U02.section.ability.lockdown",
+      "section:ability:Corax Direct": "EX02-U02.section.ability.corax-direct",
+      "section:ability:Hover": "EX02-U02.section.ability.hover"
+    },
+    "ST01-U05": {
+      "section:ability:Hover": "EX02-U02.section.ability.hover",
+      "section:attack:Heat Rod": "ST01-U05.section.attack.heat-rod",
+      "section:attack:Beam Sword": "ST01-U05.section.attack.beam-sword",
+      "section:ability:No Escape": "ST01-U05.section.ability.no-escape",
+      "section:ability:Exploit Weakness": "ST01-U05.section.ability.exploit-weakness"
+    },
+    "ST01-U02": {
+      "section:ability:Hover": "EX02-U02.section.ability.hover",
+      "section:attack:Beam Saber": "ST01-U02.section.attack.beam-saber",
+      "section:attack:Twin Buster Rifle": "ST01-U02.section.attack.twin-buster-rifle",
+      "section:ability:Full Power": "ST01-U02.section.ability.full-power",
+      "section:ability:Zero System": "ST01-U02.section.ability.zero-system"
+    },
+    "EX02-U01": {
+      "section:attack:Beam Sabers": "EX02-U01.section.attack.beam-sabers",
+      "section:attack:Beam Rifle": "EX02-U01.section.attack.beam-rifle",
+      "section:ability:Permet Burst": "EX02-U01.section.ability.permet-burst",
+      "section:ability:BIT Stave Direct": "EX02-U01.section.ability.bit-stave-direct",
+      "section:ability:Challenge": "EX02-U01.section.ability.challenge"
+    },
+    "PA01-U02": {
+      "section:ability:Challenge": "EX02-U01.section.ability.challenge",
+      "section:attack:240mm Low-Recoil Cannon": "PA01-U02.section.attack.240mm-low-recoil-cannon",
+      "section:attack:Beam Rifle": "PA01-U02.section.attack.beam-rifle",
+      "section:ability:Stunning Shot": "PA01-U02.section.ability.stunning-shot",
+      "section:ability:Firing Line": "PA01-U02.section.ability.firing-line"
+    },
+    "PA01-U01": {
+      "section:ability:Challenge": "EX02-U01.section.ability.challenge",
+      "section:attack:Beam Saber": "PA01-U01.section.attack.beam-saber",
+      "section:attack:Beam Rifle": "PA01-U01.section.attack.beam-rifle",
+      "section:ability:Toss Away": "PA01-U01.section.ability.toss-away",
+      "section:ability:Inspiring Presence": "PA01-U01.section.ability.inspiring-presence"
+    },
+    "EX01-U03": {
+      "section:attack:Twin-Barreled Grenade Launcher": "EX01-U03.section.attack.twin-barreled-grenade-launcher",
+      "section:attack:Beam Rifle": "EX01-U03.section.attack.beam-rifle",
+      "section:ability:Blitzing Slash": "EX01-U03.section.ability.blitzing-slash",
+      "section:ability:Jet Through": "EX01-U03.section.ability.jet-through"
+    },
+    "EX01-U02": {
+      "section:attack:Armored Frame": "EX01-U02.section.attack.armored-frame",
+      "section:ability:Rescue Maneuver": "EX01-U02.section.ability.rescue-maneuver",
+      "section:ability:Supply": "EX01-U02.section.ability.supply",
+      "section:ability:Material Transfer": "EX01-U02.section.ability.material-transfer"
+    },
+    "EX01-U01": {
+      "section:attack:Beam Saber": "EX01-U01.section.attack.beam-saber",
+      "section:attack:Beam Magnum": "EX01-U01.section.attack.beam-magnum",
+      "section:ability:Psycho-Frame Synchrony": "EX01-U01.section.ability.psycho-frame-synchrony",
+      "section:ability:Newtype Destroyer": "EX01-U01.section.ability.newtype-destroyer"
+    },
+    "PA01-U03": {
+      "section:attack:120mm Low-Recoil Cannons": "PA01-U03.section.attack.120mm-low-recoil-cannons",
+      "section:attack:Quadruple Bop Missile": "PA01-U03.section.attack.quadruple-bop-missile",
+      "section:ability:Coordinated Payload": "PA01-U03.section.ability.coordinated-payload",
+      "section:ability:Crowd Control": "PA01-U03.section.ability.crowd-control"
+    },
+    "ST01-U06": {
+      "section:attack:Handguns": "ST01-U06.section.attack.handguns",
+      "section:attack:Burst Saber": "ST01-U06.section.attack.burst-saber",
+      "section:ability:Hunter's Edge": "ST01-U06.section.ability.hunter-s-edge",
+      "section:ability:Alaya-Vijnana Type E System": "ST01-U06.section.ability.alaya-vijnana-type-e-system"
+    },
+    "ST01-U04": {
+      "section:attack:Heat Hawk": "ST01-U04.section.attack.heat-hawk",
+      "section:attack:Zaku Bazooka": "ST01-U04.section.attack.zaku-bazooka",
+      "section:ability:Checkmate": "ST01-U04.section.ability.checkmate",
+      "section:ability:Three-Times Faster": "ST01-U04.section.ability.three-times-faster",
+      "section:ability:Char Kick": "ST01-U04.section.ability.char-kick"
+    },
+    "ST01-U03": {
+      "section:attack:Rex Claws": "ST01-U03.section.attack.rex-claws",
+      "section:attack:Tail Blade": "ST01-U03.section.attack.tail-blade",
+      "section:ability:Annihilate": "ST01-U03.section.ability.annihilate",
+      "section:ability:Alaya-Vijnana Exertion": "ST01-U03.section.ability.alaya-vijnana-exertion",
+      "section:ability:Fight to the End": "ST01-U03.section.ability.fight-to-the-end"
+    },
+    "ST01-U01": {
+      "section:attack:Vulcan Guns": "ST01-U01.section.attack.vulcan-guns",
+      "section:attack:Beam Saber": "ST01-U01.section.attack.beam-saber",
+      "section:ability:Frenzied Charge": "ST01-U01.section.ability.frenzied-charge",
+      "section:ability:Escape from Side 7": "ST01-U01.section.ability.escape-from-side-7"
+    },
+    "DX01-U01": {
+      "section:attack:Beam Rifle": "DX01-U01.section.attack.beam-rifle",
+      "section:attack:Hyper Bazooka": "DX01-U01.section.attack.hyper-bazooka",
+      "section:ability:Newtype Reflexes": "DX01-U01.section.ability.newtype-reflexes",
+      "section:ability:Federation Icon": "DX01-U01.section.ability.federation-icon"
+    },
+    "DX01-U02": {
+      "section:attack:240mm Low-Recoil Cannon": "DX01-U02.section.attack.240mm-low-recoil-cannon",
+      "section:attack:Beam Rifle": "DX01-U02.section.attack.beam-rifle",
+      "section:ability:Cowardly Shot": "DX01-U02.section.ability.cowardly-shot",
+      "section:ability:Reactive Fire": "DX01-U02.section.ability.reactive-fire"
+    },
+    "DX01-U03": {
+      "section:attack:Quadruple Bop Missile": "DX01-U03.section.attack.quadruple-bop-missile",
+      "section:attack:120mm Low-Recoil Cannons": "DX01-U03.section.attack.120mm-low-recoil-cannons",
+      "section:ability:Long Range Assault": "DX01-U03.section.ability.long-range-assault",
+      "section:ability:Entrenched": "DX01-U03.section.ability.entrenched",
+      "section:ability:Fueled": "DX01-U03.section.ability.fueled"
+    },
+    "DX01-U04": {
+      "section:attack:Beam Spray Gun": "DX01-U04.section.attack.beam-spray-gun",
+      "section:attack:Beam Saber": "DX01-U04.section.attack.beam-saber",
+      "section:ability:Guard": "DX01-U04.section.ability.guard",
+      "section:ability:Basic Model": "DX01-U04.section.ability.basic-model",
+      "section:ability:Challenge": "DX01-U04.section.ability.challenge"
+    },
+    "DX01-U07": {
+      "section:ability:Basic Model": "DX01-U04.section.ability.basic-model",
+      "section:attack:Knuckle Shield": "DX01-U07.section.attack.knuckle-shield",
+      "section:attack:Zaku Bazooka": "DX01-U07.section.attack.zaku-bazooka",
+      "section:ability:Push Through": "DX01-U07.section.ability.push-through"
+    },
+    "DX01-U05": {
+      "section:attack:180mm Cannon": "DX01-U05.section.attack.180mm-cannon",
+      "section:ability:Emergency Repairs": "DX01-U05.section.ability.emergency-repairs",
+      "section:ability:Attitude Control Vernier": "DX01-U05.section.ability.attitude-control-vernier",
+      "section:ability:Hover": "DX01-U05.section.ability.hover"
+    },
+    "DX01-U05A": {
+      "section:attack:180mm Cannon": "DX01-U05.section.attack.180mm-cannon",
+      "section:ability:Emergency Repairs": "DX01-U05.section.ability.emergency-repairs",
+      "section:ability:Attitude Control Vernier": "DX01-U05.section.ability.attitude-control-vernier",
+      "section:ability:Hover": "DX01-U05.section.ability.hover"
+    },
+    "DX01-U08": {
+      "section:ability:Hover": "DX01-U05.section.ability.hover",
+      "section:attack:Heat Saber": "DX01-U08.section.attack.heat-saber",
+      "section:attack:Giant Bazooka": "DX01-U08.section.attack.giant-bazooka",
+      "section:ability:Tri-Star Assault": "DX01-U08.section.ability.tri-star-assault"
+    },
+    "DX01-U09": {
+      "section:ability:Hover": "DX01-U05.section.ability.hover",
+      "section:attack:Waist Mega Particle Cannon": "DX01-U09.section.attack.waist-mega-particle-cannon",
+      "section:attack:Arm Mega Particle Cannon": "DX01-U09.section.attack.arm-mega-particle-cannon",
+      "section:ability:Emergency Escape": "DX01-U09.section.ability.emergency-escape",
+      "section:ability:Judgement of Zeon": "DX01-U09.section.ability.judgement-of-zeon"
+    },
+    "DX01-U09A": {
+      "section:ability:Hover": "DX01-U05.section.ability.hover",
+      "section:ability:Judgement of Zeon": "DX01-U09.section.ability.judgement-of-zeon",
+      "section:attack:Head Mega Particle Cannon": "DX01-U09A.section.attack.head-mega-particle-cannon",
+      "section:ability:Vengeful Echo": "DX01-U09A.section.ability.vengeful-echo"
+    },
+    "DX01-U11": {
+      "section:ability:Hover": "DX01-U05.section.ability.hover",
+      "section:attack:120mm Machine Gun": "DX01-U11.section.attack.120mm-machine-gun",
+      "section:ability:Saturated Fire": "DX01-U11.section.ability.saturated-fire",
+      "section:ability:Artillery Support": "DX01-U11.section.ability.artillery-support"
+    },
+    "DX01-U11A": {
+      "section:ability:Hover": "DX01-U05.section.ability.hover",
+      "section:attack:120mm Machine Gun": "DX01-U11.section.attack.120mm-machine-gun",
+      "section:ability:Saturated Fire": "DX01-U11.section.ability.saturated-fire",
+      "section:ability:Artillery Support": "DX01-U11.section.ability.artillery-support"
+    },
+    "DX01-U06": {
+      "section:attack:2-Barrel Main Guns": "DX01-U06.section.attack.2-barrel-main-guns",
+      "section:ability:Battlefield Assistance": "DX01-U06.section.ability.battlefield-assistance"
+    },
+    "DX01-U10": {
+      "section:attack:Heat Hawk": "DX01-U10.section.attack.heat-hawk",
+      "section:attack:Machine Gun": "DX01-U10.section.attack.machine-gun",
+      "section:ability:Mine Cluster": "DX01-U10.section.ability.mine-cluster",
+      "section:ability:Mine Pack Thrusters": "DX01-U10.section.ability.mine-pack-thrusters"
+    },
+    "DX01-U12": {
+      "section:attack:Twin Mega Particle Gun": "DX01-U12.section.attack.twin-mega-particle-gun",
+      "section:ability:Call to Arms": "DX01-U12.section.ability.call-to-arms"
+    },
+    "EX02-T09": {
+      "text": "EX02-T09.text"
+    },
+    "EX02-T08": {
+      "text": "EX02-T08.text"
+    },
+    "EX02-T07": {
+      "text": "EX02-T07.text"
+    },
+    "EX02-T06": {
+      "text": "EX02-T06.text"
+    },
+    "EX02-T05": {
+      "text": "EX02-T05.text"
+    },
+    "EX02-T04": {
+      "text": "EX02-T04.text"
+    },
+    "EX02-T03": {
+      "text": "EX02-T03.text"
+    },
+    "EX02-T02": {
+      "text": "EX02-T02.text"
+    },
+    "EX02-T01": {
+      "text": "EX02-T01.text"
+    },
+    "EX01-T09": {
+      "text": "EX01-T09.text"
+    },
+    "EX01-T08": {
+      "text": "EX01-T08.text"
+    },
+    "EX01-T07": {
+      "text": "EX01-T07.text"
+    },
+    "EX01-T06": {
+      "text": "EX01-T06.text"
+    },
+    "EX01-T05": {
+      "text": "EX01-T05.text"
+    },
+    "EX01-T04": {
+      "text": "EX01-T04.text"
+    },
+    "EX01-T03": {
+      "text": "EX01-T03.text"
+    },
+    "EX01-T02": {
+      "text": "EX01-T02.text"
+    },
+    "EX01-T01": {
+      "text": "EX01-T01.text"
+    },
+    "PA01-T09": {
+      "text": "PA01-T09.text"
+    },
+    "PA01-T08": {
+      "text": "PA01-T08.text"
+    },
+    "PA01-T07": {
+      "text": "PA01-T07.text"
+    },
+    "PA01-T06": {
+      "text": "PA01-T06.text"
+    },
+    "PA01-T05": {
+      "text": "PA01-T05.text"
+    },
+    "PA01-T04": {
+      "text": "PA01-T04.text"
+    },
+    "PA01-T03": {
+      "text": "PA01-T03.text"
+    },
+    "PA01-T02": {
+      "text": "PA01-T02.text"
+    },
+    "PA01-T01": {
+      "text": "PA01-T01.text"
+    },
+    "ST01-T18": {
+      "text": "ST01-T18.text"
+    },
+    "ST01-T17": {
+      "text": "ST01-T17.text"
+    },
+    "ST01-T16": {
+      "text": "ST01-T16.text"
+    },
+    "ST01-T15": {
+      "text": "ST01-T15.text"
+    },
+    "ST01-T14": {
+      "text": "ST01-T14.text"
+    },
+    "ST01-T13": {
+      "text": "ST01-T13.text"
+    },
+    "ST01-T12": {
+      "text": "ST01-T12.text"
+    },
+    "ST01-T11": {
+      "text": "ST01-T11.text"
+    },
+    "ST01-T10": {
+      "text": "ST01-T10.text"
+    },
+    "ST01-T09": {
+      "text": "ST01-T09.text"
+    },
+    "ST01-T08": {
+      "text": "ST01-T08.text"
+    },
+    "ST01-T07": {
+      "text": "ST01-T07.text"
+    },
+    "ST01-T06": {
+      "text": "ST01-T06.text"
+    },
+    "ST01-T05": {
+      "text": "ST01-T05.text"
+    },
+    "ST01-T04": {
+      "text": "ST01-T04.text"
+    },
+    "ST01-T03": {
+      "text": "ST01-T03.text"
+    },
+    "ST01-T02": {
+      "text": "ST01-T02.text"
+    },
+    "ST01-T01": {
+      "text": "ST01-T01.text"
+    },
+    "DX01-T01": {
+      "text": "DX01-T01.text"
+    },
+    "DX01-T02": {
+      "text": "DX01-T02.text"
+    },
+    "DX01-T03": {
+      "text": "DX01-T03.text"
+    },
+    "DX01-T04": {
+      "text": "DX01-T04.text"
+    },
+    "DX01-T05": {
+      "text": "DX01-T05.text"
+    },
+    "DX01-T06": {
+      "text": "DX01-T06.text"
+    },
+    "DX01-T07": {
+      "text": "DX01-T07.text"
+    },
+    "DX01-T08": {
+      "text": "DX01-T08.text"
+    },
+    "DX01-T09": {
+      "text": "DX01-T09.text"
+    },
+    "DX01-T10": {
+      "text": "DX01-T10.text"
+    },
+    "DX01-T11": {
+      "text": "DX01-T11.text"
+    },
+    "DX01-T12": {
+      "text": "DX01-T12.text"
+    },
+    "DX01-T13": {
+      "text": "DX01-T13.text"
+    },
+    "DX01-T14": {
+      "text": "DX01-T14.text"
+    },
+    "DX01-T15": {
+      "text": "DX01-T15.text"
+    },
+    "DX01-T16": {
+      "text": "DX01-T16.text"
+    },
+    "DX01-T17": {
+      "text": "DX01-T17.text"
+    },
+    "DX01-T18": {
+      "text": "DX01-T18.text"
+    },
+    "DX01-T19": {
+      "text": "DX01-T19.text"
+    },
+    "DX01-T20": {
+      "text": "DX01-T20.text"
+    },
+    "DX01-T21": {
+      "text": "DX01-T21.text"
+    },
+    "DX01-T22": {
+      "text": "DX01-T22.text"
+    },
+    "DX01-T23": {
+      "text": "DX01-T23.text"
+    },
+    "DX01-T24": {
+      "text": "DX01-T24.text"
+    },
+    "DX01-T25": {
+      "text": "DX01-T25.text"
+    },
+    "DX01-T26": {
+      "text": "DX01-T26.text"
+    },
+    "DX01-T27": {
+      "text": "DX01-T27.text"
+    },
+    "DX01-T28": {
+      "text": "DX01-T28.text"
+    },
+    "DX01-T29": {
+      "text": "DX01-T29.text"
+    },
+    "DX01-T30": {
+      "text": "DX01-T30.text"
+    },
+    "DX01-T31": {
+      "text": "DX01-T31.text"
+    },
+    "DX01-T32": {
+      "text": "DX01-T32.text"
+    },
+    "DX01-T33": {
+      "text": "DX01-T33.text"
+    },
+    "DX01-T34": {
+      "text": "DX01-T34.text"
+    },
+    "DX01-T35": {
+      "text": "DX01-T35.text"
+    },
+    "DX01-T36": {
+      "text": "DX01-T36.text"
+    }
+  },
+  "messages": {
+    "EX02-U03.section.attack.shackle-claw": {
+      "source": "Shackle Claw\nEffect [After Attack Roll] Move 1 towards the target ignoring terrain penalties.\nCritical [Disarm] the target.",
+      "translation": "Shackle Claw\nEffetto [Dopo il tiro di attacco] Muovi di 1 verso il bersaglio, ignorando le penalità del terreno.\nCritico Applica [Disarm] al bersaglio."
+    },
+    "EX02-U03.section.attack.beam-saber": {
+      "source": "Beam Saber\nEffect -\nCritical Deal [Damage 2] to each enemy adjacent to this unit's Iśvara B Type.",
+      "translation": "Beam Saber\nEffetto -\nCritico Infliggi [Danno 2] a ogni nemico adiacente all’Iśvara B Type di questa unità."
+    },
+    "EX02-U03.section.ability.sundering-strike": {
+      "source": "[COMMAND]\nSundering Strike\nEffect [Fracture] an adjacent enemy unit.",
+      "translation": "[COMANDO]\nSundering Strike\nEffetto Applica [Fracture] a un’unità nemica adiacente."
+    },
+    "EX02-U03.section.ability.i-vara-b-type-direct": {
+      "source": "[COMMAND]\nIśvara B Type Direct\nEffect Deploy or reposition this unit's Iśvara B Type on an empty hex within [Range 2].",
+      "translation": "[COMANDO]\nIśvara B Type Direct\nEffetto Schiera o riposiziona l’Iśvara B Type di questa unità su un esagono vuoto entro [Gittata 2]."
+    },
+    "EX02-U02.section.attack.beak-foot": {
+      "source": "Beak Foot\nEffect -\nCritical Roll 2 additional dice.",
+      "translation": "Beak Foot\nEffetto -\nCritico Tira 2 dadi aggiuntivi."
+    },
+    "EX02-U02.section.attack.beam-arquebus": {
+      "source": "Beam Arquebus\nEffect [After Attack Roll] Deactivate all [Shield] Upgrades on the target.\nCritical [After Combat Damage] This unit Moves 2, ignoring Engagement.",
+      "translation": "Beam Arquebus\nEffetto [Dopo il tiro di attacco] Disattiva tutti gli Upgrades [Shield] sul bersaglio.\nCritico [Dopo il danno da combattimento] Questa unità muove di 2, ignorando Engagement."
+    },
+    "EX02-U02.section.ability.lockdown": {
+      "source": "[RESPONSE]\nLockdown\nEffect [After Combat Damage] If this unit attacked an enemy adjacent to this unit's Corax, it applies [Slow] to that enemy unit.",
+      "translation": "[RISPOSTA]\nLockdown\nEffetto [Dopo il danno da combattimento] Se questa unità ha attaccato un nemico adiacente al proprio Corax, applica [Slow] a quell’unità nemica."
+    },
+    "EX02-U02.section.ability.corax-direct": {
+      "source": "[COMMAND]\nCorax Direct\nEffect Deploy or reposition this unit's Corax on an empty hex within [Range 4].",
+      "translation": "[COMANDO]\nCorax Direct\nEffetto Schiera o riposiziona il Corax di questa unità su un esagono vuoto entro [Gittata 4]."
+    },
+    "EX02-U02.section.ability.hover": {
+      "source": "[ONGOING]\nHover\nEffect This unit ignores terrain movement penalties.",
+      "translation": "[CONTINUO]\nHover\nEffetto Questa unità ignora le penalità di movimento del terreno."
+    },
+    "EX02-U01.section.attack.beam-sabers": {
+      "source": "Beam Sabers\nEffect -\nCritical [After Combat Damage] Repeat this attack at [Timeline 0] without this ability.",
+      "translation": "Beam Sabers\nEffetto -\nCritico [Dopo il danno da combattimento] Ripeti questo attacco a [Timeline 0] senza questa abilità."
+    },
+    "EX02-U01.section.attack.beam-rifle": {
+      "source": "Beam Rifle\nEffect [Strength +1] for each allied RWS adjacent to the target.\nCritical [Damage +2].",
+      "translation": "Beam Rifle\nEffetto [Forza +1] per ogni RWS alleato adiacente al bersaglio.\nCritico [Danno +2]."
+    },
+    "EX02-U01.section.ability.permet-burst": {
+      "source": "[RESPONSE]\nPermet Burst\nEffect [After Attack Roll] If this unit or another allied unit within [Range 3] is attacking, set 1 die to a [Crit].",
+      "translation": "[RISPOSTA]\nPermet Burst\nEffetto [Dopo il tiro di attacco] Se questa unità o un’altra unità alleata entro [Gittata 3] sta attaccando, imposta 1 dado a [Critico]."
+    },
+    "EX02-U01.section.ability.bit-stave-direct": {
+      "source": "[COMMAND]\nBIT Stave Direct\nEffect Deploy or reposition this unit's BIT Stave on an empty hex within [Range 3].",
+      "translation": "[COMANDO]\nBIT Stave Direct\nEffetto Schiera o riposiziona il BIT Stave di questa unità su un esagono vuoto entro [Gittata 3]."
+    },
+    "EX02-U01.section.ability.challenge": {
+      "source": "[RESPONSE]\nChallenge\nEffect [Before Attack Roll] If this unit is not defending, swap it with a defending ally within [Range 2]. This unit becomes the defender.",
+      "translation": "[RISPOSTA]\nChallenge\nEffetto [Prima del tiro di attacco] Se questa unità non sta difendendo, scambiala con un alleato difensore entro [Gittata 2]. Questa unità diventa il difensore."
+    },
+    "EX01-U03.section.attack.twin-barreled-grenade-launcher": {
+      "source": "Twin-Barreled Grenade Launcher\nEffect -\nCritical [Slow] the target.",
+      "translation": "Twin-Barreled Grenade Launcher\nEffetto -\nCritico Applica [Slow] al bersaglio."
+    },
+    "EX01-U03.section.attack.beam-rifle": {
+      "source": "Beam Rifle\nEffect [Strength +1] for each [Speed] Upgrade on this unit.\nCritical Gain 1 [Speed] Upgrade.",
+      "translation": "Beam Rifle\nEffetto [Forza +1] per ogni Upgrade [Speed] su questa unità.\nCritico Ottieni 1 Upgrade [Speed]."
+    },
+    "EX01-U03.section.ability.blitzing-slash": {
+      "source": "[RESPONSE]\nBlitzing Slash\nEffect After this unit ends its movement: It deals [Damage 1] to each enemy it moved adjacent to.",
+      "translation": "[RISPOSTA]\nBlitzing Slash\nEffetto Dopo che questa unità termina il movimento: infligge [Danno 1] a ogni nemico al quale è passata adiacente durante il movimento."
+    },
+    "EX01-U03.section.ability.jet-through": {
+      "source": "[ONGOING]\nJet Through\nEffect While this unit has at least 1 [Speed] Upgrade, it has Hover.",
+      "translation": "[CONTINUO]\nJet Through\nEffetto Finché questa unità ha almeno 1 Upgrade [Speed], ha Hover."
+    },
+    "EX01-U02.section.attack.armored-frame": {
+      "source": "Armored Frame\nEffect -\nCritical [Damage +1] for each [Shield] Upgrade on this unit (max. +4).",
+      "translation": "Armored Frame\nEffetto -\nCritico [Danno +1] per ogni Upgrade [Shield] su questa unità (massimo +4)."
+    },
+    "EX01-U02.section.ability.rescue-maneuver": {
+      "source": "[COMMAND]\nRescue Maneuver\nEffect Rescue an allied Garrison within [Range 3].",
+      "translation": "[COMANDO]\nRescue Maneuver\nEffetto Salva un Garrison alleato entro [Gittata 3]."
+    },
+    "EX01-U02.section.ability.supply": {
+      "source": "[RESPONSE]\nSupply\nEffect After this unit Rescues a Garrison: Gain 1 [Shield] Upgrade.",
+      "translation": "[RISPOSTA]\nSupply\nEffetto Dopo che questa unità salva un Garrison: ottieni 1 Upgrade [Shield]."
+    },
+    "EX01-U02.section.ability.material-transfer": {
+      "source": "[COMMAND]\nMaterial Transfer\nEffect Redistribute Upgrades among this unit and another allied unit within [Range 3].",
+      "translation": "[COMANDO]\nMaterial Transfer\nEffetto Ridistribuisci gli Upgrades tra questa unità e un’altra unità alleata entro [Gittata 3]."
+    },
+    "EX01-U01.section.attack.beam-saber": {
+      "source": "Beam Saber\nEffect -\nCritical [After Combat Damage] Gain 1 [Strength] Upgrade.",
+      "translation": "Beam Saber\nEffetto -\nCritico [Dopo il danno da combattimento] Ottieni 1 Upgrade [Strength]."
+    },
+    "EX01-U01.section.attack.beam-magnum": {
+      "source": "Beam Magnum\nEffect -\nCritical [Damage +1] for each Upgrade on this unit (max. +4).",
+      "translation": "Beam Magnum\nEffetto -\nCritico [Danno +1] per ogni Upgrade su questa unità (massimo +4)."
+    },
+    "EX01-U01.section.ability.psycho-frame-synchrony": {
+      "source": "[RESPONSE]\nPsycho-Frame Synchrony\nEffect [Before Attack Roll] Another attacker within [Range 3] gets [Strength +1] this attack for each [Strength] Upgrade on this unit.",
+      "translation": "[RISPOSTA]\nPsycho-Frame Synchrony\nEffetto [Prima del tiro di attacco] Un altro attaccante entro [Gittata 3] ottiene [Forza +1] per questo attacco per ogni Upgrade [Strength] su questa unità."
+    },
+    "EX01-U01.section.ability.newtype-destroyer": {
+      "source": "[ONGOING]\nNewtype Destroyer\nEffect Enemies can't use [Response] abilities while this unit is attacking or being attacked.",
+      "translation": "[CONTINUO]\nNewtype Destroyer\nEffetto I nemici non possono usare abilità [Response] mentre questa unità sta attaccando o viene attaccata."
+    },
+    "PA01-U03.section.attack.120mm-low-recoil-cannons": {
+      "source": "120mm Low-Recoil Cannons\nEffect This attack ignores Line of Sight.\nCritical [Disarm] the target.",
+      "translation": "120mm Low-Recoil Cannons\nEffetto Questo attacco ignora la linea di vista.\nCritico Applica [Disarm] al bersaglio."
+    },
+    "PA01-U03.section.attack.quadruple-bop-missile": {
+      "source": "Quadruple Bop Missile\nEffect This attack also targets each enemy adjacent to the target.\nCritical [Damage +1].\nAoE Pattern [AOE]",
+      "translation": "Quadruple Bop Missile\nEffetto Questo attacco bersaglia anche ogni nemico adiacente al bersaglio.\nCritico [Danno +1].\nSchema ad area [AOE]"
+    },
+    "PA01-U03.section.ability.coordinated-payload": {
+      "source": "[RESPONSE]\nCoordinated Payload\nEffect [Before Attack Roll] If this unit is attacking, it gains [Strength +2] this attack for each other allied unit within [Range 3].",
+      "translation": "[RISPOSTA]\nCoordinated Payload\nEffetto [Prima del tiro di attacco] Se questa unità sta attaccando, ottiene [Forza +2] per questo attacco per ogni altra unità alleata entro [Gittata 3]."
+    },
+    "PA01-U03.section.ability.crowd-control": {
+      "source": "[RESPONSE]\nCrowd Control\nEffect [After Combat Damage] If this unit dealt [Damage] to 2 or more enemies this attack, draw 1 card.",
+      "translation": "[RISPOSTA]\nCrowd Control\nEffetto [Dopo il danno da combattimento] Se questa unità ha inflitto [Danno] a 2 o più nemici con questo attacco, pesca 1 carta."
+    },
+    "PA01-U02.section.attack.240mm-low-recoil-cannon": {
+      "source": "240mm Low-Recoil Cannon\nEffect -\nCritical [After Combat Damage] [Fracture] the targets.\nAoE Pattern [AOE]",
+      "translation": "240mm Low-Recoil Cannon\nEffetto -\nCritico [Dopo il danno da combattimento] Applica [Fracture] ai bersagli.\nSchema ad area [AOE]"
+    },
+    "PA01-U02.section.attack.beam-rifle": {
+      "source": "Beam Rifle\nEffect This attack also targets each enemy adjacent to the target.\nCritical [Damage +1].",
+      "translation": "Beam Rifle\nEffetto Questo attacco bersaglia anche ogni nemico adiacente al bersaglio.\nCritico [Danno +1]."
+    },
+    "PA01-U02.section.ability.stunning-shot": {
+      "source": "[RESPONSE]\nStunning Shot\nEffect [After Combat Damage] If this unit attacked, each target moves up 1 [Timeline].",
+      "translation": "[RISPOSTA]\nStunning Shot\nEffetto [Dopo il danno da combattimento] Se questa unità ha attaccato, ogni bersaglio avanza di 1 sulla [Timeline]."
+    },
+    "PA01-U02.section.ability.firing-line": {
+      "source": "[ONGOING]\nFiring Line\nEffect If this unit hasn't moved this activation, its attacks gain [Accuracy +1] and [Strength +1].",
+      "translation": "[CONTINUO]\nFiring Line\nEffetto Se questa unità non si è mossa in questa attivazione, i suoi attacchi ottengono [Precisione +1] e [Forza +1]."
+    },
+    "PA01-U01.section.attack.beam-saber": {
+      "source": "Beam Saber\nEffect -\nCritical [After Combat Damage] [Fracture] the target.",
+      "translation": "Beam Saber\nEffetto -\nCritico [Dopo il danno da combattimento] Applica [Fracture] al bersaglio."
+    },
+    "PA01-U01.section.attack.beam-rifle": {
+      "source": "Beam Rifle\nEffect -\nCritical [Disarm] the target.",
+      "translation": "Beam Rifle\nEffetto -\nCritico Applica [Disarm] al bersaglio."
+    },
+    "PA01-U01.section.ability.toss-away": {
+      "source": "[RESPONSE]\nToss Away\nEffect [After Attack Roll] If this unit is attacking, it Pushes 2 the target.",
+      "translation": "[RISPOSTA]\nToss Away\nEffetto [Dopo il tiro di attacco] Se questa unità sta attaccando, esegue Push 2 sul bersaglio."
+    },
+    "PA01-U01.section.ability.inspiring-presence": {
+      "source": "[RESPONSE]\nInspiring Presence\nEffect [After Attack Roll] If another allied unit within [Range 2] is attacking, reroll up to 3 misses.",
+      "translation": "[RISPOSTA]\nInspiring Presence\nEffetto [Dopo il tiro di attacco] Se un’altra unità alleata entro [Gittata 2] sta attaccando, ritira fino a 3 fallimenti."
+    },
+    "ST01-U06.section.attack.handguns": {
+      "source": "Handguns\nEffect -\nCritical [After Combat Damage] Repeat this attack at [Timeline 0] without this ability.",
+      "translation": "Handguns\nEffetto -\nCritico [Dopo il danno da combattimento] Ripeti questo attacco a [Timeline 0] senza questa abilità."
+    },
+    "ST01-U06.section.attack.burst-saber": {
+      "source": "Burst Saber\nEffect -\nCritical [Damage +2].",
+      "translation": "Burst Saber\nEffetto -\nCritico [Danno +2]."
+    },
+    "ST01-U06.section.ability.hunter-s-edge": {
+      "source": "[COMMAND] [ENERGY1]\nHunter's Edge\nEffect Push 2 an adjacent enemy and deal [Damage 1] to it.",
+      "translation": "[COMANDO] [ENERGY1]\nHunter's Edge\nEffetto Esegui Push 2 su un nemico adiacente e infliggigli [Danno 1]."
+    },
+    "ST01-U06.section.ability.alaya-vijnana-type-e-system": {
+      "source": "[COMMAND]\nAlaya-Vijnana Type E System\nEffect If you control 2 or more Objectives, Move 2 and this unit gains [Strength +1] this activation.",
+      "translation": "[COMANDO]\nAlaya-Vijnana Type E System\nEffetto Se controlli 2 o più Objectives, muovi di 2 e questa unità ottiene [Forza +1] per questa attivazione."
+    },
+    "ST01-U05.section.attack.heat-rod": {
+      "source": "Heat Rod\nEffect [Before Attack Roll] Pull 1 the target.\nCritical [Disarm] the target.",
+      "translation": "Heat Rod\nEffetto [Prima del tiro di attacco] Esegui Pull 1 sul bersaglio.\nCritico Applica [Disarm] al bersaglio."
+    },
+    "ST01-U05.section.attack.beam-sword": {
+      "source": "Beam Sword\nEffect -\nCritical [Damage +1].",
+      "translation": "Beam Sword\nEffetto -\nCritico [Danno +1]."
+    },
+    "ST01-U05.section.ability.no-escape": {
+      "source": "[COMMAND] [ENERGY1]\nNo Escape\nEffect [Slow] an enemy unit within [Range 2].",
+      "translation": "[COMANDO] [ENERGY1]\nNo Escape\nEffetto Applica [Slow] a un’unità nemica entro [Gittata 2]."
+    },
+    "ST01-U05.section.ability.exploit-weakness": {
+      "source": "[ONGOING]\nExploit Weakness\nEffect This unit's attacks gain [Strength +2] against enemies with status effects.",
+      "translation": "[CONTINUO]\nExploit Weakness\nEffetto Gli attacchi di questa unità ottengono [Forza +2] contro nemici con effetti di stato."
+    },
+    "ST01-U04.section.attack.heat-hawk": {
+      "source": "Heat Hawk\nEffect -\nCritical [After Combat Damage] [Fracture] the target.",
+      "translation": "Heat Hawk\nEffetto -\nCritico [Dopo il danno da combattimento] Applica [Fracture] al bersaglio."
+    },
+    "ST01-U04.section.attack.zaku-bazooka": {
+      "source": "Zaku Bazooka\nEffect [After Combat Damage] Make an additional Dash at [Timeline 0].\nCritical [Damage +2].",
+      "translation": "Zaku Bazooka\nEffetto [Dopo il danno da combattimento] Esegui un Dash aggiuntivo a [Timeline 0].\nCritico [Danno +2]."
+    },
+    "ST01-U04.section.ability.checkmate": {
+      "source": "[COMMAND] [ENERGY1]\nCheckmate\nEffect This unit's attacks gain [Accuracy +2] and \"[After Attack Roll] Destroy 1 Upgrade on the target.\" this activation.",
+      "translation": "[COMANDO] [ENERGY1]\nCheckmate\nEffetto Gli attacchi di questa unità ottengono [Precisione +2] e «[Dopo il tiro di attacco] Distruggi 1 Upgrade sul bersaglio.» per questa attivazione."
+    },
+    "ST01-U04.section.ability.three-times-faster": {
+      "source": "[ONGOING]\nThree-Times Faster\nEffect This unit Moves 1 additional hex when Dashing.",
+      "translation": "[CONTINUO]\nThree-Times Faster\nEffetto Questa unità muove di 1 esagono aggiuntivo quando esegue Dash."
+    },
+    "ST01-U04.section.ability.char-kick": {
+      "source": "[RESPONSE]\nChar Kick\nEffect After this unit Dashes: It deals [Damage 1] to an adjacent enemy.",
+      "translation": "[RISPOSTA]\nChar Kick\nEffetto Dopo che questa unità esegue Dash: infligge [Danno 1] a un nemico adiacente."
+    },
+    "ST01-U03.section.attack.rex-claws": {
+      "source": "Rex Claws\nEffect -\nCritical [Slow] the target.",
+      "translation": "Rex Claws\nEffetto -\nCritico Applica [Slow] al bersaglio."
+    },
+    "ST01-U03.section.attack.tail-blade": {
+      "source": "Tail Blade\nEffect [Before Attack Roll] Pull 1 the target.\nCritical [Damage +1].",
+      "translation": "Tail Blade\nEffetto [Prima del tiro di attacco] Esegui Pull 1 sul bersaglio.\nCritico [Danno +1]."
+    },
+    "ST01-U03.section.ability.annihilate": {
+      "source": "[COMMAND] [ENERGY1]\nAnnihilate\nEffect If this unit made a Tail Blade attack this activation, it makes an additional Rex Claws attack at [Timeline 0].",
+      "translation": "[COMANDO] [ENERGY1]\nAnnihilate\nEffetto Se questa unità ha eseguito un attacco Tail Blade in questa attivazione, esegue un attacco Rex Claws aggiuntivo a [Timeline 0]."
+    },
+    "ST01-U03.section.ability.alaya-vijnana-exertion": {
+      "source": "[COMMAND]\nAlaya-Vijnana Exertion\nEffect Deal [Damage 3] to this unit. Move 2.",
+      "translation": "[COMANDO]\nAlaya-Vijnana Exertion\nEffetto Infliggi [Danno 3] a questa unità. Muovi di 2."
+    },
+    "ST01-U03.section.ability.fight-to-the-end": {
+      "source": "[ONGOING]\nFight to the End\nEffect While this unit has: 6 or more [Damage]: Its attacks gain [Strength +1]. 12 or more [Damage]: Its attacks gain an additional [Strength +1].",
+      "translation": "[CONTINUO]\nFight to the End\nEffetto Finché questa unità ha: 6 o più [Danno]: i suoi attacchi ottengono [Forza +1]. 12 o più [Danno]: i suoi attacchi ottengono un ulteriore [Forza +1]."
+    },
+    "ST01-U02.section.attack.beam-saber": {
+      "source": "Beam Saber\nEffect -\nCritical [After Combat Damage] This unit Moves 2, ignoring Engagement.",
+      "translation": "Beam Saber\nEffetto -\nCritico [Dopo il danno da combattimento] Questa unità muove di 2, ignorando Engagement."
+    },
+    "ST01-U02.section.attack.twin-buster-rifle": {
+      "source": "Twin Buster Rifle\nEffect -\nCritical [Damage +1] for each [Crit] rolled (max. +4).\nAoE Pattern [AOE]",
+      "translation": "Twin Buster Rifle\nEffetto -\nCritico [Danno +1] per ogni [Critico] ottenuto con il tiro (massimo +4).\nSchema ad area [AOE]"
+    },
+    "ST01-U02.section.ability.full-power": {
+      "source": "[COMMAND] [ENERGY1]\nFull Power\nEffect This unit gains [Strength +3] this activation.",
+      "translation": "[COMANDO] [ENERGY1]\nFull Power\nEffetto Questa unità ottiene [Forza +3] per questa attivazione."
+    },
+    "ST01-U02.section.ability.zero-system": {
+      "source": "[ONGOING]\nZero System\nEffect This unit's attacks count 7's and 8's as [Crit].",
+      "translation": "[CONTINUO]\nZero System\nEffetto Gli attacchi di questa unità considerano i risultati 7 e 8 come [Critico]."
+    },
+    "ST01-U01.section.attack.vulcan-guns": {
+      "source": "Vulcan Guns\nEffect -\nCritical Roll 2 addtional dice",
+      "translation": "Vulcan Guns\nEffetto -\nCritico Tira 2 dadi aggiuntivi"
+    },
+    "ST01-U01.section.attack.beam-saber": {
+      "source": "Beam Saber\nEffect [After Attack Roll] Deactivate all [Shield] Upgrades on the target.\nCritical [Damage +2].",
+      "translation": "Beam Saber\nEffetto [Dopo il tiro di attacco] Disattiva tutti gli Upgrades [Shield] sul bersaglio.\nCritico [Danno +2]."
+    },
+    "ST01-U01.section.ability.frenzied-charge": {
+      "source": "[COMMAND] [ENERGY1]\nFrenzied Charge\nEffect Move 2. Beam Saber gains [Strength +1] this activation for each Garrison you've Rescued.",
+      "translation": "[COMANDO] [ENERGY1]\nFrenzied Charge\nEffetto Muovi di 2. Beam Saber ottiene [Forza +1] per questa attivazione per ogni Garrison che hai salvato."
+    },
+    "ST01-U01.section.ability.escape-from-side-7": {
+      "source": "[RESPONSE]\nEscape from Side 7\nEffect After this unit Rescues a Garrison: Gain [Energy 1].",
+      "translation": "[RISPOSTA]\nEscape from Side 7\nEffetto Dopo che questa unità salva un Garrison: ottieni [Energy 1]."
+    },
+    "DX01-U01.section.attack.beam-rifle": {
+      "source": "Beam Rifle\n[Critical] [After Combat Damage] [Fracture] the target.",
+      "translation": "Beam Rifle\n[Critico] [Dopo il danno da combattimento] Applica [Fracture] al bersaglio."
+    },
+    "DX01-U01.section.attack.hyper-bazooka": {
+      "source": "Hyper Bazooka\n[Strength +3] while targeting enemies worth 9 or more VP.\n[Critical] [Damage +1] for each [Critical] rolled (max. +4).",
+      "translation": "Hyper Bazooka\n[Forza +3] quando bersaglia nemici che valgono 9 o più VP.\n[Critico] [Danno +1] per ogni [Critico] ottenuto con il tiro (massimo +4)."
+    },
+    "DX01-U01.section.ability.newtype-reflexes": {
+      "source": "[RESPONSE]\nNewtype Reflexes\n[Energy 1]\n[After Attack Roll] If this unit is attacking, it sets 2 of those dice to [Critical].",
+      "translation": "[RISPOSTA]\nNewtype Reflexes\n[Energy 1]\n[Dopo il tiro di attacco] Se questa unità sta attaccando, imposta 2 di quei dadi a [Critico]."
+    },
+    "DX01-U01.section.ability.federation-icon": {
+      "source": "[COMMAND]\nFederation Icon\nAnother allied Earth Federation unit within 4 hexes Moves 2.",
+      "translation": "[COMANDO]\nFederation Icon\nUn’altra unità alleata Earth Federation entro 4 esagoni muove di 2."
+    },
+    "DX01-U02.section.attack.240mm-low-recoil-cannon": {
+      "source": "240mm Low-Recoil Cannon\n[Critical] [Disarm] the target.",
+      "translation": "240mm Low-Recoil Cannon\n[Critico] Applica [Disarm] al bersaglio."
+    },
+    "DX01-U02.section.attack.beam-rifle": {
+      "source": "Beam Rifle\n[After Attack Roll] Push 2 the target.\n[Critical] Gain [Energy 1].",
+      "translation": "Beam Rifle\n[Dopo il tiro di attacco] Esegui Push 2 sul bersaglio.\n[Critico] Ottieni [Energy 1]."
+    },
+    "DX01-U02.section.ability.cowardly-shot": {
+      "source": "[RESPONSE]\nCowardly Shot\n[Energy 1]\n[After Combat Damage] If this unit attacked, [Slow] the target.",
+      "translation": "[RISPOSTA]\nCowardly Shot\n[Energy 1]\n[Dopo il danno da combattimento] Se questa unità ha attaccato, applica [Slow] al bersaglio."
+    },
+    "DX01-U02.section.ability.reactive-fire": {
+      "source": "[RESPONSE]\nReactive Fire\nAfter an enemy ends its movement adjacent to this unit: Deal [Damage 2] to that enemy.",
+      "translation": "[RISPOSTA]\nReactive Fire\nDopo che un nemico termina il movimento adiacente a questa unità: infliggi [Danno 2] a quel nemico."
+    },
+    "DX01-U03.section.attack.quadruple-bop-missile": {
+      "source": "Quadruple Bop Missile\n[Critical] [Damage +1].",
+      "translation": "Quadruple Bop Missile\n[Critico] [Danno +1]."
+    },
+    "DX01-U03.section.attack.120mm-low-recoil-cannons": {
+      "source": "120mm Low-Recoil Cannons\n[Critical] [Disarm] the target.",
+      "translation": "120mm Low-Recoil Cannons\n[Critico] Applica [Disarm] al bersaglio."
+    },
+    "DX01-U03.section.ability.long-range-assault": {
+      "source": "[COMMAND]\nLong Range Assault\n[Energy 1]\nLow-Recoil Cannons gains [Range +3] and ignores Line of Sight this activation.",
+      "translation": "[COMANDO]\nLong Range Assault\n[Energy 1]\nLow-Recoil Cannons ottiene [Gittata +3] e ignora la linea di vista per questa attivazione."
+    },
+    "DX01-U03.section.ability.entrenched": {
+      "source": "[ONGOING]\nEntrenched\nWhile this unit is on or adjacent to an Objective, it gains [Strength +2] and can't be moved by enemies.",
+      "translation": "[CONTINUO]\nEntrenched\nFinché questa unità si trova su un Objective o gli è adiacente, ottiene [Forza +2] e non può essere spostata dai nemici."
+    },
+    "DX01-U03.section.ability.fueled": {
+      "source": "[RESPONSE]\nFueled\nAfter this unit deploys: It gains [Energy 1].",
+      "translation": "[RISPOSTA]\nFueled\nDopo che questa unità viene schierata: ottiene [Energy 1]."
+    },
+    "DX01-U04.section.attack.beam-spray-gun": {
+      "source": "Beam Spray Gun\n[Accuracy +1].\n[Critical] Push 1 the target.",
+      "translation": "Beam Spray Gun\n[Precisione +1].\n[Critico] Esegui Push 1 sul bersaglio."
+    },
+    "DX01-U04.section.attack.beam-saber": {
+      "source": "Beam Saber\n[Critical] Destroy 1 Upgrade on the target.",
+      "translation": "Beam Saber\n[Critico] Distruggi 1 Upgrade sul bersaglio."
+    },
+    "DX01-U04.section.ability.guard": {
+      "source": "[RESPONSE]\nGuard\n[Energy 1]\n[After Attack Roll] If this unit used Challenge this attack, it gains 1 [Shield] Upgrade.",
+      "translation": "[RISPOSTA]\nGuard\n[Energy 1]\n[Dopo il tiro di attacco] Se questa unità ha usato Challenge in questo attacco, ottiene 1 Upgrade [Shield]."
+    },
+    "DX01-U04.section.ability.basic-model": {
+      "source": "[RESPONSE]\nBasic Model\nWhen this unit is defeated: It takes 1 less [Timeline] penalty.",
+      "translation": "[RISPOSTA]\nBasic Model\nQuando questa unità viene sconfitta: subisce 1 in meno di penalità [Timeline]."
+    },
+    "DX01-U04.section.ability.challenge": {
+      "source": "[RESPONSE]\nChallenge\n[Before Attack Roll] If this unit is not defending, swap it with a defending ally within [Range 2]. This unit becomes the defender.",
+      "translation": "[RISPOSTA]\nChallenge\n[Prima del tiro di attacco] Se questa unità non sta difendendo, scambiala con un alleato difensore entro [Gittata 2]. Questa unità diventa il difensore."
+    },
+    "DX01-U05.section.attack.180mm-cannon": {
+      "source": "180mm Cannon\n[Critical] Gain [Energy 1].",
+      "translation": "180mm Cannon\n[Critico] Ottieni [Energy 1]."
+    },
+    "DX01-U05.section.ability.emergency-repairs": {
+      "source": "[COMMAND]\nEmergency Repairs\n[Energy 1]\nAnother allied unit within [Range 3] Repairs [Damage 1] for each Garrison you've Rescued.",
+      "translation": "[COMANDO]\nEmergency Repairs\n[Energy 1]\nUn’altra unità alleata entro [Gittata 3] ripara [Danno 1] per ogni Garrison che hai salvato."
+    },
+    "DX01-U05.section.ability.attitude-control-vernier": {
+      "source": "[RESPONSE]\nAttitude Control Vernier\nAfter this unit Rescues a Garrison: Move 2.",
+      "translation": "[RISPOSTA]\nAttitude Control Vernier\nDopo che questa unità salva un Garrison: muovi di 2."
+    },
+    "DX01-U05.section.ability.hover": {
+      "source": "[ONGOING]\nHover\nThis unit ignores terrain movement penalties.",
+      "translation": "[CONTINUO]\nHover\nQuesta unità ignora le penalità di movimento del terreno."
+    },
+    "DX01-U06.section.attack.2-barrel-main-guns": {
+      "source": "2-Barrel Main Guns\n[Critical] [Damage +1] for each [Critical] rolled (max. +4).",
+      "translation": "2-Barrel Main Guns\n[Critico] [Danno +1] per ogni [Critico] ottenuto con il tiro (massimo +4)."
+    },
+    "DX01-U06.section.ability.battlefield-assistance": {
+      "source": "[COMMAND]\nBattlefield Assistance\n[Energy 1]\nAnother allied unit within 4 hexes Repairs [Damage 2].",
+      "translation": "[COMANDO]\nBattlefield Assistance\n[Energy 1]\nUn’altra unità alleata entro 4 esagoni ripara [Danno 2]."
+    },
+    "DX01-U07.section.attack.knuckle-shield": {
+      "source": "Knuckle Shield\n[Critical] Push 2 the target.",
+      "translation": "Knuckle Shield\n[Critico] Esegui Push 2 sul bersaglio."
+    },
+    "DX01-U07.section.attack.zaku-bazooka": {
+      "source": "Zaku Bazooka\n[Critical] [Damage +1].",
+      "translation": "Zaku Bazooka\n[Critico] [Danno +1]."
+    },
+    "DX01-U07.section.ability.push-through": {
+      "source": "[COMMAND]\nPush Through\n[Energy 1]\nMove 1. Push 2 an adjacent enemy unit.",
+      "translation": "[COMANDO]\nPush Through\n[Energy 1]\nMuovi di 1. Esegui Push 2 su un’unità nemica adiacente."
+    },
+    "DX01-U08.section.attack.heat-saber": {
+      "source": "Heat Saber\n[Critical] [Slow] the target.",
+      "translation": "Heat Saber\n[Critico] Applica [Slow] al bersaglio."
+    },
+    "DX01-U08.section.attack.giant-bazooka": {
+      "source": "Giant Bazooka\n[After Attack Roll] Destroy 1 Upgrade on the target.\n[Critical] [Damage +1].",
+      "translation": "Giant Bazooka\n[Dopo il tiro di attacco] Distruggi 1 Upgrade sul bersaglio.\n[Critico] [Danno +1]."
+    },
+    "DX01-U08.section.ability.tri-star-assault": {
+      "source": "[RESPONSE]\nTri-Star Assault\n[Energy 1]\n[After Combat Damage] If an enemy within [Range 4] attacked another ally, deal [Damage 3] to that enemy.",
+      "translation": "[RISPOSTA]\nTri-Star Assault\n[Energy 1]\n[Dopo il danno da combattimento] Se un nemico entro [Gittata 4] ha attaccato un altro alleato, infliggi [Danno 3] a quel nemico."
+    },
+    "DX01-U09.section.attack.waist-mega-particle-cannon": {
+      "source": "Waist Mega Particle Cannon\n[Critical] [Slow] the target.",
+      "translation": "Waist Mega Particle Cannon\n[Critico] Applica [Slow] al bersaglio."
+    },
+    "DX01-U09.section.attack.arm-mega-particle-cannon": {
+      "source": "Arm Mega Particle Cannon\n[Before Attack Roll] Once per attack, this unit may spend up to [Energy 1] to gain [Strength +2] this attack.\n[Critical] [Damage +1].",
+      "translation": "Arm Mega Particle Cannon\n[Prima del tiro di attacco] Una volta per attacco, questa unità può spendere fino a [Energy 1] per ottenere [Forza +2] per questo attacco.\n[Critico] [Danno +1]."
+    },
+    "DX01-U09.section.ability.emergency-escape": {
+      "source": "[RESPONSE]\nEmergency Escape\n[Energy 1]\nWhen this unit would be defeated: Remove all [Damage] from it and it Transforms into Zeong Head instead.",
+      "translation": "[RISPOSTA]\nEmergency Escape\n[Energy 1]\nQuando questa unità verrebbe sconfitta: rimuovi tutto il [Danno] da essa e, invece, trasformala in Zeong Head."
+    },
+    "DX01-U09.section.ability.judgement-of-zeon": {
+      "source": "[ONGOING]\nJudgement of Zeon\nIncrease the non-combat [Damage] dealt to enemies by this unit and other allied Zeon units within 4 hexes of it by 1.",
+      "translation": "[CONTINUO]\nJudgement of Zeon\nAumenta di 1 il [Danno] non da combattimento inflitto ai nemici da questa unità e dalle altre unità alleate Zeon entro 4 esagoni da essa."
+    },
+    "DX01-U09A.section.attack.head-mega-particle-cannon": {
+      "source": "Head Mega Particle Cannon\n[Accuracy +1].\n[Critical] [Damage +2].",
+      "translation": "Head Mega Particle Cannon\n[Precisione +1].\n[Critico] [Danno +2]."
+    },
+    "DX01-U09A.section.ability.vengeful-echo": {
+      "source": "[RESPONSE]\nVengeful Echo\nAfter this unit is defeated: It Transforms into Zeong (return Zeong to your Reserve).",
+      "translation": "[RISPOSTA]\nVengeful Echo\nDopo che questa unità viene sconfitta: si trasforma in Zeong (rimetti Zeong nella tua Reserve)."
+    },
+    "DX01-U10.section.attack.heat-hawk": {
+      "source": "Heat Hawk\n[Critical] [Disarm] the target.",
+      "translation": "Heat Hawk\n[Critico] Applica [Disarm] al bersaglio."
+    },
+    "DX01-U10.section.attack.machine-gun": {
+      "source": "Machine Gun\n[Critical] Push 2 the target.",
+      "translation": "Machine Gun\n[Critico] Esegui Push 2 sul bersaglio."
+    },
+    "DX01-U10.section.ability.mine-cluster": {
+      "source": "[COMMAND]\nMine Cluster\n[Energy 1]\nDeploy up to 2 Space Mines on empty hexes within [Range 3].",
+      "translation": "[COMANDO]\nMine Cluster\n[Energy 1]\nSchiera fino a 2 Space Mines su esagoni vuoti entro [Gittata 3]."
+    },
+    "DX01-U10.section.ability.mine-pack-thrusters": {
+      "source": "[COMMAND]\nMine Pack Thrusters\nMove 1 towards or away from an allied Space Mine within [Range 3]. Add any number of allied Space Mines this unit is on or adjacent to to its supply.",
+      "translation": "[COMANDO]\nMine Pack Thrusters\nMuovi di 1 verso o lontano da una Space Mine alleata entro [Gittata 3]. Aggiungi alla riserva di questa unità un qualsiasi numero di Space Mines alleate sulle quali si trova o alle quali è adiacente."
+    },
+    "DX01-U11.section.attack.120mm-machine-gun": {
+      "source": "120mm Machine Gun\n[Critical] [Disarm] the target.",
+      "translation": "120mm Machine Gun\n[Critico] Applica [Disarm] al bersaglio."
+    },
+    "DX01-U11.section.ability.saturated-fire": {
+      "source": "[COMMAND]\nSaturated Fire\n[Energy 1]\n120mm Machine Gun targets an additional enemy within [Range 3] this activation.",
+      "translation": "[COMANDO]\nSaturated Fire\n[Energy 1]\n120mm Machine Gun bersaglia un nemico aggiuntivo entro [Gittata 3] per questa attivazione."
+    },
+    "DX01-U11.section.ability.artillery-support": {
+      "source": "[RESPONSE]\nArtillery Support\n[After Combat Damage] Deal [Damage 1] to each enemy within [Range 3] that was attacked by another ally.",
+      "translation": "[RISPOSTA]\nArtillery Support\n[Dopo il danno da combattimento] Infliggi [Danno 1] a ogni nemico entro [Gittata 3] che è stato attaccato da un altro alleato."
+    },
+    "DX01-U12.section.attack.twin-mega-particle-gun": {
+      "source": "Twin Mega Particle Gun\n[Strength +3] when targeting Carriers.\n[Critical] [Damage +1] for each [Critical] rolled (max. +4).",
+      "translation": "Twin Mega Particle Gun\n[Forza +3] quando bersaglia Carriers.\n[Critico] [Danno +1] per ogni [Critico] ottenuto con il tiro (massimo +4)."
+    },
+    "DX01-U12.section.ability.call-to-arms": {
+      "source": "[COMMAND]\nCall to Arms\n[Energy 1]\nAnother allied unit within 4 hexes deals [Damage 2] to an enemy unit within [Range 2] of it.",
+      "translation": "[COMANDO]\nCall to Arms\n[Energy 1]\nUn’altra unità alleata entro 4 esagoni infligge [Danno 2] a un’unità nemica entro [Gittata 2] da essa."
+    },
+    "EX02-T09.text": {
+      "source": "[Before Attack Roll] An allied unit gains Challenge this attack. (If this unit is not defending, swap it with a defending ally within [Range 2]. This unit becomes the defender.)\nCritical -",
+      "translation": "[Prima del tiro di attacco] Un’unità alleata ottiene Challenge per questo attacco. (Se questa unità non sta difendendo, scambiala con un alleato difensore entro [Gittata 2]. Questa unità diventa il difensore.)\nCritico -"
+    },
+    "EX02-T08.text": {
+      "source": "[Before Attack Roll] The attacker gains [Strength +3] this attack and an additional [Strength +1] for each allied RWS adjacent to the target.\nCritical -",
+      "translation": "[Prima del tiro di attacco] L’attaccante ottiene [Forza +3] per questo attacco e un ulteriore [Forza +1] per ogni RWS alleato adiacente al bersaglio.\nCritico -"
+    },
+    "EX02-T07.text": {
+      "source": "[After Attack Roll] A defender is dealt [Damage -3] this attack and an additional [Damage -1] for each allied RWS within [Range 2].\nCritical -",
+      "translation": "[Dopo il tiro di attacco] Un difensore subisce [Danno -3] per questo attacco e un ulteriore [Danno -1] per ogni RWS alleato entro [Gittata 2].\nCritico -"
+    },
+    "EX02-T06.text": {
+      "source": "Your active Asticassia unit applies [Disarm] to each enemy unit within [Range 3].\nCritical -",
+      "translation": "La tua unità attiva Asticassia applica [Disarm] a ogni unità nemica entro [Gittata 3].\nCritico -"
+    },
+    "EX02-T05.text": {
+      "source": "Each allied RWS deals [Damage 1] to an adjacent enemy.\nCritical -",
+      "translation": "Ogni RWS alleato infligge [Danno 1] a un nemico adiacente.\nCritico -"
+    },
+    "EX02-T04.text": {
+      "source": "Your active unit destroys all Upgrades on an enemy unit adjacent to an allied RWS.\nCritical -",
+      "translation": "La tua unità attiva distrugge tutti gli Upgrades su un’unità nemica adiacente a un RWS alleato.\nCritico -"
+    },
+    "EX02-T03.text": {
+      "source": "Reposition Darilbalde to a hex adjacent to its Iśvara B Type. Darilbalde's attacks deal [Damage +2] this activation.\nCritical -",
+      "translation": "Riposiziona Darilbalde su un esagono adiacente al suo Iśvara B Type. Gli attacchi di Darilbalde infliggono [Danno +2] per questa attivazione.\nCritico -"
+    },
+    "EX02-T02.text": {
+      "source": "All enemy units adjacent to Gundam Pharact's Corax move up 1 [Timeline].\nCritical -",
+      "translation": "Tutte le unità nemiche adiacenti al Corax di Gundam Pharact avanzano di 1 sulla [Timeline].\nCritico -"
+    },
+    "EX02-T01.text": {
+      "source": "Gundam Aerial repositions all ally and enemy Remote Weapon Systems onto any empty hexes on the battlefield. Each RWS deals [Damage 1] to an enemy unit adjacent to it.\nCritical -",
+      "translation": "Gundam Aerial riposiziona tutti i Remote Weapon Systems alleati e nemici su esagoni vuoti a scelta del campo di battaglia. Ogni RWS infligge [Danno 1] a un’unità nemica adiacente a esso.\nCritico -"
+    },
+    "EX01-T09.text": {
+      "source": "[After Attack Roll] A defender is dealt [Damage -4] this attack if it is worth less VP than the attacker.\nCritical -",
+      "translation": "[Dopo il tiro di attacco] Un difensore subisce [Danno -4] per questo attacco se vale meno VP dell’attaccante.\nCritico -"
+    },
+    "EX01-T08.text": {
+      "source": "[After Attack Roll] Reroll any number of misses. If you reroll 3 or more misses, draw 1 card.\nCritical -",
+      "translation": "[Dopo il tiro di attacco] Ritira un qualsiasi numero di fallimenti. Se ritiri 3 o più fallimenti, pesca 1 carta.\nCritico -"
+    },
+    "EX01-T07.text": {
+      "source": "Up to three of your Londo Bell units on the battlefield gain 1 different Upgrade of your choice.\nCritical -",
+      "translation": "Fino a tre delle tue unità Londo Bell sul campo di battaglia ottengono 1 Upgrade diverso a tua scelta.\nCritico -"
+    },
+    "EX01-T06.text": {
+      "source": "Your active unit Repairs [Damage 3]. Then, if it has full HP, it gains [Energy 1].\nCritical -",
+      "translation": "La tua unità attiva ripara [Danno 3]. Poi, se ha tutti gli HP, ottiene [Energy 1].\nCritico -"
+    },
+    "EX01-T05.text": {
+      "source": "Your active unit gains 1 Upgrade of your choice.\nCritical -",
+      "translation": "La tua unità attiva ottiene 1 Upgrade a tua scelta.\nCritico -"
+    },
+    "EX01-T04.text": {
+      "source": "Your active Londo Bell unit gains [Speed +3] and Hover this activation.\nCritical -",
+      "translation": "La tua unità attiva Londo Bell ottiene [Speed +3] e Hover per questa attivazione.\nCritico -"
+    },
+    "EX01-T03.text": {
+      "source": "Delta Plus takes [Energy 1] and 1 Upgrade from a unit within [Range 3].\nCritical -",
+      "translation": "Delta Plus prende [Energy 1] e 1 Upgrade da un’unità entro [Gittata 3].\nCritico -"
+    },
+    "EX01-T02.text": {
+      "source": "Torohachi Moves 5. After it ends its movement, it Rescues each allied Garrison it moved adjacent to.\nCritical -",
+      "translation": "Torohachi muove di 5. Dopo aver terminato il movimento, salva ogni Garrison alleato al quale è passato adiacente.\nCritico -"
+    },
+    "EX01-T01.text": {
+      "source": "Unicorn Gundam deals [Damage] equal to the number of Upgrades on it to an enemy within [Range 2].\nCritical -",
+      "translation": "Unicorn Gundam infligge [Danno] pari al numero di Upgrades su di esso a un nemico entro [Gittata 2].\nCritico -"
+    },
+    "PA01-T09.text": {
+      "source": "[Before Attack Roll] The attacker gets [Accuracy -2] this attack.\nCritical -",
+      "translation": "[Prima del tiro di attacco] L’attaccante ottiene [Precisione -2] per questo attacco.\nCritico -"
+    },
+    "PA01-T08.text": {
+      "source": "[After Combat Damage] If the allied defender survives, it makes an attack against the attacking enemy unit at [Timeline -1].\nCritical -",
+      "translation": "[Dopo il danno da combattimento] Se il difensore alleato sopravvive, esegue un attacco contro l’unità nemica attaccante a [Timeline -1].\nCritico -"
+    },
+    "PA01-T07.text": {
+      "source": "[Before Attack Roll] If you've defeated 3 or more Garrisons, the attacker gains [Strength +4] this attack.\nCritical -",
+      "translation": "[Prima del tiro di attacco] Se hai sconfitto 3 o più Garrisons, l’attaccante ottiene [Forza +4] per questo attacco.\nCritico -"
+    },
+    "PA01-T06.text": {
+      "source": "Your active unit destroys up to 2 Upgrades on an enemy unit within [Range 2].\nCritical -",
+      "translation": "La tua unità attiva distrugge fino a 2 Upgrades su un’unità nemica entro [Gittata 2].\nCritico -"
+    },
+    "PA01-T05.text": {
+      "source": "After an allied unit is dealt [Damage]: It gains [Energy 2].\nCritical -",
+      "translation": "Dopo che un’unità alleata subisce [Danno]: ottiene [Energy 2].\nCritico -"
+    },
+    "PA01-T04.text": {
+      "source": "[Before Attack Roll] The attacker gains [Accuracy +2] and [Strength +2] this attack if it is within [Range 3] of another allied unit.\nCritical -",
+      "translation": "[Prima del tiro di attacco] L’attaccante ottiene [Precisione +2] e [Forza +2] per questo attacco se si trova entro [Gittata 3] da un’altra unità alleata.\nCritico -"
+    },
+    "PA01-T03.text": {
+      "source": "Guntank Moves 2. Then, it applies [Fracture] to each enemy unit within [Range 2].\nCritical -",
+      "translation": "Guntank muove di 2. Poi applica [Fracture] a ogni unità nemica entro [Gittata 2].\nCritico -"
+    },
+    "PA01-T02.text": {
+      "source": "Guncannon makes an additional 240mm Low-Recoil Cannon attack at [Timeline 0].\nCritical -",
+      "translation": "Guncannon esegue un attacco 240mm Low-Recoil Cannon aggiuntivo a [Timeline 0].\nCritico -"
+    },
+    "PA01-T01.text": {
+      "source": "After an enemy ends its movement within [Range 3] of this unit: Gundam immediately makes a Beam Rifle attack at [Timeline 1] against it.\nCritical -",
+      "translation": "Dopo che un nemico termina il movimento entro [Gittata 3] da questa unità: Gundam esegue immediatamente un attacco Beam Rifle a [Timeline 1] contro di esso.\nCritico -"
+    },
+    "ST01-T18.text": {
+      "source": "[After Attack Roll] This attack deals [Damage +1].\nCritical -",
+      "translation": "[Dopo il tiro di attacco] Questo attacco infligge [Danno +1].\nCritico -"
+    },
+    "ST01-T17.text": {
+      "source": "[Before Attack Roll] A defender is dealt [Damage -2] this attack and destroys 1 Upgrade on the attacker.\nCritical -",
+      "translation": "[Prima del tiro di attacco] Un difensore subisce [Danno -2] per questo attacco e distrugge 1 Upgrade sull’attaccante.\nCritico -"
+    },
+    "ST01-T16.text": {
+      "source": "[Before Attack Roll] The attacker gains [Strength +3] this attack.\nCritical -",
+      "translation": "[Prima del tiro di attacco] L’attaccante ottiene [Forza +3] per questo attacco.\nCritico -"
+    },
+    "ST01-T15.text": {
+      "source": "Your active unit gains 1 [Strength] Upgrade.\nCritical -",
+      "translation": "La tua unità attiva ottiene 1 Upgrade [Strength].\nCritico -"
+    },
+    "ST01-T14.text": {
+      "source": "Your active unit Moves 2.\nCritical -",
+      "translation": "La tua unità attiva muove di 2.\nCritico -"
+    },
+    "ST01-T13.text": {
+      "source": "Your active unit gains 1 [Shield] Upgrade.\nCritical -",
+      "translation": "La tua unità attiva ottiene 1 Upgrade [Shield].\nCritico -"
+    },
+    "ST01-T12.text": {
+      "source": "110mm Rifle\n[After Attack Roll] Capture an Objective the target is on or adjacent to.\nCritical [Disarm] the target.",
+      "translation": "110mm Rifle\n[Dopo il tiro di attacco] Cattura un Objective sul quale si trova il bersaglio o al quale è adiacente.\nCritico Applica [Disarm] al bersaglio."
+    },
+    "ST01-T11.text": {
+      "source": "Beam Sword\n-\nCritical [Damage +1].\nAoE Pattern [AOE]",
+      "translation": "Beam Sword\n-\nCritico [Danno +1].\nSchema ad area [AOE]"
+    },
+    "ST01-T10.text": {
+      "source": "Char's Zaku II makes an additional Dash at [Timeline 0]. Then, it makes an additional Heat Hawk attack at [Timeline 0].\nCritical -",
+      "translation": "Char's Zaku II esegue un Dash aggiuntivo a [Timeline 0]. Poi esegue un attacco Heat Hawk aggiuntivo a [Timeline 0].\nCritico -"
+    },
+    "ST01-T09.text": {
+      "source": "[After Attack Roll] A defender is dealt [Damage -3] this attack.\nCritical -",
+      "translation": "[Dopo il tiro di attacco] Un difensore subisce [Danno -3] per questo attacco.\nCritico -"
+    },
+    "ST01-T08.text": {
+      "source": "[Before Attack Roll] The attacker gains [Strength +2] this attack. Destroy 1 Upgrade on each of the targets.\nCritical -",
+      "translation": "[Prima del tiro di attacco] L’attaccante ottiene [Forza +2] per questo attacco. Distruggi 1 Upgrade su ciascuno dei bersagli.\nCritico -"
+    },
+    "ST01-T07.text": {
+      "source": "Your active unit gains 1 [Speed] Upgrade.\nCritical -",
+      "translation": "La tua unità attiva ottiene 1 Upgrade [Speed].\nCritico -"
+    },
+    "ST01-T06.text": {
+      "source": "If you've Rescued 3 or more Garrisons, your active unit gains [Energy 2].\nCritical -",
+      "translation": "Se hai salvato 3 o più Garrisons, la tua unità attiva ottiene [Energy 2].\nCritico -"
+    },
+    "ST01-T05.text": {
+      "source": "Your active unit Repairs [Damage 4].\nCritical -",
+      "translation": "La tua unità attiva ripara [Danno 4].\nCritico -"
+    },
+    "ST01-T04.text": {
+      "source": "Your active unit [Fractures] an adjacent enemy unit.\nCritical -",
+      "translation": "La tua unità attiva applica [Fracture] a un’unità nemica adiacente.\nCritico -"
+    },
+    "ST01-T03.text": {
+      "source": "When Gundam Barbatos Lupus Rex would be defeated: Set its HP to 1 instead. It Moves 2 and makes a Rex Claws attack at [Timeline 0].\nCritical -",
+      "translation": "Quando Gundam Barbatos Lupus Rex verrebbe sconfitto: imposta invece i suoi HP a 1. Muove di 2 ed esegue un attacco Rex Claws a [Timeline 0].\nCritico -"
+    },
+    "ST01-T02.text": {
+      "source": "[After Combat Damage] If Wing Gundam Zero attacked, deal [Damage 2] to it and to each target.\nCritical -",
+      "translation": "[Dopo il danno da combattimento] Se Wing Gundam Zero ha attaccato, infliggi [Danno 2] a esso e a ciascun bersaglio.\nCritico -"
+    },
+    "ST01-T01.text": {
+      "source": "Beam Rifle\n[Strength +2] for each other allied unit within [Range 3].\nCritical [Damage +2].",
+      "translation": "Beam Rifle\n[Forza +2] per ogni altra unità alleata entro [Gittata 3].\nCritico [Danno +2]."
+    },
+    "DX01-T01.text": {
+      "source": "Beam Rifle\nWhen Gundam would be defeated by an attacker, before returning it to your Reserve, make this attack.\n[Critical] [Damage +5].",
+      "translation": "Beam Rifle\nQuando Gundam verrebbe sconfitto da un attaccante, prima di rimetterlo nella tua Reserve, esegui questo attacco.\n[Critico] [Danno +5]."
+    },
+    "DX01-T02.text": {
+      "source": "After an enemy ends its movement within [Range 3] of Guncannon: Guncannon Moves 3.",
+      "translation": "Dopo che un nemico termina il movimento entro [Gittata 3] da Guncannon: Guncannon muove di 3."
+    },
+    "DX01-T03.text": {
+      "source": "Guntank captures an Objective it is on or adjacent to. Then, it makes an additional Quadruple Bop Missile attack at [Timeline 1].",
+      "translation": "Guntank cattura un Objective sul quale si trova o al quale è adiacente. Poi esegue un attacco Quadruple Bop Missile aggiuntivo a [Timeline 1]."
+    },
+    "DX01-T04.text": {
+      "source": "[Before Attack Roll] GM may use Challenge on units within [Range 4] this attack. GM is dealt [Damage -2] this attack.",
+      "translation": "[Prima del tiro di attacco] GM può usare Challenge sulle unità entro [Gittata 4] per questo attacco. GM subisce [Danno -2] per questo attacco."
+    },
+    "DX01-T05.text": {
+      "source": "Add a Ball Reinforcement to your Reserve and place its [Timeline] token at the end of the next round. After it is defeated, remove both the unit and its [Timeline] token from the game.",
+      "translation": "Aggiungi un Ball Reinforcement alla tua Reserve e posiziona il suo segnalino [Timeline] alla fine del round successivo. Dopo che viene sconfitto, rimuovi dal gioco sia l’unità sia il suo segnalino [Timeline]."
+    },
+    "DX01-T06.text": {
+      "source": "Each allied Earth Federation unit Moves 1, ignoring Engagement and terrain penalties. Your active unit's next attack this activation gains [Strength +2].",
+      "translation": "Ogni unità alleata Earth Federation muove di 1, ignorando Engagement e le penalità del terreno. Il prossimo attacco della tua unità attiva in questa attivazione ottiene [Forza +2]."
+    },
+    "DX01-T07.text": {
+      "source": "Your active unit applies [Slow] to an enemy unit within [Range 2]. Then, your active unit and each other allied unit within [Range 2] of that unit gains [Energy 1].",
+      "translation": "La tua unità attiva applica [Slow] a un’unità nemica entro [Gittata 2]. Poi la tua unità attiva e ogni altra unità alleata entro [Gittata 2] da essa ottengono [Energy 1]."
+    },
+    "DX01-T08.text": {
+      "source": "Your allied (RX-78-2) Gundam, (RX-77-2) Guncannon, and (RX-75) Guntank may each make an additional [Timeline 2] attack at [Timeline 1].",
+      "translation": "I tuoi alleati (RX-78-2) Gundam, (RX-77-2) Guncannon e (RX-75) Guntank possono ciascuno eseguire un attacco [Timeline 2] aggiuntivo a [Timeline 1]."
+    },
+    "DX01-T09.text": {
+      "source": "An Allied Garrison Moves 2. Then, if it is adjacent to an allied that unit, Rescue it. If you've Rescued 3 or more Garrisons, draw 1 card.",
+      "translation": "Un Garrison alleato muove di 2. Poi, se è adiacente a un’unità alleata, salvalo. Se hai salvato 3 o più Garrisons, pesca 1 carta."
+    },
+    "DX01-T10.text": {
+      "source": "[Before Attack Roll] The attacking Earth Federation unit gains [Strength +4] this attack.",
+      "translation": "[Prima del tiro di attacco] L’unità Earth Federation attaccante ottiene [Forza +4] per questo attacco."
+    },
+    "DX01-T11.text": {
+      "source": "[After Attack Roll] An allied Earth Federation defender is dealt [Damage -2] this attack and gains 1 [Shield] Upgrade.",
+      "translation": "[Dopo il tiro di attacco] Un difensore alleato Earth Federation subisce [Danno -2] per questo attacco e ottiene 1 Upgrade [Shield]."
+    },
+    "DX01-T12.text": {
+      "source": "[After Attack Roll] Each defender is dealt [Damage -3] this attack.",
+      "translation": "[Dopo il tiro di attacco] Ogni difensore subisce [Danno -3] per questo attacco."
+    },
+    "DX01-T13.text": {
+      "source": "Your active unit contests an Objective it is on or adjacent to.",
+      "translation": "La tua unità attiva contende un Objective sul quale si trova o al quale è adiacente."
+    },
+    "DX01-T14.text": {
+      "source": "Your active unit Repairs [Damage 2] and removes all status effects.",
+      "translation": "La tua unità attiva ripara [Danno 2] e rimuove tutti gli effetti di stato."
+    },
+    "DX01-T15.text": {
+      "source": "[After Attack Roll] If this attack is [Timeline 3] or less, it deals [Damage -4].",
+      "translation": "[Dopo il tiro di attacco] Se questo attacco è a [Timeline 3] o meno, infligge [Danno -4]."
+    },
+    "DX01-T16.text": {
+      "source": "[After Attack Roll] If Zaku I is attacking, set 1 die to a [Critical]. Increase collision [Damage] dealt by it this activation by 1.",
+      "translation": "[Dopo il tiro di attacco] Se Zaku I sta attaccando, imposta 1 dado a [Critico]. Aumenta di 1 il [Danno] da collisione che infligge in questa attivazione."
+    },
+    "DX01-T17.text": {
+      "source": "Bazooka\n[After Combat Damage] Each other allied unit within [Range 3] of this unit Moves 2 towards the target, then may make an attack against the target.\n[Critical] [Damage +2].",
+      "translation": "Bazooka\n[Dopo il danno da combattimento] Ogni altra unità alleata entro [Gittata 3] da questa unità muove di 2 verso il bersaglio, poi può eseguire un attacco contro il bersaglio.\n[Critico] [Danno +2]."
+    },
+    "DX01-T18.text": {
+      "source": "Zeong deals [Damage 1] to each enemy within [Range 3].",
+      "translation": "Zeong infligge [Danno 1] a ogni nemico entro [Gittata 3]."
+    },
+    "DX01-T19.text": {
+      "source": "Up to two allied Space Mines Move 1 ignoring terrain penalties. Then, Detonate any number of allied Space Mines.",
+      "translation": "Fino a due Space Mines alleate muovono di 1 ignorando le penalità del terreno. Poi fai detonare un qualsiasi numero di Space Mines alleate."
+    },
+    "DX01-T20.text": {
+      "source": "Add an Oggo Reinforcement to your Reserve and place its [Timeline] token at the end of the next round. After it is defeated, remove both the unit and its [Timeline] token from the game.",
+      "translation": "Aggiungi un Oggo Reinforcement alla tua Reserve e posiziona il suo segnalino [Timeline] alla fine del round successivo. Dopo che viene sconfitto, rimuovi dal gioco sia l’unità sia il suo segnalino [Timeline]."
+    },
+    "DX01-T21.text": {
+      "source": "Your active unit deals [Damage 1] to an enemy unit within [Range 3]. If this defeats it, draw 1 card.",
+      "translation": "La tua unità attiva infligge [Danno 1] a un’unità nemica entro [Gittata 3]. Se questo la sconfigge, pesca 1 carta."
+    },
+    "DX01-T22.text": {
+      "source": "An allied Garrison Moves 2. Then, it deals [Damage 2] to an adjacent enemy.",
+      "translation": "Un Garrison alleato muove di 2. Poi infligge [Danno 2] a un nemico adiacente."
+    },
+    "DX01-T23.text": {
+      "source": "Your active Zeon unit's next attack this activation gains [Strength +2] and ignores Line of Sight.",
+      "translation": "Il prossimo attacco della tua unità attiva Zeon in questa attivazione ottiene [Forza +2] e ignora la linea di vista."
+    },
+    "DX01-T24.text": {
+      "source": "Each allied Zeon unit deals [Damage 1] to an enemy within [Range 2].",
+      "translation": "Ogni unità alleata Zeon infligge [Danno 1] a un nemico entro [Gittata 2]."
+    },
+    "DX01-T25.text": {
+      "source": "After an enemy unit is dealt non-combat [Damage]: [Fracture] and [Slow] it.",
+      "translation": "Dopo che un’unità nemica subisce [Danno] non da combattimento: applicale [Fracture] e [Slow]."
+    },
+    "DX01-T26.text": {
+      "source": "After an enemy ends its movement within [Range 3] of an allied Zeon unit: That allied unit makes an attack against that enemy.",
+      "translation": "Dopo che un nemico termina il movimento entro [Gittata 3] da un’unità alleata Zeon: quell’unità alleata esegue un attacco contro quel nemico."
+    },
+    "DX01-T27.text": {
+      "source": "[After Attack Roll] A defender is dealt [Damage -2] this attack. Then, if it survives this attack, it deals [Damage 2] to the attacker.",
+      "translation": "[Dopo il tiro di attacco] Un difensore subisce [Danno -2] per questo attacco. Poi, se sopravvive all’attacco, infligge [Danno 2] all’attaccante."
+    },
+    "DX01-T28.text": {
+      "source": "Your active unit gains [Energy 1].",
+      "translation": "La tua unità attiva ottiene [Energy 1]."
+    },
+    "DX01-T29.text": {
+      "source": "Your active unit Pushes 2 an adjacent enemy.",
+      "translation": "La tua unità attiva esegue Push 2 su un nemico adiacente."
+    },
+    "DX01-T30.text": {
+      "source": "[Before Attack Roll] The attacker gains [Strength +4] this attack if it is worth fewer VP than any defenders.",
+      "translation": "[Prima del tiro di attacco] L’attaccante ottiene [Forza +4] per questo attacco se vale meno VP di qualsiasi difensore."
+    },
+    "DX01-T31.text": {
+      "source": "Gundam's Hyper Bazooka costs [Timeline -3] this activation (min. 1).\nScenario : Operation Star One",
+      "translation": "Hyper Bazooka di Gundam costa [Timeline -3] per questa attivazione (minimo 1).\nScenario: Operation Star One"
+    },
+    "DX01-T32.text": {
+      "source": "Two allied Evacuation Launches Move 2. Then, draw 1 card.\nScenario : Operation Star One",
+      "translation": "Due Evacuation Launches alleati muovono di 2. Poi pesca 1 carta.\nScenario: Operation Star One"
+    },
+    "DX01-T33.text": {
+      "source": "Your active unit gains 1 Upgrade of your choice. If you control the Vantage Point, that unit gains 1 Upgrade of each type instead.\nScenario : Operation Star One",
+      "translation": "La tua unità attiva ottiene 1 Upgrade a tua scelta. Se controlli il Vantage Point, quell’unità ottiene invece 1 Upgrade di ogni tipo.\nScenario: Operation Star One"
+    },
+    "DX01-T34.text": {
+      "source": "Zeong Moves 2. If Zeong is adjacent to Kycilia's Command Post and it is Phase 2, remove Kycilia's Command Post from the battlefield and gain 10 VP.\nScenario : Operation Star One",
+      "translation": "Zeong muove di 2. Se Zeong è adiacente a Kycilia's Command Post ed è la fase 2, rimuovi Kycilia's Command Post dal campo di battaglia e ottieni 10 VP.\nScenario: Operation Star One"
+    },
+    "DX01-T35.text": {
+      "source": "Deal [Damage 1] to up to two enemy units within [Range 3] of an Objective you control. If Kycilia's Command Post is still on the battlefield, draw 1 card.\nScenario : Operation Star One",
+      "translation": "Infliggi [Danno 1] a un massimo di due unità nemiche entro [Gittata 3] da un Objective che controlli. Se Kycilia's Command Post è ancora sul campo di battaglia, pesca 1 carta.\nScenario: Operation Star One"
+    },
+    "DX01-T36.text": {
+      "source": "When an allied unit redeploys: It redeploys on or adjacent to the Vantage Point.\nScenario : Operation Star One",
+      "translation": "Quando un’unità alleata viene rischierata: viene rischierata sul Vantage Point o adiacente a esso.\nScenario: Operation Star One"
+    }
+  },
+  "components": {
+    "EX02-U01A": {
+      "source": "Allies adjacent to BIT Stave take 1 less damage from enemy attacks.",
+      "translation": "Gli alleati adiacenti a BIT Stave subiscono 1 danno in meno dagli attacchi nemici."
+    },
+    "EX02-U02A": {
+      "source": "Allies gain +1 Accuracy when attacking enemies adjacent to Corax.",
+      "translation": "Gli alleati ottengono +1 Precisione quando attaccano nemici adiacenti a Corax."
+    },
+    "EX02-U03A": {
+      "source": "After Iśvara B Type is deployed or repositioned, it deals 1 damage to an adjacent enemy unit.",
+      "translation": "Dopo che Iśvara B Type viene schierato o riposizionato, infligge 1 danno a un’unità nemica adiacente."
+    },
+    "DX01-U10A": {
+      "source": "When an enemy unit ends a move on or adjacent to an allied Space Mine, detonate the mine. Zaku Minelayer deals 2 damage to each enemy on or adjacent to it, then the mine returns to its supply.",
+      "translation": "Quando un’unità nemica termina un movimento su una Space Mine alleata o adiacente a essa, fai detonare la mina. Zaku Minelayer infligge 2 danni a ogni nemico sulla mina o adiacente a essa, poi la mina torna nella propria riserva."
+    }
+  }
+}

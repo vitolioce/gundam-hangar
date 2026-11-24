@@ -1,3 +1,6 @@
+import { localizeNotice } from "../i18n/legacy";
+import { t, label as localize } from "../i18n";
+import { useLocale } from "../i18n/react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Download } from "lucide-react";
@@ -7,6 +10,7 @@ import { Button } from "./ui";
 import "../styles/squad-export.css";
 
 export default function SquadExport({ data }: { data: SquadExportData }) {
+  useLocale();
   const [mounted, setMounted] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
@@ -60,7 +64,7 @@ export default function SquadExport({ data }: { data: SquadExportData }) {
       link.click();
       link.remove();
       setMessage(missingImages
-        ? `PNG ready. ${missingImages} unit ${missingImages === 1 ? "image was" : "images were"} unavailable and replaced with placeholders.`
+        ? t("locale.missingImages", { count: missingImages })
         : "Squad PNG ready.");
     } catch (cause) {
       if (!live.current) return;
@@ -73,46 +77,48 @@ export default function SquadExport({ data }: { data: SquadExportData }) {
 
   return <>
     <details className="squad-export">
-      <summary className="button button-primary"><Download size={16} /> Export Squad</summary>
+      <summary className="button button-primary"><Download size={16} /> {t("squadexport.export.squad")}</summary>
       <div className="squad-export-options">
-        <Button onClick={copy}>Copy as Text</Button>
-        <Button onClick={exportImage} disabled={busy}>{busy ? "Preparing image…" : "Export as Image"}</Button>
+        <Button onClick={copy}>{t("squadexport.copy.as.text")}</Button>
+        <Button onClick={exportImage} disabled={busy}>{localize(busy ? "Preparing image…" : "Export as Image")}</Button>
         <Button disabled={!mounted} onClick={() => {
           setMessage(""); setError("");
           try { window.print(); } catch { setError("Printing is unavailable in this browser."); }
-        }}>Print Squad</Button>
-        <p role="status">{message}</p>
-        {error && <p role="alert">{error}</p>}
-        {manualText && <textarea aria-label="Squad export text" rows={6} value={manualText} readOnly ref={manual} />}
+        }}>{t("squadexport.print.squad")}</Button>
+        <p role="status">{localizeNotice(message)}</p>
+        {error && <p role="alert">{localizeNotice(error)}</p>}
+        {manualText && <textarea aria-label={t("squadexport.squad.export.text")} rows={6} value={manualText} readOnly ref={manual} />}
         {download && <a className="text-link" href={download} download={squadExportFilename(data.name)}
-          onClick={event => { event.currentTarget.download = squadExportFilename(data.name); }}>Download PNG</a>}
+          onClick={event => { event.currentTarget.download = squadExportFilename(data.name); }}>{t("squadexport.download.png")}</a>}
       </div>
     </details>
-    {mounted && createPortal(<PrintSheet data={data} />, document.body)}
+    {localize(mounted && createPortal(<PrintSheet data={data} />, document.body))}
   </>;
 }
 
 function PrintList({ title, rows, empty }: { title: string; rows: SquadExportRow[]; empty: string }) {
+  useLocale();
   return <section>
-    <h2>{title}</h2>
+    <h2>{localize(title)}</h2>
     {rows.length ? <ul>{rows.map((row, index) => <li key={index}>
       <strong>{row.quantity}× {row.name}</strong>
-      {row.details && <span> · {row.details}</span>}
-    </li>)}</ul> : <p>{empty}</p>}
+      {row.details && <span> · {localize(row.details)}</span>}
+    </li>)}</ul> : <p>{localize(empty)}</p>}
   </section>;
 }
 
 function PrintSheet({ data }: { data: SquadExportData }) {
+  useLocale();
   return <article className="squad-print-sheet">
     <header>
-      <p>GUNDAM HANGAR / SQUAD EXPORT</p>
+      <p>{t("squadexport.gundam.hangar.squad.export")}</p>
       <h1>{data.name}</h1>
-      <p>{data.composition}</p>
+      <p>{localize(data.composition)}</p>
     </header>
-    <PrintList title="Units" rows={data.units} empty="No units selected." />
-    <PrintList title={data.deckName ? `Tactics · ${data.deckName}` : "Tactics"} rows={data.tactics}
+    <PrintList title={t("builder.units")} rows={data.units} empty="No units selected." />
+    <PrintList title={localize(data.deckName ? `Tactics · ${data.deckName}` : "Tactics")} rows={data.tactics}
       empty={data.deckName ? "No Tactics selected." : "No linked Tactics deck."} />
-    <section className="squad-print-notes"><h2>Notes</h2><div /><div /></section>
-    <footer>Generated with Gundam Hangar</footer>
+    <section className="squad-print-notes"><h2>{t("squadexport.notes")}</h2><div /><div /></section>
+    <footer>{t("squadexport.generated.with.gundam.hangar")}</footer>
   </article>;
 }

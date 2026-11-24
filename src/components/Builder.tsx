@@ -1,3 +1,6 @@
+import { localizeNotice } from "../i18n/legacy";
+import { t, label as localize } from "../i18n";
+import { useLocale } from "../i18n/react";
 import { tacticsEffectText } from "./tactics-effect-text";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -90,6 +93,7 @@ export default function Builder({
   onPreviewSummary?: (draft: Build, target: Build) => void;
   previewName?: string;
 }) {
+  useLocale();
   const { modern } = useWorkspacePresentation();
   const isSquad = kind === "squad";
   const compactSelection = useMediaQuery("(max-width: 950px)");
@@ -161,7 +165,7 @@ export default function Builder({
       fingerprint: fingerprint(success ? next : build),
       success,
       message: success
-        ? `${isSquad ? "Squad" : "Deck"} saved to My archive on this browser.`
+        ? t("builder.p0.saved.to.my.archive.on.this.browser", { p0: isSquad ? "Squad" : "Deck" })
         : "Unable to save locally. Your selection is still visible; check browser storage and export a backup.",
     });
   }
@@ -248,19 +252,19 @@ export default function Builder({
 
   const deckSummary = (
     <div className="tactics-selection-progress" role="status" aria-atomic="true">
-      <strong>{selectedCount} / {targetSize}</strong>
-      <span>{excessCards > 0 ? `Remove ${excessCards} ${excessCards === 1 ? "card" : "cards"}`
-        : excessCards < 0 ? `Add ${-excessCards} ${excessCards === -1 ? "card" : "cards"}`
-        : "Target size reached"}</span>
+      <strong>{localize(selectedCount)} / {localize(targetSize)}</strong>
+      <span>{localize(excessCards > 0 ? t("builder.remove.p0.p1", { p0: excessCards, p1: localize(excessCards === 1 ? "card" : "cards") })
+        : excessCards < 0 ? t("builder.add.p0.p1", { p0: -excessCards, p1: localize(excessCards === -1 ? "card" : "cards") })
+        : "Target size reached")}</span>
     </div>
   );
 
   const removalFeedback = <>
-    {tacticsEditError && <p role="alert" className="error-text">{tacticsEditError}</p>}
+    {tacticsEditError && <p role="alert" className="error-text">{localizeNotice(tacticsEditError)}</p>}
     {canUndoRemoval && (
       <div className="tactics-removal-feedback">
-        <span role="status">Removed {removedTactic.name}.</span>
-        <Button onClick={undoTacticRemoval}><RotateCcw size={15} aria-hidden="true" />Undo</Button>
+        <span role="status">{t("builder.removed")} {removedTactic.name}.</span>
+        <Button onClick={undoTacticRemoval}><RotateCcw size={15} aria-hidden="true" />{t("battlecompanion.undo")}</Button>
       </div>
     )}
   </>;
@@ -269,13 +273,12 @@ export default function Builder({
     <>
             <div className="panel-title">
               <span className="eyebrow">
-                YOUR {isSquad ? "SQUAD" : "SELECTION"}
+                {t("builder.your")} {localize(isSquad ? "SQUAD" : "SELECTION")}
               </span>
               {status && <BuildStatusBadge state={status.state} />}
             </div>
             <label className="field-label" htmlFor="build-name">
-              Build name
-            </label>
+              {t("builder.build.name")}</label>
             <input
               id="build-name"
               className="text-input build-name"
@@ -294,9 +297,9 @@ export default function Builder({
             />
             {isSquad ? (
               <div className="build-total">
-                <span>Selected units</span><strong>{selectedCount} / {squadSize}</strong>
+                <span>{t("builder.selected.units")}</span><strong>{localize(selectedCount)} / {localize(squadSize)}</strong>
               </div>
-            ) : !compactSelection && <>{deckSummary}{removalFeedback}</>}
+            ) : !compactSelection && <>{localize(deckSummary)}{localize(removalFeedback)}</>}
             <div className="build-entries">
               {build.entries.length ? (
                 build.entries.map((entry, index) => {
@@ -308,23 +311,23 @@ export default function Builder({
                     const effectText = card && tacticsEffectText(card.text);
                     return <div className="tactics-selection-entry" key={entry.cardId}>
                       {card && <button type="button" className="tactics-selection-art"
-                        aria-label={`View original card: ${card.name}`} onClick={() => onDetails(card)}>
+                        aria-label={t("builder.view.original.card.p0", { p0: card.name })} onClick={() => onDetails(card)}>
                         <span aria-hidden="true"><CardArtwork card={card} /></span>
                       </button>}
                       <div className="tactics-selection-info">
-                        <strong>{card?.name ?? entry.cardId}</strong>
+                        <strong>{(card?.name ?? entry.cardId)}</strong>
                         <div className="tactics-selection-meta">
-                          <small>{card ? card.code : "Unresolved card"}</small>
+                          <small>{localize(card ? card.code : "Unresolved card")}</small>
                           {card && <CardFaction card={card} />}
-                          {entry.quantity > 1 && <small className="error-text">{entry.quantity} copies · duplicates</small>}
+                          {entry.quantity > 1 && <small className="error-text">{entry.quantity} {t("builder.copies.duplicates")}</small>}
                         </div>
                       </div>
-                      <Button className="tactics-selection-remove" aria-label={`Remove ${card?.name ?? entry.cardId}`}
+                      <Button className="tactics-selection-remove" aria-label={t("builder.remove.p0", { p0: card?.name ?? entry.cardId })}
                         onClick={() => removeTactic(index, card)}><Trash2 size={16} aria-hidden="true" /></Button>
                       {card && <div className="tactics-selection-effect">
-                        {effectText ? <TacticsEffect text={effectText} />
-                          : <small>Effect available on the original card.</small>}
-                        {eligibility && !eligibility.allowed && <small className="error-text">{eligibility.reason}</small>}
+                        {effectText ? <TacticsEffect card={card} />
+                          : <small>{t("builder.effect.available.on.the.original.card")}</small>}
+                        {eligibility && !eligibility.allowed && <small className="error-text">{localize(eligibility.reason)}</small>}
                       </div>}
                     </div>;
                   }
@@ -336,18 +339,18 @@ export default function Builder({
                             {card.name}
                           </button>
                         ) : (
-                          <strong>{entry.cardId}</strong>
+                          <strong>{localize(entry.cardId)}</strong>
                         )}
                         <small>
-                          {card
+                          {localize(card
                             ? (card.code ?? "Code not transcribed")
-                            : "Unresolved card · reference preserved"}
+                            : "Unresolved card · reference preserved")}
                         </small>
                         {card && <CardFaction card={card} />}
                       </div>
                       <div className="quantity-control">
                         <button
-                          aria-label={`Decrease quantity of ${card?.name ?? entry.cardId}`}
+                          aria-label={t("builder.decrease.quantity.of.p0", { p0: card?.name ?? entry.cardId })}
                           onClick={() =>
                             onChange(
                               setQuantity(
@@ -367,8 +370,8 @@ export default function Builder({
                             !card ||
                             Boolean(getAddIssue(card))
                           }
-                          title={card ? getAddIssue(card) : "Card unavailable"}
-                          aria-label={`Increase quantity of ${card?.name ?? entry.cardId}`}
+                          title={localize(card ? getAddIssue(card) : "Card unavailable")}
+                          aria-label={t("builder.increase.quantity.of.p0", { p0: card?.name ?? entry.cardId })}
                           onClick={() =>
                             onChange(
                               setQuantity(
@@ -382,7 +385,7 @@ export default function Builder({
                           <Plus size={13} />
                         </button>
                         <button
-                          aria-label={`Remove ${card?.name ?? entry.cardId}`}
+                          aria-label={t("builder.remove.p0", { p0: card?.name ?? entry.cardId })}
                           onClick={() =>
                             onChange(setQuantity(build, entry.cardId, 0))
                           }
@@ -397,22 +400,19 @@ export default function Builder({
                 <div className="selection-empty">
                   <Plus size={24} strokeWidth={1} />
                   <p>
-                    Your selection is empty.
-                    <br />
-                    Add a card to get started.
-                  </p>
+                    {t("builder.your.selection.is.empty")}<br />
+                    {t("builder.add.a.card.to.get.started")}</p>
                 </div>
               )}
             </div>
             <label className="field-label" htmlFor="build-notes">
-              Personal notes
-            </label>
+              {t("builder.personal.notes")}</label>
             <textarea
               id="build-notes"
               className="text-input"
               rows={3}
               maxLength={10000}
-              placeholder="Ideas, combinations, next tests…"
+              placeholder={t("builder.ideas.combinations.next.tests")}
               value={build.notes}
               onChange={(event) =>
                 onChange({
@@ -438,7 +438,7 @@ export default function Builder({
                   onClick={saveSelection}
                 >
                   <Save size={16} />
-                  {isSquad ? "Save squad" : "Save deck"}
+                  {localize(isSquad ? "Save squad" : "Save deck")}
                 </Button>
                 {visibleSaveFeedback && (
                   <p
@@ -448,7 +448,7 @@ export default function Builder({
                         : "error-text"
                     }
                   >
-                    {visibleSaveFeedback.message}
+                    {localizeNotice(visibleSaveFeedback.message)}
                   </p>
                 )}
               </div>
@@ -463,41 +463,37 @@ export default function Builder({
               }
             >
               <Download size={16} />
-              Export linked builds
-            </Button>
+              {t("builder.export.linked.builds")}</Button>
     </>
   ) : null;
   return (
     <div className="builder-workspace">
       <SectionHeading
-        eyebrow="WORKSHOP / SQUAD & TACTICS"
-        title={modern ? "Squad & Tactics Builder" : "SQUAD & TACTICS BUILDER"}
+        eyebrow={t("builder.workshop.squad.tactics")}
+        title={localize(modern ? "Squad & Tactics Builder" : "SQUAD & TACTICS BUILDER")}
       >
         <div className="builder-toolbar">
           <Button onClick={() => onCreate("squad")}>
             <Plus size={16} />
-            New squad
-          </Button>
+            {t("app.new.squad")}</Button>
           {build && onSave && (
             <Button variant="primary" onClick={saveSelection}>
               <Save size={16} />
-              {isSquad ? "Save squad" : "Save deck"}
+              {localize(isSquad ? "Save squad" : "Save deck")}
             </Button>
           )}
           {onBattle && squad && (
             <Button disabled={!deckReady} onClick={() => onBattle(squad)}>
-              Start battle
-            </Button>
+              {t("builder.start.battle")}</Button>
           )}
           {onPreviewSummary && build && squad && (
             <Button onClick={() => onPreviewSummary({ ...build, name: name.trim() || build.name }, tactics ?? squad)}>
               <Eye size={16} />
-              Preview summary
-            </Button>
+              {t("builder.preview.summary")}</Button>
           )}
         </div>
       </SectionHeading>
-      <p className="page-intro builder-intro">Build units and tactics together. Your draft saves as you go.</p>
+      <p className="page-intro builder-intro">{t("builder.build.units.and.tactics.together.your.draft.saves.as")}</p>
       {visibleSaveFeedback && (
         <p
           className={
@@ -505,19 +501,19 @@ export default function Builder({
           }
           role={visibleSaveFeedback.success ? "status" : "alert"}
         >
-          {visibleSaveFeedback.message}
+          {localizeNotice(visibleSaveFeedback.message)}
         </p>
       )}
-      <nav className="builder-tabs" aria-label="Builder sections">
+      <nav className="builder-tabs" aria-label={t("builder.builder.sections")}>
         <button
           type="button"
           aria-pressed={isSquad}
           onClick={() => onStageChange("squad")}
         >
           <Blocks size={18} />
-          <span>Units</span>
+          <span>{t("builder.units")}</span>
           <small>
-            {squad ? `${totalCards(squad)} ${totalCards(squad) === 1 ? "unit" : "units"} selected` : "Create a squad"}
+            {localize(squad ? t("builder.p0.p1.selected", { p0: totalCards(squad), p1: localize(totalCards(squad) === 1 ? "unit" : "units") }) : "Create a squad")}
           </small>
         </button>
         <button
@@ -525,34 +521,34 @@ export default function Builder({
           aria-pressed={!isSquad}
           disabled={isSquad && !tacticsAccessible}
           title={
-            !tacticsAccessible
+            localize(!tacticsAccessible
               ? "Add one unit to start exploring tactics. No need to complete your squad."
-              : undefined
+              : undefined)
           }
           onClick={() => onStageChange("deck")}
         >
           <Command size={18} />
-          <span>Tactics</span>
+          <span>{t("builder.tactics")}</span>
           <small>
-            {tactics
-              ? `${totalCards(tactics)} / ${targetSize} cards`
-              : deckReady ? "Explore & add cards" : "Unlocks after your first unit"}
+            {localize(tactics
+              ? t("builder.p0.p1.cards", { p0: totalCards(tactics), p1: targetSize })
+              : deckReady ? "Explore & add cards" : "Unlocks after your first unit")}
           </small>
         </button>
       </nav>
-      <details className="force-context workspace-context builder-settings" aria-label="Squad and deck workspace"
+      <details className="force-context workspace-context builder-settings" aria-label={t("builder.squad.and.deck.workspace")}
         open={contextExpanded}>
         <summary onClick={(event) => {
           event.preventDefault();
           setContextExpanded((previous) => !previous);
         }}>
-          <span className="builder-settings-name"><strong>{squad?.name ?? "Choose a squad"}</strong><small>Squad & deck settings</small></span>
-          {squad && <span className="builder-settings-format">{squadSize} units <i>·</i> {phases} phases <i>·</i> {targetSize} tactics</span>}
+          <span className="builder-settings-name"><strong>{localize(squad?.name ?? "Choose a squad")}</strong><small>{t("builder.squad.deck.settings")}</small></span>
+          {squad && <span className="builder-settings-format">{localize(squadSize)} {t("builder.units.2")} <i>·</i> {localize(phases)} {t("builder.phases")} <i>·</i> {localize(targetSize)} {t("builder.tactics.2")}</span>}
           <ChevronDown size={18} aria-hidden="true" />
         </summary>
         <div className="workspace-selectors">
           <label htmlFor="linked-squad">
-            {isSquad ? "Current squad" : "Linked squad"}
+            {localize(isSquad ? "Current squad" : "Linked squad")}
             <select
               className="text-input"
               id="linked-squad"
@@ -560,10 +556,9 @@ export default function Builder({
               onChange={(event) => chooseSquad(event.target.value)}
             >
               <option value="" disabled>
-                Choose a squad…
-              </option>
+                {t("builder.choose.a.squad.2")}</option>
               {!isSquad && build?.squadId && !squad && (
-                <option value="">Missing squad — choose another</option>
+                <option value="">{t("builder.missing.squad.choose.another")}</option>
               )}
               {builds
                 .filter((item) => item.kind === "squad")
@@ -576,8 +571,7 @@ export default function Builder({
           </label>
           {!isSquad && !!relatedDecks.length && (
             <label htmlFor="workspace-deck">
-              Tactics deck
-              <select
+              {t("builder.tactics.deck")}<select
                 className="text-input"
                 id="workspace-deck"
                 value={build?.id ?? ""}
@@ -589,8 +583,7 @@ export default function Builder({
                 }}
               >
                 <option value="" disabled>
-                  Choose an existing deck…
-                </option>
+                  {t("builder.choose.an.existing.deck")}</option>
                 {relatedDecks.map((item) => (
                   <option key={item.id} value={item.id}>
                     {item.name}
@@ -602,28 +595,27 @@ export default function Builder({
         </div>
         {squad ? (
           <p>
-            {squad.entries
+            {localize(squad.entries
               .map(
                 (entry) =>
                   `${entry.quantity}× ${cards.find((card) => card.id === entry.cardId)?.name ?? entry.cardId}`,
               )
               .join(" · ") ||
-              "Add at least one available unit before creating a tactics deck."}
+              "Add at least one available unit before creating a tactics deck.")}
           </p>
         ) : (
-          <p>Select or create a squad before creating a tactics deck.</p>
+          <p>{t("builder.select.or.create.a.squad.before.creating.a.tactics")}</p>
         )}
         {!isSquad && squad && (
           <div className="linked-build-actions">
-            <Button onClick={() => onStageChange("squad")}>Edit squad</Button>
+            <Button onClick={() => onStageChange("squad")}>{t("builder.edit.squad")}</Button>
             {build && (
               <Button
                 disabled={!deckReady}
                 onClick={() => onCreate("deck", squad.id)}
               >
                 <Plus size={15} />
-                New linked deck
-              </Button>
+                {t("builder.new.linked.deck")}</Button>
             )}
           </div>
         )}
@@ -631,47 +623,47 @@ export default function Builder({
         <div className="builder-configuration">
           {isSquad && build && (
             <fieldset className="squad-format">
-              <legend>Squad size</legend>
+              <legend>{t("builder.squad.size")}</legend>
               <div className="squad-format-options">
                 {([3, 5] as const).map((size) => (
                   <label key={size} className={squadSize === size ? "selected" : ""}>
                     <input type="radio" name="squad-size" value={size}
                       checked={squadSize === size}
                       onChange={() => onChange({ ...build, squadSize: size, updatedAt: new Date().toISOString() })} />
-                    <span>{size} units</span>
+                    <span>{localize(size)} {t("builder.units.2")}</span>
                   </label>
                 ))}
               </div>
-              <p>You can explore tactics before completing your squad.</p>
+              <p>{t("builder.you.can.explore.tactics.before.completing.your.squad")}</p>
             </fieldset>
           )}
           <fieldset className="game-format">
-            <legend>Game phases</legend>
+            <legend>{t("builder.game.phases")}</legend>
             <div className="game-format-control">
-              <label className="sr-only" htmlFor="game-phases">Number of game phases</label>
+              <label className="sr-only" htmlFor="game-phases">{t("builder.number.of.game.phases")}</label>
               <select id="game-phases" className="text-input" value={phases}
                 onChange={(event) => onChange({ ...squad, phases: Number(event.target.value), updatedAt: new Date().toISOString() })}>
                 {[...new Set([2, 3, 4, 5, phases])].sort((a, b) => a - b).map((count) => (
-                  <option key={count} value={count}>{count} phases</option>
+                  <option key={count} value={count}>{localize(count)} {t("builder.phases")}</option>
                 ))}
               </select>
-              <strong>{targetSize} tactics cards</strong>
+              <strong>{localize(targetSize)} {t("builder.tactics.cards")}</strong>
             </div>
-            <p>Deck size follows game phases, independently of squad size.</p>
+            <p>{t("builder.deck.size.follows.game.phases.independently.of.squad.size")}</p>
           </fieldset>
           {isSquad && build && <fieldset className="game-format">
-            <legend>Scenario</legend>
-            <label className="sr-only" htmlFor="builder-scenario">Scenario</label>
+            <legend>{t("builder.scenario")}</legend>
+            <label className="sr-only" htmlFor="builder-scenario">{t("builder.scenario")}</label>
             <select id="builder-scenario" className="text-input" value={squad.scenario?.name ?? ""}
               onChange={event => onChange({ ...squad, updatedAt: new Date().toISOString(),
                 scenario: { ...squad.scenario, name: event.target.value, phases: squad.scenario?.phases ?? phases },
               })}>
-              <option value="">No scenario selected</option>
+              <option value="">{t("builder.no.scenario.selected")}</option>
               {[...new Set([OPERATION_STAR_ONE, squad.scenario?.name].filter(Boolean))].map(name =>
                 <option key={name} value={name}>{name}</option>,
               )}
             </select>
-            <p>Enables scenario-labelled Tactics. Check the scenario sheet for setup and Carrier requirements.</p>
+            <p>{t("builder.enables.scenario.labelled.tactics.check.the.scenario.sheet.for")}</p>
           </fieldset>}
         </div>
       )}
@@ -682,22 +674,21 @@ export default function Builder({
             {isSquad ? <Blocks size={30} /> : <Command size={30} />}
           </div>
           <h2>
-            {isSquad
+            {localize(isSquad
               ? "Start with one unit."
-              : "Create a deck for your squad."}
+              : "Create a deck for your squad.")}
           </h2>
           <p>
-            {isSquad
+            {localize(isSquad
               ? "Create a squad and add a unit. You can explore tactics straight away and choose the rest of your units as you go."
               : deckReady
-                ? `The deck will be linked to “${squad!.name}”. Only generic tactics and cards unlocked by its units will appear.`
-                : "Choose a squad with at least one available unit first. Switch to Units to add one."}
+                ? t("builder.the.deck.will.be.linked.to.p0.only.generic", { p0: squad!.name })
+                : "Choose a squad with at least one available unit first. Switch to Units to add one.")}
           </p>
           {isSquad ? (
             <Button variant="primary" onClick={() => onCreate("squad")}>
               <Plus size={16} />
-              Create a squad
-            </Button>
+              {t("builder.create.a.squad")}</Button>
           ) : (
             <>
               <Button
@@ -708,11 +699,9 @@ export default function Builder({
                 }}
               >
                 <Plus size={16} />
-                Create linked deck
-              </Button>
+                {t("builder.create.linked.deck")}</Button>
               <Button onClick={() => onStageChange("squad")}>
-                Choose squad units
-              </Button>
+                {t("builder.choose.squad.units")}</Button>
             </>
           )}
         </div>
@@ -722,19 +711,12 @@ export default function Builder({
             {!isSquad && (
               <section
                 className="tactics-availability"
-                aria-label="Tactics eligibility"
+                aria-label={t("builder.tactics.eligibility")}
               >
                 <p>
-                  Showing generic tactics, matching Signature cards, and tactics
-                  unlocked by your squad’s traits. Changes to units immediately
-                  recheck this deck; incompatible selections are preserved and
-                  flagged.
-                </p>
+                  {t("builder.showing.generic.tactics.matching.signature.cards.and.tactics.unlocked")}</p>
                 <p>
-                  Collect as many different tactics as you like, then trim your
-                  selection to {targetSize} cards before play. You can save your
-                  draft at any size.
-                </p>
+                  {t("builder.collect.as.many.different.tactics.as.you.like.then")}{localize(targetSize)} {t("builder.cards.before.play.you.can.save.your.draft.at")}</p>
                 <label className="availability-toggle">
                   <input
                     type="checkbox"
@@ -743,20 +725,19 @@ export default function Builder({
                       setShowUnavailable(event.target.checked)
                     }
                   />
-                  Show unavailable tactics and their requirements
-                </label>
+                  {t("builder.show.unavailable.tactics.and.their.requirements")}</label>
               </section>
             )}
             <div className="panel-title">
               <span className="eyebrow">
-                {isSquad ? "AVAILABLE UNITS" : "AVAILABLE TACTICS"}
+                {localize(isSquad ? "AVAILABLE UNITS" : "AVAILABLE TACTICS")}
               </span>
               <span className="live-dot" />
             </div>
             {!isSquad && !squad && !showUnavailable ? (
               <EmptyState
-                title="Link a squad to unlock tactics"
-                description="Choose a squad above, or show unavailable tactics to read their requirements."
+                title={t("builder.link.a.squad.to.unlock.tactics")}
+                description={t("builder.choose.a.squad.above.or.show.unavailable.tactics.to")}
               />
             ) : (
               <CatalogBrowser
@@ -779,22 +760,22 @@ export default function Builder({
               />
             )}
           </div>
-          {!compactSelection && <aside className="build-panel builder-selection-desktop" aria-label="Current selection">
-            {selectionContents}
+          {!compactSelection && <aside className="build-panel builder-selection-desktop" aria-label={t("builder.current.selection")}>
+            {localize(selectionContents)}
           </aside>}
         </div>
       )}
       {build && (
         <>
           <button ref={selectionTrigger} type="button" className="builder-selection-launcher"
-            aria-label={modern ? undefined : "Open selection"}
+            aria-label={localize(modern ? undefined : "Open selection")}
             aria-controls="builder-selection-dialog"
             aria-describedby={modern ? undefined : "builder-selection-count"}
             aria-expanded={selectionExpanded} onClick={() => setSelectionExpanded(true)}>
-            <span><strong>{isSquad ? "Your squad" : "Your tactics"}</strong>
-              {modern && status ? <BuildStatusBadge state={status.state} /> : <small>Review & edit selection</small>}</span>
-            <span id="builder-selection-count" className="builder-selection-launcher-count" aria-live="polite" aria-atomic="true">{selectedCount} / {isSquad ? squadSize : targetSize}</span>
-            {modern && <span className="sr-only"> Open selection</span>}
+            <span><strong>{localize(isSquad ? "Your squad" : "Your tactics")}</strong>
+              {modern && status ? <BuildStatusBadge state={status.state} /> : <small>{t("builder.review.edit.selection")}</small>}</span>
+            <span id="builder-selection-count" className="builder-selection-launcher-count" aria-live="polite" aria-atomic="true">{localize(selectedCount)} / {localize(isSquad ? squadSize : targetSize)}</span>
+            {modern && <span className="sr-only"> {t("builder.open.selection")}</span>}
             <ChevronUp size={20} aria-hidden="true" />
           </button>
           {compactSelection && (
@@ -802,11 +783,11 @@ export default function Builder({
               aria-labelledby="builder-selection-title" onCancel={(event) => { event.preventDefault(); closeSelection(); }}
               onClick={(event) => { if (event.target === event.currentTarget) closeSelection(); }}>
               <div className="builder-selection-dialog-heading">
-                <div><h2 id="builder-selection-title">{isSquad ? "Your squad" : "Your tactics"}</h2>{!isSquad && deckSummary}</div>
-                <button type="button" className="navigation-toggle" aria-label="Close selection" onClick={closeSelection}><X size={20} /></button>
+                <div><h2 id="builder-selection-title">{localize(isSquad ? "Your squad" : "Your tactics")}</h2>{localize(!isSquad && deckSummary)}</div>
+                <button type="button" className="navigation-toggle" aria-label={t("builder.close.selection")} onClick={closeSelection}><X size={20} /></button>
               </div>
-              <div className="build-panel">{selectionContents}</div>
-              <div className="builder-selection-return">{!isSquad && removalFeedback}<Button className="w-full" variant="primary" onClick={closeSelection}>Back to available {isSquad ? "units" : "tactics"}</Button></div>
+              <div className="build-panel">{localize(selectionContents)}</div>
+              <div className="builder-selection-return">{localize(!isSquad && removalFeedback)}<Button className="w-full" variant="primary" onClick={closeSelection}>{t("builder.back.to.available")} {localize(isSquad ? "units" : "tactics")}</Button></div>
             </dialog>
           )}
         </>

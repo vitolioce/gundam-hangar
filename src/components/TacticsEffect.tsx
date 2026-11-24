@@ -1,9 +1,15 @@
+import { label as localize } from "../i18n";
+import { useLocale } from "../i18n/react";
+import type { Card } from "../domain/schemas";
+import { cardText } from "../i18n/card-text";
+import { CardTranslationBadge } from "./CardTranslation";
 import { tacticsEffectText } from "./tactics-effect-text";
 import { useEffect, useId, useRef, useState } from "react";
 import "../styles/tactics-effect.css";
 
-export default function TacticsEffect({ text: rawText }: { text: string | null }) {
-  const text = tacticsEffectText(rawText);
+export default function TacticsEffect({ card, text: rawText = card?.text ?? null }: { card?: Card; text?: string | null }) {
+  useLocale();
+  const text = tacticsEffectText(card ? cardText(card).text : rawText);
   const id = useId();
   const paragraph = useRef<HTMLParagraphElement>(null);
   const [expanded, setExpanded] = useState(false);
@@ -30,10 +36,11 @@ export default function TacticsEffect({ text: rawText }: { text: string | null }
   if (!text) return null;
 
   return <div className="tactics-effect">
+    {card && <CardTranslationBadge card={card} />}
     <p id={id} ref={paragraph} className={expanded ? undefined : "tactics-effect-preview"}>{text}</p>
     {(truncated || expanded) && <button type="button" className="text-link tactics-effect-toggle"
       aria-expanded={expanded} aria-controls={id} onClick={() => setExpanded(!expanded)}>
-      {expanded ? "Show less" : "Show full effect"}
+      {localize(expanded ? "Show less" : "Show full effect")}
     </button>}
   </div>;
 }

@@ -1,0 +1,12 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import RetiredInterface from "../../layouts/RetiredInterface.astro";
+import PrivacyDocument from "../../components/PrivacyDocument";
+export function getStaticPaths() {
+  return ["old", "next", "old-style"].map(version => ({ params: { version } }));
+}
+const legacy = Astro.params.version === "old";
+---
+{legacy ? <SiteLayout legacy title="Privacy & Local Storage — HANGAR" description="How HANGAR stores your builds in the browser, how to delete them, Vercel hosting, and your privacy rights.">
+  <PrivacyDocument client:load prefix="/old" />
+</SiteLayout> : <RetiredInterface destination={Astro.params.version === "next" ? "/privacy" : "/old/privacy"} />}

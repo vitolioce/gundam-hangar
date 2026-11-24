@@ -1,0 +1,22 @@
+---
+import { translate } from "../i18n";
+interface Props { destination: string }
+const { destination } = Astro.props;
+const canonical = Astro.site ? new URL(destination, Astro.site).href : destination;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href={canonical} />
+    <title>Gundam Hangar</title>
+    <!-- Static-host fallback; Vercel sends a permanent HTTP redirect before this page. -->
+    <script is:inline define:vars={{ destination }}>
+      window.location.replace(destination + window.location.search + window.location.hash);
+    </script>
+    <noscript><meta http-equiv="refresh" content={`0;url=${destination}`} /></noscript>
+  </head>
+  <body><a href={destination}>{translate("en", "privacy.back.to.hangar")}</a></body>
+</html>

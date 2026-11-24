@@ -40,7 +40,8 @@ export function viewFromPath(path: string, adminEnabled: boolean): View | undefi
   );
 }
 
-export type WorkspacePrefix = "" | "/next" | "/old-style";
+// Retired prefixes remain readable for historical bookmarks; only /old serves the legacy UI.
+export type WorkspacePrefix = "" | "/old" | "/next" | "/old-style";
 
 export function workspaceHref(prefix: WorkspacePrefix, view: View) {
   return view === "overview" && prefix ? prefix : prefix + viewPaths[view];

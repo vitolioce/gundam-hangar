@@ -1,3 +1,8 @@
+import { localizeNotice } from "../i18n/legacy";
+import LanguageSwitcher from "./LanguageSwitcher";
+import { LocaleBootstrap } from "../i18n/react";
+import { t, label as localize } from "../i18n";
+import { useLocale } from "../i18n/react";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
@@ -39,7 +44,6 @@ import BuildSummary, { summaryComposition } from "./BuildSummary";
 import Guide from "./Guide";
 import {
   builderSelectionFromHash,
-  builderSelectionHash,
   summaryHash,
   viewFromPath,
   workspaceHref,
@@ -53,6 +57,8 @@ import { Button, Dialog } from "./ui";
 import { analysisViews, followWorkspaceLink, NextMore, NextNavigation, NextSectionNavigation } from "./NextNavigation";
 import { WorkspacePresentation } from "./WorkspacePresentation";
 import GundamHangarBrand from "./GundamHangarBrand";
+import ThemeSwitcher from "./ThemeSwitcher";
+import { NextDesktopTools } from "./NextNavigation";
 
 export type { View } from "../domain/navigation";
 // Vite removes this import entirely from production builds, including previews.
@@ -63,11 +69,12 @@ const SynergyAnalyzer = lazy(() => import("./SynergyAnalyzer"));
 const TacticsArchitect = lazy(() => import("./TacticsArchitect"));
 const SquadWeaknessDetector = lazy(() => import("./SquadWeaknessDetector"));
 const ADMIN_ENABLED = import.meta.env.DEV;
-export default function App({ initialView = "overview", modern = false, prefix = "" }: {
+export default function App({ initialView = "overview", prefix = "", modern = prefix !== "/old" && prefix !== "/old-style" }: {
   initialView?: View;
   modern?: boolean;
   prefix?: WorkspacePrefix;
 }) {
+  const locale = useLocale();
   const [view, setView] = useState<View>(initialView);
   const [summaryId, setSummaryId] = useState<string | undefined>();
   const [summaryDraft, setSummaryDraft] = useState<Build>();
@@ -157,7 +164,9 @@ export default function App({ initialView = "overview", modern = false, prefix =
     };
   }, [prefix]);
   useEffect(() => {
-    document.title = `${labels[view]} — HANGAR`;
+    document.title = `${localize(labels[view])} — HANGAR`;
+  }, [view, locale]);
+  useEffect(() => {
     document.getElementById("main-content")?.focus({ preventScroll: true });
   }, [view, summaryId]);
   function navigate(target: View) {
@@ -225,7 +234,7 @@ export default function App({ initialView = "overview", modern = false, prefix =
       }
       const copy = {
         ...createBuild("deck"), squadId: proposal.squadId, entries: proposal.entries,
-        name: `${proposal.name.slice(0, 83)} · Architect copy`,
+        name: t("app.p0.architect.copy", { p0: proposal.name.slice(0, 83) }),
       };
       archive.update([copy, ...archive.builds]);
       open(copy);
@@ -254,6 +263,7 @@ export default function App({ initialView = "overview", modern = false, prefix =
         throw new Error("Archive full: export or delete a build.");
       const build = {
         ...createBuild(kind),
+        name: localize(kind === "squad" ? "New squad" : "New tactics deck"),
         ...(kind === "deck" ? { squadId } : {}),
       };
       archive.update([build, ...archive.builds]);
@@ -325,7 +335,7 @@ export default function App({ initialView = "overview", modern = false, prefix =
       archive.update(mergeArchive(archive.builds, incoming));
       navigate("library");
       setMessage(
-        `${incoming.builds.length} builds imported. Existing builds have been preserved.`,
+        t("app.p0.builds.imported.existing.builds.have.been.preserved", { p0: incoming.builds.length }),
       );
     } catch (error) {
       setMessage(
@@ -349,20 +359,17 @@ export default function App({ initialView = "overview", modern = false, prefix =
     (summary.squad?.entries ?? []).some(entry => entry.cardId === card.id) ||
     (summary.deck?.entries ?? []).some(entry => entry.cardId === card.id),
   ) : [];
-  const switchView = view === "admin" ? "overview" : view;
-  const switchBuild = switchView === "squad" || (switchView === "deck" && !preparingDeck) ? active(switchView) : undefined;
-  const switchHash = switchBuild ? builderSelectionHash(switchBuild.id, switchBuild.squadId)
-    : switchView === "summary" && summaryId ? summaryHash(summaryId) : "";
-  const switchHref = workspaceHref(modern ? "" : "/next", switchView) + switchHash;
+  const switchHref = modern ? "/old" : "/";
   const switchLink = <a className="interface-switch" href={switchHref} onClick={event => {
     if (catalogDirty.current) followWorkspaceLink(event, () => {
       setMoreOpen(false);
       closeNavigation();
       setPendingNavigation(new URL(switchHref, window.location.origin).href);
     });
-  }}><Repeat2 size={16} aria-hidden="true" />{modern ? "Back to Classic" : "Try the new Gundam Hangar Beta!"}</a>;
+  }}><Repeat2 size={16} aria-hidden="true" />{t(modern ? "migration.classic.interface" : "migration.new.interface")}</a>;
   return (
     <FactionColorsProvider colors={catalog.edits.factionColors}>
+      <LocaleBootstrap />
       <WorkspacePresentation.Provider value={{ modern, prefix }}>
       <div className={`app-shell${modern ? " next-workspace" : ""}${sidebarCollapsed ? " sidebar-collapsed" : ""}`}>
         <a
@@ -374,66 +381,64 @@ export default function App({ initialView = "overview", modern = false, prefix =
             document.getElementById("main-content")?.scrollIntoView();
           }}
         >
-          Skip to content
-        </a>
-        {modern ? <NextNavigation view={view} navigate={navigate} /> : !compactNavigation ? <Sidebar
+          {t("app.skip.to.content")}</a>
+        {modern ? <><NextNavigation view={view} navigate={navigate} /><NextDesktopTools view={view} navigate={navigate} /></> : !compactNavigation ? <Sidebar
           view={view}
           navigate={navigate}
           count={archive.builds.length}
           adminEnabled={ADMIN_ENABLED}
           hidden={sidebarCollapsed}
-          switchLink={switchLink}
           onClose={() => { setSidebarCollapsed(true); navigationToggle.current?.focus(); }}
         /> : (
           <dialog ref={navigationDialog} id="navigation-drawer" className="navigation-drawer"
-            aria-label="Navigation" onCancel={closeNavigation}
+            aria-label={t("app.navigation")} onCancel={closeNavigation}
             onClick={(event) => { if (event.target === event.currentTarget) closeNavigation(); }}>
             <Sidebar view={view} navigate={navigate} count={archive.builds.length}
-              adminEnabled={ADMIN_ENABLED} mobile switchLink={switchLink} onClose={closeNavigation} onNavigate={closeNavigation} />
+              adminEnabled={ADMIN_ENABLED} mobile onClose={closeNavigation} onNavigate={closeNavigation} />
           </dialog>
         )}
         <div className="main-shell">
           {modern ? <header className="next-header">
             <a href={workspaceHref(prefix, "overview")} onClick={event => followWorkspaceLink(event, () => navigate("overview"))}
-              className="next-wordmark"><GundamHangarBrand /><span className="next-beta">Beta</span></a>
-            <div className="next-header-actions">
-              {archive.error || catalog.error ? <span className="next-local-status">Check saved data</span>
-                : archive.ready && catalog.ready && <span className="next-local-status">Saved locally</span>}
+              className="next-wordmark"><GundamHangarBrand /></a>
+            <div className="next-header-actions"><LanguageSwitcher /><div className="cyber-header-theme"><ThemeSwitcher /></div>
+              {archive.error || catalog.error ? <span className="next-local-status">{t("app.check.saved.data")}</span>
+                : archive.ready && catalog.ready && <span className="next-local-status">{t("app.saved.locally")}</span>}
               <button type="button" className="next-more-trigger" aria-haspopup="dialog" aria-expanded={moreOpen}
                 onClick={event => {
                   event.currentTarget.focus({ preventScroll: true });
                   setMoreOpen(true);
                 }}>
-                <Ellipsis size={20} aria-hidden="true" /><span>More</span>
+                <Ellipsis size={20} aria-hidden="true" /><span>{t("app.more")}</span>
               </button>
             </div>
           </header> : <header className="topbar">
             <button ref={navigationToggle} type="button" className="navigation-toggle"
-              aria-label={compactNavigation ? "Open navigation" : sidebarCollapsed ? "Show navigation" : "Hide navigation"}
+              aria-label={localize(compactNavigation ? "Open navigation" : sidebarCollapsed ? "Show navigation" : "Hide navigation")}
               aria-expanded={compactNavigation ? navigationOpen : !sidebarCollapsed}
               aria-controls={compactNavigation ? "navigation-drawer" : "workspace-navigation"}
               onClick={() => compactNavigation ? setNavigationOpen(true) : setSidebarCollapsed((previous) => !previous)}>
               {compactNavigation ? <Menu size={21} /> : sidebarCollapsed ? <PanelLeftOpen size={21} /> : <PanelLeftClose size={21} />}
             </button>
             <div className="breadcrumb">
-              <span>WORKSPACE</span>
+              <span>{t("app.workspace")}</span>
               <ChevronRight size={12} />
-              <strong>{labels[view]}</strong>
+              <strong>{localize(labels[view])}</strong>
             </div>
-            <div className="topbar-actions">
+            <div className="topbar-actions"><LanguageSwitcher />
               <span
                 className={`storage-status ${archive.error || catalog.error ? "storage-error" : ""}`}
               >
                 <span className="live-dot" />
-                <span className="storage-status-label">{!archive.ready || !catalog.ready
+                <span className="storage-status-label">{localize(!archive.ready || !catalog.ready
                   ? "LOADING"
                   : archive.error || catalog.error
                     ? "CHECK SAVED DATA"
-                    : "SAVED LOCALLY"}</span>
+                    : "SAVED LOCALLY")}</span>
               </span>
               <button
                 className="help-button"
-                aria-label="Open guide and sources"
+                aria-label={t("app.open.guide.and.sources")}
                 onClick={() => navigate("guide")}
               >
                 <CircleHelp size={18} />
@@ -441,31 +446,27 @@ export default function App({ initialView = "overview", modern = false, prefix =
             </div>
           </header>}
           <main id="main-content" className="main-content" tabIndex={-1}>
-            {!modern && view === "overview" && <div className="classic-beta-invite">{switchLink}</div>}
             {modern && (view === "units" || view === "tactics") &&
-              <NextSectionNavigation view={view} navigate={navigate} sections={["units", "tactics"]} label="Catalog" />}
+              <NextSectionNavigation view={view} navigate={navigate} sections={["units", "tactics"]} label={t("app.catalog")} />}
             {ADMIN_ENABLED && catalog.error && view !== "admin" && (
               <div className="storage-alert" role="alert">
-                <p>{catalog.error}</p>
+                <p>{localizeNotice(catalog.error)}</p>
                 <Button onClick={() => navigate("admin")}>
-                  Open administration
-                </Button>
+                  {t("app.open.administration")}</Button>
               </div>
             )}
             {archive.error && (
               <div className="storage-alert" role="alert">
-                <p>{archive.error}</p>
+                <p>{localizeNotice(archive.error)}</p>
                 <div className="flex flex-wrap gap-2">
                   {archive.blocked ? (
                     <>
                       <Button onClick={archive.recoverRaw}>
                         <Download size={14} />
-                        Export original data
-                      </Button>
+                        {t("app.export.original.data")}</Button>
                       <Button onClick={() => setResetOpen(true)}>
                         <RotateCcw size={14} />
-                        Reset archive
-                      </Button>
+                        {t("app.reset.archive")}</Button>
                     </>
                   ) : (
                     <Button
@@ -476,8 +477,7 @@ export default function App({ initialView = "overview", modern = false, prefix =
                         )
                       }
                     >
-                      Export archive
-                    </Button>
+                      {t("app.export.archive")}</Button>
                   )}
                 </div>
               </div>
@@ -562,14 +562,14 @@ export default function App({ initialView = "overview", modern = false, prefix =
                           )?.id,
                   })
                 }
-                onBattle={(squad) => {
+                onBattle={modern ? undefined : (squad) => {
                   setBattleSquadId(squad.id);
                   navigate("match");
                 }}
               />
             )}
             {view === "match" && (
-              <Suspense fallback={<p>Loading Battle Companion…</p>}>
+              <Suspense fallback={<p>{t("app.loading.battle.companion")}</p>}>
                 <BattleCompanion
                   builds={archive.builds}
                   cards={cards}
@@ -579,12 +579,12 @@ export default function App({ initialView = "overview", modern = false, prefix =
               </Suspense>
             )}
             {view === "attackLab" && (
-              <Suspense fallback={<p>Loading Attack Lab…</p>}>
+              <Suspense fallback={<p>{t("app.loading.attack.lab")}</p>}>
                 <AttackLab cards={cards} navigate={navigate} />
               </Suspense>
             )}
             {view === "synergy" && (
-              <Suspense fallback={<p>Loading Synergy Analyzer…</p>}>
+              <Suspense fallback={<p>{t("app.loading.synergy.analyzer")}</p>}>
                 <SynergyAnalyzer
                   navigate={navigate}
                   cards={cards}
@@ -596,7 +596,7 @@ export default function App({ initialView = "overview", modern = false, prefix =
               </Suspense>
             )}
             {view === "architect" && (
-              <Suspense fallback={<p>Loading Tactics Architect…</p>}>
+              <Suspense fallback={<p>{t("app.loading.tactics.architect")}</p>}>
                 <TacticsArchitect cards={cards} builds={archive.builds}
                   preferredSquadId={active("squad")?.id} preferredDeckId={active("deck")?.id}
                   onDetails={openDetails}
@@ -605,7 +605,7 @@ export default function App({ initialView = "overview", modern = false, prefix =
               </Suspense>
             )}
             {view === "weakness" && (
-              <Suspense fallback={<p>Loading Squad Weakness Detector…</p>}>
+              <Suspense fallback={<p>{t("app.loading.squad.weakness.detector")}</p>}>
                 <SquadWeaknessDetector cards={cards} builds={archive.builds}
                   preferredSquadId={active("squad")?.id} preferredDeckId={active("deck")?.id} />
               </Suspense>
@@ -655,11 +655,11 @@ export default function App({ initialView = "overview", modern = false, prefix =
                 onOpen={preview}
                 onBack={() => navigate("library")}
                 onDetails={openDetails}
-              /> : <p>Loading saved build…</p>
+              /> : <p>{t("app.loading.saved.build")}</p>
             )}
             {view === "guide" && <Guide adminEnabled={ADMIN_ENABLED} />}
             {ADMIN_ENABLED && view === "admin" && Admin && (
-              <Suspense fallback={<p>Loading editor…</p>}>
+              <Suspense fallback={<p>{t("app.loading.editor")}</p>}>
                 <Admin
                   baseCards={baseCards}
                   manager={catalog}
@@ -671,19 +671,16 @@ export default function App({ initialView = "overview", modern = false, prefix =
               </Suspense>
             )}
             {modern && analysisViews.some(section => section === view) &&
-              <NextSectionNavigation view={view} navigate={navigate} sections={analysisViews} label="Analysis tools" />}
+              <NextSectionNavigation view={view} navigate={navigate} sections={analysisViews} label={t("analysisheading.analysis.tools")} />}
           </main>
           <footer className="footer">
             <span>
-              HANGAR <i /> AN INDEPENDENT GUNDAM ASSEMBLE PROJECT
-            </span>
-            <a className="footer-privacy" href="/privacy/">
-              Privacy &amp; Local Storage
-            </a>
-            {switchLink}
+              {t("app.hangar")}<i /> {t("app.an.independent.gundam.assemble.project")}</span>
+            <a className="footer-privacy" href={`${prefix}/privacy/`}>
+              {t("common.privacy.local.storage")}</a>
+            {localize(switchLink)}
             <span>
-              <HardDrive size={12} /> BUILT TO STAY LOCAL
-              <ArrowUpRight size={12} />
+              <HardDrive size={12} /> {t("app.built.to.stay.local")}<ArrowUpRight size={12} />
             </span>
           </footer>
         </div>
@@ -692,14 +689,14 @@ export default function App({ initialView = "overview", modern = false, prefix =
           type="file"
           accept=".json,application/json"
           className="sr-only"
-          aria-label="Import archive JSON"
+          aria-label={t("app.import.archive.json")}
           onChange={(event) => {
             void importFile(event.target.files?.[0]);
             event.target.value = "";
           }}
         />
-        {modern && moreOpen && <Dialog title="More" className="next-more-dialog" onClose={() => setMoreOpen(false)}>
-          <NextMore view={view} adminEnabled={ADMIN_ENABLED} switchLink={switchLink} navigate={target => {
+        {modern && moreOpen && <Dialog title={t("app.more")} className="next-more-dialog" onClose={() => setMoreOpen(false)}>
+          <NextMore view={view} adminEnabled={ADMIN_ENABLED} navigate={target => {
             setMoreOpen(false);
             navigate(target);
           }} />
@@ -732,23 +729,21 @@ export default function App({ initialView = "overview", modern = false, prefix =
         {message && (
           <div className="toast" role="status">
             <Upload size={17} />
-            <span>{message}</span>
-            <button aria-label="Dismiss message" onClick={() => setMessage("")}>
+            <span>{localizeNotice(message)}</span>
+            <button aria-label={t("app.dismiss.message")} onClick={() => setMessage("")}>
               <X size={17} />
             </button>
           </div>
         )}
         {resetOpen && (
           <Dialog
-            title="Reset the archive?"
+            title={t("app.reset.the.archive")}
             onClose={() => setResetOpen(false)}
           >
             <p className="dialog-copy">
-              This replaces unreadable local data with an empty archive. Export
-              the original data before continuing.
-            </p>
+              {t("app.this.replaces.unreadable.local.data.with.an.empty.archive")}</p>
             <div className="flex flex-wrap gap-2">
-              <Button onClick={archive.recoverRaw}>Export original data</Button>
+              <Button onClick={archive.recoverRaw}>{t("app.export.original.data")}</Button>
               <Button
                 variant="danger"
                 onClick={() => {
@@ -756,25 +751,21 @@ export default function App({ initialView = "overview", modern = false, prefix =
                   setResetOpen(false);
                 }}
               >
-                Reset
-              </Button>
-              <Button onClick={() => setResetOpen(false)}>Cancel</Button>
+                {t("admin.reset")}</Button>
+              <Button onClick={() => setResetOpen(false)}>{t("admin.cancel")}</Button>
             </div>
           </Dialog>
         )}
         {pendingNavigation && (
           <Dialog
-            title="Leave without saving?"
+            title={t("app.leave.without.saving")}
             onClose={() => setPendingNavigation(null)}
           >
             <p className="dialog-copy">
-              There are unsaved card or color changes in the panel. Return to
-              save them, or discard them before continuing.
-            </p>
+              {t("app.there.are.unsaved.card.or.color.changes.in.the")}</p>
             <div className="admin-toolbar">
               <Button onClick={() => setPendingNavigation(null)}>
-                Stay in the panel
-              </Button>
+                {t("app.stay.in.the.panel")}</Button>
               <Button
                 variant="danger"
                 onClick={() => {
@@ -784,8 +775,7 @@ export default function App({ initialView = "overview", modern = false, prefix =
                   setPendingNavigation(null);
                 }}
               >
-                Discard and continue
-              </Button>
+                {t("admin.discard.and.continue")}</Button>
             </div>
           </Dialog>
         )}

@@ -1,3 +1,5 @@
+import { t, label as localize } from "../i18n";
+import { useLocale } from "../i18n/react";
 import {
   Blocks,
   BookOpen,
@@ -56,6 +58,7 @@ export default function Sidebar({
   mobile?: boolean;
   switchLink?: React.ReactNode;
 }) {
+  useLocale();
   const { href } = useWorkspacePresentation();
   const currentView = view === "summary" ? "library" : view === "deck" ? "squad" : view;
   function follow(event: MouseEvent<HTMLAnchorElement>, target: View) {
@@ -67,29 +70,29 @@ export default function Sidebar({
   return (
     <aside id="workspace-navigation" className="sidebar" hidden={hidden}>
       <div className="sidebar-heading">
-        <a className="brand" href={href("overview")} aria-label="HANGAR, overview" onClick={event => follow(event, "overview")}>
+        <a className="brand" href={href("overview")} aria-label={t("sidebar.hangar.overview")} onClick={event => follow(event, "overview")}>
           <div className="brand-mark">
-            H<span />
+            {t("sidebar.h")}<span />
           </div>
           <div>
-            HANGAR<small>GUNDAM ASSEMBLE BUILDER</small>
+            {t("app.hangar")}<small>{t("sidebar.gundam.assemble.builder")}</small>
           </div>
         </a>
         {onClose && (
           <button type="button" className="navigation-toggle" onClick={onClose}
-            aria-label={mobile ? "Close navigation" : "Hide navigation"}>
+            aria-label={localize(mobile ? "Close navigation" : "Hide navigation")}>
             {mobile ? <X size={20} /> : <PanelLeftClose size={20} />}
           </button>
         )}
       </div>
       <div className="workspace-tag">
-        <span className="live-dot" /> LOCAL WORKSPACE <span>V.01</span>
+        <span className="live-dot" /> {t("sidebar.local.workspace")} <span>{t("sidebar.v.01")}</span>
       </div>
-      <p className="nav-label">COMMAND CENTER</p>
-      <nav aria-label="Main navigation">
+      <p className="nav-label">{t("sidebar.command.center")}</p>
+      <nav aria-label={t("nextnavigation.main.navigation")}>
         {[...navigation, ...analysis].filter(item => adminEnabled || item.view !== "admin").map(({ view: target, label, icon: Icon }) => (
           <Fragment key={target}>
-            {target === "attackLab" && <p className="nav-label nav-group-label">Analysis tools</p>}
+            {target === "attackLab" && <p className="nav-label nav-group-label">{t("analysisheading.analysis.tools")}</p>}
             <a
               href={href(target)}
               onClick={event => follow(event, target)}
@@ -97,12 +100,12 @@ export default function Sidebar({
               aria-current={currentView === target ? "page" : undefined}
             >
               <Icon size={18} strokeWidth={1.6} />
-              <span>{label}</span>
-              {target === "library" && count > 0 ? (
-                <span className="nav-count">{count}</span>
+              <span>{localize(label)}</span>
+              {localize(target === "library" && count > 0 ? (
+                <span className="nav-count">{localize(count)}</span>
               ) : currentView === target ? (
                 <ChevronRight size={14} />
-              ) : null}
+              ) : null)}
             </a>
           </Fragment>
         ))}
@@ -114,29 +117,24 @@ export default function Sidebar({
           onClick={event => follow(event, "guide")}
         >
           <BookOpen size={18} />
-          <span>Guide & sources</span>
+          <span>{t("dashboard.guide.sources")}</span>
           <ChevronRight size={14} />
         </a>
-        {switchLink}
+        {localize(switchLink)}
         <div className="local-card">
           <div className="local-icon">
             <Database size={18} />
           </div>
-          <strong>Your hangar. Your data.</strong>
+          <strong>{t("sidebar.your.hangar.your.data")}</strong>
           <p>
-            Everything stays in this browser.
-            <br />
-            Your squads and decks stay yours.
-          </p>
+            {t("sidebar.everything.stays.in.this.browser")}<br />
+            {t("sidebar.your.squads.and.decks.stay.yours")}</p>
           <span>
-            <WifiOff size={12} /> 100% LOCAL
-          </span>
+            <WifiOff size={12} /> {t("sidebar.100.local")}</span>
         </div>
         <p className="sidebar-disclaimer">
-          FAN-MADE · UNOFFICIAL
-          <br />
-          For the miniatures game, not the TCG.
-        </p>
+          {t("sidebar.fan.made.unofficial")}<br />
+          {t("sidebar.for.the.miniatures.game.not.the.tcg")}</p>
       </div>
     </aside>
   );

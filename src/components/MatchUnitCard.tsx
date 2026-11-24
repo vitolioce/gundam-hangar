@@ -1,3 +1,5 @@
+import { t, label as localize } from "../i18n";
+import { useLocale } from "../i18n/react";
 import { useEffect, useState } from "react";
 import { ArrowUp, Minus, Play, Plus } from "lucide-react";
 import {
@@ -25,23 +27,24 @@ export function MatchCounter({
   disabled?: boolean;
   onChange: (value: number) => void;
 }) {
+  useLocale();
   return (
     <div className="match-counter">
-      <span>{label.split(" — ")[0]}</span>
+      <span>{localize(label.split(" — ")[0])}</span>
       <div>
         <button
           type="button"
           disabled={disabled || value <= 0}
-          aria-label={`Decrease ${label}`}
+          aria-label={t("matchunitcard.decrease.p0", { p0: localize(label) })}
           onClick={() => onChange(value - 1)}
         >
           <Minus size={13} />
         </button>
-        <strong>{value}</strong>
+        <strong>{localize(value)}</strong>
         <button
           type="button"
           disabled={disabled || value >= max}
-          aria-label={`Increase ${label}`}
+          aria-label={t("matchunitcard.increase.p0", { p0: localize(label) })}
           onClick={() => onChange(value + 1)}
         >
           <Plus size={13} />
@@ -65,6 +68,7 @@ export default function MatchUnitCard({
   onDefeat: (unit: MatchUnit) => void;
   onDetails: (card: Card) => void;
 }) {
+  useLocale();
   const position = positionAt(unit.nextTick);
   const [phase, setPhase] = useState(position.phase),
     [round, setRound] = useState(position.round);
@@ -88,43 +92,40 @@ export default function MatchUnitCard({
       <div className="match-unit-heading">
         <div>
           <small className="eyebrow">
-            {unit.code ?? "CUSTOM UNIT"} · {unit.vp} VP
-          </small>
+            {localize(unit.code ?? "CUSTOM UNIT")} · {localize(unit.vp)} {t("matchhistory.vp")}</small>
           <h3>{unit.name}</h3>
         </div>
         <span className="badge">
-          {active ? "ACTIVATING" : unit.deployed ? "ON BOARD" : "RESERVE"}
+          {localize(active ? "ACTIVATING" : unit.deployed ? "ON BOARD" : "RESERVE")}
         </span>
       </div>
       <p className="match-unit-position">
-        Next:{" "}
+        {t("matchunitcard.next")}{" "}
         <strong>
-          phase {position.phase} · TL {position.round}
+          {t("matchunitcard.phase")}{position.phase} {t("matchunitcard.tl")} {position.round}
         </strong>
-        {position.phase > match.phases && <span> · after game end</span>}
+        {position.phase > match.phases && <span> {t("matchunitcard.after.game.end")}</span>}
       </p>
       <MatchCounter
-        label={`HP — ${unit.name}`}
+        label={t("activeunitcontrols.hp.p0", { p0: unit.name })}
         value={unit.hp}
         max={unit.maxHp}
         disabled={disabled || !unit.deployed}
         onChange={(value) => counter("hp", value)}
       />
       <small>
-        Maximum HP {unit.maxHp}. Apply final damage after resolving Shields and
-        effects.
-      </small>
+        {t("activeunitcontrols.maximum.hp")}{localize(unit.maxHp)}{t("matchunitcard.apply.final.damage.after.resolving.shields.and.effects")}</small>
       <div className="match-unit-actions">
         <Button
           variant={active ? "secondary" : "primary"}
           disabled={Boolean(issue)}
-          title={issue}
+          title={localize(issue)}
           onClick={() => onAction({ type: "start", unitId: unit.id })}
         >
           <Play size={14} />
-          {unit.deployed ? "Activate" : "Deploy & activate"}
+          {localize(unit.deployed ? "Activate" : "Deploy & activate")}
         </Button>
-        {card && <Button onClick={() => onDetails(card)}>Card details</Button>}
+        {card && <Button onClick={() => onDetails(card)}>{t("buildsummary.card.details")}</Button>}
       </div>
       {unit.hp === 0 && unit.deployed && (
         <Button
@@ -132,40 +133,40 @@ export default function MatchUnitCard({
           disabled={disabled}
           onClick={() => onDefeat(unit)}
         >
-          Confirm defeat · {unit.vp} VP to{" "}
-          {unit.side === "me" ? "opponent" : "you"}
+          {t("activeunitcontrols.confirm.defeat")}{localize(unit.vp)} {t("activeunitcontrols.vp.to")}{" "}
+          {localize(unit.side === "me" ? "opponent" : "you")}
         </Button>
       )}
       <details className="match-unit-resources">
-        <summary>Energy, Upgrades & status</summary>
+        <summary>{t("matchunitcard.energy.upgrades.status")}</summary>
         <div className="match-resource-grid">
           <MatchCounter
-            label={`Energy — ${unit.name}`}
+            label={t("activeunitcontrols.energy.p0", { p0: unit.name })}
             value={unit.energy}
             disabled={disabled}
             onChange={(value) => counter("energy", value)}
           />
           <MatchCounter
-            label={`Shield upgrades — ${unit.name}`}
+            label={t("activeunitcontrols.shield.upgrades.p0", { p0: unit.name })}
             value={unit.upgrades.shield}
             disabled={disabled}
             onChange={(value) => counter("shield", value)}
           />
           <MatchCounter
-            label={`Active Shields — ${unit.name}`}
+            label={t("activeunitcontrols.active.shields.p0", { p0: unit.name })}
             value={unit.shieldReady}
             max={unit.upgrades.shield}
             disabled={disabled}
             onChange={(value) => counter("shieldReady", value)}
           />
           <MatchCounter
-            label={`Speed upgrades — ${unit.name}`}
+            label={t("activeunitcontrols.speed.upgrades.p0", { p0: unit.name })}
             value={unit.upgrades.speed}
             disabled={disabled}
             onChange={(value) => counter("speed", value)}
           />
           <MatchCounter
-            label={`Strength upgrades — ${unit.name}`}
+            label={t("activeunitcontrols.strength.upgrades.p0", { p0: unit.name })}
             value={unit.upgrades.strength}
             disabled={disabled}
             onChange={(value) => counter("strength", value)}
@@ -188,22 +189,17 @@ export default function MatchUnitCard({
                 })
               }
             >
-              {label}
+              {localize(label)}
             </button>
           ))}
         </div>
         <p>
-          Remove status tokens when their effects resolve. Shields reactivate
-          when this unit starts an activation.
-        </p>
+          {t("matchunitcard.remove.status.tokens.when.their.effects.resolve.shields.reactivate")}</p>
       </details>
       <details className="match-manual">
-        <summary>Timeline correction & initial stack</summary>
+        <summary>{t("matchunitcard.timeline.correction.initial.stack")}</summary>
         <p>
-          Use the action panel to pay normal TL costs. This correction is for
-          card effects or recording mistakes; it moves the token to the bottom
-          of its allied stack.
-        </p>
+          {t("matchunitcard.use.the.action.panel.to.pay.normal.tl.costs")}</p>
         <label className="availability-toggle">
           <input
             type="checkbox"
@@ -217,16 +213,12 @@ export default function MatchUnitCard({
               })
             }
           />
-          On the battlefield (manual correction)
-        </label>
+          {t("matchunitcard.on.the.battlefield.manual.correction")}</label>
         <p>
-          Use this for blocked deployment or explicit card effects. It does not
-          award VP or pay TL. For a destroyed unit, use Confirm defeat.
-        </p>
+          {t("matchunitcard.use.this.for.blocked.deployment.or.explicit.card.effects")}</p>
         <div className="match-correction">
           <label>
-            Phase
-            <input
+            {t("battlecompanion.phase")}<input
               className="text-input"
               type="number"
               min={1}
@@ -236,8 +228,7 @@ export default function MatchUnitCard({
             />
           </label>
           <label>
-            TL round
-            <input
+            {t("matchunitcard.tl.round")}<input
               className="text-input"
               type="number"
               min={1}
@@ -257,16 +248,14 @@ export default function MatchUnitCard({
               })
             }
           >
-            Apply correction
-          </Button>
+            {t("matchunitcard.apply.correction")}</Button>
         </div>
         <Button
           disabled={disabled || match.activationCount > 0}
           onClick={() => onAction({ type: "stackUp", unitId: unit.id })}
         >
           <ArrowUp size={14} />
-          Earlier in initial stack
-        </Button>
+          {t("matchunitcard.earlier.in.initial.stack")}</Button>
       </details>
     </article>
   );

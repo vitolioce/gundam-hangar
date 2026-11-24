@@ -12,7 +12,7 @@
   "scripts": {
     "dev": "astro dev",
     "start": "npm run dev",
-    "build": "npm run validate:data && astro check && astro build && tsx scripts/verify-release.ts",
+    "build": "npm run validate:data && npm run check:i18n && astro check && astro build && tsx scripts/verify-release.ts",
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run",
@@ -21,7 +21,8 @@
     "import:wiki": "tsx scripts/import-wiki.ts",
     "import:bandai": "tsx scripts/import-bandai.ts",
     "catalog:apply": "tsx scripts/apply-site-update.ts",
-    "release:check": "npm test && npm run build"
+    "release:check": "npm test && npm run build",
+    "check:i18n": "tsx scripts/check-i18n.ts"
   },
   "dependencies": {
     "@astrojs/react": "5.0.7",

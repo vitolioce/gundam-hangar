@@ -1,3 +1,5 @@
+import { t, label as localize } from "../i18n";
+import { useLocale } from "../i18n/react";
 import {
   useEffect,
   useId,
@@ -16,6 +18,7 @@ export function Button({
 }: ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: "primary" | "secondary" | "ghost" | "danger";
 }) {
+  useLocale();
   return (
     <button
       type="button"
@@ -35,10 +38,11 @@ export function SectionHeading({
   title: string;
   children?: ReactNode;
 }) {
+  useLocale();
   return (
     <div className="section-heading">
       <div>
-        <p className="eyebrow">{eyebrow}</p>
+        <p className="eyebrow">{localize(eyebrow)}</p>
         <h1>{title}</h1>
       </div>
       {children}
@@ -54,6 +58,7 @@ export function EmptyState({
   description: string;
   children?: ReactNode;
 }) {
+  useLocale();
   return (
     <div className="empty-state">
       <div className="empty-icon">
@@ -76,6 +81,7 @@ export function Dialog({
   onClose: () => void;
   className?: string;
 }) {
+  useLocale();
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   useEffect(() => {
@@ -101,7 +107,7 @@ export function Dialog({
     >
       <div className="modal-heading">
         <h2 id={titleId}>{title}</h2>
-        <Button variant="ghost" onClick={onClose} aria-label="Close dialog">
+        <Button variant="ghost" onClick={onClose} aria-label={t("ui.close.dialog")}>
           <X size={20} />
         </Button>
       </div>
@@ -116,6 +122,7 @@ export function ExternalLink({
   href: string;
   children: ReactNode;
 }) {
+  useLocale();
   return (
     <a className="text-link" href={href} target="_blank" rel="noreferrer">
       {children}
