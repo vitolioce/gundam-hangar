@@ -409,13 +409,15 @@ export function CatalogBrowser({
                 className="card-detail-button"
                 onClick={() => onDetails(card)}
               >
-                <h3>{card.name}</h3>
+                <div className="catalog-card-heading">
+                  <h3>{card.name}</h3>
+                  {quantity > 0 && <span className="catalog-selected"><Check size={14} aria-hidden="true" />{t("catalog.selected")}{localize(quantity > 1 ? ` · ${quantity}` : "")}</span>}
+                </div>
                 <CardArtwork card={card} />
                 {card.code && <span className="eyebrow card-code">{card.code}</span>}
                 {card.series && <p>{localize(card.series)}</p>}
               </button>
               <div className="catalog-card-content">
-              {quantity > 0 && <span className="catalog-selected"><Check size={14} />{t("catalog.selected")}{localize(quantity > 1 ? ` · ${quantity}` : "")}</span>}
               <CardFaction card={card} selectedFaction={filters.faction} onFilter={faction => setFilters({...filters,faction})}/>
               {card.kind === "unit" && <CardStats card={card} filters={filters} onFilter={(field,value) => setFilters({ ...filters, [unitStatFilters[field]]: value })} />}
               {card.kind === "tactics" && <div className="tactics-card-summary">
@@ -427,7 +429,7 @@ export function CatalogBrowser({
                 {t("battlecompanion.details")}<ArrowRight size={15}/>
               </button>
               {onAdd && (
-                <Button disabled={Boolean(issue)} title={localize(issue)} onClick={() => onAdd(card)}>
+                <Button className={quantity > 0 && issue ? "catalog-selected-action" : ""} disabled={Boolean(issue)} title={localize(issue)} onClick={() => onAdd(card)}>
                   {quantity > 0 && issue ? <Check size={15} /> : <Plus size={15} />}
                   {localize(quantity > 0 && issue ? "Selected" : quantity > 0 ? "Add another" : "Add")}
                 </Button>
