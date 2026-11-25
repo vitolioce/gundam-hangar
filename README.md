@@ -78,6 +78,26 @@ I badge fazione nell’elenco unità sono filtri attivabili/disattivabili con mo
 
 ## Popolare i cataloghi
 
+### API pubblica del catalogo
+
+- `GET /api/unit-cards`: tutte le **30 Unit Cards** del catalogo distribuito.
+- `GET /api/tactics-cards`: tutte le **81 Tactics Cards** del catalogo distribuito.
+
+Gli URL HTTPS sono `https://<dominio-del-progetto>/api/unit-cards` e `https://<dominio-del-progetto>/api/tactics-cards`. Il dominio effettivo dipende dal progetto Vercel. Gli endpoint sono pubblici, read-only e non richiedono autenticazione, cookie o JavaScript; rispondono con `200`, `Content-Type: application/json; charset=utf-8` e CORS `Access-Control-Allow-Origin: *` per GET esterni.
+
+La risposta mantiene l'involucro `{ schemaVersion, game, cards }` e **tutti i campi originali**, inclusi `null`, metadati, immagini, fonti e `dataWarnings`. Nelle unità, `stats` contiene HP/VP/Timeline e `sections` armi e abilità; nelle tattiche `metadata.Type`, `timing`, `traits`, `text` e `sections` conservano tipo, requisiti, condizioni ed effetti disponibili. I testi inglesi non vengono modificati. Ogni carta aggiunge `translations.it`: `text` è `{ source, translation }` oppure `null`; `sections` contiene le traduzioni disponibili con `category`, `name`, `source`, `translation`. Sono incluse solo traduzioni corrispondenti al testo inglese attuale.
+
+Ogni carta include anche `printed`, con tutti i dati verificati delle immagini presenti in `src/data/intelligence/printed.json`: costi Timeline/energia, range, forza, timing e badge. Queste annotazioni integrano i campi originali senza sovrascriverli; `absent`, `not-applicable` e `ambiguous` mantengono il significato della fonte. `components` espone gli eventuali token/RWS associati, con testo originale e traduzione disponibile. I campi mancanti nelle fonti restano mancanti: l'API non inventa valori. Le lacune già note sono descritte in `dataWarnings` e gli originali restano accessibili tramite `images`.
+
+I JSON sono generati da Astro durante `npm run build`, direttamente da `src/data/units.json`, `src/data/tactics.json` e dalle traduzioni esistenti, senza copie manuali o accesso a dati degli utenti. Vercel serve i file statici e applica gli header definiti in `vercel.json`, conservando le protezioni generali. Nessun blocco anti-bot applicativo è aggiunto. I filtri opzionali `?set=EX01` e `?exclude=PA01,DX01` **non sono implementati**: le query restituiscono comunque il catalogo completo; il client può filtrare per il prefisso di `code` o per `set`.
+
+```sh
+curl -i https://<dominio-del-progetto>/api/unit-cards
+curl -i -H "Origin: https://example.com" https://<dominio-del-progetto>/api/tactics-cards
+```
+
+Con `npm run dev` gli stessi percorsi sono disponibili su `http://127.0.0.1:4321`. `astro preview` serve il contenuto statico ma non applica gli header Vercel ai file senza estensione: per verificare MIME e CORS usare il server di sviluppo o un ambiente Vercel. Dopo modifiche ai cataloghi, eseguire nuovamente la build; i conteggi sopra indicati si riferiscono al catalogo attuale.
+
 Modifica `src/data/units.json` e `src/data/tactics.json`. Entrambi hanno questa struttura iniziale:
 
 ```json

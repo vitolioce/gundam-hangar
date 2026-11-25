@@ -5,9 +5,18 @@ import privacy from "../src/data/privacy.json";
 import { viewPaths, workspaceHref, type View } from "../src/domain/navigation";
 import { themeStorageKey } from "../src/lib/theme";
 import { parse } from "parse5";
+import { deepStrictEqual } from "node:assert";
+import unitData from "../src/data/units.json";
+import tacticsData from "../src/data/tactics.json";
+import { publicCatalog } from "../src/lib/public-catalog";
 
 const root = new URL("../dist/",import.meta.url);
 const files = await readdir(root,{recursive:true});
+for (const [route, catalog] of [["unit-cards", unitData], ["tactics-cards", tacticsData]] as const) {
+  const data = JSON.parse(await readFile(new URL(`api/${route}`, root), "utf8"));
+  deepStrictEqual(data, publicCatalog(catalog), `Incomplete public API output: ${route}`);
+  console.log(`Public API verified: /api/${route}, ${data.cards.length} cards.`);
+}
 const notice = await readFile(new URL("privacy/index.html",root),"utf8");
 for (const required of [privacy.controller, privacy.email, "hangar.archive.v1", "hangar.catalog.v1", "hangar.match.v1", themeStorageKey, "Your rights"]) {
   if (!required || !notice.includes(required)) throw new Error("The static privacy notice is missing required content.");
