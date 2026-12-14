@@ -2,7 +2,7 @@ import { readFile, readdir } from "node:fs/promises";
 import { unitComponents } from "../src/data/unit-components";
 import { cards } from "../src/domain/catalog";
 import privacy from "../src/data/privacy.json";
-import { viewPaths, workspaceHref, type View } from "../src/domain/navigation";
+import { retiredAnalysisPaths, viewPaths, workspaceHref, type View } from "../src/domain/navigation";
 import { themeStorageKey } from "../src/lib/theme";
 import { parse } from "parse5";
 import { deepStrictEqual } from "node:assert";
@@ -23,7 +23,7 @@ for (const required of [privacy.controller, privacy.email, "hangar.archive.v1", 
 }
 const home = await readFile(new URL("index.html",root),"utf8");
 if (!home.includes('href="/privacy/"')) throw new Error("Privacy notice link missing from the public home page.");
-if (!home.includes('class="next-intelligence-link"')) throw new Error("Intelligence Engine missing from the public navigation.");
+if (!home.includes('class="next-intelligence-link"')) throw new Error("Attack Lab missing from the public navigation.");
 if (!home.includes('id="changelog"')) throw new Error("Changelog missing from the public home page.");
 const publicViews = (Object.keys(viewPaths) as View[]).filter(view => view !== "admin");
 const pageAt = (path: string) => readFile(new URL(path === "/" ? "index.html" : `${path.replace(/^\//, "").replace(/\/$/, "")}/index.html`, root), "utf8");
@@ -80,6 +80,14 @@ for (const prefix of ["/next", "/old-style"] as const) {
       throw new Error(`Invalid retired-interface fallback at ${source}.`);
   }
 }
+for (const prefix of ["", "/old", "/next", "/old-style"]) {
+  for (const route of retiredAnalysisPaths) {
+    const page = await pageAt(prefix + route);
+    const destination = prefix === "/old" || prefix === "/old-style" ? "/old/attack-lab" : "/attack-lab";
+    if (page.includes('id="main-content"') || !page.includes('href="' + destination + '"'))
+      throw new Error("Missing retired analysis fallback at " + prefix + route);
+  }
+}
 const legacyPrivacy = await pageAt("/old/privacy");
 if (!legacyPrivacy.includes('content="noindex, follow"') || !legacyPrivacy.includes('href="/old/my-archive"') || !legacyPrivacy.includes('href="/old"'))
   throw new Error("Legacy privacy navigation or indexing policy is missing.");
@@ -88,7 +96,8 @@ for (const [source, destination] of [["/next", "/"], ["/next/:path*", "/:path*"]
   if (!deployment.redirects?.some((rule: { source: string; destination: string; permanent: boolean }) => rule.source === source && rule.destination === destination && rule.permanent))
     throw new Error(`Missing deployment redirect: ${source}.`);
 }
-if (deployment.redirects?.some((rule: { source: string }) => rule.source === "/old" || rule.source.startsWith("/old/")))
+if (deployment.redirects?.some((rule: { source: string; destination: string }) =>
+  (rule.source === "/old" || rule.source.startsWith("/old/")) && !rule.destination.startsWith("/old/")))
   throw new Error("Legacy interface must not redirect to production.");
 for (const file of files.filter(file => /sitemap.*\.xml$/.test(file))) {
   const sitemap = await readFile(new URL(file.replaceAll("\\", "/"), root), "utf8");

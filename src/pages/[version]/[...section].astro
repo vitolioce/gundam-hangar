@@ -1,14 +1,17 @@
 ---
 import WorkspacePage from "../../layouts/WorkspacePage.astro";
-import { viewPaths, type View } from "../../domain/navigation";
+import { retiredAnalysisPaths, viewPaths, type View } from "../../domain/navigation";
 import RetiredInterface from "../../layouts/RetiredInterface.astro";
 
 export function getStaticPaths() {
   const views = (Object.keys(viewPaths) as View[]).filter(view => view !== "admin" || import.meta.env.DEV);
-  return (["old", "next", "old-style"] as const).flatMap(version => views.map(view => ({
+  return (["old", "next", "old-style"] as const).flatMap(version => [...views.map(view => ({
     params: { version, section: view === "overview" ? undefined : viewPaths[view].slice(1) },
     props: { view, prefix: `/${version}` as const, destination: version === "old" ? undefined : version === "next" ? viewPaths[view] : (view === "overview" ? "/old" : `/old${viewPaths[view]}`) },
-  })));
+  })), ...retiredAnalysisPaths.map(path => ({
+    params: { version, section: path.slice(1) },
+    props: { view: "attackLab" as const, prefix: `/${version}` as const, destination: version === "next" ? "/attack-lab" : "/old/attack-lab" },
+  }))]);
 }
 ---
 {Astro.props.destination ? <RetiredInterface destination={Astro.props.destination} /> : <WorkspacePage {...Astro.props} />}

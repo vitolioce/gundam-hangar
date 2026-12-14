@@ -35,7 +35,7 @@ describe("compatibilità tra le interfacce", () => {
     expect("childNodes" in nav && nav.childNodes).toHaveLength(5);
     expect(markup).toContain('href="/tactics-cards" aria-current="page"');
     expect([...markup.matchAll(/<span>([^<]+)<\/span>/g)].map(match => match[1]))
-      .toEqual(["Home", "Catalog", "Builder", "Archive", "Intelligence Engine"]);
+      .toEqual(["Home", "Catalog", "Builder", "Archive", "Attack Lab"]);
   });
 
   it("mantiene Archive attivo nel riepilogo e colloca More nell’header", () => {

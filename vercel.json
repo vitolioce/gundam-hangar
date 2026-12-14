@@ -5,6 +5,8 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "redirects": [
+    { "source": "/:tool(synergy-analyzer|tactics-architect|squad-weakness-detector)", "destination": "/attack-lab", "permanent": true },
+    { "source": "/old/:tool(synergy-analyzer|tactics-architect|squad-weakness-detector)", "destination": "/old/attack-lab", "permanent": true },
     { "source": "/next", "destination": "/", "permanent": true },
     { "source": "/next/:path*", "destination": "/:path*", "permanent": true },
     { "source": "/old-style", "destination": "/old", "permanent": true },

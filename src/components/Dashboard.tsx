@@ -1,7 +1,7 @@
 import { t, label as localize } from "../i18n";
 import { useLocale } from "../i18n/react";
 import { useEffect, useState } from "react";
-import { ArrowRight, ArrowUpRight, Blocks, Command, Crosshair, Folder, Layers, Network, Plus, Shield, Swords, Upload } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Blocks, Command, Crosshair, Folder, Layers, Plus, Shield, Swords, Upload } from "lucide-react";
 import type { Build, BuildKind, Card } from "../domain/schemas";
 import type { Match } from "../domain/match";
 import { summaryHash } from "../domain/navigation";
@@ -107,7 +107,6 @@ export default function Dashboard({ cards, builds, navigate, create, open, onPre
       <div className="home-section-heading"><h2 id="home-analysis-heading">{t("dashboard.analysis.tools")}</h2></div>
       {modern ? <NextSectionNavigation view="overview" navigate={navigate} sections={analysisViews} label={t("analysisheading.analysis.tools")} /> : <div className="home-secondary-actions">
         <Button onClick={() => navigate("attackLab")}><Crosshair size={16} />{t("dashboard.attack.lab")}</Button>
-        <Button onClick={() => navigate("synergy")}><Network size={16} />{t("dashboard.synergy.analyzer")}</Button>
       </div>}
     </section>
     <section id="changelog" className="home-changelog" aria-labelledby="changelog-heading">
