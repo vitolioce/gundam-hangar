@@ -63,7 +63,6 @@ import { NextDesktopTools } from "./NextNavigation";
 export type { View } from "../domain/navigation";
 // Vite removes this import entirely from production builds, including previews.
 const Admin = import.meta.env.DEV ? lazy(() => import("./Admin")) : null;
-const BattleCompanion = lazy(() => import("./BattleCompanion"));
 const AttackLab = lazy(() => import("./AttackLab"));
 const ADMIN_ENABLED = import.meta.env.DEV;
 export default function App({ initialView = "overview", prefix = "", modern = prefix !== "/old" && prefix !== "/old-style" }: {
@@ -112,7 +111,6 @@ export default function App({ initialView = "overview", prefix = "", modern = pr
     deck: { ...emptyFilters },
   });
   const [showUnavailableTactics, setShowUnavailableTactics] = useState(false);
-  const [battleSquadId, setBattleSquadId] = useState<string | undefined>();
   const [message, setMessage] = useState("");
   const [resetOpen, setResetOpen] = useState(false);
   const input = useRef<HTMLInputElement>(null);
@@ -144,7 +142,6 @@ export default function App({ initialView = "overview", prefix = "", modern = pr
         url.search = search;
         window.history.replaceState(null, "", url);
       }
-      if (target.view !== "match") setBattleSquadId(undefined);
       setView(target.view);
       setSummaryId(target.buildId);
       if (!hash || importedSelection || target.href !== workspaceHref(prefix, target.view) || target.view === "summary") {
@@ -544,21 +541,7 @@ export default function App({ initialView = "overview", prefix = "", modern = pr
                           )?.id,
                   })
                 }
-                onBattle={modern ? undefined : (squad) => {
-                  setBattleSquadId(squad.id);
-                  navigate("match");
-                }}
               />
-            )}
-            {view === "match" && (
-              <Suspense fallback={<p>{t("app.loading.battle.companion")}</p>}>
-                <BattleCompanion
-                  builds={archive.builds}
-                  cards={cards}
-                  preferredSquadId={battleSquadId}
-                  onDetails={openDetails}
-                />
-              </Suspense>
             )}
             {view === "attackLab" && (
               <Suspense fallback={<p>{t("app.loading.attack.lab")}</p>}>

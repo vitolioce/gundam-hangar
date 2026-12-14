@@ -22,31 +22,6 @@ export default function Guide({
         {t("guide.a.place.to.build.with.traceable.data.and.no")}</p>
       <div className="guide-grid">
         <article className="guide-card">
-          <FileJson />
-          <h2>{t("guide.save.reset.and.close.a.match")}</h2>
-          <p>
-            {t("guide.changes.save.automatically.open.match.options.for.save.reset")}</p>
-          <p>
-            {t("guide.reset.match.starts.a.fresh.game.using.the.same")}</p>
-          <p>
-            {t("guide.close.match.permanently.locks.the.current.result.after.confirmation")}</p>
-        </article>
-        <article className="guide-card">
-          <ShieldCheck />
-          <h2>{t("guide.battle.companion")}</h2>
-          <p>
-            {t("guide.open")}{" "}
-            <a className="text-link" href={href("match")}>
-              {t("guide.battle.companion")}</a>{" "}
-            {t("guide.or.choose.start.battle.in.the.builder.select.your")}</p>
-          <p>
-            {t("guide.track.both.vp.totals.ten.timeline.spaces.per.phase")}</p>
-          <p>
-            {t("guide.confirm.defeat.once.at.0.hp.the.other.player")}</p>
-          <p>
-            {t("guide.without.opponent.tokens.only.your.timeline.is.tracked.record")}<code>hangar.match-history.v1</code>{t("guide.earlier")}<code>hangar.match.v1</code> {t("guide.saves.remain.readable")}</p>
-        </article>
-        <article className="guide-card">
           <WifiOff />
           <h2>{t("guide.stored.in.your.browser")}</h2>
           <p>

@@ -6,7 +6,6 @@ export const viewLabels = {
   deck: "Squad & Tactics Builder",
   library: "My archive",
   summary: "Squad & deck summary",
-  match: "Battle Companion",
   attackLab: "Attack Lab",
   guide: "Guide & sources",
   admin: "Administration",
@@ -21,12 +20,12 @@ export const viewPaths = {
   deck: "/deck-builder",
   library: "/my-archive",
   summary: "/build-summary",
-  match: "/battle-companion",
   attackLab: "/attack-lab",
   guide: "/guide",
   admin: "/admin",
 } as const satisfies Record<View, string>;
 
+export const retiredBattlePath = "/battle-companion";
 export const retiredAnalysisPaths = ["/synergy-analyzer", "/tactics-architect", "/squad-weakness-detector"] as const;
 const retiredAnalysisBookmarks = new Set(["synergy", "architect", "weakness"]);
 
@@ -57,6 +56,7 @@ export function workspaceLocation(path: string, hash: string, adminEnabled: bool
 
 export function resolveView(hash: string, adminEnabled: boolean): View {
   const value = hash.replace(/^#/, "");
+  if (value === "match") return "overview";
   if (retiredAnalysisBookmarks.has(value)) return "attackLab";
   if (value.startsWith("summary/")) return "summary";
   if (value === "admin" && !adminEnabled) return "overview";

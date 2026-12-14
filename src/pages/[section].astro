@@ -1,13 +1,14 @@
 ---
 import RetiredInterface from "../layouts/RetiredInterface.astro";
 import WorkspacePage from "../layouts/WorkspacePage.astro";
-import { retiredAnalysisPaths, viewPaths, type View } from "../domain/navigation";
+import { retiredAnalysisPaths, retiredBattlePath, viewPaths, type View } from "../domain/navigation";
 
 export function getStaticPaths() {
   const active = (Object.keys(viewPaths) as View[])
     .filter(view => view !== "overview" && (view !== "admin" || import.meta.env.DEV))
     .map(view => ({ params: { section: viewPaths[view].slice(1) }, props: { view, destination: undefined as string | undefined } }));
-  return [...active, ...retiredAnalysisPaths.map(path => ({ params: { section: path.slice(1) }, props: { view: "attackLab" as const, destination: "/attack-lab" } }))];
+  return [...active,
+    { params: { section: retiredBattlePath.slice(1) }, props: { view: "overview" as const, destination: "/privacy/" } }, ...retiredAnalysisPaths.map(path => ({ params: { section: path.slice(1) }, props: { view: "attackLab" as const, destination: "/attack-lab" } }))];
 }
 
 const { view } = Astro.props;

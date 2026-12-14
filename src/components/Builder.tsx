@@ -66,7 +66,6 @@ export default function Builder({
   onDetails,
   onStageChange = () => {},
   onSelectSquad = onOpen,
-  onBattle,
   onSave,
   onPreviewSummary,
   previewName,
@@ -88,7 +87,6 @@ export default function Builder({
   onDetails: (card: Card) => void;
   onStageChange?: (kind: BuildKind) => void;
   onSelectSquad?: (squad: Build) => void;
-  onBattle?: (squad: Build) => void;
   onSave?: (build: Build) => boolean;
   onPreviewSummary?: (draft: Build, target: Build) => void;
   previewName?: string;
@@ -481,10 +479,6 @@ export default function Builder({
               <Save size={16} />
               {localize(isSquad ? "Save squad" : "Save deck")}
             </Button>
-          )}
-          {onBattle && squad && (
-            <Button disabled={!deckReady} onClick={() => onBattle(squad)}>
-              {t("builder.start.battle")}</Button>
           )}
           {onPreviewSummary && build && squad && (
             <Button onClick={() => onPreviewSummary({ ...build, name: name.trim() || build.name }, tactics ?? squad)}>

@@ -62,7 +62,7 @@ describe("compatibilità tra le interfacce", () => {
     expect(current).toContain('class="next-home-brand-art"');
     expect(classic).not.toContain('class="next-brand-logo"');
     expect(classic).toContain('href="/old/unit-cards"');
-    expect(classic).toContain('href="/old/battle-companion"');
+    expect(classic).not.toContain('href="/old/battle-companion"');
   });
 
   it("rifiuta scritture da una scheda con un archivio superato", () => {

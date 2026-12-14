@@ -1,13 +1,8 @@
 import { t, label as localize } from "../i18n";
 import { useLocale } from "../i18n/react";
-import { useEffect, useState } from "react";
-import { ArrowRight, ArrowUpRight, Blocks, Command, Crosshair, Folder, Layers, Plus, Shield, Swords, Upload } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Blocks, Command, Crosshair, Folder, Layers, Plus, Shield, Upload } from "lucide-react";
 import type { Build, BuildKind, Card } from "../domain/schemas";
-import type { Match } from "../domain/match";
 import { summaryHash } from "../domain/navigation";
-import { loadMatch } from "../lib/match-storage";
-import { LEGACY_MATCH_KEY, MATCH_HISTORY_KEY } from "../lib/match-history";
-import { watchLocalStorage } from "../lib/storage-snapshot";
 import type { View } from "./App";
 import { BuildPreview, BuildProgress } from "./BuildPreview";
 import { Button } from "./ui";
@@ -24,15 +19,6 @@ export default function Dashboard({ cards, builds, navigate, create, open, onPre
 }) {
   useLocale();
   const { modern, href } = useWorkspacePresentation();
-  const [savedBattle, setSavedBattle] = useState<Match | null>(null);
-  useEffect(() => {
-    function refresh() {
-      try { setSavedBattle(loadMatch(window.localStorage)?.match ?? null); }
-      catch { setSavedBattle(null); }
-    }
-    refresh();
-    return watchLocalStorage([MATCH_HISTORY_KEY, LEGACY_MATCH_KEY], refresh);
-  }, []);
   const recent = [...builds].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
   const latest = recent[0];
   const recentSquads = recent.filter(build => build.kind === "squad").slice(0, 3);
@@ -82,13 +68,6 @@ export default function Dashboard({ cards, builds, navigate, create, open, onPre
         <span className="home-empty-mark"><Blocks size={32} strokeWidth={1.2} /></span><h2>{t("dashboard.room.for.your.first.idea")}</h2>
         <p>{t("dashboard.start.with.one.unit.switch.to.tactics.whenever.you")}</p></>}
         <div className="home-resume-actions"><Button variant="primary" onClick={() => create("squad")}><Plus size={16} />{t("builder.create.a.squad")}</Button><Button onClick={onImport}><Upload size={16} />{t("dashboard.import.a.build")}</Button></div>
-      </section>}
-      {!modern && savedBattle && <section className="home-battle-card" aria-label={t("dashboard.saved.battle")}>
-        <Swords size={24} /><span className="eyebrow">{localize(savedBattle.closedAt || savedBattle.finished ? "LATEST BATTLE" : "BATTLE IN PROGRESS")}</span>
-        <h2>{savedBattle.name}</h2><p>{localize(savedBattle.squadName)}</p>
-        <div className="home-battle-score"><strong>{localize(savedBattle.scores.me)}<span>{t("dashboard.you")}</span></strong><span>:</span><strong>{localize(savedBattle.scores.opponent)}<span>{t("dashboard.opponent")}</span></strong></div>
-        <p>{t("battlecompanion.phase")} {savedBattle.phase}/{savedBattle.phases} {t("compacttimeline.round")} {savedBattle.round}/10</p>
-        <Button onClick={() => navigate("match")}>{localize(savedBattle.closedAt || savedBattle.finished ? "View battle" : "Resume battle")}<ArrowRight size={16} /></Button>
       </section>}
     </div>
     {recentBuilds.length > 0 && <section className="home-recent" aria-label={localize(modern ? "Recent tactics decks" : "Recent builds")}>

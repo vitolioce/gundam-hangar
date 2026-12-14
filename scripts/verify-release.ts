@@ -2,7 +2,7 @@ import { readFile, readdir } from "node:fs/promises";
 import { unitComponents } from "../src/data/unit-components";
 import { cards } from "../src/domain/catalog";
 import privacy from "../src/data/privacy.json";
-import { retiredAnalysisPaths, viewPaths, workspaceHref, type View } from "../src/domain/navigation";
+import { retiredAnalysisPaths, retiredBattlePath, viewPaths, workspaceHref, type View } from "../src/domain/navigation";
 import { themeStorageKey } from "../src/lib/theme";
 import { parse } from "parse5";
 import { deepStrictEqual } from "node:assert";
@@ -87,6 +87,12 @@ for (const prefix of ["", "/old", "/next", "/old-style"]) {
     if (page.includes('id="main-content"') || !page.includes('href="' + destination + '"'))
       throw new Error("Missing retired analysis fallback at " + prefix + route);
   }
+}
+for (const prefix of ["", "/old", "/next", "/old-style"]) {
+  const page = await pageAt(prefix + retiredBattlePath);
+  const destination = prefix === "/old" || prefix === "/old-style" ? "/old/privacy/" : "/privacy/";
+  if (page.includes('id="main-content"') || !page.includes('href="' + destination + '"'))
+    throw new Error("Missing retired Battle Companion redirect at " + prefix);
 }
 const legacyPrivacy = await pageAt("/old/privacy");
 if (!legacyPrivacy.includes('content="noindex, follow"') || !legacyPrivacy.includes('href="/old/my-archive"') || !legacyPrivacy.includes('href="/old"'))

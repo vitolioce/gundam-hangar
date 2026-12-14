@@ -20,7 +20,8 @@ describe("Cyberpunk production boundary", () => {
     setLocale("it", false);
     const html = renderToStaticMarkup(<PrivacyDocument prefix="/old" />);
     expect(html).toContain('href="/old/my-archive"');
-    expect(html).toContain('href="/old/battle-companion"');
+    expect(html).not.toContain('href="/old/battle-companion"');
+    expect(html).toContain('Elimina le partite salvate in questo browser');
     expect(html).toMatch(/<footer[^]*href="\/"[^]*Passa alla nuova interfaccia[^]*<\/footer>/);
     expect(html).not.toContain('href="/my-archive"');
     expect(html).not.toContain('href="/battle-companion"');
