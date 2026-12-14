@@ -28,6 +28,8 @@ import {
 import {
   additionIssue,
   canCreateDeck,
+  builderTacticsGroup,
+  type TacticsGroup,
   linkedSquad,
   OPERATION_STAR_ONE,
   requiredDeckSize,
@@ -186,14 +188,13 @@ export default function Builder({
   const squadSize = requiredSquadSize(squad);
   const selectedCount = build ? totalCards(build) : 0;
   const excessCards = selectedCount - targetSize;
-  const availableCards =
-    isSquad || showUnavailable
-      ? cards
-      : cards.filter(
-          (card) =>
-            card.kind === "tactics" &&
-            tacticsEligibility(card, squad, cards).allowed,
-        );
+  const tacticsGroups = new Map<string, TacticsGroup>();
+  const availableCards = isSquad ? cards : cards.filter(card => {
+    if (card.kind !== "tactics") return false;
+    const group = builderTacticsGroup(card, squad, cards);
+    tacticsGroups.set(card.id, group);
+    return showUnavailable || group !== "unavailable";
+  });
   const getAddIssue = (card: Card) =>
     build ? additionIssue(build, card, cards, builds) : "Create a build first.";
   const visibleSaveFeedback =
@@ -741,6 +742,8 @@ export default function Builder({
                 filters={filters}
                 onFiltersChange={onFiltersChange}
                 kind={isSquad ? "unit" : "tactics"}
+                tacticsGroups={isSquad ? undefined : tacticsGroups}
+                showUnavailableGroup={showUnavailable}
                 onDetails={onDetails}
                 onAdd={add}
                 onRemove={!isSquad ? (card) => {

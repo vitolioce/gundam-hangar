@@ -3,7 +3,7 @@ import { useLocale } from "../i18n/react";
 import { cardText, cardSectionText, cardComponentText, translatedCardSearchText } from "../i18n/card-text";
 import { CardOriginalText, CardTranslationBadge } from "./CardTranslation";
 import { tacticsEffectText } from "./tactics-effect-text";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { unitComponentFor } from "../data/unit-components";
 import { ArrowRight, Check, ChevronDown, Filter, Grid2X2, List, Plus, Search, X } from "lucide-react";
 import { emptyFilters, filterCards, filterOptions, MISSING_STAT, statFilterOptions, tacticsTypeOptions, unitStatFields, unitStatFilters, unitStatValue, type CardFilters } from "../domain/catalog";
@@ -14,7 +14,7 @@ import { CardFaction } from "./CardFaction";
 import TacticsEffect from "./TacticsEffect";
 import { CardStats } from "./CardStats";
 import { CatalogUnitWeapons } from "./CatalogUnitWeapons";
-import { unitTactics } from "../domain/rules";
+import { unitTactics, type TacticsGroup } from "../domain/rules";
 import { isGenericTactic, signatureTitle } from "../domain/card-affiliations";
 import { useMediaQuery } from "../hooks/useMediaQuery";
 import { useWorkspacePresentation } from "./WorkspacePresentation";
@@ -224,6 +224,24 @@ function setLabel(set: string) {
   return set.match(/\[([A-Z]+\d+)\]$/)?.[1] ?? set;
 }
 
+const tacticsGroupTitles = {
+  signature: "builder.group.signature",
+  faction: "builder.group.faction",
+  generic: "builder.group.generic",
+  unavailable: "builder.group.unavailable",
+} as const satisfies Record<TacticsGroup, string>;
+const tacticsGroupOrder = ["signature", "faction", "generic", "unavailable"] as const satisfies readonly TacticsGroup[];
+
+function TacticsAccordion({ group, count, children }: { group: TacticsGroup; count: number; children: () => ReactNode }) {
+  const [open, setOpen] = useState(group === "signature");
+  return <details className="builder-tactics-group" data-tactics-group={group} open={open}
+    onToggle={event => setOpen(event.currentTarget.open)}>
+    <summary><span>{t(tacticsGroupTitles[group])}</span><span className="tactics-group-count">{count}</span>
+      <ChevronDown size={18} aria-hidden="true" /></summary>
+    {open && (count ? children() : <p className="tactics-group-empty">{t("builder.group.empty")}</p>)}
+  </details>;
+}
+
 export function CatalogBrowser({
   cards,
   kind,
@@ -238,6 +256,8 @@ export function CatalogBrowser({
   catalogContext = cards,
   filters: controlledFilters,
   onFiltersChange,
+  tacticsGroups,
+  showUnavailableGroup = false,
 }: {
   cards: Card[];
   kind: Card["kind"];
@@ -252,6 +272,8 @@ export function CatalogBrowser({
   catalogContext?: Card[];
   filters?: CardFilters;
   onFiltersChange?: (filters: CardFilters) => void;
+  tacticsGroups?: ReadonlyMap<string, TacticsGroup>;
+  showUnavailableGroup?: boolean;
 }) {
   useLocale();
   const { modern } = useWorkspacePresentation();
@@ -276,6 +298,61 @@ export function CatalogBrowser({
     faction: kind === "unit" ? "Faction, signature or trait" : "Faction or signature",
     set: "Set",
   };
+  function renderCards(items: Card[]) {
+    return (
+      <div className="card-grid">
+        {items.map((card) => {
+          const quantity = getSelectedQuantity?.(card) ?? 0;
+          const issue = getAddIssue?.(card);
+          const note = getCardNote?.(card);
+          const isToggle = card.kind === "tactics" && Boolean(onRemove);
+          const canRemove = isToggle && quantity > 0;
+          return (
+          <article className={`catalog-card${quantity > 0 ? " is-selected" : ""}`} key={card.id}>
+            <button
+              className="card-detail-button"
+              onClick={() => onDetails(card)}
+            >
+              <div className="catalog-card-heading">
+                <h3>{card.name}</h3>
+                {quantity > 0 && <span className="catalog-selected"><Check size={14} aria-hidden="true" />{t("catalog.selected")}{localize(quantity > 1 ? ` · ${quantity}` : "")}</span>}
+              </div>
+              <CardArtwork card={card} />
+              {card.code && <span className="eyebrow card-code">{card.code}</span>}
+              {card.series && <p>{localize(card.series)}</p>}
+            </button>
+            <div className="catalog-card-content">
+            <CardFaction card={card} selectedFaction={filters.faction} onFilter={faction => setFilters({...filters,faction})}/>
+            {card.kind === "unit" && <CardStats card={card} filters={filters} onFilter={(field,value) => setFilters({ ...filters, [unitStatFilters[field]]: value })} />}
+            {card.kind === "tactics" && <div className="tactics-card-summary">
+              {card.metadata?.Type && <span className="card-type-label">{card.metadata.Type}</span>}
+              <TacticsEffect card={card} />
+            </div>}
+            <div className="catalog-card-actions">
+            <button type="button" className="text-link card-details-link" aria-label={t("buildsummary.details.for.p0", { p0: card.name })} onClick={() => onDetails(card)}>
+              {t("battlecompanion.details")}<ArrowRight size={15}/>
+            </button>
+            {onAdd && (
+              <Button className={canRemove || quantity > 0 && issue ? "catalog-selected-action" : ""}
+                aria-pressed={isToggle ? quantity > 0 : undefined}
+                aria-label={isToggle ? card.name : undefined}
+                disabled={!canRemove && Boolean(issue)}
+                title={canRemove ? t("builder.remove.p0", { p0: card.name }) : localize(issue)}
+                onClick={() => canRemove ? onRemove?.(card) : onAdd(card)}>
+                {canRemove || quantity > 0 && issue ? <Check size={15} aria-hidden="true" /> : <Plus size={15} aria-hidden="true" />}
+                {localize(canRemove || quantity > 0 && issue ? "Selected" : quantity > 0 ? "Add another" : "Add")}
+              </Button>
+            )}
+            </div>
+            {note && <p className="card-rule-note">{localize(note)}</p>}
+            {issue && issue !== note && !(quantity > 0 && /one copy/i.test(issue)) && <p className="card-rule-note error-text">{localize(issue)}</p>}
+            <CardFlags card={card} />
+            </div>
+          </article>
+        );})}
+      </div>
+    );
+  }
   const removableFilters = [
     { key: "series", label: filters.series },
     { key: "faction", label: filters.faction },
@@ -418,59 +495,13 @@ export function CatalogBrowser({
           </button>
         </div>
       </div>
-      {filtered.length ? (
-        <div className="card-grid">
-          {filtered.map((card) => {
-            const quantity = getSelectedQuantity?.(card) ?? 0;
-            const issue = getAddIssue?.(card);
-            const note = getCardNote?.(card);
-            const isToggle = card.kind === "tactics" && Boolean(onRemove);
-            const canRemove = isToggle && quantity > 0;
-            return (
-            <article className={`catalog-card${quantity > 0 ? " is-selected" : ""}`} key={card.id}>
-              <button
-                className="card-detail-button"
-                onClick={() => onDetails(card)}
-              >
-                <div className="catalog-card-heading">
-                  <h3>{card.name}</h3>
-                  {quantity > 0 && <span className="catalog-selected"><Check size={14} aria-hidden="true" />{t("catalog.selected")}{localize(quantity > 1 ? ` · ${quantity}` : "")}</span>}
-                </div>
-                <CardArtwork card={card} />
-                {card.code && <span className="eyebrow card-code">{card.code}</span>}
-                {card.series && <p>{localize(card.series)}</p>}
-              </button>
-              <div className="catalog-card-content">
-              <CardFaction card={card} selectedFaction={filters.faction} onFilter={faction => setFilters({...filters,faction})}/>
-              {card.kind === "unit" && <CardStats card={card} filters={filters} onFilter={(field,value) => setFilters({ ...filters, [unitStatFilters[field]]: value })} />}
-              {card.kind === "tactics" && <div className="tactics-card-summary">
-                {card.metadata?.Type && <span className="card-type-label">{card.metadata.Type}</span>}
-                <TacticsEffect card={card} />
-              </div>}
-              <div className="catalog-card-actions">
-              <button type="button" className="text-link card-details-link" aria-label={t("buildsummary.details.for.p0", { p0: card.name })} onClick={() => onDetails(card)}>
-                {t("battlecompanion.details")}<ArrowRight size={15}/>
-              </button>
-              {onAdd && (
-                <Button className={canRemove || quantity > 0 && issue ? "catalog-selected-action" : ""}
-                  aria-pressed={isToggle ? quantity > 0 : undefined}
-                  aria-label={isToggle ? card.name : undefined}
-                  disabled={!canRemove && Boolean(issue)}
-                  title={canRemove ? t("builder.remove.p0", { p0: card.name }) : localize(issue)}
-                  onClick={() => canRemove ? onRemove?.(card) : onAdd(card)}>
-                  {canRemove || quantity > 0 && issue ? <Check size={15} aria-hidden="true" /> : <Plus size={15} aria-hidden="true" />}
-                  {localize(canRemove || quantity > 0 && issue ? "Selected" : quantity > 0 ? "Add another" : "Add")}
-                </Button>
-              )}
-              </div>
-              {note && <p className="card-rule-note">{localize(note)}</p>}
-              {issue && issue !== note && !(quantity > 0 && /one copy/i.test(issue)) && <p className="card-rule-note error-text">{localize(issue)}</p>}
-              <CardFlags card={card} />
-              </div>
-            </article>
-          );})}
-        </div>
-      ) : (
+      {tacticsGroups ? <div className="builder-tactics-groups">
+        {tacticsGroupOrder.filter(group => showUnavailableGroup || group !== "unavailable").map(group => {
+          const items = filtered.filter(card => tacticsGroups.get(card.id) === group);
+          return <TacticsAccordion key={group} group={group} count={items.length}>{() => renderCards(items)}</TacticsAccordion>;
+        })}
+      </div> : filtered.length ? renderCards(filtered)
+      : (
         <EmptyState
           title={
             localize(relevant.length

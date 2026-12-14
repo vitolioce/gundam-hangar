@@ -1,7 +1,7 @@
 import { t } from "../i18n";
 import type { Build, Card } from "./schemas";
 import { cardMatchesBuild, totalCards } from "./builds";
-import { cardFilterAffiliations, signatureTitle } from "./card-affiliations";
+import { cardFilterAffiliations, isGenericTactic, signatureTitle } from "./card-affiliations";
 import { splitFactions } from "./factions";
 export { signatureTitle } from "./card-affiliations";
 
@@ -148,6 +148,15 @@ export function tacticsEligibility(
         : "Unrestricted tactics card. Check effect text for targeting.",
   };
 }
+export type TacticsGroup = "signature" | "faction" | "generic" | "unavailable";
+
+export function builderTacticsGroup(card: Card, squad: Build | undefined, catalog: Card[]): TacticsGroup {
+  if (!tacticsEligibility(card, squad, catalog).allowed) return "unavailable";
+  if (signatureTitle(card)) return "signature";
+  // Printed white tags are recorded as requirements in traits (including non-faction traits).
+  return isGenericTactic(card) && !card.traits.length ? "generic" : "faction";
+}
+
 export function additionIssue(
   build: Build,
   card: Card,
