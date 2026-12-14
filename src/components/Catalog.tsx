@@ -13,6 +13,7 @@ import { CardArtwork, CardImageDetails } from "./CardArtwork";
 import { CardFaction } from "./CardFaction";
 import TacticsEffect from "./TacticsEffect";
 import { CardStats } from "./CardStats";
+import { CatalogUnitWeapons } from "./CatalogUnitWeapons";
 import { unitTactics } from "../domain/rules";
 import { isGenericTactic, signatureTitle } from "../domain/card-affiliations";
 import { useMediaQuery } from "../hooks/useMediaQuery";
@@ -47,7 +48,7 @@ function CardFlags({ card, provenance = false }: { card: Card; provenance?: bool
 }
 
 export function CardDetails({
-  card, onClose, onAdd, addIssue, catalog = [], onRelatedDetails, onBackToUnit,
+  card, onClose, onAdd, addIssue, catalog = [], onRelatedDetails, onBackToUnit, focusedUnitDetails = false,
 }: {
   card: Card;
   onClose: () => void;
@@ -56,6 +57,7 @@ export function CardDetails({
   catalog?: Card[];
   onRelatedDetails?: (card: Card) => void;
   onBackToUnit?: () => void;
+  focusedUnitDetails?: boolean;
 }) {
   useLocale();
   const { modern } = useWorkspacePresentation();
@@ -66,6 +68,7 @@ export function CardDetails({
     dialog?.scrollTo(0, 0);
     dialog?.querySelector<HTMLButtonElement>(".modal-heading button")?.focus({ preventScroll: true });
   }, [card.id, modern]);
+  const focusedUnit = focusedUnitDetails && card.kind === "unit";
   const related = unitTactics(card, catalog);
   const relatedUnits = modern && card.kind === "tactics" ? catalog.filter(unit => {
     if (unit.kind !== "unit") return false;
@@ -95,21 +98,30 @@ export function CardDetails({
       {card.kind === "unit" && (
         <section className="detail-gameplay-section" aria-label={t("catalog.unit.statistics")}>
           <h3>{t("cardeditor.stats")}</h3>
-          {Object.keys(card.stats).length ? <dl className="details-grid detail-stat-grid">
+          {focusedUnit ? <dl className="details-grid detail-stat-grid detail-stat-grid--focused">
+            {unitStatFields.map(field => {
+              const value = unitStatValue(card, field);
+              return <div key={field}>
+                <dt>{field === "Timeline" ? <><span className="sr-only">{localize(field)}</span><span aria-hidden="true">TL</span></> : localize(field)}</dt>
+                <dd>{value ?? <><span className="sr-only">{localize("Not transcribed")}</span><span aria-hidden="true">–</span></>}</dd>
+              </div>;
+            })}
+          </dl> : Object.keys(card.stats).length ? <dl className="details-grid detail-stat-grid">
             {Object.entries(card.stats).map(([key, value]) => <div key={key}>
               <dt>{localize(key)}</dt><dd>{(value ?? localize("Not transcribed"))}</dd>
             </div>)}
           </dl> : <p>{t("catalog.read.the.original.image.for.this.unit.s.statistics")}</p>}
         </section>
       )}
-      <section className="detail-gameplay-section" aria-label={t("catalog.card.effect.and.text")}>
+      {(!focusedUnit || effectText) && <section className="detail-gameplay-section" aria-label={t("catalog.card.effect.and.text")}>
         <h3>{localize(card.source.kind === "community-wiki" && !card.locallyEdited
           ? card.kind === "unit" ? "Wiki description" : "Effect reported by the wiki"
           : card.kind === "tactics" ? "Card effect" : "Card text")}</h3>
         <p className="whitespace-pre-wrap">{(effectText ?? localize("Read the original card image for the complete text."))}</p>
         {card.kind === "tactics" && card.timing && <p className="detail-timing"><strong>{t("buildsummary.timing")}</strong> {card.timing}</p>}
-      </section>
-      {(["attack", "ability"] as const).map(category => {
+      </section>}
+      {focusedUnit && <CatalogUnitWeapons card={card} />}
+      {(["attack", "ability"] as const).filter(category => !focusedUnit || category !== "attack").map(category => {
         const sections = card.sections?.filter(section => section.category === category) ?? [];
         return sections.length > 0 && <section className="detail-gameplay-section" key={category}>
           <h3>{localize(category === "attack" ? "Weapons and attacks" : "Abilities")}</h3>
@@ -139,22 +151,29 @@ export function CardDetails({
       <CardOriginalText card={card} />
       <section className="detail-gameplay-section card-original-section" aria-label={t("catalog.original.card.image")}>
         <h3>{t("catalog.original.card")}</h3>
-        {imageOnlyData(card) && <p className="image-values-notice">{t("catalog.some.costs.and.values.are.available.only.in.this")}</p>}
+        {!focusedUnit && imageOnlyData(card) && <p className="image-values-notice">{t("catalog.some.costs.and.values.are.available.only.in.this")}</p>}
         <CardImageDetails card={card} />
       </section>
       {card.kind === "unit" && <section className="unit-tactics detail-section" aria-label={t("catalog.tactics.associated.with.this.unit")}>
         <h3>{t("catalog.exclusive.signature.tactics")}</h3>
-        <p>{t("catalog.these.cards.require.this.exact.signature.title.add.this")}</p>
-        {related.exclusive.length ? <div className="unit-tactics-grid">{related.exclusive.map(tactic => <article key={tactic.id}>
-          <CardArtwork card={tactic}/><strong>{tactic.name}</strong><small>{tactic.code}</small>
-          {onRelatedDetails && <Button onClick={() => onRelatedDetails(tactic)}>{t("catalog.view")} {tactic.name}</Button>}
+        {!focusedUnit && <p>{t("catalog.these.cards.require.this.exact.signature.title.add.this")}</p>}
+        {related.exclusive.length ? <div className={focusedUnit ? "focused-signature-grid" : "unit-tactics-grid"}>{related.exclusive.map(tactic => <article key={tactic.id}>
+          <CardArtwork card={tactic}/>
+          {focusedUnit ? <div className="signature-tactic-copy">
+            <strong>{tactic.name}</strong><small>{tactic.code}</small>
+            <p className="whitespace-pre-wrap">{tacticsEffectText(cardText(tactic).text) ?? localize("Read the original card image for the complete text.")}</p>
+            {onRelatedDetails && <Button aria-label={t("catalog.view.named.card", { p0: tactic.name })} onClick={() => onRelatedDetails(tactic)}>{t("catalog.view")}</Button>}
+          </div> : <>
+            <strong>{tactic.name}</strong><small>{tactic.code}</small>
+            {onRelatedDetails && <Button onClick={() => onRelatedDetails(tactic)}>{t("catalog.view")} {tactic.name}</Button>}
+          </>}
         </article>)}</div> : <p>{t("catalog.no.matching.signature.tactics.in.this.catalog")}</p>}
-        {!!related.shared.length && <section className="shared-tactics" aria-label={t("catalog.shared.faction.and.trait.tactics")}><h3>{t("catalog.shared.faction.and.trait.tactics.2")}{related.shared.length})</h3><p>{t("catalog.these.cards.match.this.unit.s.factions.or.traits")}</p><div className="unit-tactics-grid">{related.shared.map(tactic => <article key={tactic.id}>
+        {!focusedUnit && !!related.shared.length && <section className="shared-tactics" aria-label={t("catalog.shared.faction.and.trait.tactics")}><h3>{t("catalog.shared.faction.and.trait.tactics.2")}{related.shared.length})</h3><p>{t("catalog.these.cards.match.this.unit.s.factions.or.traits")}</p><div className="unit-tactics-grid">{related.shared.map(tactic => <article key={tactic.id}>
           <CardArtwork card={tactic}/><strong>{tactic.name}</strong><small>{tactic.code}</small>
           <CardFaction card={tactic}/>
           {onRelatedDetails && <Button onClick={() => onRelatedDetails(tactic)}>{t("catalog.view")} {tactic.name}</Button>}
         </article>)}</div></section>}
-        {!!related.factionSignatures.length && <section className="shared-tactics" aria-label={t("catalog.other.signature.tactics.in.these.factions")}><h3>{t("catalog.other.signature.tactics.in.these.factions.2")}{related.factionSignatures.length})</h3><p>{t("catalog.these.cards.appear.under.the.same.faction.filters.but")}</p><div className="unit-tactics-grid">{related.factionSignatures.map(tactic => <article key={tactic.id}>
+        {!focusedUnit && !!related.factionSignatures.length && <section className="shared-tactics" aria-label={t("catalog.other.signature.tactics.in.these.factions")}><h3>{t("catalog.other.signature.tactics.in.these.factions.2")}{related.factionSignatures.length})</h3><p>{t("catalog.these.cards.appear.under.the.same.faction.filters.but")}</p><div className="unit-tactics-grid">{related.factionSignatures.map(tactic => <article key={tactic.id}>
           <CardArtwork card={tactic}/><strong>{tactic.name}</strong><small>{tactic.code}</small>
           <CardFaction card={tactic}/>
           <p>{t("catalog.requires.signature.tag")} {localize(signatureTitle(tactic))}</p>
@@ -168,7 +187,7 @@ export function CardDetails({
           {unit.name} · {unit.code}<ArrowRight size={15} aria-hidden="true" />
         </Button>)}
       </section>}
-      <details className="card-reference-details">
+      {!focusedUnit && <details className="card-reference-details">
         <summary>{t("catalog.source.data.notes.card.information")}<ChevronDown size={17} aria-hidden="true" /></summary>
         <CardFlags card={card} provenance />
         {card.locallyEdited ? <p className="source-caution">{t("catalog.card.edited.in.the.local.panel.its.source.is")}</p>
@@ -196,7 +215,7 @@ export function CardDetails({
           {card.source.historyUrl && <ExternalLink href={card.source.historyUrl}>{t("catalog.page.authors.and.revision.history")}</ExternalLink>}
           {card.source.license && <ExternalLink href={card.source.license.url}>{card.source.license.name}</ExternalLink>}
         </div>
-      </details>
+      </details>}
       </div>
     </Dialog>
   );

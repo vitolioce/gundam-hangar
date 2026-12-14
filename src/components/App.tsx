@@ -641,6 +641,7 @@ export default function App({ initialView = "overview", prefix = "", modern = pr
           <CardDetails
             key={modern ? "card-details" : detail.id}
             card={detail}
+            focusedUnitDetails={view === "units" || view === "tactics"}
             onClose={() => {
               setDetail(null);
               setDetailHistory([]);
