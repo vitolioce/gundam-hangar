@@ -1,4 +1,6 @@
 import { t, label as localize, localeStorageKey, getLocale } from "../i18n";
+import { useState } from "react";
+import { clearRetiredMatches } from "../lib/retired-matches";
 import { useLocale } from "../i18n/react";
 import privacy from "../data/privacy.json";
 import { themeStorageKey } from "../lib/theme";
@@ -7,6 +9,14 @@ import { useWorkspacePresentation } from "./WorkspacePresentation";
 export default function Privacy() {
   useLocale();
   const { href } = useWorkspacePresentation();
+  const [matchRemoval, setMatchRemoval] = useState<"removed" | "unavailable">();
+  function removeMatches() {
+    if (!window.confirm(t("privacy.retired.matches.confirm"))) return;
+    try {
+      clearRetiredMatches(window.localStorage);
+      setMatchRemoval("removed");
+    } catch { setMatchRemoval("unavailable"); }
+  }
   return <article className="privacy-notice" aria-labelledby="privacy-title">
     <header className="privacy-heading">
       <p className="eyebrow">{t("privacy.hangar.your.data")}</p>
@@ -28,7 +38,7 @@ export default function Privacy() {
       <div className="privacy-table-wrap" role="region" aria-label={t("privacy.browser.storage.details")} tabIndex={0}>
         <table><caption>{t("privacy.application.storage.on.your.device")}</caption><thead><tr><th scope="col">{t("privacy.storage.entry")}</th><th scope="col">{t("privacy.contents.and.purpose")}</th><th scope="col">{t("privacy.retention")}</th></tr></thead><tbody>
           <tr><th scope="row"><code>hangar.archive.v1</code></th><td>{t("privacy.squads.and.tactics.decks.locally.generated.build.ids.names")}</td><td>{t("privacy.no.application.expiry.remains.until.deleted.reset.or.cleared")}</td></tr>
-          <tr><th scope="row"><code>hangar.match-history.v1</code><br /><code>hangar.match.v1</code> {t("privacy.legacy")}</th><td>{t("privacy.battle.companion.a.snapshot.of.the.selected.squads.and")}</td><td>{t("privacy.no.application.expiry.remains.until.individually.deleted.reset.during")}</td></tr>
+          <tr><th scope="row"><code>hangar.match-history.v1</code><br /><code>hangar.match.v1</code> {t("privacy.legacy")}</th><td>{t("privacy.retired.matches.explanation")}</td><td>{t("privacy.no.application.expiry.remains.until.individually.deleted.reset.during")}</td></tr>
           <tr><th scope="row"><code>hangar.catalog.v1</code></th><td>{t("privacy.if.present.from.local.editing.or.an.earlier.version")}</td><td>{t("privacy.remains.on.that.browser.and.address.until.you.remove")}</td></tr>
           <tr><th scope="row"><code>{localeStorageKey}</code></th><td>{t("privacy.language.preference.english.or.italian.used.to.restore.your.selected")}</td><td>{t("privacy.remains.until.you.change.or.clear.it.or.your")}</td></tr>
           <tr><th scope="row"><code>{localize(themeStorageKey)}</code></th><td>{t("privacy.appearance.preference.for.the.public.beta.light.dark.or")}</td><td>{t("privacy.remains.until.you.change.or.clear.it.or.your")}</td></tr>
@@ -78,7 +88,9 @@ export default function Privacy() {
       <ol>
         <li>{t("guide.open")} <a href={href("library")}>{t("buildsummary.my.archive")}</a> {t("privacy.and.choose")} <strong>{t("library.export.all")}</strong> {t("privacy.to.keep.a.copy.individual.builds.can.be.opened")}</li>
         <li>{t("privacy.to.remove.all.local.hangar.data.use.your.browser")}</li>
-        <li>{t("privacy.in")} <a href={href("match")}>{t("guide.battle.companion")}</a>{t("privacy.choose")} <strong>{t("battlecompanion.export.match")}</strong> {t("privacy.for.a.separate.match.backup.use")} <strong>{t("matchhistory.match.history")}</strong> {t("privacy.to.export.or.delete.individual.games.after.confirmation.match")}</li>
+        <li>{t("privacy.retired.matches.scope")} <button type="button" className="button button-secondary" onClick={removeMatches}>{t("privacy.retired.matches.remove")}</button>
+          {matchRemoval && <span role="status"> {t(matchRemoval === "removed" ? "privacy.retired.matches.removed" : "privacy.retired.matches.unavailable")}</span>}
+        </li>
         <li>{t("privacy.if.you.use.developer.tools.open.the.storage.application")} <code>hangar.archive.v1</code>, <code>hangar.match-history.v1</code>, <code>hangar.match.v1</code> {t("privacy.and.if.present")} <code>hangar.catalog.v1</code> {t("privacy.and")} <code>{localize(themeStorageKey)}</code>{t("privacy.reload.the.page.afterwards")}</li>
         <li>{t("privacy.delete.downloaded.backup.files.separately.if.you.no.longer")}</li>
       </ol>

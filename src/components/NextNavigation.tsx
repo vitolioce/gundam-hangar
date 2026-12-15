@@ -6,13 +6,13 @@ import { viewLabels, type View } from "../domain/navigation";
 import { useWorkspacePresentation } from "./WorkspacePresentation";
 import ThemeSwitcher from "./ThemeSwitcher";
 
-export const analysisViews = ["attackLab", "synergy", "architect", "weakness"] as const;
+export const analysisViews = ["attackLab"] as const;
 const destinations: { view: View; label: string; icon: typeof House; sections: View[] }[] = [
   { view: "overview", label: "Home", icon: House, sections: ["overview"] },
   { view: "units", label: "Catalog", icon: Layers, sections: ["units", "tactics"] },
   { view: "squad", label: "Builder", icon: Blocks, sections: ["squad", "deck"] },
   { view: "library", label: "Archive", icon: Folder, sections: ["library", "summary"] },
-  { view: "attackLab", label: "Intelligence Engine", icon: CircuitBoard, sections: [...analysisViews] },
+  { view: "attackLab", label: "Attack Lab", icon: CircuitBoard, sections: [...analysisViews] },
 ];
 
 type NavigationProps = { view: View; navigate: (view: View) => void };
@@ -42,7 +42,7 @@ export function NextDesktopTools({ view, navigate }: NavigationProps) {
   useLocale();
   const { href } = useWorkspacePresentation();
   return <aside className="cyber-desktop-tools">
-    <div className="cyber-rail-heading"><CircuitBoard size={19} aria-hidden="true" /><span>{t("cyber.intelligence")}</span></div>
+    <div className="cyber-rail-heading"><CircuitBoard size={19} aria-hidden="true" /><span>{t("analysisheading.analysis.tools")}</span></div>
     <nav aria-label={t("analysisheading.analysis.tools")}>
       {[...analysisViews, "guide" as const].map(target => <a key={target} href={href(target)} aria-current={view === target ? "page" : undefined}
         onClick={event => followWorkspaceLink(event, () => navigate(target))}>

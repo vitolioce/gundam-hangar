@@ -1,4 +1,4 @@
-import { ArrowUpRight, Blocks, CircuitBoard, Folder, Layers, BookOpen, Upload, Crosshair } from "lucide-react";
+import { ArrowUpRight, Blocks, Folder, Layers, BookOpen, Upload, Crosshair } from "lucide-react";
 import { t, type TranslationKey } from "../i18n";
 import { useLocale } from "../i18n/react";
 import type { View } from "../domain/navigation";
@@ -13,7 +13,7 @@ export default function CyberpunkDashboard({ navigate, onImport }: {
   const { href } = useWorkspacePresentation();
   const features: { view: View; title: TranslationKey; description: TranslationKey; Icon: typeof Blocks; accent: string }[] = [
     { view: "squad", title: "cyber.builder", description: "cyber.builder.description", Icon: Blocks, accent: "cyan" },
-    { view: "attackLab", title: "cyber.intelligence", description: "cyber.intelligence.description", Icon: CircuitBoard, accent: "magenta" },
+    { view: "units", title: "cyber.catalog", description: "cyber.catalog.description", Icon: Layers, accent: "magenta" },
     { view: "library", title: "buildsummary.my.archive", description: "cyber.archive.description", Icon: Folder, accent: "amber" },
   ];
   return <>
@@ -43,6 +43,7 @@ export default function CyberpunkDashboard({ navigate, onImport }: {
         {([
           { view: "units", key: "admin.unit.cards", Icon: Layers },
           { view: "tactics", key: "admin.tactics.cards", Icon: Crosshair },
+          { view: "attackLab", key: "dashboard.attack.lab", Icon: Crosshair },
           { view: "guide", key: "dashboard.guide.sources", Icon: BookOpen },
         ] as const).map(({ view, key, Icon }) => <a key={view} href={href(view)} onClick={event => followWorkspaceLink(event, () => navigate(view))}>
           <Icon size={24} strokeWidth={1.5} aria-hidden="true" /><span>{t(key)}</span>

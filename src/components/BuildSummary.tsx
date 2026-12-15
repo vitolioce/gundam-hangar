@@ -11,7 +11,6 @@ import { squadExportData } from "../domain/squad-export";
 import { CardArtwork } from "./CardArtwork";
 import { CardFaction } from "./CardFaction";
 import { BuildProgress } from "./BuildPreview";
-import TacticsDraw from "./TacticsDraw";
 import SquadExport from "./SquadExport";
 import { Button, EmptyState, SectionHeading } from "./ui";
 import "../styles/build-summary.css";
@@ -112,7 +111,6 @@ export default function BuildSummary({ build, builds, cards, draft, onEdit, onOp
         }}>{decks.map(item => <option value={item.id} key={item.id}>{item.name}</option>)}</select></label> : deck && <span>{deck.name}</span>}
       </div>
       {deck ? <>
-        <TacticsDraw key={deck.id} deck={deck} cards={cards} phases={gamePhases(squad)} onDetails={onDetails} />
         <SummaryCards build={deck} cards={cards} onDetails={onDetails} />
         <BuildNotes build={deck} />
       </> : <div className="summary-empty">

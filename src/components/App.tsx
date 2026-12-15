@@ -28,7 +28,7 @@ import {
   setQuantity,
   linkedBuilds,
 } from "../domain/builds";
-import { additionIssue, canCreateDeck, validateBuild } from "../domain/rules";
+import { additionIssue, canCreateDeck } from "../domain/rules";
 import type { Build, BuildKind, Card } from "../domain/schemas";
 import { useArchive } from "../hooks/useArchive";
 import { useCatalog } from "../hooks/useCatalog";
@@ -54,7 +54,7 @@ import {
 } from "../domain/navigation";
 import { FactionColorsProvider } from "./FactionColorsContext";
 import { Button, Dialog } from "./ui";
-import { analysisViews, followWorkspaceLink, NextMore, NextNavigation, NextSectionNavigation } from "./NextNavigation";
+import { followWorkspaceLink, NextMore, NextNavigation, NextSectionNavigation } from "./NextNavigation";
 import { WorkspacePresentation } from "./WorkspacePresentation";
 import GundamHangarBrand from "./GundamHangarBrand";
 import ThemeSwitcher from "./ThemeSwitcher";
@@ -63,11 +63,7 @@ import { NextDesktopTools } from "./NextNavigation";
 export type { View } from "../domain/navigation";
 // Vite removes this import entirely from production builds, including previews.
 const Admin = import.meta.env.DEV ? lazy(() => import("./Admin")) : null;
-const BattleCompanion = lazy(() => import("./BattleCompanion"));
 const AttackLab = lazy(() => import("./AttackLab"));
-const SynergyAnalyzer = lazy(() => import("./SynergyAnalyzer"));
-const TacticsArchitect = lazy(() => import("./TacticsArchitect"));
-const SquadWeaknessDetector = lazy(() => import("./SquadWeaknessDetector"));
 const ADMIN_ENABLED = import.meta.env.DEV;
 export default function App({ initialView = "overview", prefix = "", modern = prefix !== "/old" && prefix !== "/old-style" }: {
   initialView?: View;
@@ -115,7 +111,6 @@ export default function App({ initialView = "overview", prefix = "", modern = pr
     deck: { ...emptyFilters },
   });
   const [showUnavailableTactics, setShowUnavailableTactics] = useState(false);
-  const [battleSquadId, setBattleSquadId] = useState<string | undefined>();
   const [message, setMessage] = useState("");
   const [resetOpen, setResetOpen] = useState(false);
   const input = useRef<HTMLInputElement>(null);
@@ -147,7 +142,6 @@ export default function App({ initialView = "overview", prefix = "", modern = pr
         url.search = search;
         window.history.replaceState(null, "", url);
       }
-      if (target.view !== "match") setBattleSquadId(undefined);
       setView(target.view);
       setSummaryId(target.buildId);
       if (!hash || importedSelection || target.href !== workspaceHref(prefix, target.view) || target.view === "summary") {
@@ -224,21 +218,6 @@ export default function App({ initialView = "overview", prefix = "", modern = pr
   function preview(build: Build) {
     if (view !== "summary") setSummaryDraft(undefined);
     navigateTo(workspaceHref(prefix, "summary") + summaryHash(build.id));
-  }
-  function openTacticsProposal(proposal: Build) {
-    return safe(() => {
-      if (archive.builds.length >= 500) throw new Error("Archive full: export or delete a build.");
-      if (proposal.kind !== "deck" ||
-        validateBuild(proposal, cards, archive.builds).some(issue => issue.severity === "error")) {
-        throw new Error("This proposal no longer passes composition checks. Refresh the preview.");
-      }
-      const copy = {
-        ...createBuild("deck"), squadId: proposal.squadId, entries: proposal.entries,
-        name: t("app.p0.architect.copy", { p0: proposal.name.slice(0, 83) }),
-      };
-      archive.update([copy, ...archive.builds]);
-      open(copy);
-    });
   }
   function create(kind: BuildKind, squadId?: string) {
     if (kind === "deck" && !squadId) {
@@ -562,52 +541,11 @@ export default function App({ initialView = "overview", prefix = "", modern = pr
                           )?.id,
                   })
                 }
-                onBattle={modern ? undefined : (squad) => {
-                  setBattleSquadId(squad.id);
-                  navigate("match");
-                }}
               />
-            )}
-            {view === "match" && (
-              <Suspense fallback={<p>{t("app.loading.battle.companion")}</p>}>
-                <BattleCompanion
-                  builds={archive.builds}
-                  cards={cards}
-                  preferredSquadId={battleSquadId}
-                  onDetails={openDetails}
-                />
-              </Suspense>
             )}
             {view === "attackLab" && (
               <Suspense fallback={<p>{t("app.loading.attack.lab")}</p>}>
-                <AttackLab cards={cards} navigate={navigate} />
-              </Suspense>
-            )}
-            {view === "synergy" && (
-              <Suspense fallback={<p>{t("app.loading.synergy.analyzer")}</p>}>
-                <SynergyAnalyzer
-                  navigate={navigate}
-                  cards={cards}
-                  builds={archive.builds}
-                  preferredSquadId={active("squad")?.id}
-                  preferredDeckId={active("deck")?.id}
-                  onDetails={openDetails}
-                />
-              </Suspense>
-            )}
-            {view === "architect" && (
-              <Suspense fallback={<p>{t("app.loading.tactics.architect")}</p>}>
-                <TacticsArchitect cards={cards} builds={archive.builds}
-                  preferredSquadId={active("squad")?.id} preferredDeckId={active("deck")?.id}
-                  onDetails={openDetails}
-                  onOpenProposal={openTacticsProposal}
-                />
-              </Suspense>
-            )}
-            {view === "weakness" && (
-              <Suspense fallback={<p>{t("app.loading.squad.weakness.detector")}</p>}>
-                <SquadWeaknessDetector cards={cards} builds={archive.builds}
-                  preferredSquadId={active("squad")?.id} preferredDeckId={active("deck")?.id} />
+                <AttackLab cards={cards} />
               </Suspense>
             )}
             {view === "library" && (
@@ -670,8 +608,6 @@ export default function App({ initialView = "overview", prefix = "", modern = pr
                 />
               </Suspense>
             )}
-            {modern && analysisViews.some(section => section === view) &&
-              <NextSectionNavigation view={view} navigate={navigate} sections={analysisViews} label={t("analysisheading.analysis.tools")} />}
           </main>
           <footer className="footer">
             <span>
@@ -705,6 +641,7 @@ export default function App({ initialView = "overview", prefix = "", modern = pr
           <CardDetails
             key={modern ? "card-details" : detail.id}
             card={detail}
+            focusedUnitDetails={view === "units" || view === "tactics"}
             onClose={() => {
               setDetail(null);
               setDetailHistory([]);

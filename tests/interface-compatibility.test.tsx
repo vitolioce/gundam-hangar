@@ -35,7 +35,7 @@ describe("compatibilità tra le interfacce", () => {
     expect("childNodes" in nav && nav.childNodes).toHaveLength(5);
     expect(markup).toContain('href="/tactics-cards" aria-current="page"');
     expect([...markup.matchAll(/<span>([^<]+)<\/span>/g)].map(match => match[1]))
-      .toEqual(["Home", "Catalog", "Builder", "Archive", "Intelligence Engine"]);
+      .toEqual(["Home", "Catalog", "Builder", "Archive", "Attack Lab"]);
   });
 
   it("mantiene Archive attivo nel riepilogo e colloca More nell’header", () => {
@@ -62,7 +62,7 @@ describe("compatibilità tra le interfacce", () => {
     expect(current).toContain('class="next-home-brand-art"');
     expect(classic).not.toContain('class="next-brand-logo"');
     expect(classic).toContain('href="/old/unit-cards"');
-    expect(classic).toContain('href="/old/battle-companion"');
+    expect(classic).not.toContain('href="/old/battle-companion"');
   });
 
   it("rifiuta scritture da una scheda con un archivio superato", () => {

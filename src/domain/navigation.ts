@@ -6,11 +6,7 @@ export const viewLabels = {
   deck: "Squad & Tactics Builder",
   library: "My archive",
   summary: "Squad & deck summary",
-  match: "Battle Companion",
   attackLab: "Attack Lab",
-  synergy: "Synergy Analyzer",
-  architect: "Tactics Architect",
-  weakness: "Squad Weakness Detector",
   guide: "Guide & sources",
   admin: "Administration",
 } as const;
@@ -24,17 +20,18 @@ export const viewPaths = {
   deck: "/deck-builder",
   library: "/my-archive",
   summary: "/build-summary",
-  match: "/battle-companion",
   attackLab: "/attack-lab",
-  synergy: "/synergy-analyzer",
-  architect: "/tactics-architect",
-  weakness: "/squad-weakness-detector",
   guide: "/guide",
   admin: "/admin",
 } as const satisfies Record<View, string>;
 
+export const retiredBattlePath = "/battle-companion";
+export const retiredAnalysisPaths = ["/synergy-analyzer", "/tactics-architect", "/squad-weakness-detector"] as const;
+const retiredAnalysisBookmarks = new Set(["synergy", "architect", "weakness"]);
+
 export function viewFromPath(path: string, adminEnabled: boolean): View | undefined {
   const normalized = path.replace(/\/$/, "") || "/";
+  if (retiredAnalysisPaths.some(path => path === normalized)) return "attackLab";
   return (Object.keys(viewPaths) as View[]).find(view =>
     viewPaths[view] === normalized && (view !== "admin" || adminEnabled),
   );
@@ -59,6 +56,8 @@ export function workspaceLocation(path: string, hash: string, adminEnabled: bool
 
 export function resolveView(hash: string, adminEnabled: boolean): View {
   const value = hash.replace(/^#/, "");
+  if (value === "match") return "overview";
+  if (retiredAnalysisBookmarks.has(value)) return "attackLab";
   if (value.startsWith("summary/")) return "summary";
   if (value === "admin" && !adminEnabled) return "overview";
   return Object.hasOwn(viewLabels, value) ? value as View : "overview";

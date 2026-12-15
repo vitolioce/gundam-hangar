@@ -75,6 +75,25 @@
 .detail-gameplay-section .card-section p { font-size: 14px; line-height: 1.8; white-space: pre-wrap; }
 .card-detail-workspace .card-image-details { margin: 0; }
 .card-detail-workspace .card-art.card-art-detail.has-image { height: min(300px, 42dvh); margin: 0; }
+.card-detail-workspace .detail-stat-grid--focused { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.detail-stat-grid--focused > div { display: flex; align-items: baseline; justify-content: center; gap: clamp(4px, 1vw, 8px); padding: 6px 3px; white-space: nowrap; }
+.detail-stat-grid--focused dt { margin: 0; }
+.detail-stat-grid--focused dd { font-size: clamp(17px, 4vw, 26px); }
+.focused-weapon-list { display: grid; gap: 10px; }
+.focused-weapon, .focused-signature-grid > article { min-width: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); padding: 12px; }
+.focused-weapon h4 { overflow-wrap: anywhere; }
+.focused-weapon .weapon-profile { display: flex; flex-wrap: wrap; gap: 6px; margin: 7px 0; }
+.weapon-profile > div { display: flex; align-items: baseline; gap: 5px; background: var(--bg); padding: 4px 8px; border-radius: 4px; }
+.weapon-profile dt { color: var(--hangar-muted, #afa1a6); font-size: 12px; }
+.weapon-profile dd { margin: 0; font-weight: 700; }
+.focused-weapon p, .focused-signature-grid p { margin: 6px 0 0; font-size: 14px; line-height: 1.55; }
+.focused-signature-grid { display: grid; gap: 10px; }
+.focused-signature-grid > article { display: grid; grid-template-columns: minmax(60px, 24%) minmax(0, 1fr); align-items: start; gap: 12px; }
+.focused-signature-grid .card-art { width: 100%; height: auto; min-height: 0; margin: 0; aspect-ratio: 5 / 7; }
+.focused-signature-grid .card-art img { object-fit: contain; }
+.signature-tactic-copy { min-width: 0; }
+.signature-tactic-copy small { display: block; color: var(--muted); }
+.signature-tactic-copy .button { margin-top: 8px; min-height: 44px; }
 .card-image-zoom { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; margin: 0 0 8px; font-size: 13px; }
 .card-image-viewport { overflow: auto; overscroll-behavior: contain; border-radius: 4px; max-height: 65dvh; }
 .card-detail-workspace .is-enlarged .card-art.card-art-detail.has-image { width: max(100%, 760px); height: auto; min-height: 0; overflow: visible; }

@@ -1,13 +1,13 @@
 import { t, label as localize } from "../i18n";
 import { useLocale } from "../i18n/react";
 import { useEffect, useId, useState } from "react";
-import type { View } from "../domain/navigation";
 import type { Card } from "../domain/schemas";
 import {
   analyzeWeaponDamage, damageModifierFields, damageOptionCards, listDamageWeapons,
   type AfterRoll, type DamageSetup, type DamageWeapon,
 } from "../domain/intelligence/damage-analysis";
-import AnalysisHeading from "./AnalysisHeading";
+import { SectionHeading } from "./ui";
+import "../styles/analysis-tools.css";
 import { useWorkspacePresentation } from "./WorkspacePresentation";
 import "../styles/attack-lab.css";
 
@@ -35,7 +35,7 @@ function formatProbability(value: number) {
   return formatted;
 }
 
-export default function AttackLab({ cards, navigate }: { cards: readonly Card[]; navigate: (view: View) => void }) {
+export default function AttackLab({ cards }: { cards: readonly Card[] }) {
   useLocale();
   const [loaded, setLoaded] = useState<{ catalog: readonly Card[]; options?: Options }>();
   useEffect(() => {
@@ -49,7 +49,7 @@ export default function AttackLab({ cards, navigate }: { cards: readonly Card[];
 
   const current = loaded?.catalog === cards ? loaded : undefined;
   return <section className="analysis-tools attack-lab">
-    <AnalysisHeading view="attackLab" navigate={navigate} />
+    <SectionHeading eyebrow={t("analysisheading.analysis.tools")} title={t("dashboard.attack.lab")} />
     <p className="page-intro">{t("attacklab.choose.an.attack.to.see.its.likely.damage.and")}</p>
     {!current && <p className="analysis-status" role="status">{t("attacklab.checking.the.attack.catalog")}</p>}
     {current && !current.options && <p className="analysis-status" role="alert">{t("attacklab.card.verification.is.unavailable.open.hangar.over.https.or")}</p>}
@@ -71,24 +71,23 @@ function DamageWorkspace({ options }: { options: Options }) {
   const mode = view === "received" && !hp ? "net" : view;
   const context = { accuracy, shields, hp, threshold, mode };
   return <>
-    <div className="damage-toolbar">
-      <label className="attack-lab-field">{t("attacklab.damage.shown")}<select value={mode} onChange={event => setView(event.target.value as Mode)}>
-          <option value="gross">{localize(modeNames.gross)}</option>
-          <option value="net">{localize(modeNames.net)}</option>
-          <option value="received" disabled={!hp}>{localize(modeNames.received)}</option>
-        </select>
-      </label>
-      <label className="attack-lab-option damage-compare">
-        <input type="checkbox" checked={compare} onChange={event => {
-          setCompare(event.target.checked);
-          if (event.target.checked) setCompared(true);
-        }} />
-        {t("attacklab.compare.a.b")}</label>
-    </div>
-    {compare && <p className="damage-comparison-note" role="status">{t("attacklab.a.and.b.share.target.settings.and.use.the")}</p>}
     <details className="attack-lab-panel damage-settings">
-      <summary>{t("attacklab.target.settings")}<small>{localize(shields || "—")} {t("attacklab.shields")} {localize(hp ? t("attacklab.p0.target.hp", { p0: hp }) : "No HP cap")} {t("attacklab.accuracy.modifier")} {localize(accuracy || "—")}</small>
+      <summary>{t("attacklab.advanced.options")}<small>{localize(shields || "—")} {t("attacklab.shields")} {localize(hp ? t("attacklab.p0.target.hp", { p0: hp }) : "No HP cap")} {t("attacklab.accuracy.modifier")} {localize(accuracy || "—")}</small>
       </summary>
+      <div className="damage-toolbar">
+        <label className="attack-lab-field">{t("attacklab.damage.shown")}<select value={mode} onChange={event => setView(event.target.value as Mode)}>
+            <option value="gross">{localize(modeNames.gross)}</option>
+            <option value="net">{localize(modeNames.net)}</option>
+            <option value="received" disabled={!hp}>{localize(modeNames.received)}</option>
+          </select>
+        </label>
+        <label className="attack-lab-option damage-compare">
+          <input type="checkbox" checked={compare} onChange={event => {
+            setCompare(event.target.checked);
+            if (event.target.checked) setCompared(true);
+          }} />
+          {t("attacklab.compare.a.b")}</label>
+      </div>
       <div className="attack-lab-fields">
         <label className="attack-lab-field">{t("attacklab.accuracy.modifier.2")}<input type="number" step={1} value={accuracy} onChange={event => setAccuracy(event.target.value)} />
         </label>
@@ -101,6 +100,7 @@ function DamageWorkspace({ options }: { options: Options }) {
       </div>
       <p className="attack-lab-note">{t("attacklab.gross.damage.is.before.shields.actual.hp.lost.is")}</p>
     </details>
+    {compare && <p className="damage-comparison-note" role="status">{t("attacklab.a.and.b.share.target.settings.and.use.the")}</p>}
     <div className={compare ? "attack-lab-pair damage-configurations" : "damage-configurations"}>
       <DamageConfiguration options={options} context={context} side={compare ? "A" : undefined} compare={compare} />
       {compared && <div className="damage-comparison-b" hidden={!compare}>
