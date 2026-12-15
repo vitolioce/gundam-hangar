@@ -151,7 +151,7 @@ export function CardDetails({
       <section className="detail-gameplay-section card-original-section" aria-label={t("catalog.original.card.image")}>
         <h3>{t("catalog.original.card")}</h3>
         {!focusedUnit && imageOnlyData(card) && <p className="image-values-notice">{t("catalog.some.costs.and.values.are.available.only.in.this")}</p>}
-        <CardImageDetails card={card} />
+        <CardImageDetails key={card.id} card={card} />
       </section>
       {card.kind === "unit" && <section className="unit-tactics detail-section" aria-label={t("catalog.tactics.associated.with.this.unit")}>
         <h3>{t("catalog.exclusive.signature.tactics")}</h3>

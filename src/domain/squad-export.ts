@@ -1,6 +1,7 @@
 import { t, label } from "../i18n";
 import { gamePhases, requiredDeckSize, requiredSquadSize, signatureTitle } from "./rules";
 import type { Build, Card, CardImage } from "./schemas";
+import { displayCardImage } from "./card-artwork";
 
 export interface SquadExportRow {
   name: string;
@@ -36,7 +37,7 @@ function exportRows(build: Build, cards: Map<string, Card>): SquadExportRow[] {
         card.kind === "tactics" ? card.metadata?.Type : null,
         signature ? `Signature: ${signature}` : null,
       ].filter(Boolean).map(item => inline(String(item))).join(" · "),
-      image: card.kind === "unit" ? card.images?.[0] : undefined,
+      image: card.kind === "unit" ? displayCardImage(card) : undefined,
     };
   });
 }

@@ -82,7 +82,7 @@ describe("DX01 printed card integration", () => {
     expect(validateBuild(deck, cards, restored.builds).filter(issue => issue.severity === "error")).toEqual([]);
     expect(additionIssue(deck, card("DX01-T04"), cards, restored.builds)).toMatch(/one copy/i);
     const result = squadExportData(build, deck, cards);
-    expect(result.units[0].image?.src).toBe("/images/bandai/dx01-u04.webp");
+    expect(result.units[0].image?.src).toBe("/images/bandai/hd/dx01-u04.webp");
     expect(squadExportText(result)).toContain("DX01-T04 · Response · Signature: Federation Backbone");
   });
 

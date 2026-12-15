@@ -89,7 +89,7 @@ describe("tactics in unit details", () => {
     );
     expect(html).toContain("Exclusive Signature tactics");
     expect(html).toContain("Protective Shot");
-    expect(html).toContain("/images/bandai/pa01-t01.webp");
+    expect(html).toContain("/images/bandai/hd/pa01-t01.webp");
     expect(html).toContain("Epic Shot");
     expect(html).toContain("Requires Signature Tag: ");
     expect(html).toContain("Shared faction and trait tactics");

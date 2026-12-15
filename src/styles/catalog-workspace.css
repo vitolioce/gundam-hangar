@@ -94,6 +94,8 @@
 .signature-tactic-copy { min-width: 0; }
 .signature-tactic-copy small { display: block; color: var(--muted); }
 .signature-tactic-copy .button { margin-top: 8px; min-height: 44px; }
+.card-image-controls { display: flex; flex-wrap: wrap; column-gap: 16px; }
+.card-image-controls button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: .25em; }
 .card-image-zoom { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; margin: 0 0 8px; font-size: 13px; }
 .card-image-viewport { overflow: auto; overscroll-behavior: contain; border-radius: 4px; max-height: 65dvh; }
 .card-detail-workspace .is-enlarged .card-art.card-art-detail.has-image { width: max(100%, 760px); height: auto; min-height: 0; overflow: visible; }

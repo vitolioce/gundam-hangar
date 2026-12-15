@@ -4,6 +4,7 @@ import { Blocks, Command } from "lucide-react";
 import type { Build, Card } from "../domain/schemas";
 import { gamePhases, linkedSquad } from "../domain/rules";
 import { buildStatus, buildStateLabels } from "../domain/build-status";
+import { displayCardImage } from "../domain/card-artwork";
 
 export function buildProgress(build: Build, cards: Card[], builds: Build[]) {
   const squad = build.kind === "squad" ? build : linkedSquad(build, builds);
@@ -28,7 +29,7 @@ export function BuildPreview({ build, cards, builds }: { build: Build; cards: Ca
   return <div className="workspace-miniatures" aria-label={localize(squad ? t("buildpreview.units.in.p0", { p0: squad.name }) : "Squad link required")}>
     {entries.length ? entries.map((id, index) => {
       const card = cards.find(item => item.id === id);
-      const image = card?.images?.[0];
+      const image = card && displayCardImage(card);
       return <div className="workspace-miniature" key={`${id}-${index}`}>
         {image ? <img src={image.src} alt={card!.name} loading="lazy" width={image.width} height={image.height} /> : <span title={(card?.name ?? id)}><Blocks size={23} /><span className="sr-only">{(card?.name ?? id)}</span></span>}
       </div>;
