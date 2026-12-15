@@ -7,6 +7,7 @@ import { buildStatus } from "../src/domain/build-status";
 import { buildProgress } from "../src/components/BuildPreview";
 import Builder from "../src/components/Builder";
 import { CatalogBrowser, CardDetails } from "../src/components/Catalog";
+import { WorkspacePresentation } from "../src/components/WorkspacePresentation";
 
 const viewport = vi.hoisted(() => ({ compact: false }));
 vi.mock("../src/hooks/useMediaQuery", () => ({ useMediaQuery: () => viewport.compact }));
@@ -49,7 +50,25 @@ describe("integrated workspace presentation", () => {
     }
     expect(force).toEqual(before);
   });
-  it("exposes selected quantities and valid card controls in compact mode", () => {
+  it("defaults to Cards in the modern unit catalog, tactics catalog and builder", () => {
+    const force = setQuantity(createBuild("squad"), unit.id, 1);
+    for (const compact of [false, true]) {
+      viewport.compact = compact;
+      for (const view of [
+        <CatalogBrowser {...callbacks} cards={cards} kind="unit" />,
+        <CatalogBrowser {...callbacks} cards={cards} kind="tactics" />,
+        <Builder {...callbacks} kind="squad" build={force} cards={cards} builds={[force]} />,
+      ]) {
+        const html = renderToStaticMarkup(
+          <WorkspacePresentation.Provider value={{ modern: true, prefix: "" }}>{view}</WorkspacePresentation.Provider>,
+        );
+        expect(html).toMatch(/class="catalog-browser [^"]*layout-cards"/);
+        expect(html).toContain('aria-label="Cards grid view" aria-pressed="true"');
+        expect(html).toContain('aria-label="Compact list view" aria-pressed="false"');
+      }
+    }
+  });
+  it("exposes selected quantities and valid card controls on mobile", () => {
     viewport.compact = true;
     const html = renderToStaticMarkup(<CatalogBrowser cards={[unit]} kind="unit" onGuide={() => {}} onDetails={() => {}}
       onAdd={() => {}} getSelectedQuantity={() => 1} getAddIssue={() => "Only one copy allowed"} />);

@@ -16,7 +16,6 @@ import { CardStats } from "./CardStats";
 import { CatalogUnitWeapons } from "./CatalogUnitWeapons";
 import { unitTactics, type TacticsGroup } from "../domain/rules";
 import { isGenericTactic, signatureTitle } from "../domain/card-affiliations";
-import { useMediaQuery } from "../hooks/useMediaQuery";
 import { useWorkspacePresentation } from "./WorkspacePresentation";
 import "../styles/catalog-workspace.css";
 
@@ -278,10 +277,8 @@ export function CatalogBrowser({
   useLocale();
   const { modern } = useWorkspacePresentation();
   const [localFilters, setLocalFilters] = useState(emptyFilters);
-  const compactFilters = useMediaQuery("(max-width: 700px)");
   const [filtersExpanded, setFiltersExpanded] = useState(false);
-  const [chosenLayout, setChosenLayout] = useState<"cards" | "list" | null>(null);
-  const layout = chosenLayout ?? (modern || compactFilters ? "list" : "cards");
+  const [layout, setLayout] = useState<"cards" | "list">("cards");
   const filters = controlledFilters ?? localFilters;
   const setFilters = onFiltersChange ?? setLocalFilters;
   const id = useId();
@@ -487,10 +484,10 @@ export function CatalogBrowser({
             {t("catalog.clear.filters")}</button>
         )}
         <div className="catalog-layout-switch" role="group" aria-label={t("catalog.card.layout")}>
-          <button type="button" aria-label={localize(modern ? "Cards grid view" : "Card grid view")} aria-pressed={layout === "cards"} onClick={() => setChosenLayout("cards")}>
+          <button type="button" aria-label={localize(modern ? "Cards grid view" : "Card grid view")} aria-pressed={layout === "cards"} onClick={() => setLayout("cards")}>
             <Grid2X2 size={16} /><span>{t("catalog.cards")}</span>
           </button>
-          <button type="button" aria-label={t("catalog.compact.list.view")} aria-pressed={layout === "list"} onClick={() => setChosenLayout("list")}>
+          <button type="button" aria-label={t("catalog.compact.list.view")} aria-pressed={layout === "list"} onClick={() => setLayout("list")}>
             <List size={17} /><span>{t("catalog.compact")}</span>
           </button>
         </div>
