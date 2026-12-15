@@ -17,6 +17,7 @@ import {
   tacticsCountForPhases,
   gamePhases,
   tacticsEligibility,
+  builderTacticsGroup,
   validateBuild,
 } from "../src/domain/rules";
 import { buildSchema, type Build, type Card } from "../src/domain/schemas";
@@ -378,12 +379,21 @@ describe("builder presentation", () => {
       }
     }
   });
+  it("groups tactics by the selected squad and keeps unavailable choices separate", () => {
+    const force = squad(["EX01-U03"]);
+    for (const [code, group] of [["EX01-T03", "signature"], ["EX01-T04", "faction"], ["EX01-T09", "generic"], ["EX01-T01", "unavailable"], ["EX02-T04", "unavailable"]] as const)
+      expect(builderTacticsGroup(card(code), force, cards)).toBe(group);
+    const other = squad(["EX02-U01"]);
+    expect(builderTacticsGroup(card("EX01-T03"), other, cards)).toBe("unavailable");
+    expect(builderTacticsGroup(card("EX02-T04"), other, cards)).toBe("faction");
+  });
   it("shows eligible tactics, squad linking, targets, and linked export", () => {
     const force = squad(["PA01-U01"]);
     const tactics = { ...createBuild("deck"), squadId: force.id };
-    const html = renderToStaticMarkup(
+    const render = (showUnavailable?: boolean) => renderToStaticMarkup(
       <Builder
         kind="deck"
+        showUnavailable={showUnavailable}
         build={tactics}
         builds={[force, tactics]}
         cards={cards}
@@ -394,6 +404,12 @@ describe("builder presentation", () => {
         onDetails={() => {}}
       />,
     );
+    const html = render();
+    expect(html).toContain('data-tactics-group="signature" open=""');
+    expect(html).toContain('data-tactics-group="faction"><summary>');
+    expect(html).toContain('data-tactics-group="generic"><summary>');
+    expect(html).not.toContain('data-tactics-group="unavailable"');
+    expect(render(true)).toContain('data-tactics-group="unavailable"><summary>');
     expect(html).toContain('id="linked-squad"');
     expect(html).toContain("Protective Shot");
     expect(html).not.toContain("Epic Shot");

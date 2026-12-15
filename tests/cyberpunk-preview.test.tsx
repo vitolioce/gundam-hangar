@@ -20,18 +20,19 @@ describe("Cyberpunk production boundary", () => {
     setLocale("it", false);
     const html = renderToStaticMarkup(<PrivacyDocument prefix="/old" />);
     expect(html).toContain('href="/old/my-archive"');
-    expect(html).toContain('href="/old/battle-companion"');
+    expect(html).not.toContain('href="/old/battle-companion"');
+    expect(html).toContain('Elimina le partite salvate in questo browser');
     expect(html).toMatch(/<footer[^]*href="\/"[^]*Passa alla nuova interfaccia[^]*<\/footer>/);
     expect(html).not.toContain('href="/my-archive"');
     expect(html).not.toContain('href="/battle-companion"');
   });
-  it.each(analysisViews)("marks Intelligence Engine active for %s and keeps its preview URL", view => {
+  it.each(analysisViews)("marks Attack Lab active for %s and keeps its preview URL", view => {
     const html = renderToStaticMarkup(
       <WorkspacePresentation.Provider value={{ modern: true, prefix: "" }}>
         <NextNavigation view={view} navigate={() => {}} />
       </WorkspacePresentation.Provider>,
     );
-    expect(html).toContain("Intelligence Engine");
+    expect(html).toContain("Attack Lab");
     expect(html).toMatch(/class="next-intelligence-link" href="\/[^\"]+" aria-current="page"/);
     expect(html).not.toContain("battle-companion");
     expect((html.match(/<a /g) ?? []).length).toBe(5);
@@ -64,7 +65,7 @@ describe("Cyberpunk production boundary", () => {
     setLocale("it", false);
     const html = renderIntro("");
     expect(html).toContain("Crea la tua squadra");
-    expect(html).toContain("Motore di analisi");
+    expect(html).toContain("Catalogo");
     expect(html).toContain("Accesso rapido");
     expect(html).not.toContain("Build your squad");
   });

@@ -4,6 +4,7 @@ import { parseFragment } from "parse5";
 import { cards } from "./fixtures/bandai";
 import { CardFaction } from "../src/components/CardFaction";
 import { CardDetails, CatalogBrowser } from "../src/components/Catalog";
+import { weaponEffectText } from "../src/components/CatalogUnitWeapons";
 import Builder from "../src/components/Builder";
 import Sidebar from "../src/components/Sidebar";
 import { createBuild, setQuantity } from "../src/domain/builds";
@@ -102,6 +103,18 @@ describe("tactics in unit details", () => {
     );
     expect(tactic).toContain("Back to unit");
     expect(tactic).not.toContain("Exclusive Signature tactics");
+  });
+  it("ends a focused catalog unit detail at its exclusive Signature and shows the effect inline", () => {
+    const html = renderToStaticMarkup(<CardDetails card={card("EX01-U03")} catalog={cards} focusedUnitDetails onClose={() => {}} onRelatedDetails={() => {}} />);
+    expect(html).toContain("detail-stat-grid--focused");
+    expect(html).toContain("Swift Appropriation");
+    expect(html).toContain("Delta Plus takes [Energy 1]");
+    expect(html).not.toContain("Shared faction and trait tactics");
+    expect(html).not.toContain("Other Signature tactics in these factions");
+    expect(html).not.toContain("card-reference-details");
+    expect(html.match(/Twin-Barreled Grenade Launcher/g)).toHaveLength(1);
+    expect(weaponEffectText("Beam Rifle", "Beam Rifle\r\nEffect: Beam Rifle damage.")).toBe("Effect: Beam Rifle damage.");
+    expect(weaponEffectText("Beam Rifle", "Another heading\nEffect remains.")).toBe("Another heading\nEffect remains.");
   });
   it("shows all Londo Bell cards for Delta Plus without treating another unit’s Signature as unlocked", () => {
     const delta = card("EX01-U03");

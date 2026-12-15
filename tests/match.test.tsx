@@ -31,7 +31,6 @@ import {
 } from "../src/lib/match-storage";
 import MatchUnitCard from "../src/components/MatchUnitCard";
 import { BattleStatus, DeleteMatchDialog } from "../src/components/BattleCompanion";
-import Sidebar from "../src/components/Sidebar";
 const card = (code: string) => cards.find((card) => card.code === code)!;
 function squad(codes = ["ST01-U06", "ST01-U01", "EX01-U01"]) {
   return {
@@ -624,16 +623,6 @@ it("exposes the companion in navigation and shows manual unit controls without f
   expect(html).toContain("RESERVE");
   expect(html).toContain("Deploy &amp; activate");
   expect(html).toContain("Energy, Upgrades &amp; status");
-  expect(
-    renderToStaticMarkup(
-      <Sidebar
-        view="match"
-        navigate={() => {}}
-        count={0}
-        adminEnabled={false}
-      />,
-    ),
-  ).toContain('href="/battle-companion" class="nav-item active"');
   expect(tickAt(2, 2)).toBe(12);
 });
 
